@@ -1,0 +1,74 @@
+{
+  "schema_version": "c3g_f2_r1_t6_position_base_screen_protocol_v1",
+  "status": "F2_T4_PROTOCOL_LOCKED_NOT_EXECUTED",
+  "formal_run_count": 0,
+  "created_at_utc": "2026-07-15T12:40:00+00:00",
+  "initial_git_head": "7f1ee4fb5f4acb7ee5dcf094e8f2d740fef3f9a4",
+  "config_path": "configs/f2_r1_t6_position_base_screen_restart_v1.json",
+  "config_sha256": "e8a683fd15c313e55b158b8c35c99418394f29b9e1a914ab0e66ace42ce5576c",
+  "source_sha256": {
+    "F2_R1_R5_INDEPENDENT_VALIDATION_REPORT.json": "62cdddf6731d75755df3629006694bf4c3749c57901e9e35c4be0d79b65c71ba",
+    "F2_R1_R5_ROUTE.json": "a96b612d878a94ae008d54766a786aa1d265c62d690cd8e7fbead81ed0b2475b",
+    "HARD_BENCHMARK_SELECTION_PROTOCOL.json": "54a1a3e8b2124aaba8b29b73c99e441dd4a56fcb0c6d4404fe02b4bebf854730",
+    "POSITION_TASK_CANONICAL_RESTORE_REPORT.json": "2ecf8e5c485ec9974ac7c66f337cf8a5d0b2a8f0f6019057e1be8eebc9a9594c",
+    "POSITION_TASK_POLICY_CONTRACT_REPORT.json": "658bfb5c407c9c70a07c7a8bfc365bdea2e757719615cab8d50f00a8e5b7707a",
+    "POSITION_TASK_TRANSPLANT_AUDIT.json": "9456a2f0fda770bea3aed440ebc9e23e23e117ab1e1233b6571ab50fbcf1f5e9",
+    "c3g/experiments/position_base_screen.py": "a24f6835e07b04ab2782b01170346880a0798c14c7dabff530bf35c74f26dfea",
+    "c3g/experiments/position_policy_contract.py": "2cc4dd2e615ca66ebbab71ad4553cae218ef6e4b0fb52f8341ddf00fa3f7e51a",
+    "c3g/experiments/t6_position_screen_restart.py": "15f82a3b325889ea0f6c9c644b4eb68ebd8fdfb917dcf566918ba26b9dbc0ade",
+    "c3g/policy/service_preflight.py": "547e9ca855743d7ddc5dd7c569b5cbe9ab2f5048e2a83a6c13092edcae66324b",
+    "c3g/sim/libero_pro_task_transplant.py": "d30762b14dda061cfe2237f335203e8735c847096f284ba62353e6c3ff06ee8d",
+    "configs/external_policy_identity.json": "9c50f2d5c785cd207ff507dfe979866224fe022b883afa9c9a3879843c41bd0a",
+    "outputs/f2_r1_episode_termination/deterministic_revalidation_recovery_v1/F2_R1_R5_RECOVERY_MANIFEST.json": "914055b3663c993e8e99f3b74fd40cae55ae3782017ceb208a0bf7b143f42808",
+    "scripts/run_f2_r1_t6_position_screen_restart.py": "2e6bff0452575f8f3567ed111414dafce2629907b96eb1aad15639da8c304d47",
+    "scripts/validate_f2_r1_t6_position_screen.py": "8164d2de4501cd9f0dddd83f4e1bed0b98c1aff896101b9a1cc2d5fc01dabf69"
+  },
+  "authorization": {
+    "r1_t5_status": "F2_R1_T5_DETERMINISTIC_REVALIDATION_PASS",
+    "r1_t6_status": "R1_T6_FULL_SCREEN_RESTART_AUTHORIZED",
+    "termination_patch_commit": "d5778ba5e36fa70318dcfed2f58862907cdd4e77",
+    "termination_acceptance_commit": "aae22501fda9aca1fbd26a8abf7088c94de94e33"
+  },
+  "registered_screen": {
+    "suite_order": ["libero_spatial_swap", "libero_goal_swap"],
+    "task_ids": [0, 1, 2, 3, 4, 5],
+    "episode_indices": [0, 1, 2, 3, 4, 5],
+    "episode_count": 72,
+    "execution_prefix": 10,
+    "max_steps": 400,
+    "policy_seed": 0,
+    "environment_seed_formula": "20260715 + suite_index*10000 + task_id*100 + episode_index"
+  },
+  "eligibility": {
+    "success_rate_min": 0.20,
+    "success_rate_max": 0.70,
+    "preferred_min": 0.30,
+    "preferred_max": 0.60,
+    "minimum_base_failures": 4,
+    "selection_target_success_rate": 0.45,
+    "selection_tie_break": ["absolute_distance_to_0.45", "suite_order", "task_id"]
+  },
+  "old_failed_screen": {
+    "path": "outputs/.f2_t4_position_base_screen.work",
+    "completed_partial_episodes": 6,
+    "labels": [
+      "FAILED_RUN_ARCHIVE",
+      "SCREEN_INCOMPLETE",
+      "NOT_FOR_TASK_SELECTION",
+      "NOT_FOR_PAPER_RESULT"
+    ],
+    "resume": false,
+    "reuse_partial_episodes": false
+  },
+  "new_output_dir": "outputs/f2_r1_t6_position_base_screen_restart_v1",
+  "atomic_episode_write": true,
+  "formal_manifest_requires_72_complete_episodes": true,
+  "task_selection_uses_base_only": true,
+  "candidate_outcomes_available": false,
+  "candidate_generated": false,
+  "opportunity_run": false,
+  "selector_or_critic_trained": false,
+  "legacy_cache_used": false,
+  "local_policy_loaded": false,
+  "f2_t5_started": false
+}

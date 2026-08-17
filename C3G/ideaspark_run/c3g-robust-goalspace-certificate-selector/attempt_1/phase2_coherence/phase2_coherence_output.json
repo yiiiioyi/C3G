@@ -1,0 +1,59 @@
+{
+  "trace_report": {
+    "formalized_procedure": [
+      {"step":"S1","consumes":["B3 planned parent inventory"],"produces":["18-parent calibration split","36-parent test split"],"note":"Well typed if balance is explicit rather than implied by execution prefix."},
+      {"step":"S2","consumes":["completed calibration branch files","blind allow/deny lists"],"produces":["outcome-blind action/state/contact/collision rows"],"note":"The file firewall is implementable."},
+      {"step":"S3","consumes":["candidate commands","raw simulator states"],"produces":["r[p,k] scalar pose residuals"],"note":"Ill typed: the nominal transform is an end-effector command integration, but the later goal-distance computation requires a nominal task-object transform; no candidate-command to object-motion producer is defined."},
+      {"step":"S4","consumes":["18 parent-level residuals per arm"],"produces":["R[k] split-conformal radii"],"note":"Finite-sample order statistic is defined for continuous pose residual only."},
+      {"step":"S5","consumes":["test snapshots","task geometry","R[k]"],"produces":["G[p,k] and contact/collision certificate"],"note":"Ill typed: U[p,k] has no constructive representation for hybrid contact/collision modes and min over U has no named solver."},
+      {"step":"S6","consumes":["G[p,k] for arms 0..7"],"produces":["frozen arm choice"],"note":"Ill typed for arm 0: Base is the frozen provider continuation and has no static action contract or R[0] producer before provider inference."},
+      {"step":"S7","consumes":["frozen choices","held-out outcomes after completion"],"produces":["success/rescue/harm/net-rescue metrics"],"note":"Matches the declared held-out parent estimand if S1-S6 exist."},
+      {"step":"S8","consumes":["all canonical artifacts"],"produces":["independent validation"],"note":"Implementable only after the missing S3/S5/S6 producers are resolved."}
+    ],
+    "dry_run": {
+      "instance":"One arm with n=18 calibration parent residuals 0.001,...,0.018 m and alpha=0.20; one test parent with a nominal end-effector contract but no nominal object-motion model; Base has no static contract.",
+      "execution": {
+        "mode":"executed",
+        "script":"import math\nresiduals=[0.001*i for i in range(1,19)]\nrank=math.ceil((len(residuals)+1)*(1-0.20))\nR=sorted(residuals)[rank-1]\nprint({'n':len(residuals),'alpha':0.2,'rank':rank,'R':R})\nprint({'nominal_object_pose_producer':False,'base_static_contract':False,'hybrid_mode_bound_from_scalar_radius':False})",
+        "output":"{'n': 18, 'alpha': 0.2, 'rank': 16, 'R': 0.016}\n{'nominal_object_pose_producer': False, 'base_static_contract': False, 'hybrid_mode_bound_from_scalar_radius': False}"
+      },
+      "computed_quantities":[
+        {"quantity":"conformal order-statistic rank","value":"16","arithmetic":"ceil((18+1)*(1-0.20))=ceil(15.2)=16"},
+        {"quantity":"example R_k","value":"0.016 m","arithmetic":"16th ordered element of [0.001,...,0.018]"}
+      ],
+      "anomalies":[
+        "R_k=0.016 m exists, but d_q(T_o,H) cannot be computed because T_hat supplies end-effector motion and no nominal T_o,H is produced.",
+        "A scalar continuous radius cannot encode a set containing discrete contact-loss/collision modes; the claimed tube membership test has no output.",
+        "The comparison G[p,k] > G[p,Base] has no right-hand value because the frozen provider Base has no pre-query static action contract."
+      ]
+    },
+    "degenerate_probes":[
+      {"probe":"no certified non-Base arms","behavior":"returns Base","finding":null},
+      {"probe":"all R_k tied","behavior":"argmax G remains under-specified on exact ties","finding":"Non-blocking wording issue, dominated by missing G producer."},
+      {"probe":"initial target contact absent","behavior":"'contact loss' is undefined because absence may be expected pregrasp rather than a loss event","finding":"Blocking hybrid-mode semantics ambiguity."},
+      {"probe":"Base arm","behavior":"no nominal prefix/tube exists before provider inference","finding":"Blocking undefined comparator."},
+      {"probe":"unsupported goal geometry","behavior":"fails closed to Base","finding":null}
+    ],
+    "claim_step_map":[
+      {"claim":"finite-sample split-conformal radius","established_by":"S4","strength_grade":"conditional","assumptions_missing":["exchangeability of parent-level residuals under the frozen balanced split"],"arbitration":"proof-obligations","measured":null},
+      {"claim":"pre-outcome robust dominance certificate","established_by":"UNESTABLISHED","strength_grade":"overclaim","assumptions_missing":[],"arbitration":"argument","measured":null},
+      {"claim":"zero additional simulator/provider branches","established_by":"S1,S2,S5-S7","strength_grade":"conditional","assumptions_missing":["all required state/geometry producers can run from stored artifacts without simulator/provider calls"],"arbitration":"argument","measured":null},
+      {"claim":"marginal empirical coverage","established_by":"S4","strength_grade":"conditional","assumptions_missing":["the scalar residual nonconformity score covers the quantity used by the downstream certificate"],"arbitration":"proof-obligations","measured":null}
+    ],
+    "naive_comparison": {
+      "declared_branch":"(i) false-premise",
+      "naive_version":"Choose the non-Base arm with the largest commanded endpoint reduction in object-to-goal distance.",
+      "instance_behavior":{"naive":"undefined because commanded end-effector motion has no produced object endpoint","mechanism":"also undefined despite a computable R_k=0.016 m","divergence":"none at the load-bearing object-motion mapping"},
+      "verdict":"equivalent_to_naive",
+      "reasoning":"The tube expands an undefined nominal object trajectory and therefore does not confront the false command-equals-object-motion premise; it quantifies controller tracking only after assuming the missing transport map."
+    }
+  },
+  "verdict":"pass",
+  "unrepaired":[
+    {"finding":"The candidate never produces nominal task-object motion from the frozen end-effector action contract, yet goal progress is defined on that object motion.","severity":"blocking","why_not_repaired":"Adding a rigid-grasp law, learned forward model, or physical rollout changes the mechanism and its eligible parent regime.","verbatim_step_quote":"Reconstruct nominal contract poses and realized end-effector/task-object poses for every calibration arm and repeat, then calculate parent-level max residual r_{p,k}.","executed_evidence":"For n=18 the radius is computable (rank 16, R=0.016 m), but the dry run records nominal_object_pose_producer=False; therefore d_q(T_o,H) has no input even though R_k exists.","reading_dependence":"reading_robust"},
+    {"finding":"A scalar SE(3) tracking radius does not construct the claimed uncertainty set over discrete contact-loss and collision modes.","severity":"blocking","why_not_repaired":"A valid hybrid reachable-set or mode-transition producer would be new core machinery, not a wording fix.","verbatim_step_quote":"the tube U_{p,k} contains poses within R_k at each prefix plus any contact/collision mode observed for that arm in calibration","executed_evidence":"The dry run produces R=0.016 m but hybrid_mode_bound_from_scalar_radius=False; no operation maps the scalar order statistic to an unseen parent's discrete mode set.","reading_dependence":"reading_robust"},
+    {"finding":"The selector compares each candidate certificate to a Base lower bound that cannot be computed from the static contract interface because Base is a provider continuation.","severity":"blocking","why_not_repaired":"Querying Base or inventing a Base surrogate changes the zero-provider decision interface and revisits the already failed action-hull framing.","verbatim_step_quote":"The selector chooses argmax_k G_{p,k} among certified non-Base arms only when its lower bound exceeds the Base lower bound by frozen margin tau=0","executed_evidence":"The dry run records base_static_contract=False, hence G[p,Base] is undefined and the strict dominance predicate cannot be evaluated.","reading_dependence":"reading_robust"},
+    {"finding":"The full mechanism is equivalent to the naive endpoint heuristic at its declared obstacle because both require an unproduced command-to-object transport map.","severity":"blocking","why_not_repaired":"Confronting the obstacle requires a new identifiable transport model or an allowed diagnostic rollout.","verbatim_step_quote":"the proposed parent-level conformal tube directly measures their discrepancy and fails closed on contact/collision modes","executed_evidence":"The example R_k is well-defined at 0.016 m, but neither the naive nor full mechanism produces nominal object motion; measured decision divergence is none.","reading_dependence":"reading_robust"}
+  ],
+  "applied_revisions":[]
+}

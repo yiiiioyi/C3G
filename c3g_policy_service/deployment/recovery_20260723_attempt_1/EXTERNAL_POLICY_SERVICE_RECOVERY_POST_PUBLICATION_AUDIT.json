@@ -1,0 +1,12 @@
+{
+  "checks": {
+    "action_count_exactly_three": true,
+    "independent_validation_pass": true,
+    "manifest_hashes_exact": true,
+    "required_files_present": true,
+    "route_unique_pass": true
+  },
+  "pass": true,
+  "route": "EXTERNAL_POLICY_SERVICE_RECOVERY_PASS",
+  "schema_version": "c3g_external_policy_service_recovery_post_publication_audit_v1"
+}

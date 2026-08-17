@@ -1,0 +1,26 @@
+[
+  {
+    "finding": "The confirmation cohort is not fresh or prospectively outcome-blind: the candidate explicitly reuses the existing labeled C3G Q2-D1 cohort whose 3 rescue/7 harm outcomes already motivated the mechanism and metric. Sealing chi before a new label join cannot undo adaptive design against known outcomes, so the exact permutation p-value lacks its stated confirmatory interpretation. S2 requires old outcomes to motivate only and confirmation on fresh outcome-blind parents.",
+    "severity": "blocking",
+    "why_not_repaired": "Replacing the historical D1 cohort with fresh prospectively enrolled parent snapshots and a genuinely blinded analysis is an experimental redesign and changes the falsification plan, a locked field.",
+    "verbatim_step_quote": "Load the existing C3G Q2-D1 54-parent manifest and the LIBERO task-object/support registry while mounting the per-parent C1/C6 outcomes in a separate path unavailable to the producer; pre-register epsilon=1 mm, eight mj_step calls, and the formula for chi.",
+    "executed_evidence": "dry_run.py prints firewall_order: load_historical_manifest < seal_chi_and_validity < join_D1_labels. This verifies only within-run timing. The candidate's own input states 'the 54 parents are the fixed historical C3G cohort' and repeatedly names the already observed 3 rescues/7 harms. Therefore the statistic/hypothesis was chosen after those outcomes existed; no later filesystem separation makes those 10 labels exchangeable with respect to an adaptively chosen chi. The 2/120 exact result is arithmetically exact only for a fixed, non-adapted score under label exchangeability.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "The operative intervention is a collision-shape teleport, not a physical support displacement: directly editing model.geom_pos shifts each geom relative to its owning support body while leaving that body's pose, mass, inertial frame, and momentum unchanged. Resulting target motion can be a MuJoCo contact-refresh artifact, which is exactly the load-bearing obstacle the mechanism claims to solve.",
+    "severity": "blocking",
+    "why_not_repaired": "A physical support displacement would require moving a coherent support body/state (with collision, visuals, inertia, joints/constraints, and velocity/contact handling) or another validated actuation model. That changes what the intervention is and is therefore a redesign, not a wording patch.",
+    "verbatim_step_quote": "At the step-4 boundary, add epsilon times the body-frame image of a to model.geom_pos for every geom in S, record the before/after geometry arrays and their hashes, and call mj_forward once; this is the single registered geometric perturbation and is not counted as a hidden trajectory.",
+    "executed_evidence": "The stdlib topology probe implements geom_world=body_world+geom_local with body_world=0.50, inertial_world=0.50, geom_local 0->0.001. It prints geom_edit: body_delta=0.000 inertia_delta=0.000 collision_delta=0.001. Thus a contact shape moves 1 mm while its physical body's pose and inertia move 0 mm; mj_forward merely recomputes derived/contact state after this discontinuity.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "A goal-support-only pulse is not defined across all task families. Under the defensible reading where a goal is a region/receptacle relation without a unique physical collision-support set and directed axis, Step 2 emits REGISTRY_INVALID and removes that family from the estimand; family-structured invalidity can make the result a support-representable-family assay rather than a cohort assay.",
+    "severity": "blocking",
+    "why_not_repaired": "Supplying family-specific intervention surfaces or narrowing the target population is a mechanism/scope redesign. Abstaining via REGISTRY_INVALID would sidestep, rather than solve, the declared goal-schema intervention obstacle.",
+    "verbatim_step_quote": "For each parent, resolve T, the complete registered set S of goal-support collision geoms, and axis a from the task schema; if any is absent or ambiguous, emit REGISTRY_INVALID without launching a branch and never substitute nearest-point rays, scene search, or candidate geometry.",
+    "executed_evidence": "The executed count probe uses 54 manifest records and 4 REGISTRY_INVALID records and prints physical_branches=50, mj_steps=400. Those four records have no chi by construction. If invalidity is concentrated in a task family, the analyzed finite set excludes that family, and no permutation arithmetic can restore the missing intervention coverage.",
+    "reading_dependence": "reading_dependent: applies when goal-support includes goal-defining regions/relations that lack a unique physical support collision set; under the narrower physical-support-only population it becomes an explicit scope limitation"
+  }
+]

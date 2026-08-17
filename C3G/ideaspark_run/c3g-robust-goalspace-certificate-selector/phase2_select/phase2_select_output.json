@@ -1,0 +1,23 @@
+{
+  "selected_gaps": [
+    {
+      "gap": "The retrieved recovery and monitoring leaves inherit the assumption that candidate utility must be estimated from labeled rollouts or a learned dynamics/risk model; none tests whether that supervision is necessary for a restricted finite intervention contract — stakes: if unnecessary, current conclusions overstate data requirements; if necessary, the C3G selector line should be closed rather than repeatedly mined.",
+      "chosen_pattern_id": "assumption_audit_and_pivot",
+      "anchor_alternates": [],
+      "companion_pattern": "controlled_diagnostic_design",
+      "companion_rationale": "The assumption audit relocates the question from predictor capacity to observation sufficiency; the companion constructs exact observation-equivalent physical twins whose paired K8 outcomes supply an evaluand-independent witness and a runnable empirical separation.",
+      "selection_rationale": "This gap directly confronts the failed attempt's missing-forward-model obstacle by testing whether the legal observation can identify an optimal intervention at all, instead of inventing the unavailable transition. Assumption audit exposes the information restriction, while the controlled diagnostic makes the resulting impossibility gap measurable on fresh parents."
+    }
+  ],
+  "coherence_thread_type": "n_a",
+  "deliverable_coverage": "method — assumption_audit_and_pivot supplies the observation-sufficiency bound and companion controlled_diagnostic_design supplies the exact-twin experimental instrument",
+  "composition_note": "",
+  "pattern_saturation": {
+    "assumption_audit_and_pivot": {"share":0.29,"saturation_band":"mid_frequency","selection_note":""},
+    "controlled_diagnostic_design": {"share":0.14,"saturation_band":"untested","selection_note":"untested lane — differentiation_from_lit must substantively defend the choice"}
+  },
+  "deferred_gaps": [
+    {"gap":"No retrieved frontier method establishes whether a frozen candidate's short state transition preserves the task-relevant contact relation while making monotone progress toward the language-specified goal before any outcome is observed — stakes: without this evidence, rare-parent ranking overfits and deployed interventions can trade silent harm for apparent diversity.","reason":"fails removal test and repeats the archived missing-forward-model obstacle"},
+    {"gap":"No retrieved frontier method separates the claim 'this intervention is physically admissible' from the stronger claim 'this intervention has positive recoverable value relative to doing nothing' for a frozen downstream policy — stakes: conflating these claims can invalidate selector conclusions and spend thousands of simulator branches on candidates that are safe but scientifically useless.","reason":"future work — the exact-twin identifiability result stands without a separate utility certificate"}
+  ]
+}

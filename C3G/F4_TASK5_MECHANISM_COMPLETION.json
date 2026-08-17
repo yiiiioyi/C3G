@@ -1,0 +1,63 @@
+{
+  "schema_version": "c3g_f4_task5_mechanism_completion_v1",
+  "status": "TASK5_MECHANISM_ATTRIBUTION_INCONCLUSIVE",
+  "m0_status": "TASK5_MECHANISM_M0_PASS",
+  "m0_classification": "PARTIAL_GRAPH_STATE_STEERING",
+  "planned_control_branches": 60,
+  "completed_control_branches": 60,
+  "stable_pair_count": 5,
+  "repeat_count_per_control": 3,
+  "method_results": {
+    "full_graph": {
+      "stable_successful_candidate_pairs": 5,
+      "stable_rescue_parents": 2
+    },
+    "time_matched_hold": {
+      "stable_successful_candidate_pairs": 0,
+      "stable_rescue_parents": 0
+    },
+    "magnitude_matched_blind": {
+      "stable_successful_candidate_pairs": 3,
+      "stable_rescue_parents": 1
+    },
+    "world_frame_replay": {
+      "stable_successful_candidate_pairs": 3,
+      "stable_rescue_parents": 1
+    },
+    "geometry_only": {
+      "stable_successful_candidate_pairs": 5,
+      "stable_rescue_parents": 2
+    }
+  },
+  "unique_graph_rescue_count": 0,
+  "object_centric_retargeting_supported": false,
+  "event_factorization_supported": false,
+  "pure_delay_explanation_supported": false,
+  "independent_validation": "PASS_21_OF_21",
+  "original_task5_manifest_unchanged": true,
+  "original_task5_manifest_sha256": "0e068b96b2f105f54817cd97fbf4c428c0c1430f690db5544d91ab1a6276d8cd",
+  "formal_control_retry_count": 0,
+  "formal_full_graph_reruns": 0,
+  "generator_parameter_tuning": 0,
+  "outcome_guided_tuning": false,
+  "critic_training_runs": 0,
+  "selector_training_runs": 0,
+  "new_task_count": 0,
+  "new_candidate_family_creation": 0,
+  "material_passport": {
+    "origin_mode": "run",
+    "origin_skill": "academic-research-suite/experiment-agent",
+    "verification_status": "INDEPENDENTLY_VALIDATED"
+  },
+  "artifacts": {
+    "report": "outputs/f4_task5_mechanism_attribution/F4_TASK5_MECHANISM_REPORT.json",
+    "report_sha256": "2ae52c0df809223bd56efa75bcb2be74524dd1c7d8ae3e40f233200c78bd0c55",
+    "independent_validation": "outputs/f4_task5_mechanism_attribution/F4_TASK5_MECHANISM_INDEPENDENT_VALIDATION.json",
+    "independent_validation_sha256": "823d5a6f2a0072aa2b0687299114279251fa97f719c7ef1120167e3604cb3045",
+    "manifest": "outputs/f4_task5_mechanism_attribution/F4_TASK5_MECHANISM_MANIFEST.json",
+    "manifest_file_sha256": "64810eb25ab84db035e791a1dd4f85141c33efbddb6c04e1a043c4106d304e08",
+    "manifest_embedded_sha256": "821eb3fa84cd1b3b50a4d2936410012b16f8370919182a519278b661ed1816c0",
+    "control_rows_sha256": "9f2d5c557797dd0ec8c17417af11cc57162db95a83898f117643c8ed1652e1e0",
+    "pair_summary_sha256": "8b670c783880eadedc74b4132a6e5ad85c95b26906d64a2f90b3ec2c45662f0d"
+  }
+}

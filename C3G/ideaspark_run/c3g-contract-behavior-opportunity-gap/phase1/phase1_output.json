@@ -1,0 +1,261 @@
+{
+  "intake": {
+    "domain": "Frozen robot-manipulation recovery candidate libraries and quality-diversity repertoire auditing",
+    "venue": "ICLR, ICML, NeurIPS, or CoRL",
+    "time": "A five-month falsification campaign",
+    "data": [
+      "B2 EQCRG contract audit with non-Base K=7",
+      "B4-O1 full-trajectory audit with realized K_eff=7 from horizon 24 onward",
+      "B2 pilot outcomes on six parent-task cases, with two parents per task",
+      "Task-level success outcomes for Base, strongest fixed candidate, and Oracle@8"
+    ],
+    "compute": "80GB-class GPUs (A100/H100), up to 8 concurrent (one node), approximately 150 GPU-days over 5 months, plus about $10k inference/API budget for the full falsification campaign",
+    "expertise": "Robot learning, frozen-policy rollout evaluation, recovery-candidate generation, and quality-diversity analysis",
+    "preference": "empirical",
+    "baseline": "The strongest fixed recovery candidate, with Base also reported as a secondary reference",
+    "limitation": "Nominal recovery contracts and realized trajectories are diverse, but Oracle@8 equals the strongest fixed candidate at 4/6 and Base-relative Rescue is zero; the evidence is pilot-only with two parents per task.",
+    "contribution_type": "method",
+    "_inferred_fields": [
+      "venue",
+      "time",
+      "compute",
+      "expertise",
+      "preference",
+      "contribution_type"
+    ]
+  },
+  "bottleneck_statement": "For any frozen candidate library, diversity claims form a non-transitive implication chain: contracts may denote executable alternatives and rollouts may occupy distinct trajectory regions while the candidate-by-parent success matrix has no task-conditional marginal wins over the strongest fixed policy. Existing QD work exposes descriptor dependence and repertoire redundancy (arxiv:1905.11874; arxiv:2407.17515), while dynamics-aware and real-world QD improve how repertoires are discovered (arxiv:2109.08522; openreview:b8RqTaDyb3) but do not establish that realized behavioral separation supplies complementary recovery opportunity. Consequently, in the observed high-contract/high-trajectory/near-zero-oracle regime, current evidence cannot distinguish a semantically non-executable library, behaviorally redundant execution, genuinely utility-redundant behavior, and a utility signal unresolved by only two parents per task; without that separation, Oracle@8 equaling the strongest fixed candidate is not yet an interpretable audit conclusion.",
+  "closest_adjacent": [
+    {
+      "paper_id": "arxiv:2407.17515",
+      "is_anchor": true,
+      "summary_and_residue": "The paper audits how bounded QD archives can appear diverse while encoding redundant policies and failing to generalize. At abstract-level confidence, it does not close the specific implication from semantic executability through realized trajectory separation to parent-conditional marginal recovery wins in a frozen library. [residue is abstract-level: anchor fulltext unfetchable]"
+    },
+    {
+      "paper_id": "openreview:b8RqTaDyb3",
+      "is_anchor": false,
+      "summary_and_residue": "The paper discovers diverse robot skills with real-world unsupervised QD and demonstrates downstream adaptation after repertoire learning. At abstract-level confidence, its downstream demonstration does not identify where a frozen library loses opportunity when contract count and trajectory-effective count remain high but its per-parent oracle cannot beat one fixed candidate."
+    },
+    {
+      "paper_id": "pmlr:v330:chen26a",
+      "is_anchor": false,
+      "summary_and_residue": "The paper selects and modulates pretrained behaviors online under single-life deployment shift. At abstract-level confidence, it assumes value-bearing complementarity is already present and therefore does not diagnose whether a selector-free oracle tie reflects utility redundancy or insufficient parent-level evidence."
+    }
+  ],
+  "what_phase_0_did_not_address": [
+    "No retrieved frontier leaf yields an outcome-level diagnosis that separately identifies attrition at semantic executability, realized behavioral separation, and marginal recovery complementarity when the first two appear high and the last is near zero — stakes: practitioners can deploy large but useless recovery libraries, while researchers can mistake distinct trajectories for evidence that repertoire diversity transfers to recovery value.",
+    "No retrieved frontier leaf determines whether a near-zero oracle gap under only two parents per task is a structural absence of complementary wins or an unresolved finite-sample quantity — stakes: practitioners may discard useful candidates or retain dead weight, while the pilot cannot support a transferable conclusion about the diversity-opportunity relationship.",
+    "No retrieved frontier leaf tests whether descriptor or trajectory diversity must be treated as evidence of downstream utility complementarity at all — stakes: a field-wide inference used to justify repertoire quality may be invalid even when its coverage metrics are internally correct, blocking principled comparison of frozen recovery libraries."
+  ],
+  "method_lineage": {
+    "line": "From behavior-space repertoire construction to selector-free auditing of executable, realized, and utility-complementary recovery candidates",
+    "nodes": [
+      {
+        "node_id": "n0",
+        "method": "Novelty search with behavioral characterization",
+        "move": "Optimizes behavioral novelty rather than only task reward.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "Novel behavioral descriptors do not certify task utility or repertoire complementarity.",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n1",
+        "method": "MAP-Elites and quality-diversity archives",
+        "move": "Discretizes a behavior space and retains high-quality elites across descriptor cells.",
+        "parent": "n0",
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "Archive coverage inherits the assumption that descriptor separation tracks meaningfully different downstream options.",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n2",
+        "method": "Unsupervised behavior descriptors for QD",
+        "move": "Learns descriptors from experience instead of fixing them by hand.",
+        "parent": "n1",
+        "provenance": "retrieved:arxiv:1905.11874",
+        "age_band": "4-8y",
+        "confidence": "high",
+        "residual_problem": "Learned descriptor diversity still does not establish downstream task-conditional complementarity.",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n3",
+        "method": "Dynamics-aware QD repertoires",
+        "move": "Uses learned dynamics and imagined experience to improve repertoire sample efficiency.",
+        "parent": "n2",
+        "provenance": "retrieved:arxiv:2109.08522",
+        "age_band": "4-8y",
+        "confidence": "high",
+        "residual_problem": "Efficiently generated behavioral diversity does not certify realized recovery wins over a fixed candidate.",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n4",
+        "method": "QD actor-critic with value and successor-feature critics",
+        "move": "Jointly improves policy quality and descriptor coverage through critic-based training.",
+        "parent": "n1",
+        "provenance": "retrieved:pmlr:v235:grillotti24a",
+        "age_band": "2-4y",
+        "confidence": "high",
+        "residual_problem": "Training-time performance and coverage do not explain whether frozen candidates contribute marginal recovery utility.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n5",
+        "method": "Archive-limitations audit for robot QD",
+        "move": "Makes redundant policies and weak generalization explicit failure modes of superficially diverse bounded archives.",
+        "parent": "n1",
+        "provenance": "retrieved:arxiv:2407.17515",
+        "age_band": "2-4y",
+        "confidence": "high",
+        "residual_problem": "The audit does not separate semantic executability, realized behavior, and downstream opportunity in a frozen recovery library.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n6",
+        "method": "Real-world unsupervised QD skill discovery",
+        "move": "Moves unsupervised repertoire discovery into safe, data-efficient real-world robot learning with downstream adaptation.",
+        "parent": "n2",
+        "provenance": "retrieved:openreview:b8RqTaDyb3",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "Downstream adaptation does not identify implication-stage attrition or utility redundancy in a fixed candidate set.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n7",
+        "method": "Online behavior selection and modulation",
+        "move": "Selects and adapts pretrained behaviors during single-life deployment shift.",
+        "parent": "n1",
+        "provenance": "retrieved:pmlr:v330:chen26a",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "Online adaptation presumes the repertoire contains value-bearing complementary behaviors and does not test that premise without a selector.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "c0",
+        "method": "Option discovery and successor-representation diversity",
+        "move": "Constructs temporally extended behaviors using occupancy or predictive representations rather than QD archive cells.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "Distinct options or successor features can remain redundant for a specific downstream recovery objective.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c1",
+        "method": "Ensemble disagreement and diversity regularization",
+        "move": "Promotes predictive or policy disagreement as an alternative proxy for useful diversity.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "Disagreement is not equivalent to complementary success on the downstream recovery cases.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c2",
+        "method": "Virtual-best-solver and oracle-gap portfolio evaluation",
+        "move": "Evaluates complementarity directly from instance-by-method outcomes rather than representation-space diversity.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "An oracle gap alone does not locate semantic or behavioral attrition and can be statistically unresolved with very few instances.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c3",
+        "method": "Contingency libraries and model-predictive replanning",
+        "move": "Uses dynamically evaluated fallback trajectories instead of a static descriptor-diverse repertoire.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "Dynamic replanning does not provide an audit of whether a frozen candidate library itself contains complementary recoveries.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      }
+    ],
+    "notes": "Retrieved nodes are the grounded recent/frontier evidence; all parametric nodes are awareness-only regression checks, not prior-art citations. Recognized historical mechanism families for the residual were QD descriptor coverage, option discovery/predictive representations, ensemble disagreement, virtual-best portfolio evaluation, and contingency planning; concrete older representatives were added only where confidently known, and no older semantic-contract audit family was invented. Because every full-text fetch failed, all retrieved-paper residue statements remain abstract-level hypotheses despite high confidence that the named retrieved move exists."
+  },
+  "domain_pattern_distribution": {
+    "n_total": 6,
+    "n_on_topic": 6,
+    "patterns": [
+      {
+        "pattern_id": "assumption_audit_and_pivot",
+        "count": 1,
+        "share": 0.17,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "structural_prior_encoding",
+        "count": 1,
+        "share": 0.17,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "targeted_self_supervised_objective",
+        "count": 3,
+        "share": 0.5,
+        "saturation_band": "saturated"
+      },
+      {
+        "pattern_id": "generative_process_redesign",
+        "count": 3,
+        "share": 0.5,
+        "saturation_band": "saturated"
+      },
+      {
+        "pattern_id": "architectural_operator_substitution",
+        "count": 1,
+        "share": 0.17,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "unify_into_shared_representation",
+        "count": 1,
+        "share": 0.17,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "adapt_via_conditioning",
+        "count": 1,
+        "share": 0.17,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition",
+        "count": 1,
+        "share": 0.17,
+        "saturation_band": "untested"
+      }
+    ],
+    "saturation_threshold_saturated": 0.5,
+    "saturation_threshold_untested_count": 1,
+    "notes": "targeted_self_supervised_objective and generative_process_redesign are jointly most used; their closest papers improve how diverse repertoires are learned but leave the link from realized diversity to marginal downstream recovery opportunity unresolved."
+  },
+  "fulltext_degraded": true,
+  "state": "proceed",
+  "ood_reasons": [],
+  "remedial_steps": []
+}

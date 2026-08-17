@@ -1,0 +1,41 @@
+{
+  "selected_gaps": [
+    {
+      "gap": "No retrieved frontier leaf establishes when a fixed candidate that is worse in aggregate is nevertheless better for a particular parent using only evidence available before either candidate terminates, while controlling the larger observed class of harmful switches; this is the shared residual of terminal-option verification in user_ref:arxiv_id:2410.13979 and risk-indexed arbitration in user_ref:arxiv_id:2305.02807 — stakes: a robot operator either forfeits all three observed rescue opportunities by always choosing C1 or exposes deployments to the seven observed harms, while the field lacks a principled account of identifiable local recovery advantage under terminal-free evidence.",
+      "chosen_pattern_id": "architectural_operator_substitution",
+      "anchor_alternates": [],
+      "companion_pattern": null,
+      "companion_rationale": "",
+      "selection_rationale": "This is the load-bearing method gap because it demands a runnable parent-specific selector whose decision can improve on C1 without terminal rollout and whose asymmetric rescue-versus-harm accounting is explicit. Substitute fixed-order concatenation with an identity-free alternating interaction operator in which every nonzero switching term contains both candidate records, then train it against a baseline-relative group-robust regret objective; this directly confronts the upheld record-unused and naive-equivalence obstacles rather than returning to reject-option confidence, offline value estimation, terminal rollout, or the excluded fluctuation signal."
+    },
+    {
+      "gap": "No retrieved frontier leaf tests whether recovery identity must be supplied by an external semantic witness—an enumerated risk, an executed nominal suffix, or a demonstration checkpoint—rather than treating that requirement itself as an assumption; this assumption is inherited across user_ref:arxiv_id:2305.02807, user_ref:arxiv_id:2410.13979, and user_ref:arxiv_id:2604.16683 — stakes: systems cannot extend safely to fixed libraries whose useful interventions lack hand-authored meanings, and published conclusions about recovery selection may reflect the supplied witness rather than recoverability itself.",
+      "chosen_pattern_id": "assumption_audit_and_pivot",
+      "anchor_alternates": [],
+      "companion_pattern": null,
+      "companion_rationale": "",
+      "selection_rationale": "This sibling is the first stage of a sequential pipeline: it audits candidate identity and external recovery semantics as the incumbent evidence locus, then relocates the usable signal to the ordered interaction between the two raw pre-terminal candidate-output records consumed by the anchor operator. It passes the removal test because without physically removing IDs and intervening on each candidate record, the anchor can repeat the upheld parent-plus-identity shortcut, leaving its claimed local-advantage mechanism unverifiable."
+    }
+  ],
+  "coherence_thread_type": "sequential_pipeline",
+  "deliverable_coverage": "method — anchor gap → architectural_operator_substitution yields the runnable identity-free alternating-record selector; the assumption_audit_and_pivot sibling supplies the record-locus constraint and intervention test that make that selector's evidence candidate-relative.",
+  "composition_note": "",
+  "pattern_saturation": {
+    "architectural_operator_substitution": {
+      "share": 0.08,
+      "saturation_band": "untested",
+      "selection_note": "untested lane — differentiation_from_lit must substantively defend the choice"
+    },
+    "assumption_audit_and_pivot": {
+      "share": 0.08,
+      "saturation_band": "untested",
+      "selection_note": "untested lane — differentiation_from_lit must substantively defend the choice"
+    }
+  },
+  "deferred_gaps": [
+    {
+      "gap": "No retrieved frontier leaf demonstrates that a recovery selector learned from only a few discordant parent outcomes retains its harm ordering prospectively on unseen parent groups while retaining an explicit option to make no switch; safe-policy guarantees in user_ref:arxiv_id:2208.00724 do not supply this candidate-level evidence and Rewind-IL's conformal threshold in user_ref:arxiv_id:2604.16683 calibrates failure detection rather than comparative recovery utility — stakes: an apparently accurate development selector can concentrate errors exactly on rare safety-critical parents, blocking deployment and making small-sample recovery claims non-transferable.",
+      "reason": "fails removal test — the anchor already includes baseline-relative group-robust harm accounting and a no-switch feasible point; a separate small-sample transfer leg would require generic abstention/certification machinery and become a second paper, while prospective unseen-group behavior remains the anchor's falsification target"
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "action_contract": {
+    "action_dimension": 7,
+    "action_space": "eef_delta",
+    "checkpoint_native_n_action_steps": 10,
+    "chunk_size": 50,
+    "f1_execution_prefix_assumption": "use_checkpoint_native_10_until_adapter_gate_freezes_equal_comparison_budget",
+    "legacy_execution_prefix_20_is_not_checkpoint_native": true
+  },
+  "audit_sha256": "4221e39b11e4465a2191888c659ae0cca7ff3d4ee7596f3eefc0012edaef121f",
+  "audited_at": "2026-07-15T06:10:21.897844+00:00",
+  "checkpoint": {
+    "directory": "/home/yixiuhong/outputs_old_backup/pi05_libero_finetune/checkpoints/050000/pretrained_model",
+    "pretrained_path": "lerobot/pi05_libero_base",
+    "sha256": "279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c",
+    "sha256_recomputed_in_this_audit": true,
+    "training_seed": 1000,
+    "training_steps": 50000
+  },
+  "critic_training_authorized": false,
+  "evidence_classification": {
+    "checkpoint_identity": "PROVEN_RECOMPUTED",
+    "dataset_repository_and_no_episode_filter": "PROVEN_TRAIN_CONFIG",
+    "dataset_task_count_and_languages": "PROVEN_CACHED_METADATA",
+    "exact_training_dataset_revision": "UNPROVEN_NOT_PINNED",
+    "normalization_and_processors": "PROVEN_FROZEN_V3_AUTHORITY",
+    "suite_membership": "PROVEN_INSTALLED_LIBERO_TASK_MAP",
+    "training_config": "PROVEN_LOCAL_CHECKPOINT_ARTIFACT"
+  },
+  "files_sha256": {
+    "config.json": "ed85256aba86b2fb7d7bf5b790364e9d250f09a91403fc79a9118990ff61a917",
+    "dataset_info.json": "630630a1a4f07fc9fc1f1b2b7987ed3bd034bd8cffaaf8a0e6939ae9c468445d",
+    "dataset_tasks.parquet": "80bbbcdf623b7447c0f187af8ea70aa3a5c0018aaf56adba1731aeddcf18f5ff",
+    "frozen_policy_authority.json": "d9940a95a40020d59d95653b4076eba6cb639f42a1894057d738eee674816dc1",
+    "installed_libero_suite_task_map.py": "0c950df0a785aa55de968bb38ccd865d2017f71ddbe6f48cfd05ac0742b6d62d",
+    "policy_postprocessor.json": "1d709301e3d4143383f7b26a1e424ac0d15b6ccd3446ccc02ca9ab8ad786e2a5",
+    "policy_preprocessor.json": "13c7798d5288073eb5aa71998f887ffd2cada7cdc21eee4997ac206b83b5454c",
+    "registered_policy_config.json": "9c50f2d5c785cd207ff507dfe979866224fe022b883afa9c9a3879843c41bd0a",
+    "train_config.json": "57c3b961f305f791e093b6d507ba5e9691a2274668ce349d741083b34ef8e784"
+  },
+  "local_policy_loaded": false,
+  "normalization": {
+    "identity": "lerobot-quantiles-sha256:e2007a17900c64a3992f8a3af45169815466131f6fcace8281e15db30cc22b37",
+    "mapping": {
+      "ACTION": "QUANTILES",
+      "STATE": "QUANTILES",
+      "VISUAL": "IDENTITY"
+    },
+    "postprocessor_hash": "7a52cdcfbc09b2cd62f44988216c04da56b85ffccaea5534ac34c778c6c75a43",
+    "preprocessor_hash": "f686c160c2004c981c09ef38e85cd2eb84fe9d1f7270d7931b7c85576595dd6f"
+  },
+  "observation_contract": {
+    "input_features": {
+      "observation.images.empty_camera_0": {
+        "shape": [
+          3,
+          224,
+          224
+        ],
+        "type": "VISUAL"
+      },
+      "observation.images.image": {
+        "shape": [
+          3,
+          256,
+          256
+        ],
+        "type": "VISUAL"
+      },
+      "observation.images.image2": {
+        "shape": [
+          3,
+          256,
+          256
+        ],
+        "type": "VISUAL"
+      },
+      "observation.state": {
+        "shape": [
+          8
+        ],
+        "type": "STATE"
+      }
+    },
+    "n_obs_steps": 1,
+    "rename_map": {
+      "observation.images.agentview": "observation.images.image",
+      "observation.images.eyeinhand": "observation.images.image2"
+    }
+  },
+  "read_only_audit": true,
+  "schema_version": "c3g_checkpoint_task_scope_audit_v1",
+  "scope_conclusion": {
+    "goal_object_long_ood_if_spatial_only": false,
+    "primary_libero_pro_position_suites_authorized": [
+      "libero_spatial",
+      "libero_goal"
+    ],
+    "status": "CHECKPOINT_SCOPE_AUDIT_COMPLETE_MULTI_SUITE",
+    "suite_task_counts": {
+      "libero_10": 10,
+      "libero_goal": 10,
+      "libero_object": 10,
+      "libero_spatial": 10
+    },
+    "training_scope": "multi_suite"
+  },
+  "selector_training_authorized": false,
+  "service_called": false,
+  "status": "CHECKPOINT_SCOPE_AUDIT_COMPLETE_MULTI_SUITE",
+  "training_dataset": {
+    "cached_revision_evidence_class": "CACHED_REFERENCE_ONLY_NOT_TRAINING_PIN",
+    "cached_revision_reference": "2e98211ba27db9322efbaa5ed108b34bb03ca163",
+    "episodes_filter": null,
+    "exact_training_revision_proven": false,
+    "repo_id": "lerobot/libero",
+    "revision_in_train_config": null,
+    "root_in_train_config": null,
+    "task_map": [
+      {
+        "dataset_task_id": 0,
+        "language": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+        "suite": "libero_10"
+      },
+      {
+        "dataset_task_id": 1,
+        "language": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+        "suite": "libero_10"
+      },
+      {
+        "dataset_task_id": 2,
+        "language": "put the yellow and white mug in the microwave and close it",
+        "suite": "libero_10"
+      },
+      {
+        "dataset_task_id": 3,
+        "language": "turn on the stove and put the moka pot on it",
+        "suite": "libero_10"
+      },
+      {
+        "dataset_task_id": 4,
+        "language": "put both the alphabet soup and the cream cheese box in the basket",
+        "suite": "libero_10"
+      },
+      {
+        "dataset_task_id": 5,
+        "language": "put both the alphabet soup and the tomato sauce in the basket",
+        "suite": "libero_10"
+      },
+      {
+        "dataset_task_id": 6,
+        "language": "put both moka pots on the stove",
+        "suite": "libero_10"
+      },
+      {
+        "dataset_task_id": 7,
+        "language": "put both the cream cheese box and the butter in the basket",
+        "suite": "libero_10"
+      },
+      {
+        "dataset_task_id": 8,
+        "language": "put the black bowl in the bottom drawer of the cabinet and close it",
+        "suite": "libero_10"
+      },
+      {
+        "dataset_task_id": 9,
+        "language": "pick up the book and place it in the back compartment of the caddy",
+        "suite": "libero_10"
+      },
+      {
+        "dataset_task_id": 10,
+        "language": "put the bowl on the plate",
+        "suite": "libero_goal"
+      },
+      {
+        "dataset_task_id": 11,
+        "language": "put the wine bottle on the rack",
+        "suite": "libero_goal"
+      },
+      {
+        "dataset_task_id": 12,
+        "language": "open the top drawer and put the bowl inside",
+        "suite": "libero_goal"
+      },
+      {
+        "dataset_task_id": 13,
+        "language": "put the cream cheese in the bowl",
+        "suite": "libero_goal"
+      },
+      {
+        "dataset_task_id": 14,
+        "language": "put the wine bottle on top of the cabinet",
+        "suite": "libero_goal"
+      },
+      {
+        "dataset_task_id": 15,
+        "language": "push the plate to the front of the stove",
+        "suite": "libero_goal"
+      },
+      {
+        "dataset_task_id": 16,
+        "language": "turn on the stove",
+        "suite": "libero_goal"
+      },
+      {
+        "dataset_task_id": 17,
+        "language": "put the bowl on the stove",
+        "suite": "libero_goal"
+      },
+      {
+        "dataset_task_id": 18,
+        "language": "put the bowl on top of the cabinet",
+        "suite": "libero_goal"
+      },
+      {
+        "dataset_task_id": 19,
+        "language": "open the middle drawer of the cabinet",
+        "suite": "libero_goal"
+      },
+      {
+        "dataset_task_id": 20,
+        "language": "pick up the orange juice and place it in the basket",
+        "suite": "libero_object"
+      },
+      {
+        "dataset_task_id": 21,
+        "language": "pick up the ketchup and place it in the basket",
+        "suite": "libero_object"
+      },
+      {
+        "dataset_task_id": 22,
+        "language": "pick up the cream cheese and place it in the basket",
+        "suite": "libero_object"
+      },
+      {
+        "dataset_task_id": 23,
+        "language": "pick up the bbq sauce and place it in the basket",
+        "suite": "libero_object"
+      },
+      {
+        "dataset_task_id": 24,
+        "language": "pick up the alphabet soup and place it in the basket",
+        "suite": "libero_object"
+      },
+      {
+        "dataset_task_id": 25,
+        "language": "pick up the milk and place it in the basket",
+        "suite": "libero_object"
+      },
+      {
+        "dataset_task_id": 26,
+        "language": "pick up the salad dressing and place it in the basket",
+        "suite": "libero_object"
+      },
+      {
+        "dataset_task_id": 27,
+        "language": "pick up the butter and place it in the basket",
+        "suite": "libero_object"
+      },
+      {
+        "dataset_task_id": 28,
+        "language": "pick up the tomato sauce and place it in the basket",
+        "suite": "libero_object"
+      },
+      {
+        "dataset_task_id": 29,
+        "language": "pick up the chocolate pudding and place it in the basket",
+        "suite": "libero_object"
+      },
+      {
+        "dataset_task_id": 30,
+        "language": "pick up the black bowl next to the cookie box and place it on the plate",
+        "suite": "libero_spatial"
+      },
+      {
+        "dataset_task_id": 31,
+        "language": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+        "suite": "libero_spatial"
+      },
+      {
+        "dataset_task_id": 32,
+        "language": "pick up the black bowl on the ramekin and place it on the plate",
+        "suite": "libero_spatial"
+      },
+      {
+        "dataset_task_id": 33,
+        "language": "pick up the black bowl on the stove and place it on the plate",
+        "suite": "libero_spatial"
+      },
+      {
+        "dataset_task_id": 34,
+        "language": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+        "suite": "libero_spatial"
+      },
+      {
+        "dataset_task_id": 35,
+        "language": "pick up the black bowl on the cookie box and place it on the plate",
+        "suite": "libero_spatial"
+      },
+      {
+        "dataset_task_id": 36,
+        "language": "pick up the black bowl next to the plate and place it on the plate",
+        "suite": "libero_spatial"
+      },
+      {
+        "dataset_task_id": 37,
+        "language": "pick up the black bowl next to the ramekin and place it on the plate",
+        "suite": "libero_spatial"
+      },
+      {
+        "dataset_task_id": 38,
+        "language": "pick up the black bowl from table center and place it on the plate",
+        "suite": "libero_spatial"
+      },
+      {
+        "dataset_task_id": 39,
+        "language": "pick up the black bowl on the wooden cabinet and place it on the plate",
+        "suite": "libero_spatial"
+      }
+    ],
+    "total_episodes": 1693,
+    "total_frames": 273465,
+    "total_tasks": 40
+  }
+}

@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+deployment/runtime_service_config.json
+deployment/FROZEN_POLICY_DEPLOYMENT_IDENTITY.json
+deployment/FROZEN_POLICY_DEPLOYMENT_IDENTITY.md
+deployment/POLICY_SERVICE_DEPLOYMENT_REPORT.md
+deployment/preflight_observation.json
+logs/*.log
+

@@ -1,0 +1,538 @@
+{
+  "a1a_inventory_lock": {
+    "completion_sha256": "307dbedfd282ea8ff5e39bdde3ea941dff99134ca77f4b2397342f1583c9f1ee",
+    "manifest_canonical_sha256": "d941d579471a5573e5de1d6b792dc6dfde9ad9fa8d12f17d5ed51fc3a14e3e57",
+    "manifest_file_sha256": "9e074663e2aa7a9ad31353c96a7fa1930984e7a8aa703b2466facdcbe1dacbc0",
+    "numerical_members_opened": 0,
+    "registered_files": 657
+  },
+  "attempt_2_blocker_lock": {
+    "attempt_2_manifest_canonical_sha256": "92736cb23a60669ca4476737fda96e9f4c3f6a55fe3817e73a080fe1a7b58835",
+    "attempt_2_manifest_file_sha256": "5a8e6b4d164e00305022264450c419a2f4f326ae34a86bb3713108b641350be8",
+    "attempt_2_report_sha256": "40644734da5060385fc9e4136414404343d02959a8d9e2f196d6defda57d336f",
+    "attempt_2_status": "F4_A1B_BLOCKED_SOURCE_SKILL_EVENT_UNRESOLVED",
+    "attempt_2_validation_sha256": "56819eadc0cc0577004ca5969cc76752cd05c8b4f0e509dad3832a053074d0c8",
+    "interpretation": "old protocol cannot represent the successful PRECLOSE_THEN_CONTACT mode; this is not A1a data failure or OCS-C3G rescue failure",
+    "old_attempt_2_protocol_disposition": [
+      "PRESERVED",
+      "BLOCKED_ON_ROW4_PREGRASP",
+      "SUPERSEDED_FOR_ATTEMPT_3"
+    ],
+    "registered_blocker_facts_only": {
+      "legal_open_command_candidates": 0,
+      "nearest_open_no_contact": 35,
+      "old_fixed_window": [
+        36,
+        45
+      ],
+      "row4_first_close_command": 36,
+      "row4_first_contact": 46
+    },
+    "resolved_thresholds": {},
+    "resolved_thresholds_file_sha256": "418eb054f16657d981af389f5c584e344cf23a1dcfea7590a959a535d0ce0ea3",
+    "schema_version": "c3g_f4_a1b_r1_attempt_2_blocker_lock_v1",
+    "status": "PRESERVED",
+    "thresholds_calculated": 0
+  },
+  "authorization_attachment_sha256": "792bbe5a2d0044aa15b62d8fb68bd75f6d573f138fcb8034141df9eaef7409da",
+  "contracts": {
+    "attempt_3_protocol_readiness": {
+      "authorized": true,
+      "automatic_execution_forbidden": true,
+      "blocked_unregistered_mode": "F4_A1B_BLOCKED_UNREGISTERED_SKILL_MODE",
+      "executed": false,
+      "gates": [
+        "row0 mode resolved=true",
+        "row4 mode resolved=true",
+        "valid geometric pregrasp=2/2",
+        "stable grasp=2/2",
+        "stable lift=2/2",
+        "shared thresholds cover all modes=true"
+      ],
+      "required_sources": [
+        "row0 canonical numerical source",
+        "row4 canonical numerical source"
+      ],
+      "schema_version": "c3g_f4_a1b_attempt_3_readiness_v1",
+      "shared_global_safety_success_thresholds": true,
+      "source_modes_may_differ": true,
+      "source_specific_templates_preserved": true,
+      "status": "F4_A1B_CALIBRATION_ATTEMPT_3_AUTHORIZED_NOT_RUN",
+      "zero_use_contract": {
+        "A1c_templates": 0,
+        "Critic": 0,
+        "F4-A2": 0,
+        "candidate_branches": 0,
+        "failure_parents": 0,
+        "rescue_outcomes": 0
+      }
+    },
+    "dependency_graph": {
+      "acyclic": true,
+      "edges": [
+        [
+          "raw_close_contact_events",
+          "skill_mode_classification"
+        ],
+        [
+          "skill_mode_classification",
+          "event_driven_pregrasp_search_end"
+        ],
+        [
+          "raw_close_contact_events",
+          "event_driven_pregrasp_search_end"
+        ],
+        [
+          "event_driven_pregrasp_search_end",
+          "geometric_pregrasp_candidate"
+        ],
+        [
+          "geometric_pregrasp_candidate",
+          "geometric_stage_boundaries"
+        ],
+        [
+          "raw_close_contact_events",
+          "geometric_stage_boundaries"
+        ],
+        [
+          "geometric_stage_boundaries",
+          "gripper_phase_boundaries"
+        ],
+        [
+          "geometric_stage_boundaries",
+          "stable_grasp_lift_landmarks"
+        ],
+        [
+          "gripper_phase_boundaries",
+          "stable_grasp_lift_landmarks"
+        ],
+        [
+          "stable_grasp_lift_landmarks",
+          "shared_nonworkspace_thresholds"
+        ],
+        [
+          "stable_grasp_lift_landmarks",
+          "handoff_landmark"
+        ],
+        [
+          "geometric_pregrasp_candidate",
+          "development_teacher_workspace_bounds"
+        ],
+        [
+          "handoff_landmark",
+          "development_teacher_workspace_bounds"
+        ],
+        [
+          "development_teacher_workspace_bounds",
+          "pregrasp_workspace_validation"
+        ],
+        [
+          "geometric_pregrasp_candidate",
+          "pregrasp_workspace_validation"
+        ],
+        [
+          "pregrasp_workspace_validation",
+          "geometric_pregrasp_anchor_acceptance"
+        ],
+        [
+          "skill_mode_classification",
+          "mode_specific_durations"
+        ],
+        [
+          "geometric_pregrasp_anchor_acceptance",
+          "mode_specific_durations"
+        ],
+        [
+          "geometric_stage_boundaries",
+          "mode_specific_durations"
+        ],
+        [
+          "gripper_phase_boundaries",
+          "mode_specific_durations"
+        ],
+        [
+          "shared_nonworkspace_thresholds",
+          "mode_specific_durations"
+        ],
+        [
+          "mode_specific_durations",
+          "skill_budget"
+        ],
+        [
+          "shared_nonworkspace_thresholds",
+          "skill_budget"
+        ],
+        [
+          "development_teacher_workspace_bounds",
+          "skill_budget"
+        ]
+      ],
+      "forbidden_edges": [
+        [
+          "geometric_pregrasp_candidate",
+          "skill_mode_classification"
+        ],
+        [
+          "shared_nonworkspace_thresholds",
+          "raw_close_contact_events"
+        ],
+        [
+          "failure_parent_rescue_results",
+          "skill_mode_classification"
+        ],
+        [
+          "skill_budget",
+          "raw_close_contact_events"
+        ],
+        [
+          "skill_budget",
+          "geometric_pregrasp_candidate"
+        ],
+        [
+          "pregrasp_workspace_validation",
+          "geometric_pregrasp_candidate"
+        ]
+      ],
+      "nodes": [
+        "raw_close_contact_events",
+        "skill_mode_classification",
+        "event_driven_pregrasp_search_end",
+        "geometric_pregrasp_candidate",
+        "geometric_stage_boundaries",
+        "gripper_phase_boundaries",
+        "stable_grasp_lift_landmarks",
+        "shared_nonworkspace_thresholds",
+        "handoff_landmark",
+        "development_teacher_workspace_bounds",
+        "pregrasp_workspace_validation",
+        "geometric_pregrasp_anchor_acceptance",
+        "mode_specific_durations",
+        "skill_budget"
+      ],
+      "non_feedback_workspace_resolution": true,
+      "schema_version": "c3g_f4_a1b_r1_dependency_graph_v1",
+      "skill_budget_contract": {
+        "continuation_reserve_authority": "R0 frozen 100 actions",
+        "corrective_skill_steps": "connector_steps+max(maximum_mode_duration across observed registered modes)",
+        "maximum_mode_duration": "max(source_event_factorized_duration for accepted source templates assigned to that mode)",
+        "overlapping_channel_accounting": "use elapsed critical-path time, never sum overlapping G and H durations",
+        "required_remaining_horizon": "corrective_skill_steps+20+100",
+        "safety_margin_authority": "R0 frozen 20 actions",
+        "source_event_factorized_duration": "handoff_boundary-pregrasp_anchor"
+      }
+    },
+    "event_driven_pregrasp_contract": {
+      "candidate_conditions": [
+        "object-attributed bowl contact is false",
+        "T_bowl_eef passes the frozen SE(3) validity contract",
+        "candidate passes the non-circular workspace rule",
+        "EEF-to-bowl distance over the preceding 5 executed rows has every one-step increase <=0.0001 m",
+        "every environment timestep after the candidate through first contact is present; contact stays false before first_contact and becomes true at first_contact",
+        "candidate and the continuous-entry suffix contain no terminal or raw drop/slip event"
+      ],
+      "close_contact_simultaneous": "pregrasp_search_end=event_timestep-1",
+      "fixed_N_step_lookback_authoritative": false,
+      "forbidden": [
+        "restore fixed lookback",
+        "require open command",
+        "use pregrasp result to change skill mode",
+        "move anchor after workspace validation"
+      ],
+      "gripper_state_role": "LABEL_ONLY_NOT_ELIGIBILITY",
+      "missing_or_nonunique_close_or_contact": "F4_A1B_BLOCKED_UNREGISTERED_SKILL_MODE",
+      "no_legal_geometry_candidate": "F4_A1B_BLOCKED_SOURCE_SKILL_EVENT_UNRESOLVED",
+      "preclosed_at_trajectory_start": {
+        "required_label": "PRE-CLOSED-AT-TRAJECTORY-START",
+        "search_end": "first_contact-1",
+        "search_interval": "entire recorded pre-contact geometry interval"
+      },
+      "registered_example_only_not_numerically_revalidated": {
+        "expected_pregrasp_search_end": 35,
+        "first_close_onset": 36,
+        "first_contact": 46,
+        "source_row": 4
+      },
+      "removed_required_conditions": [
+        "gripper command = open"
+      ],
+      "schema_version": "c3g_f4_a1b_r1_event_driven_pregrasp_v1",
+      "search_direction": "descending environment timestep from pregrasp_search_end to the first recorded valid geometry row; select the first legal candidate",
+      "search_end_formula": "min(first_close_onset,first_contact)-1 environment step",
+      "tie_break": "latest environment timestep; if duplicate records share that timestep, apply the event tie-break only to record order and require identical geometry",
+      "workspace_rule": {
+        "claim_exclusion": "NOT A ROBOT_GLOBAL_WORKSPACE CLAIM",
+        "hard_workspace_absent": "lock the latest geometry candidate without finite workspace exclusion; derive DEVELOPMENT_TEACHER_WORKSPACE_ONLY later from the locked candidate-to-handoff source envelope, then validate the candidate is inside it",
+        "hard_workspace_present": "candidate must be inside the frozen controller/robot hard workspace",
+        "label": "DEVELOPMENT_TEACHER_WORKSPACE_ONLY",
+        "non_feedback": "workspace validation may PASS or block the source but must never relocate the locked candidate or alter skill mode"
+      }
+    },
+    "event_tie_break_contract": {
+      "mode_classification_uses_true_timesteps": true,
+      "negative_duration_forbidden": true,
+      "priority_high_to_low": [
+        "terminal/drop-slip",
+        "release",
+        "handoff",
+        "stable lift",
+        "initial lift",
+        "stable grasp",
+        "first contact",
+        "first close onset",
+        "pregrasp"
+      ],
+      "same_timestep_close_contact_mode": "SIMULTANEOUS_CLOSE_CONTACT",
+      "schema_version": "c3g_f4_a1b_r1_event_tie_break_v1",
+      "scope": "record ordering only for events at the same environment timestep",
+      "zero_duration_allowed": true
+    },
+    "geometry_stage_contract": {
+      "G2_completion_required_before_H1": false,
+      "negative_duration_forbidden": true,
+      "ordering": [
+        "G0.start<=G0.end",
+        "G0.end<=G1.end",
+        "G1.end<=G2.end",
+        "G2.end<=G3.start",
+        "G3.start<=G3.end",
+        "G3.end<=G4.end",
+        "G4.end<=G5.end"
+      ],
+      "overlap_with_gripper_phases_allowed": true,
+      "schema_version": "c3g_f4_a1b_r1_geometry_stages_v1",
+      "shared_timeline_with_gripper_channel": true,
+      "stages": [
+        {
+          "end": "locked geometric pregrasp candidate",
+          "stage": "G0_MOVE_TO_PREGRASP",
+          "start": "earliest recorded policy decision boundary with a continuous valid geometry path satisfying frozen approach monotonicity to the locked pregrasp candidate"
+        },
+        {
+          "end": "source alignment anchor",
+          "stage": "G1_ALIGN_WITH_BOWL",
+          "start": "G0.end"
+        },
+        {
+          "end": "first object-attributed contact",
+          "may_overlap": [
+            "H1_CLOSE_ONSET",
+            "H2_CLOSING"
+          ],
+          "stage": "G2_APPROACH_TO_CONTACT",
+          "start": "G1.end"
+        },
+        {
+          "condition": "stable grasp remains active",
+          "end": "initial-lift onset",
+          "stage": "G3_STABILIZE_GRASP_POSE",
+          "start": "first stable-grasp timestep",
+          "zero_duration_allowed": true
+        },
+        {
+          "end": "stable-lift endpoint",
+          "precondition": "stable grasp achieved",
+          "stage": "G4_INITIAL_LIFT",
+          "start": "initial-lift onset"
+        },
+        {
+          "end": "handoff-eligible boundary",
+          "stage": "G5_HANDOFF_GEOMETRY_COMPLETE",
+          "start": "stable-lift endpoint"
+        }
+      ],
+      "zero_duration_reason": "SIMULTANEOUS_FROZEN_EVENTS"
+    },
+    "gripper_phase_contract": {
+      "negative_duration_forbidden": true,
+      "ordering": [
+        "H0.start<=H0.end",
+        "H0.end=H1.start=H1.end",
+        "H1.end<=H2.end",
+        "H2.end<=H3.end",
+        "H4.start<=H4.end when H4 exists"
+      ],
+      "phases": [
+        {
+          "end": "first executed close onset",
+          "phase": "H0_OPEN",
+          "preclosed_case": "zero-duration at trajectory start with PRE-CLOSED-AT-TRAJECTORY-START",
+          "start": "trajectory start"
+        },
+        {
+          "end": "same timestep",
+          "phase": "H1_CLOSE_ONSET",
+          "start": "first executed close onset",
+          "zero_duration_event": true
+        },
+        {
+          "end": "first stable-grasp timestep",
+          "may_overlap": [
+            "G1",
+            "G2"
+          ],
+          "phase": "H2_CLOSING",
+          "start": "H1"
+        },
+        {
+          "end": "first release, terminal success, or recorded end, whichever is earliest",
+          "phase": "H3_HOLD",
+          "start": "first stable-grasp timestep"
+        },
+        {
+          "end": "terminal or recorded end",
+          "optional": true,
+          "phase": "H4_RELEASE",
+          "start": "first executed release onset"
+        }
+      ],
+      "relations": [
+        "H1 may be before, equal to, or after first contact",
+        "G2 may overlap H1/H2",
+        "G4 starts only after stable grasp",
+        "H4 must not precede handoff unless task success is already true"
+      ],
+      "schema_version": "c3g_f4_a1b_r1_gripper_phases_v1",
+      "shared_timeline_with_geometry_channel": true,
+      "zero_duration_reason": "SIMULTANEOUS_FROZEN_EVENTS"
+    },
+    "old_to_new_stage_mapping": {
+      "complete": true,
+      "direct_old_serial_contract_use_by_A1c_forbidden": true,
+      "mapping": [
+        {
+          "new": [
+            "G0_MOVE_TO_PREGRASP"
+          ],
+          "old": "S0_MOVE_TO_PREGRASP"
+        },
+        {
+          "new": [
+            "G1_ALIGN_WITH_BOWL"
+          ],
+          "old": "S1_ALIGN_WITH_BOWL"
+        },
+        {
+          "new": [
+            "G2_APPROACH_TO_CONTACT"
+          ],
+          "old": "S2_DESCEND_TO_CONTACT"
+        },
+        {
+          "new": [
+            "H1_CLOSE_ONSET",
+            "H2_CLOSING",
+            "H3_HOLD"
+          ],
+          "old": "S3_CLOSE_AND_HOLD"
+        },
+        {
+          "condition": "stable grasp",
+          "new": [
+            "G3_STABILIZE_GRASP_POSE"
+          ],
+          "old": "S4_VERIFY_GRASP"
+        },
+        {
+          "new": [
+            "G4_INITIAL_LIFT"
+          ],
+          "old": "S5_INITIAL_LIFT"
+        },
+        {
+          "new": [
+            "G5_HANDOFF_GEOMETRY_COMPLETE",
+            "HANDOFF_CONTINUATION"
+          ],
+          "old": "S6_HANDOFF_TO_PI05"
+        }
+      ],
+      "old_contract_disposition": [
+        "SUPERSEDED_FOR_SKILL_EXTRACTION",
+        "PRESERVED_FOR_HISTORY",
+        "NOT_USED_BY_ATTEMPT_3"
+      ],
+      "schema_version": "c3g_f4_a1b_r1_stage_migration_v1"
+    },
+    "shared_vs_mode_specific_contract": {
+      "global_threshold_coverage_requirement": "one shared global safety/success threshold set must cover every registered mode and both canonical sources",
+      "mode_specific_allowed_exact": [
+        "close onset relative to contact",
+        "pregrasp-to-contact duration",
+        "closing duration",
+        "hold duration",
+        "source trajectory",
+        "source-specific pregrasp/contact/grasp/lift anchors"
+      ],
+      "mode_specific_forbidden_exact": [
+        "success definition",
+        "stable grasp definition",
+        "lift completion definition",
+        "safety limit",
+        "drop/slip definition"
+      ],
+      "schema_version": "c3g_f4_a1b_r1_shared_mode_parameters_v1",
+      "shared_exact": [
+        "SE(3) convention",
+        "object-attributed contact definition",
+        "stable grasp definition",
+        "stable lift definition",
+        "drop/slip definition",
+        "workspace bounds",
+        "path continuity limits",
+        "handoff condition",
+        "success definition"
+      ]
+    },
+    "skill_mode_registry": {
+      "automatic_mode_creation_forbidden": true,
+      "classification_inputs": [
+        "first executed close onset",
+        "first object-attributed contact"
+      ],
+      "classification_order": [
+        "equality first",
+        "contact before close",
+        "close before contact"
+      ],
+      "complete_and_mutually_exclusive_when_both_events_unique": true,
+      "modes": [
+        {
+          "declared_relation": "first_contact<=first_close_onset",
+          "exclusive_classifier": "first_contact<first_close_onset after equality is assigned first",
+          "mode_id": "OPEN_CONTACT_THEN_CLOSE"
+        },
+        {
+          "declared_relation": "first_close_onset<first_contact",
+          "exclusive_classifier": "first_close_onset<first_contact",
+          "mode_id": "PRECLOSE_THEN_CONTACT"
+        },
+        {
+          "declared_relation": "first_close_onset==first_contact",
+          "exclusive_classifier": "first_close_onset==first_contact",
+          "mode_id": "SIMULTANEOUS_CLOSE_CONTACT"
+        }
+      ],
+      "pregrasp_or_threshold_feedback_into_classification_forbidden": true,
+      "schema_version": "c3g_f4_a1b_r1_skill_modes_v1",
+      "uncovered_or_unresolved_relation": "F4_A1B_BLOCKED_UNREGISTERED_SKILL_MODE"
+    }
+  },
+  "executed": false,
+  "next": "F4_A1B_CALIBRATION_ATTEMPT_3_AUTHORIZED_NOT_RUN",
+  "runtime_counters": {
+    "a1a_numerical_trajectory_rows_read": 0,
+    "a1c_templates_built": 0,
+    "candidate_branch": 0,
+    "critic_runs": 0,
+    "env_step": 0,
+    "f4_a2_branches": 0,
+    "failure_parent_numerical_rows_read": 0,
+    "provider_request": 0,
+    "rescue_outcomes_used": 0,
+    "simulator_reset": 0,
+    "thresholds_calculated": 0
+  },
+  "schema_version": "c3g_f4_a1b_calibration_attempt_3_protocol_v1",
+  "status": "F4_A1B_CALIBRATION_ATTEMPT_3_AUTHORIZED_NOT_RUN",
+  "task_id": "F4-A1b Calibration Attempt-3"
+}

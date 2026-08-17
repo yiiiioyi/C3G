@@ -1,0 +1,65 @@
+[
+  {
+    "type": "title",
+    "value": "RecoveryChaining: Learning Local Recovery Policies for Robust Manipulation"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "2410.13979",
+    "raw_match": "2410.13979"
+  },
+  {
+    "type": "title",
+    "value": "Learning Failure Prevention Skills for Safe Robot Manipulation"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "2305.02807",
+    "raw_match": "2305.02807"
+  },
+  {
+    "type": "title",
+    "value": "Safe Policy Improvement Approaches and their Limitations"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "2208.00724",
+    "raw_match": "2208.00724"
+  },
+  {
+    "type": "title",
+    "value": "ActSafe: Active Exploration with Safety Constraints for Reinforcement Learning"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "2410.09486",
+    "raw_match": "2410.09486"
+  },
+  {
+    "type": "title",
+    "value": "ASID: Active Exploration for System Identification in Robotic Manipulation"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "2404.12308",
+    "raw_match": "2404.12308"
+  },
+  {
+    "type": "title",
+    "value": "Model-Based Runtime Monitoring with Interactive Imitation Learning"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "2310.17552",
+    "raw_match": "2310.17552"
+  },
+  {
+    "type": "title",
+    "value": "Learning Robot Safety from Sparse Human Feedback using Conformal Prediction"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "2501.04823",
+    "raw_match": "2501.04823"
+  }
+]

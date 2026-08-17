@@ -1,0 +1,3688 @@
+{
+  "audited_task_count": 20,
+  "candidate_generated": false,
+  "canonical_runtime": {
+    "libero": "0.1.1",
+    "mujoco": "3.6.0",
+    "prefix": "/home/yixiuhong/.conda/envs/pi0lerobot",
+    "python": "/home/yixiuhong/.conda/envs/pi0lerobot/bin/python",
+    "robosuite": "1.4.0",
+    "torch": "2.7.1"
+  },
+  "canonical_runtime_used": true,
+  "collector_git_commit": "7aa0a65f508e9145b6728418a79ad9acf163f450",
+  "config": {
+    "candidate_generated": false,
+    "canonical_runtime_root": "/home/__compress_data/yixiuhong/.conda/envs/lerobotpi0",
+    "code_root": "/home/__compress_data/yixiuhong/c3g_benchmarks/LIBERO-PRO",
+    "cpu_only": true,
+    "data_root": "/home/__compress_data/yixiuhong/c3g_benchmarks/LIBERO-PRO-DATA",
+    "episode_index": 0,
+    "identity_path": "/home/__compress_data/yixiuhong/C3G/LIBERO_PRO_BENCHMARK_IDENTITY.json",
+    "max_episode_steps": 400,
+    "observation_size": 64,
+    "policy_called": false,
+    "schema_version": "c3g_f2_t1_position_task_transplant_audit_v1",
+    "seed": 0,
+    "selector_or_critic_trained": false,
+    "settle_steps": 10,
+    "suites": [
+      "libero_spatial_swap",
+      "libero_goal_swap"
+    ],
+    "task_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "config_sha256": "f32ed34214cd3f142a22f690043fff47f5016e593df22a0b40f42a3f11452bf8",
+  "created_at_utc": "2026-07-15T09:09:13.805655+00:00",
+  "failure_reason": null,
+  "isolated_worker_used": false,
+  "local_policy_loaded": false,
+  "next_gate_authorized": true,
+  "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+  "policy_called": false,
+  "required_checks": {
+    "action_space_eef_delta_7d": true,
+    "asset_references_resolve": true,
+    "bddl_language_exact": true,
+    "bddl_parses": true,
+    "camera_keys_compatible": true,
+    "fixture_names_exact": true,
+    "goal_object_names_resolve": true,
+    "initial_state_dimensionality_exact": true,
+    "max_episode_steps_registered": true,
+    "object_names_exact": true,
+    "robot_embodiment_exact": true,
+    "state_dimension_8": true,
+    "success_predicate_bound_to_exact_goal": true,
+    "success_predicate_source_exact": true,
+    "task_language_exact": true
+  },
+  "schema_version": "c3g_f2_t1_position_task_transplant_report_v1",
+  "selector_or_critic_trained": false,
+  "source_evidence": {
+    "base_domain": {
+      "byte_exact": false,
+      "canonical_path": "/home/__compress_data/yixiuhong/.conda/envs/lerobotpi0/lib/python3.10/site-packages/libero/libero/envs/bddl_base_domain.py",
+      "canonical_sha256": "4f4da47dd241ac6590d66c7559d76e44b68669924207f53143ca3a4962921f24",
+      "official_path": "/home/__compress_data/yixiuhong/c3g_benchmarks/LIBERO-PRO/libero/libero/envs/bddl_base_domain.py",
+      "official_sha256": "055836670ac5fcac7e033fc86404718fd53854996e5776b1ff68b646f7bbcc9d"
+    },
+    "base_domain_asset_resolution_only": true,
+    "problem": {
+      "byte_exact": true,
+      "canonical_path": "/home/__compress_data/yixiuhong/.conda/envs/lerobotpi0/lib/python3.10/site-packages/libero/libero/envs/problems/libero_tabletop_manipulation.py",
+      "canonical_sha256": "0defb17c0bbab8f6bd34c021ac15598ea101fe1e48690cb440d4ef92762880fe",
+      "official_path": "/home/__compress_data/yixiuhong/c3g_benchmarks/LIBERO-PRO/libero/libero/envs/problems/libero_tabletop_manipulation.py",
+      "official_sha256": "0defb17c0bbab8f6bd34c021ac15598ea101fe1e48690cb440d4ef92762880fe"
+    },
+    "success_predicate_exact": true
+  },
+  "status": "POSITION_TASK_TRANSPLANT_COMPATIBLE",
+  "task_rows": [
+    {
+      "action_dim": 7,
+      "all_checks_pass": true,
+      "bddl_language": "pick the akita black bowl between the plate and the ramekin and place it on the plate",
+      "camera_shapes": {
+        "agentview_image": [
+          64,
+          64,
+          3
+        ],
+        "robot0_eye_in_hand_image": [
+          64,
+          64,
+          3
+        ]
+      },
+      "checks": {
+        "action_space_eef_delta_7d": true,
+        "asset_references_resolve": true,
+        "bddl_language_exact": true,
+        "bddl_parses": true,
+        "camera_keys_compatible": true,
+        "fixture_names_exact": true,
+        "goal_object_names_resolve": true,
+        "initial_state_dimensionality_exact": true,
+        "max_episode_steps_registered": true,
+        "object_names_exact": true,
+        "robot_embodiment_exact": true,
+        "state_dimension_8": true,
+        "success_predicate_bound_to_exact_goal": true,
+        "task_language_exact": true
+      },
+      "controller_class": "OperationalSpaceController",
+      "environment_identity": {
+        "action_dim": 7,
+        "action_space": "eef_delta",
+        "benchmark": "LIBERO-PRO",
+        "benchmark_identity_sha256": "0559fc9294068ba34cb0f7635b15ca021e9a34c790e4bbf3dbf40ff06f103727",
+        "environment_seed": 0,
+        "episode_index": 0,
+        "libero_version": "0.1.1",
+        "libgl_always_software": "1",
+        "max_episode_steps": 400,
+        "mujoco_gl": "glx",
+        "mujoco_version": "3.6.0",
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "pyopengl_platform": "glx",
+        "renderer_offsamples": 0,
+        "robosuite_version": "1.4.0",
+        "runtime_role": "canonical_simulator_with_official_task_definition",
+        "snapshot_schema": "c3g_libero_replay_snapshot_v1",
+        "suite": "libero_spatial_swap",
+        "task_definition_identity": {
+          "bddl_language": "pick the akita black bowl between the plate and the ramekin and place it on the plate",
+          "bddl_sha256": "d48b60ebde545e9de0bae54a72633532833d9c5feea88687c0e020c27ee70269",
+          "benchmark": "LIBERO-PRO",
+          "fixture_names": [
+            "flat_stove_1",
+            "main_table",
+            "wooden_cabinet_1"
+          ],
+          "goal_state": [
+            [
+              "on",
+              "akita_black_bowl_1",
+              "plate_1"
+            ]
+          ],
+          "identity_sha256": "265f5a7b75ac3dd2e3d7101a135c00bc76905e06bdec3bbdd28e2050cb49856a",
+          "init_state_sha256": "b03c5dcddce5c6e2cf687861caed0b677faab935ee5a1513a69eb4bb6caf5589",
+          "object_names": [
+            "akita_black_bowl_1",
+            "akita_black_bowl_2",
+            "cookies_1",
+            "glazed_rim_porcelain_ramekin_1",
+            "plate_1"
+          ],
+          "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "perturbation": "Position",
+          "problem_name": "libero_tabletop_manipulation",
+          "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+          "suite": "libero_spatial_swap",
+          "task_id": 0,
+          "task_language": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+          "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+          "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
+        },
+        "task_id": 0,
+        "task_identity": {
+          "benchmark": "LIBERO-PRO",
+          "code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "environment_seed": 0,
+          "episode_index": 0,
+          "perturbation": "Position",
+          "schema_version": "c3g_libero_pro_state_identity_v1",
+          "suite": "libero_spatial_swap",
+          "task_id": 0
+        },
+        "task_identity_sha256": "0468de698f525b6e93b55795056b47e82cb9fa3a22fd4af06475f8bc1f853763"
+      },
+      "fixture_names": [
+        "flat_stove_1",
+        "main_table",
+        "wooden_cabinet_1"
+      ],
+      "goal_state": [
+        [
+          "on",
+          "akita_black_bowl_1",
+          "plate_1"
+        ]
+      ],
+      "init_state_table_shape": [
+        50,
+        92
+      ],
+      "max_episode_steps": 400,
+      "object_names": [
+        "akita_black_bowl_1",
+        "akita_black_bowl_2",
+        "cookies_1",
+        "glazed_rim_porcelain_ramekin_1",
+        "plate_1"
+      ],
+      "policy_state_shape": [
+        8
+      ],
+      "problem_name": "libero_tabletop_manipulation",
+      "robot_model_class": "MountedPanda",
+      "selected_init_state_shape": [
+        92
+      ],
+      "sim_state_shape": [
+        92
+      ],
+      "suite": "libero_spatial_swap",
+      "task_definition_identity": {
+        "bddl_language": "pick the akita black bowl between the plate and the ramekin and place it on the plate",
+        "bddl_sha256": "d48b60ebde545e9de0bae54a72633532833d9c5feea88687c0e020c27ee70269",
+        "benchmark": "LIBERO-PRO",
+        "fixture_names": [
+          "flat_stove_1",
+          "main_table",
+          "wooden_cabinet_1"
+        ],
+        "goal_state": [
+          [
+            "on",
+            "akita_black_bowl_1",
+            "plate_1"
+          ]
+        ],
+        "identity_sha256": "265f5a7b75ac3dd2e3d7101a135c00bc76905e06bdec3bbdd28e2050cb49856a",
+        "init_state_sha256": "b03c5dcddce5c6e2cf687861caed0b677faab935ee5a1513a69eb4bb6caf5589",
+        "object_names": [
+          "akita_black_bowl_1",
+          "akita_black_bowl_2",
+          "cookies_1",
+          "glazed_rim_porcelain_ramekin_1",
+          "plate_1"
+        ],
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "problem_name": "libero_tabletop_manipulation",
+        "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+        "suite": "libero_spatial_swap",
+        "task_id": 0,
+        "task_language": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+        "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+        "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
+      },
+      "task_id": 0,
+      "task_language": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "action_dim": 7,
+      "all_checks_pass": true,
+      "bddl_language": "pick the akita black bowl next to the ramekin and place it on the plate",
+      "camera_shapes": {
+        "agentview_image": [
+          64,
+          64,
+          3
+        ],
+        "robot0_eye_in_hand_image": [
+          64,
+          64,
+          3
+        ]
+      },
+      "checks": {
+        "action_space_eef_delta_7d": true,
+        "asset_references_resolve": true,
+        "bddl_language_exact": true,
+        "bddl_parses": true,
+        "camera_keys_compatible": true,
+        "fixture_names_exact": true,
+        "goal_object_names_resolve": true,
+        "initial_state_dimensionality_exact": true,
+        "max_episode_steps_registered": true,
+        "object_names_exact": true,
+        "robot_embodiment_exact": true,
+        "state_dimension_8": true,
+        "success_predicate_bound_to_exact_goal": true,
+        "task_language_exact": true
+      },
+      "controller_class": "OperationalSpaceController",
+      "environment_identity": {
+        "action_dim": 7,
+        "action_space": "eef_delta",
+        "benchmark": "LIBERO-PRO",
+        "benchmark_identity_sha256": "0559fc9294068ba34cb0f7635b15ca021e9a34c790e4bbf3dbf40ff06f103727",
+        "environment_seed": 0,
+        "episode_index": 0,
+        "libero_version": "0.1.1",
+        "libgl_always_software": "1",
+        "max_episode_steps": 400,
+        "mujoco_gl": "glx",
+        "mujoco_version": "3.6.0",
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "pyopengl_platform": "glx",
+        "renderer_offsamples": 0,
+        "robosuite_version": "1.4.0",
+        "runtime_role": "canonical_simulator_with_official_task_definition",
+        "snapshot_schema": "c3g_libero_replay_snapshot_v1",
+        "suite": "libero_spatial_swap",
+        "task_definition_identity": {
+          "bddl_language": "pick the akita black bowl next to the ramekin and place it on the plate",
+          "bddl_sha256": "d2d1f28ac727dc4223e23432ffc56847044efd178b7042c9d74b9208002f05f9",
+          "benchmark": "LIBERO-PRO",
+          "fixture_names": [
+            "flat_stove_1",
+            "main_table",
+            "wooden_cabinet_1"
+          ],
+          "goal_state": [
+            [
+              "on",
+              "akita_black_bowl_1",
+              "plate_1"
+            ]
+          ],
+          "identity_sha256": "a920a74ed9f274601424de982b83f3295b421f4b3a703e47595ec17dad5dc5f7",
+          "init_state_sha256": "512884d238b024131946aea6a8e84c5410a2ede02d208133b1126c9ce90be8bc",
+          "object_names": [
+            "akita_black_bowl_1",
+            "akita_black_bowl_2",
+            "cookies_1",
+            "glazed_rim_porcelain_ramekin_1",
+            "plate_1"
+          ],
+          "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "perturbation": "Position",
+          "problem_name": "libero_tabletop_manipulation",
+          "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+          "suite": "libero_spatial_swap",
+          "task_id": 1,
+          "task_language": "pick up the black bowl next to the ramekin and place it on the plate",
+          "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+          "task_name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate"
+        },
+        "task_id": 1,
+        "task_identity": {
+          "benchmark": "LIBERO-PRO",
+          "code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "environment_seed": 0,
+          "episode_index": 0,
+          "perturbation": "Position",
+          "schema_version": "c3g_libero_pro_state_identity_v1",
+          "suite": "libero_spatial_swap",
+          "task_id": 1
+        },
+        "task_identity_sha256": "da110a05a45fed753a67b344f6bd81a9beaa434f66047b6c4b126e46c994408f"
+      },
+      "fixture_names": [
+        "flat_stove_1",
+        "main_table",
+        "wooden_cabinet_1"
+      ],
+      "goal_state": [
+        [
+          "on",
+          "akita_black_bowl_1",
+          "plate_1"
+        ]
+      ],
+      "init_state_table_shape": [
+        50,
+        92
+      ],
+      "max_episode_steps": 400,
+      "object_names": [
+        "akita_black_bowl_1",
+        "akita_black_bowl_2",
+        "cookies_1",
+        "glazed_rim_porcelain_ramekin_1",
+        "plate_1"
+      ],
+      "policy_state_shape": [
+        8
+      ],
+      "problem_name": "libero_tabletop_manipulation",
+      "robot_model_class": "MountedPanda",
+      "selected_init_state_shape": [
+        92
+      ],
+      "sim_state_shape": [
+        92
+      ],
+      "suite": "libero_spatial_swap",
+      "task_definition_identity": {
+        "bddl_language": "pick the akita black bowl next to the ramekin and place it on the plate",
+        "bddl_sha256": "d2d1f28ac727dc4223e23432ffc56847044efd178b7042c9d74b9208002f05f9",
+        "benchmark": "LIBERO-PRO",
+        "fixture_names": [
+          "flat_stove_1",
+          "main_table",
+          "wooden_cabinet_1"
+        ],
+        "goal_state": [
+          [
+            "on",
+            "akita_black_bowl_1",
+            "plate_1"
+          ]
+        ],
+        "identity_sha256": "a920a74ed9f274601424de982b83f3295b421f4b3a703e47595ec17dad5dc5f7",
+        "init_state_sha256": "512884d238b024131946aea6a8e84c5410a2ede02d208133b1126c9ce90be8bc",
+        "object_names": [
+          "akita_black_bowl_1",
+          "akita_black_bowl_2",
+          "cookies_1",
+          "glazed_rim_porcelain_ramekin_1",
+          "plate_1"
+        ],
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "problem_name": "libero_tabletop_manipulation",
+        "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+        "suite": "libero_spatial_swap",
+        "task_id": 1,
+        "task_language": "pick up the black bowl next to the ramekin and place it on the plate",
+        "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+        "task_name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate"
+      },
+      "task_id": 1,
+      "task_language": "pick up the black bowl next to the ramekin and place it on the plate",
+      "task_name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "action_dim": 7,
+      "all_checks_pass": true,
+      "bddl_language": "pick the akita black bowl from table center and place it on the plate",
+      "camera_shapes": {
+        "agentview_image": [
+          64,
+          64,
+          3
+        ],
+        "robot0_eye_in_hand_image": [
+          64,
+          64,
+          3
+        ]
+      },
+      "checks": {
+        "action_space_eef_delta_7d": true,
+        "asset_references_resolve": true,
+        "bddl_language_exact": true,
+        "bddl_parses": true,
+        "camera_keys_compatible": true,
+        "fixture_names_exact": true,
+        "goal_object_names_resolve": true,
+        "initial_state_dimensionality_exact": true,
+        "max_episode_steps_registered": true,
+        "object_names_exact": true,
+        "robot_embodiment_exact": true,
+        "state_dimension_8": true,
+        "success_predicate_bound_to_exact_goal": true,
+        "task_language_exact": true
+      },
+      "controller_class": "OperationalSpaceController",
+      "environment_identity": {
+        "action_dim": 7,
+        "action_space": "eef_delta",
+        "benchmark": "LIBERO-PRO",
+        "benchmark_identity_sha256": "0559fc9294068ba34cb0f7635b15ca021e9a34c790e4bbf3dbf40ff06f103727",
+        "environment_seed": 0,
+        "episode_index": 0,
+        "libero_version": "0.1.1",
+        "libgl_always_software": "1",
+        "max_episode_steps": 400,
+        "mujoco_gl": "glx",
+        "mujoco_version": "3.6.0",
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "pyopengl_platform": "glx",
+        "renderer_offsamples": 0,
+        "robosuite_version": "1.4.0",
+        "runtime_role": "canonical_simulator_with_official_task_definition",
+        "snapshot_schema": "c3g_libero_replay_snapshot_v1",
+        "suite": "libero_spatial_swap",
+        "task_definition_identity": {
+          "bddl_language": "pick the akita black bowl from table center and place it on the plate",
+          "bddl_sha256": "0a0cfe5645eb759f3878b589bb3e28492a224003a00d8515cfb760dbf113a256",
+          "benchmark": "LIBERO-PRO",
+          "fixture_names": [
+            "flat_stove_1",
+            "main_table",
+            "wooden_cabinet_1"
+          ],
+          "goal_state": [
+            [
+              "on",
+              "akita_black_bowl_1",
+              "plate_1"
+            ]
+          ],
+          "identity_sha256": "ef21be50683f91055c49f3823f26ff414c44a4787dc35294fe30b46d6409605d",
+          "init_state_sha256": "c432f4d3456b0ac50fd7f3ad71d7f997a702507f1918dbfb9e8444d9e00e8c40",
+          "object_names": [
+            "akita_black_bowl_1",
+            "akita_black_bowl_2",
+            "cookies_1",
+            "glazed_rim_porcelain_ramekin_1",
+            "plate_1"
+          ],
+          "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "perturbation": "Position",
+          "problem_name": "libero_tabletop_manipulation",
+          "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+          "suite": "libero_spatial_swap",
+          "task_id": 2,
+          "task_language": "pick up the black bowl from table center and place it on the plate",
+          "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+          "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate"
+        },
+        "task_id": 2,
+        "task_identity": {
+          "benchmark": "LIBERO-PRO",
+          "code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "environment_seed": 0,
+          "episode_index": 0,
+          "perturbation": "Position",
+          "schema_version": "c3g_libero_pro_state_identity_v1",
+          "suite": "libero_spatial_swap",
+          "task_id": 2
+        },
+        "task_identity_sha256": "21bcbb0e2c5ebe95b63ae184aa4f5963534c01d9b204e5e63ff4fe099361a6a6"
+      },
+      "fixture_names": [
+        "flat_stove_1",
+        "main_table",
+        "wooden_cabinet_1"
+      ],
+      "goal_state": [
+        [
+          "on",
+          "akita_black_bowl_1",
+          "plate_1"
+        ]
+      ],
+      "init_state_table_shape": [
+        50,
+        92
+      ],
+      "max_episode_steps": 400,
+      "object_names": [
+        "akita_black_bowl_1",
+        "akita_black_bowl_2",
+        "cookies_1",
+        "glazed_rim_porcelain_ramekin_1",
+        "plate_1"
+      ],
+      "policy_state_shape": [
+        8
+      ],
+      "problem_name": "libero_tabletop_manipulation",
+      "robot_model_class": "MountedPanda",
+      "selected_init_state_shape": [
+        92
+      ],
+      "sim_state_shape": [
+        92
+      ],
+      "suite": "libero_spatial_swap",
+      "task_definition_identity": {
+        "bddl_language": "pick the akita black bowl from table center and place it on the plate",
+        "bddl_sha256": "0a0cfe5645eb759f3878b589bb3e28492a224003a00d8515cfb760dbf113a256",
+        "benchmark": "LIBERO-PRO",
+        "fixture_names": [
+          "flat_stove_1",
+          "main_table",
+          "wooden_cabinet_1"
+        ],
+        "goal_state": [
+          [
+            "on",
+            "akita_black_bowl_1",
+            "plate_1"
+          ]
+        ],
+        "identity_sha256": "ef21be50683f91055c49f3823f26ff414c44a4787dc35294fe30b46d6409605d",
+        "init_state_sha256": "c432f4d3456b0ac50fd7f3ad71d7f997a702507f1918dbfb9e8444d9e00e8c40",
+        "object_names": [
+          "akita_black_bowl_1",
+          "akita_black_bowl_2",
+          "cookies_1",
+          "glazed_rim_porcelain_ramekin_1",
+          "plate_1"
+        ],
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "problem_name": "libero_tabletop_manipulation",
+        "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+        "suite": "libero_spatial_swap",
+        "task_id": 2,
+        "task_language": "pick up the black bowl from table center and place it on the plate",
+        "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+        "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate"
+      },
+      "task_id": 2,
+      "task_language": "pick up the black bowl from table center and place it on the plate",
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate"
+    },
+    {
+      "action_dim": 7,
+      "all_checks_pass": true,
+      "bddl_language": "pick the akita black bowl on the cookies box and place it on the plate",
+      "camera_shapes": {
+        "agentview_image": [
+          64,
+          64,
+          3
+        ],
+        "robot0_eye_in_hand_image": [
+          64,
+          64,
+          3
+        ]
+      },
+      "checks": {
+        "action_space_eef_delta_7d": true,
+        "asset_references_resolve": true,
+        "bddl_language_exact": true,
+        "bddl_parses": true,
+        "camera_keys_compatible": true,
+        "fixture_names_exact": true,
+        "goal_object_names_resolve": true,
+        "initial_state_dimensionality_exact": true,
+        "max_episode_steps_registered": true,
+        "object_names_exact": true,
+        "robot_embodiment_exact": true,
+        "state_dimension_8": true,
+        "success_predicate_bound_to_exact_goal": true,
+        "task_language_exact": true
+      },
+      "controller_class": "OperationalSpaceController",
+      "environment_identity": {
+        "action_dim": 7,
+        "action_space": "eef_delta",
+        "benchmark": "LIBERO-PRO",
+        "benchmark_identity_sha256": "0559fc9294068ba34cb0f7635b15ca021e9a34c790e4bbf3dbf40ff06f103727",
+        "environment_seed": 0,
+        "episode_index": 0,
+        "libero_version": "0.1.1",
+        "libgl_always_software": "1",
+        "max_episode_steps": 400,
+        "mujoco_gl": "glx",
+        "mujoco_version": "3.6.0",
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "pyopengl_platform": "glx",
+        "renderer_offsamples": 0,
+        "robosuite_version": "1.4.0",
+        "runtime_role": "canonical_simulator_with_official_task_definition",
+        "snapshot_schema": "c3g_libero_replay_snapshot_v1",
+        "suite": "libero_spatial_swap",
+        "task_definition_identity": {
+          "bddl_language": "pick the akita black bowl on the cookies box and place it on the plate",
+          "bddl_sha256": "bbe576acd7d1caa5fc49c940b9078ce7eec6aa7f0e4423d4f862a7276f47edad",
+          "benchmark": "LIBERO-PRO",
+          "fixture_names": [
+            "flat_stove_1",
+            "main_table",
+            "wooden_cabinet_1"
+          ],
+          "goal_state": [
+            [
+              "on",
+              "akita_black_bowl_1",
+              "plate_1"
+            ]
+          ],
+          "identity_sha256": "3a6aacec797ff828f584d842edc45a4597146e3a7239b54da099b20d35ccb776",
+          "init_state_sha256": "d0a4720d847e85060f5bf0a3609d3a8dd9916242b60398f857922be24607e95e",
+          "object_names": [
+            "akita_black_bowl_1",
+            "akita_black_bowl_2",
+            "cookies_1",
+            "glazed_rim_porcelain_ramekin_1",
+            "plate_1"
+          ],
+          "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "perturbation": "Position",
+          "problem_name": "libero_tabletop_manipulation",
+          "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+          "suite": "libero_spatial_swap",
+          "task_id": 3,
+          "task_language": "pick up the black bowl on the cookie box and place it on the plate",
+          "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+          "task_name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate"
+        },
+        "task_id": 3,
+        "task_identity": {
+          "benchmark": "LIBERO-PRO",
+          "code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "environment_seed": 0,
+          "episode_index": 0,
+          "perturbation": "Position",
+          "schema_version": "c3g_libero_pro_state_identity_v1",
+          "suite": "libero_spatial_swap",
+          "task_id": 3
+        },
+        "task_identity_sha256": "5a98c4bf3861a636b634f2c26738a63d7ed7ac0ddab41aa99814e78237f97c1d"
+      },
+      "fixture_names": [
+        "flat_stove_1",
+        "main_table",
+        "wooden_cabinet_1"
+      ],
+      "goal_state": [
+        [
+          "on",
+          "akita_black_bowl_1",
+          "plate_1"
+        ]
+      ],
+      "init_state_table_shape": [
+        50,
+        92
+      ],
+      "max_episode_steps": 400,
+      "object_names": [
+        "akita_black_bowl_1",
+        "akita_black_bowl_2",
+        "cookies_1",
+        "glazed_rim_porcelain_ramekin_1",
+        "plate_1"
+      ],
+      "policy_state_shape": [
+        8
+      ],
+      "problem_name": "libero_tabletop_manipulation",
+      "robot_model_class": "MountedPanda",
+      "selected_init_state_shape": [
+        92
+      ],
+      "sim_state_shape": [
+        92
+      ],
+      "suite": "libero_spatial_swap",
+      "task_definition_identity": {
+        "bddl_language": "pick the akita black bowl on the cookies box and place it on the plate",
+        "bddl_sha256": "bbe576acd7d1caa5fc49c940b9078ce7eec6aa7f0e4423d4f862a7276f47edad",
+        "benchmark": "LIBERO-PRO",
+        "fixture_names": [
+          "flat_stove_1",
+          "main_table",
+          "wooden_cabinet_1"
+        ],
+        "goal_state": [
+          [
+            "on",
+            "akita_black_bowl_1",
+            "plate_1"
+          ]
+        ],
+        "identity_sha256": "3a6aacec797ff828f584d842edc45a4597146e3a7239b54da099b20d35ccb776",
+        "init_state_sha256": "d0a4720d847e85060f5bf0a3609d3a8dd9916242b60398f857922be24607e95e",
+        "object_names": [
+          "akita_black_bowl_1",
+          "akita_black_bowl_2",
+          "cookies_1",
+          "glazed_rim_porcelain_ramekin_1",
+          "plate_1"
+        ],
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "problem_name": "libero_tabletop_manipulation",
+        "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+        "suite": "libero_spatial_swap",
+        "task_id": 3,
+        "task_language": "pick up the black bowl on the cookie box and place it on the plate",
+        "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+        "task_name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate"
+      },
+      "task_id": 3,
+      "task_language": "pick up the black bowl on the cookie box and place it on the plate",
+      "task_name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate"
+    },
+    {
+      "action_dim": 7,
+      "all_checks_pass": true,
+      "bddl_language": "pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate",
+      "camera_shapes": {
+        "agentview_image": [
+          64,
+          64,
+          3
+        ],
+        "robot0_eye_in_hand_image": [
+          64,
+          64,
+          3
+        ]
+      },
+      "checks": {
+        "action_space_eef_delta_7d": true,
+        "asset_references_resolve": true,
+        "bddl_language_exact": true,
+        "bddl_parses": true,
+        "camera_keys_compatible": true,
+        "fixture_names_exact": true,
+        "goal_object_names_resolve": true,
+        "initial_state_dimensionality_exact": true,
+        "max_episode_steps_registered": true,
+        "object_names_exact": true,
+        "robot_embodiment_exact": true,
+        "state_dimension_8": true,
+        "success_predicate_bound_to_exact_goal": true,
+        "task_language_exact": true
+      },
+      "controller_class": "OperationalSpaceController",
+      "environment_identity": {
+        "action_dim": 7,
+        "action_space": "eef_delta",
+        "benchmark": "LIBERO-PRO",
+        "benchmark_identity_sha256": "0559fc9294068ba34cb0f7635b15ca021e9a34c790e4bbf3dbf40ff06f103727",
+        "environment_seed": 0,
+        "episode_index": 0,
+        "libero_version": "0.1.1",
+        "libgl_always_software": "1",
+        "max_episode_steps": 400,
+        "mujoco_gl": "glx",
+        "mujoco_version": "3.6.0",
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "pyopengl_platform": "glx",
+        "renderer_offsamples": 0,
+        "robosuite_version": "1.4.0",
+        "runtime_role": "canonical_simulator_with_official_task_definition",
+        "snapshot_schema": "c3g_libero_replay_snapshot_v1",
+        "suite": "libero_spatial_swap",
+        "task_definition_identity": {
+          "bddl_language": "pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate",
+          "bddl_sha256": "f4be36409e162da8073f3f84fc1eff1cfb94150e7642ef4f8467bcf2fb0addf4",
+          "benchmark": "LIBERO-PRO",
+          "fixture_names": [
+            "flat_stove_1",
+            "main_table",
+            "wooden_cabinet_1"
+          ],
+          "goal_state": [
+            [
+              "on",
+              "akita_black_bowl_1",
+              "plate_1"
+            ]
+          ],
+          "identity_sha256": "f20ac8485174c7176c4d7069a68df4da07a9b35621833603932dab718178f66b",
+          "init_state_sha256": "26e1d094660fc552e5e7496ac9bca46ba4427b48f4953db2fe277ba084158148",
+          "object_names": [
+            "akita_black_bowl_1",
+            "akita_black_bowl_2",
+            "cookies_1",
+            "glazed_rim_porcelain_ramekin_1",
+            "plate_1"
+          ],
+          "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "perturbation": "Position",
+          "problem_name": "libero_tabletop_manipulation",
+          "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+          "suite": "libero_spatial_swap",
+          "task_id": 4,
+          "task_language": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+          "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+          "task_name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate"
+        },
+        "task_id": 4,
+        "task_identity": {
+          "benchmark": "LIBERO-PRO",
+          "code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "environment_seed": 0,
+          "episode_index": 0,
+          "perturbation": "Position",
+          "schema_version": "c3g_libero_pro_state_identity_v1",
+          "suite": "libero_spatial_swap",
+          "task_id": 4
+        },
+        "task_identity_sha256": "eaaaeedc28fe14e89dde614b840f8d17caa416b03ad169550976d63da4f2b0c2"
+      },
+      "fixture_names": [
+        "flat_stove_1",
+        "main_table",
+        "wooden_cabinet_1"
+      ],
+      "goal_state": [
+        [
+          "on",
+          "akita_black_bowl_1",
+          "plate_1"
+        ]
+      ],
+      "init_state_table_shape": [
+        50,
+        92
+      ],
+      "max_episode_steps": 400,
+      "object_names": [
+        "akita_black_bowl_1",
+        "akita_black_bowl_2",
+        "cookies_1",
+        "glazed_rim_porcelain_ramekin_1",
+        "plate_1"
+      ],
+      "policy_state_shape": [
+        8
+      ],
+      "problem_name": "libero_tabletop_manipulation",
+      "robot_model_class": "MountedPanda",
+      "selected_init_state_shape": [
+        92
+      ],
+      "sim_state_shape": [
+        92
+      ],
+      "suite": "libero_spatial_swap",
+      "task_definition_identity": {
+        "bddl_language": "pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate",
+        "bddl_sha256": "f4be36409e162da8073f3f84fc1eff1cfb94150e7642ef4f8467bcf2fb0addf4",
+        "benchmark": "LIBERO-PRO",
+        "fixture_names": [
+          "flat_stove_1",
+          "main_table",
+          "wooden_cabinet_1"
+        ],
+        "goal_state": [
+          [
+            "on",
+            "akita_black_bowl_1",
+            "plate_1"
+          ]
+        ],
+        "identity_sha256": "f20ac8485174c7176c4d7069a68df4da07a9b35621833603932dab718178f66b",
+        "init_state_sha256": "26e1d094660fc552e5e7496ac9bca46ba4427b48f4953db2fe277ba084158148",
+        "object_names": [
+          "akita_black_bowl_1",
+          "akita_black_bowl_2",
+          "cookies_1",
+          "glazed_rim_porcelain_ramekin_1",
+          "plate_1"
+        ],
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "problem_name": "libero_tabletop_manipulation",
+        "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+        "suite": "libero_spatial_swap",
+        "task_id": 4,
+        "task_language": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+        "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+        "task_name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate"
+      },
+      "task_id": 4,
+      "task_language": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+      "task_name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate"
+    },
+    {
+      "action_dim": 7,
+      "all_checks_pass": true,
+      "bddl_language": "pick the akita black bowl on the ramekin and place it on the plate",
+      "camera_shapes": {
+        "agentview_image": [
+          64,
+          64,
+          3
+        ],
+        "robot0_eye_in_hand_image": [
+          64,
+          64,
+          3
+        ]
+      },
+      "checks": {
+        "action_space_eef_delta_7d": true,
+        "asset_references_resolve": true,
+        "bddl_language_exact": true,
+        "bddl_parses": true,
+        "camera_keys_compatible": true,
+        "fixture_names_exact": true,
+        "goal_object_names_resolve": true,
+        "initial_state_dimensionality_exact": true,
+        "max_episode_steps_registered": true,
+        "object_names_exact": true,
+        "robot_embodiment_exact": true,
+        "state_dimension_8": true,
+        "success_predicate_bound_to_exact_goal": true,
+        "task_language_exact": true
+      },
+      "controller_class": "OperationalSpaceController",
+      "environment_identity": {
+        "action_dim": 7,
+        "action_space": "eef_delta",
+        "benchmark": "LIBERO-PRO",
+        "benchmark_identity_sha256": "0559fc9294068ba34cb0f7635b15ca021e9a34c790e4bbf3dbf40ff06f103727",
+        "environment_seed": 0,
+        "episode_index": 0,
+        "libero_version": "0.1.1",
+        "libgl_always_software": "1",
+        "max_episode_steps": 400,
+        "mujoco_gl": "glx",
+        "mujoco_version": "3.6.0",
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "pyopengl_platform": "glx",
+        "renderer_offsamples": 0,
+        "robosuite_version": "1.4.0",
+        "runtime_role": "canonical_simulator_with_official_task_definition",
+        "snapshot_schema": "c3g_libero_replay_snapshot_v1",
+        "suite": "libero_spatial_swap",
+        "task_definition_identity": {
+          "bddl_language": "pick the akita black bowl on the ramekin and place it on the plate",
+          "bddl_sha256": "d8947a72b5c586a7dcf31605f3cab3b915726acf91e8f1e98d470468264a138e",
+          "benchmark": "LIBERO-PRO",
+          "fixture_names": [
+            "flat_stove_1",
+            "main_table",
+            "wooden_cabinet_1"
+          ],
+          "goal_state": [
+            [
+              "on",
+              "akita_black_bowl_1",
+              "plate_1"
+            ]
+          ],
+          "identity_sha256": "0c63b5ce16374ff83d2b46f9a06e4406cfb1386927e6288f514e878d80c23dd0",
+          "init_state_sha256": "06bcf32eb88b0f3b51faf19d5cd4f0a8149024699f695f81673cb99113b32977",
+          "object_names": [
+            "akita_black_bowl_1",
+            "akita_black_bowl_2",
+            "cookies_1",
+            "glazed_rim_porcelain_ramekin_1",
+            "plate_1"
+          ],
+          "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "perturbation": "Position",
+          "problem_name": "libero_tabletop_manipulation",
+          "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+          "suite": "libero_spatial_swap",
+          "task_id": 5,
+          "task_language": "pick up the black bowl on the ramekin and place it on the plate",
+          "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+          "task_name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate"
+        },
+        "task_id": 5,
+        "task_identity": {
+          "benchmark": "LIBERO-PRO",
+          "code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "environment_seed": 0,
+          "episode_index": 0,
+          "perturbation": "Position",
+          "schema_version": "c3g_libero_pro_state_identity_v1",
+          "suite": "libero_spatial_swap",
+          "task_id": 5
+        },
+        "task_identity_sha256": "140b38df38466a922e9279c8a40903ee6ea7ba84e0d88239f169cf55e4cc3e5b"
+      },
+      "fixture_names": [
+        "flat_stove_1",
+        "main_table",
+        "wooden_cabinet_1"
+      ],
+      "goal_state": [
+        [
+          "on",
+          "akita_black_bowl_1",
+          "plate_1"
+        ]
+      ],
+      "init_state_table_shape": [
+        50,
+        92
+      ],
+      "max_episode_steps": 400,
+      "object_names": [
+        "akita_black_bowl_1",
+        "akita_black_bowl_2",
+        "cookies_1",
+        "glazed_rim_porcelain_ramekin_1",
+        "plate_1"
+      ],
+      "policy_state_shape": [
+        8
+      ],
+      "problem_name": "libero_tabletop_manipulation",
+      "robot_model_class": "MountedPanda",
+      "selected_init_state_shape": [
+        92
+      ],
+      "sim_state_shape": [
+        92
+      ],
+      "suite": "libero_spatial_swap",
+      "task_definition_identity": {
+        "bddl_language": "pick the akita black bowl on the ramekin and place it on the plate",
+        "bddl_sha256": "d8947a72b5c586a7dcf31605f3cab3b915726acf91e8f1e98d470468264a138e",
+        "benchmark": "LIBERO-PRO",
+        "fixture_names": [
+          "flat_stove_1",
+          "main_table",
+          "wooden_cabinet_1"
+        ],
+        "goal_state": [
+          [
+            "on",
+            "akita_black_bowl_1",
+            "plate_1"
+          ]
+        ],
+        "identity_sha256": "0c63b5ce16374ff83d2b46f9a06e4406cfb1386927e6288f514e878d80c23dd0",
+        "init_state_sha256": "06bcf32eb88b0f3b51faf19d5cd4f0a8149024699f695f81673cb99113b32977",
+        "object_names": [
+          "akita_black_bowl_1",
+          "akita_black_bowl_2",
+          "cookies_1",
+          "glazed_rim_porcelain_ramekin_1",
+          "plate_1"
+        ],
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "problem_name": "libero_tabletop_manipulation",
+        "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+        "suite": "libero_spatial_swap",
+        "task_id": 5,
+        "task_language": "pick up the black bowl on the ramekin and place it on the plate",
+        "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+        "task_name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate"
+      },
+      "task_id": 5,
+      "task_language": "pick up the black bowl on the ramekin and place it on the plate",
+      "task_name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "action_dim": 7,
+      "all_checks_pass": true,
+      "bddl_language": "pick the akita black bowl next to the cookies box and place it on the plate",
+      "camera_shapes": {
+        "agentview_image": [
+          64,
+          64,
+          3
+        ],
+        "robot0_eye_in_hand_image": [
+          64,
+          64,
+          3
+        ]
+      },
+      "checks": {
+        "action_space_eef_delta_7d": true,
+        "asset_references_resolve": true,
+        "bddl_language_exact": true,
+        "bddl_parses": true,
+        "camera_keys_compatible": true,
+        "fixture_names_exact": true,
+        "goal_object_names_resolve": true,
+        "initial_state_dimensionality_exact": true,
+        "max_episode_steps_registered": true,
+        "object_names_exact": true,
+        "robot_embodiment_exact": true,
+        "state_dimension_8": true,
+        "success_predicate_bound_to_exact_goal": true,
+        "task_language_exact": true
+      },
+      "controller_class": "OperationalSpaceController",
+      "environment_identity": {
+        "action_dim": 7,
+        "action_space": "eef_delta",
+        "benchmark": "LIBERO-PRO",
+        "benchmark_identity_sha256": "0559fc9294068ba34cb0f7635b15ca021e9a34c790e4bbf3dbf40ff06f103727",
+        "environment_seed": 0,
+        "episode_index": 0,
+        "libero_version": "0.1.1",
+        "libgl_always_software": "1",
+        "max_episode_steps": 400,
+        "mujoco_gl": "glx",
+        "mujoco_version": "3.6.0",
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "pyopengl_platform": "glx",
+        "renderer_offsamples": 0,
+        "robosuite_version": "1.4.0",
+        "runtime_role": "canonical_simulator_with_official_task_definition",
+        "snapshot_schema": "c3g_libero_replay_snapshot_v1",
+        "suite": "libero_spatial_swap",
+        "task_definition_identity": {
+          "bddl_language": "pick the akita black bowl next to the cookies box and place it on the plate",
+          "bddl_sha256": "5bae2baa43f21b1f4e7ddf4053b902aad6792e339d51bf2e2375d78e007a6d7f",
+          "benchmark": "LIBERO-PRO",
+          "fixture_names": [
+            "flat_stove_1",
+            "main_table",
+            "wooden_cabinet_1"
+          ],
+          "goal_state": [
+            [
+              "on",
+              "akita_black_bowl_1",
+              "plate_1"
+            ]
+          ],
+          "identity_sha256": "c3b01264d916080223ace8583de6847a8c6218ca471d876182bda83dc53075df",
+          "init_state_sha256": "bbc72f97e5f35e9793cace6cef334b693e6f0eb7a23d23b0fed39a4db4792bc4",
+          "object_names": [
+            "akita_black_bowl_1",
+            "akita_black_bowl_2",
+            "cookies_1",
+            "glazed_rim_porcelain_ramekin_1",
+            "plate_1"
+          ],
+          "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "perturbation": "Position",
+          "problem_name": "libero_tabletop_manipulation",
+          "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+          "suite": "libero_spatial_swap",
+          "task_id": 6,
+          "task_language": "pick up the black bowl next to the cookie box and place it on the plate",
+          "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+          "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate"
+        },
+        "task_id": 6,
+        "task_identity": {
+          "benchmark": "LIBERO-PRO",
+          "code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "environment_seed": 0,
+          "episode_index": 0,
+          "perturbation": "Position",
+          "schema_version": "c3g_libero_pro_state_identity_v1",
+          "suite": "libero_spatial_swap",
+          "task_id": 6
+        },
+        "task_identity_sha256": "bf4a0ab2a022797b6b4d6a19f767ce12afd8266abddfaa55459256c6ce45294e"
+      },
+      "fixture_names": [
+        "flat_stove_1",
+        "main_table",
+        "wooden_cabinet_1"
+      ],
+      "goal_state": [
+        [
+          "on",
+          "akita_black_bowl_1",
+          "plate_1"
+        ]
+      ],
+      "init_state_table_shape": [
+        50,
+        92
+      ],
+      "max_episode_steps": 400,
+      "object_names": [
+        "akita_black_bowl_1",
+        "akita_black_bowl_2",
+        "cookies_1",
+        "glazed_rim_porcelain_ramekin_1",
+        "plate_1"
+      ],
+      "policy_state_shape": [
+        8
+      ],
+      "problem_name": "libero_tabletop_manipulation",
+      "robot_model_class": "MountedPanda",
+      "selected_init_state_shape": [
+        92
+      ],
+      "sim_state_shape": [
+        92
+      ],
+      "suite": "libero_spatial_swap",
+      "task_definition_identity": {
+        "bddl_language": "pick the akita black bowl next to the cookies box and place it on the plate",
+        "bddl_sha256": "5bae2baa43f21b1f4e7ddf4053b902aad6792e339d51bf2e2375d78e007a6d7f",
+        "benchmark": "LIBERO-PRO",
+        "fixture_names": [
+          "flat_stove_1",
+          "main_table",
+          "wooden_cabinet_1"
+        ],
+        "goal_state": [
+          [
+            "on",
+            "akita_black_bowl_1",
+            "plate_1"
+          ]
+        ],
+        "identity_sha256": "c3b01264d916080223ace8583de6847a8c6218ca471d876182bda83dc53075df",
+        "init_state_sha256": "bbc72f97e5f35e9793cace6cef334b693e6f0eb7a23d23b0fed39a4db4792bc4",
+        "object_names": [
+          "akita_black_bowl_1",
+          "akita_black_bowl_2",
+          "cookies_1",
+          "glazed_rim_porcelain_ramekin_1",
+          "plate_1"
+        ],
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "problem_name": "libero_tabletop_manipulation",
+        "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+        "suite": "libero_spatial_swap",
+        "task_id": 6,
+        "task_language": "pick up the black bowl next to the cookie box and place it on the plate",
+        "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+        "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate"
+      },
+      "task_id": 6,
+      "task_language": "pick up the black bowl next to the cookie box and place it on the plate",
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate"
+    },
+    {
+      "action_dim": 7,
+      "all_checks_pass": true,
+      "bddl_language": "pick the akita black bowl on the stove and place it on the plate",
+      "camera_shapes": {
+        "agentview_image": [
+          64,
+          64,
+          3
+        ],
+        "robot0_eye_in_hand_image": [
+          64,
+          64,
+          3
+        ]
+      },
+      "checks": {
+        "action_space_eef_delta_7d": true,
+        "asset_references_resolve": true,
+        "bddl_language_exact": true,
+        "bddl_parses": true,
+        "camera_keys_compatible": true,
+        "fixture_names_exact": true,
+        "goal_object_names_resolve": true,
+        "initial_state_dimensionality_exact": true,
+        "max_episode_steps_registered": true,
+        "object_names_exact": true,
+        "robot_embodiment_exact": true,
+        "state_dimension_8": true,
+        "success_predicate_bound_to_exact_goal": true,
+        "task_language_exact": true
+      },
+      "controller_class": "OperationalSpaceController",
+      "environment_identity": {
+        "action_dim": 7,
+        "action_space": "eef_delta",
+        "benchmark": "LIBERO-PRO",
+        "benchmark_identity_sha256": "0559fc9294068ba34cb0f7635b15ca021e9a34c790e4bbf3dbf40ff06f103727",
+        "environment_seed": 0,
+        "episode_index": 0,
+        "libero_version": "0.1.1",
+        "libgl_always_software": "1",
+        "max_episode_steps": 400,
+        "mujoco_gl": "glx",
+        "mujoco_version": "3.6.0",
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "pyopengl_platform": "glx",
+        "renderer_offsamples": 0,
+        "robosuite_version": "1.4.0",
+        "runtime_role": "canonical_simulator_with_official_task_definition",
+        "snapshot_schema": "c3g_libero_replay_snapshot_v1",
+        "suite": "libero_spatial_swap",
+        "task_definition_identity": {
+          "bddl_language": "pick the akita black bowl on the stove and place it on the plate",
+          "bddl_sha256": "e2dcdf7743d999cd9f38581a65fca2e066fc9736ec60075f95337c3ca3ca7286",
+          "benchmark": "LIBERO-PRO",
+          "fixture_names": [
+            "flat_stove_1",
+            "main_table",
+            "wooden_cabinet_1"
+          ],
+          "goal_state": [
+            [
+              "on",
+              "akita_black_bowl_1",
+              "plate_1"
+            ]
+          ],
+          "identity_sha256": "3e82d1d1a75af4a022f5e703baf1456aff63481b6e516e23c9ac30515fe4d6fd",
+          "init_state_sha256": "c2c9e517af8e25b1c0bd21152c7603986380e4b8392a43032f76b2ed4c5d4374",
+          "object_names": [
+            "akita_black_bowl_1",
+            "akita_black_bowl_2",
+            "cookies_1",
+            "glazed_rim_porcelain_ramekin_1",
+            "plate_1"
+          ],
+          "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "perturbation": "Position",
+          "problem_name": "libero_tabletop_manipulation",
+          "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+          "suite": "libero_spatial_swap",
+          "task_id": 7,
+          "task_language": "pick up the black bowl on the stove and place it on the plate",
+          "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+          "task_name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate"
+        },
+        "task_id": 7,
+        "task_identity": {
+          "benchmark": "LIBERO-PRO",
+          "code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "environment_seed": 0,
+          "episode_index": 0,
+          "perturbation": "Position",
+          "schema_version": "c3g_libero_pro_state_identity_v1",
+          "suite": "libero_spatial_swap",
+          "task_id": 7
+        },
+        "task_identity_sha256": "fcf4dadfc5db7695024a341962d2f6caaac6616abf23e2f7d2b38f5f580d3dca"
+      },
+      "fixture_names": [
+        "flat_stove_1",
+        "main_table",
+        "wooden_cabinet_1"
+      ],
+      "goal_state": [
+        [
+          "on",
+          "akita_black_bowl_1",
+          "plate_1"
+        ]
+      ],
+      "init_state_table_shape": [
+        50,
+        92
+      ],
+      "max_episode_steps": 400,
+      "object_names": [
+        "akita_black_bowl_1",
+        "akita_black_bowl_2",
+        "cookies_1",
+        "glazed_rim_porcelain_ramekin_1",
+        "plate_1"
+      ],
+      "policy_state_shape": [
+        8
+      ],
+      "problem_name": "libero_tabletop_manipulation",
+      "robot_model_class": "MountedPanda",
+      "selected_init_state_shape": [
+        92
+      ],
+      "sim_state_shape": [
+        92
+      ],
+      "suite": "libero_spatial_swap",
+      "task_definition_identity": {
+        "bddl_language": "pick the akita black bowl on the stove and place it on the plate",
+        "bddl_sha256": "e2dcdf7743d999cd9f38581a65fca2e066fc9736ec60075f95337c3ca3ca7286",
+        "benchmark": "LIBERO-PRO",
+        "fixture_names": [
+          "flat_stove_1",
+          "main_table",
+          "wooden_cabinet_1"
+        ],
+        "goal_state": [
+          [
+            "on",
+            "akita_black_bowl_1",
+            "plate_1"
+          ]
+        ],
+        "identity_sha256": "3e82d1d1a75af4a022f5e703baf1456aff63481b6e516e23c9ac30515fe4d6fd",
+        "init_state_sha256": "c2c9e517af8e25b1c0bd21152c7603986380e4b8392a43032f76b2ed4c5d4374",
+        "object_names": [
+          "akita_black_bowl_1",
+          "akita_black_bowl_2",
+          "cookies_1",
+          "glazed_rim_porcelain_ramekin_1",
+          "plate_1"
+        ],
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "problem_name": "libero_tabletop_manipulation",
+        "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+        "suite": "libero_spatial_swap",
+        "task_id": 7,
+        "task_language": "pick up the black bowl on the stove and place it on the plate",
+        "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+        "task_name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate"
+      },
+      "task_id": 7,
+      "task_language": "pick up the black bowl on the stove and place it on the plate",
+      "task_name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate"
+    },
+    {
+      "action_dim": 7,
+      "all_checks_pass": true,
+      "bddl_language": "pick the akita black bowl next to the plate and place it on the plate",
+      "camera_shapes": {
+        "agentview_image": [
+          64,
+          64,
+          3
+        ],
+        "robot0_eye_in_hand_image": [
+          64,
+          64,
+          3
+        ]
+      },
+      "checks": {
+        "action_space_eef_delta_7d": true,
+        "asset_references_resolve": true,
+        "bddl_language_exact": true,
+        "bddl_parses": true,
+        "camera_keys_compatible": true,
+        "fixture_names_exact": true,
+        "goal_object_names_resolve": true,
+        "initial_state_dimensionality_exact": true,
+        "max_episode_steps_registered": true,
+        "object_names_exact": true,
+        "robot_embodiment_exact": true,
+        "state_dimension_8": true,
+        "success_predicate_bound_to_exact_goal": true,
+        "task_language_exact": true
+      },
+      "controller_class": "OperationalSpaceController",
+      "environment_identity": {
+        "action_dim": 7,
+        "action_space": "eef_delta",
+        "benchmark": "LIBERO-PRO",
+        "benchmark_identity_sha256": "0559fc9294068ba34cb0f7635b15ca021e9a34c790e4bbf3dbf40ff06f103727",
+        "environment_seed": 0,
+        "episode_index": 0,
+        "libero_version": "0.1.1",
+        "libgl_always_software": "1",
+        "max_episode_steps": 400,
+        "mujoco_gl": "glx",
+        "mujoco_version": "3.6.0",
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "pyopengl_platform": "glx",
+        "renderer_offsamples": 0,
+        "robosuite_version": "1.4.0",
+        "runtime_role": "canonical_simulator_with_official_task_definition",
+        "snapshot_schema": "c3g_libero_replay_snapshot_v1",
+        "suite": "libero_spatial_swap",
+        "task_definition_identity": {
+          "bddl_language": "pick the akita black bowl next to the plate and place it on the plate",
+          "bddl_sha256": "4c5f0591a1a381be994c7f60a24e73358198310bda48221c3322d032c2278453",
+          "benchmark": "LIBERO-PRO",
+          "fixture_names": [
+            "flat_stove_1",
+            "main_table",
+            "wooden_cabinet_1"
+          ],
+          "goal_state": [
+            [
+              "on",
+              "akita_black_bowl_1",
+              "plate_1"
+            ]
+          ],
+          "identity_sha256": "d84d2c27639bb248846c940d1592fc11b8d2498e160826f858c45ad8ee702cba",
+          "init_state_sha256": "ba9041b336af39ccc651c40c10bc89391f9b3330c5399a0822ac47f49b16ac66",
+          "object_names": [
+            "akita_black_bowl_1",
+            "akita_black_bowl_2",
+            "cookies_1",
+            "glazed_rim_porcelain_ramekin_1",
+            "plate_1"
+          ],
+          "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "perturbation": "Position",
+          "problem_name": "libero_tabletop_manipulation",
+          "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+          "suite": "libero_spatial_swap",
+          "task_id": 8,
+          "task_language": "pick up the black bowl next to the plate and place it on the plate",
+          "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+          "task_name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate"
+        },
+        "task_id": 8,
+        "task_identity": {
+          "benchmark": "LIBERO-PRO",
+          "code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "environment_seed": 0,
+          "episode_index": 0,
+          "perturbation": "Position",
+          "schema_version": "c3g_libero_pro_state_identity_v1",
+          "suite": "libero_spatial_swap",
+          "task_id": 8
+        },
+        "task_identity_sha256": "1364a3fd7fffd4ec2b51bfe543b58d45d9b4e96dd943b59c268ebf56f4f5e22c"
+      },
+      "fixture_names": [
+        "flat_stove_1",
+        "main_table",
+        "wooden_cabinet_1"
+      ],
+      "goal_state": [
+        [
+          "on",
+          "akita_black_bowl_1",
+          "plate_1"
+        ]
+      ],
+      "init_state_table_shape": [
+        50,
+        92
+      ],
+      "max_episode_steps": 400,
+      "object_names": [
+        "akita_black_bowl_1",
+        "akita_black_bowl_2",
+        "cookies_1",
+        "glazed_rim_porcelain_ramekin_1",
+        "plate_1"
+      ],
+      "policy_state_shape": [
+        8
+      ],
+      "problem_name": "libero_tabletop_manipulation",
+      "robot_model_class": "MountedPanda",
+      "selected_init_state_shape": [
+        92
+      ],
+      "sim_state_shape": [
+        92
+      ],
+      "suite": "libero_spatial_swap",
+      "task_definition_identity": {
+        "bddl_language": "pick the akita black bowl next to the plate and place it on the plate",
+        "bddl_sha256": "4c5f0591a1a381be994c7f60a24e73358198310bda48221c3322d032c2278453",
+        "benchmark": "LIBERO-PRO",
+        "fixture_names": [
+          "flat_stove_1",
+          "main_table",
+          "wooden_cabinet_1"
+        ],
+        "goal_state": [
+          [
+            "on",
+            "akita_black_bowl_1",
+            "plate_1"
+          ]
+        ],
+        "identity_sha256": "d84d2c27639bb248846c940d1592fc11b8d2498e160826f858c45ad8ee702cba",
+        "init_state_sha256": "ba9041b336af39ccc651c40c10bc89391f9b3330c5399a0822ac47f49b16ac66",
+        "object_names": [
+          "akita_black_bowl_1",
+          "akita_black_bowl_2",
+          "cookies_1",
+          "glazed_rim_porcelain_ramekin_1",
+          "plate_1"
+        ],
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "problem_name": "libero_tabletop_manipulation",
+        "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+        "suite": "libero_spatial_swap",
+        "task_id": 8,
+        "task_language": "pick up the black bowl next to the plate and place it on the plate",
+        "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+        "task_name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate"
+      },
+      "task_id": 8,
+      "task_language": "pick up the black bowl next to the plate and place it on the plate",
+      "task_name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate"
+    },
+    {
+      "action_dim": 7,
+      "all_checks_pass": true,
+      "bddl_language": "pick the akita black bowl on the wooden cabinet and place it on the plate",
+      "camera_shapes": {
+        "agentview_image": [
+          64,
+          64,
+          3
+        ],
+        "robot0_eye_in_hand_image": [
+          64,
+          64,
+          3
+        ]
+      },
+      "checks": {
+        "action_space_eef_delta_7d": true,
+        "asset_references_resolve": true,
+        "bddl_language_exact": true,
+        "bddl_parses": true,
+        "camera_keys_compatible": true,
+        "fixture_names_exact": true,
+        "goal_object_names_resolve": true,
+        "initial_state_dimensionality_exact": true,
+        "max_episode_steps_registered": true,
+        "object_names_exact": true,
+        "robot_embodiment_exact": true,
+        "state_dimension_8": true,
+        "success_predicate_bound_to_exact_goal": true,
+        "task_language_exact": true
+      },
+      "controller_class": "OperationalSpaceController",
+      "environment_identity": {
+        "action_dim": 7,
+        "action_space": "eef_delta",
+        "benchmark": "LIBERO-PRO",
+        "benchmark_identity_sha256": "0559fc9294068ba34cb0f7635b15ca021e9a34c790e4bbf3dbf40ff06f103727",
+        "environment_seed": 0,
+        "episode_index": 0,
+        "libero_version": "0.1.1",
+        "libgl_always_software": "1",
+        "max_episode_steps": 400,
+        "mujoco_gl": "glx",
+        "mujoco_version": "3.6.0",
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "pyopengl_platform": "glx",
+        "renderer_offsamples": 0,
+        "robosuite_version": "1.4.0",
+        "runtime_role": "canonical_simulator_with_official_task_definition",
+        "snapshot_schema": "c3g_libero_replay_snapshot_v1",
+        "suite": "libero_spatial_swap",
+        "task_definition_identity": {
+          "bddl_language": "pick the akita black bowl on the wooden cabinet and place it on the plate",
+          "bddl_sha256": "58a27038f68d677d68f71b5a9033abc7a70a2ae9a3e204a4a1ee32efbcc2179d",
+          "benchmark": "LIBERO-PRO",
+          "fixture_names": [
+            "flat_stove_1",
+            "main_table",
+            "wooden_cabinet_1"
+          ],
+          "goal_state": [
+            [
+              "on",
+              "akita_black_bowl_1",
+              "plate_1"
+            ]
+          ],
+          "identity_sha256": "71461d0b63f51591799744f5cc33b86c0361ac458045a79f38f8187873e2b797",
+          "init_state_sha256": "6d49d2e7e0c5f43a46445d458283e535bf49fbd92ee8519de5cee9ef44c3c0de",
+          "object_names": [
+            "akita_black_bowl_1",
+            "akita_black_bowl_2",
+            "cookies_1",
+            "glazed_rim_porcelain_ramekin_1",
+            "plate_1"
+          ],
+          "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "perturbation": "Position",
+          "problem_name": "libero_tabletop_manipulation",
+          "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+          "suite": "libero_spatial_swap",
+          "task_id": 9,
+          "task_language": "pick up the black bowl on the wooden cabinet and place it on the plate",
+          "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+          "task_name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate"
+        },
+        "task_id": 9,
+        "task_identity": {
+          "benchmark": "LIBERO-PRO",
+          "code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "environment_seed": 0,
+          "episode_index": 0,
+          "perturbation": "Position",
+          "schema_version": "c3g_libero_pro_state_identity_v1",
+          "suite": "libero_spatial_swap",
+          "task_id": 9
+        },
+        "task_identity_sha256": "a6e119328e639d3ce2f1c502b39cad7bacf7824d50ac5eeef55741998050abbc"
+      },
+      "fixture_names": [
+        "flat_stove_1",
+        "main_table",
+        "wooden_cabinet_1"
+      ],
+      "goal_state": [
+        [
+          "on",
+          "akita_black_bowl_1",
+          "plate_1"
+        ]
+      ],
+      "init_state_table_shape": [
+        50,
+        92
+      ],
+      "max_episode_steps": 400,
+      "object_names": [
+        "akita_black_bowl_1",
+        "akita_black_bowl_2",
+        "cookies_1",
+        "glazed_rim_porcelain_ramekin_1",
+        "plate_1"
+      ],
+      "policy_state_shape": [
+        8
+      ],
+      "problem_name": "libero_tabletop_manipulation",
+      "robot_model_class": "MountedPanda",
+      "selected_init_state_shape": [
+        92
+      ],
+      "sim_state_shape": [
+        92
+      ],
+      "suite": "libero_spatial_swap",
+      "task_definition_identity": {
+        "bddl_language": "pick the akita black bowl on the wooden cabinet and place it on the plate",
+        "bddl_sha256": "58a27038f68d677d68f71b5a9033abc7a70a2ae9a3e204a4a1ee32efbcc2179d",
+        "benchmark": "LIBERO-PRO",
+        "fixture_names": [
+          "flat_stove_1",
+          "main_table",
+          "wooden_cabinet_1"
+        ],
+        "goal_state": [
+          [
+            "on",
+            "akita_black_bowl_1",
+            "plate_1"
+          ]
+        ],
+        "identity_sha256": "71461d0b63f51591799744f5cc33b86c0361ac458045a79f38f8187873e2b797",
+        "init_state_sha256": "6d49d2e7e0c5f43a46445d458283e535bf49fbd92ee8519de5cee9ef44c3c0de",
+        "object_names": [
+          "akita_black_bowl_1",
+          "akita_black_bowl_2",
+          "cookies_1",
+          "glazed_rim_porcelain_ramekin_1",
+          "plate_1"
+        ],
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "problem_name": "libero_tabletop_manipulation",
+        "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+        "suite": "libero_spatial_swap",
+        "task_id": 9,
+        "task_language": "pick up the black bowl on the wooden cabinet and place it on the plate",
+        "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+        "task_name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate"
+      },
+      "task_id": 9,
+      "task_language": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "task_name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate"
+    },
+    {
+      "action_dim": 7,
+      "all_checks_pass": true,
+      "bddl_language": "open the middle layer of the drawer",
+      "camera_shapes": {
+        "agentview_image": [
+          64,
+          64,
+          3
+        ],
+        "robot0_eye_in_hand_image": [
+          64,
+          64,
+          3
+        ]
+      },
+      "checks": {
+        "action_space_eef_delta_7d": true,
+        "asset_references_resolve": true,
+        "bddl_language_exact": true,
+        "bddl_parses": true,
+        "camera_keys_compatible": true,
+        "fixture_names_exact": true,
+        "goal_object_names_resolve": true,
+        "initial_state_dimensionality_exact": true,
+        "max_episode_steps_registered": true,
+        "object_names_exact": true,
+        "robot_embodiment_exact": true,
+        "state_dimension_8": true,
+        "success_predicate_bound_to_exact_goal": true,
+        "task_language_exact": true
+      },
+      "controller_class": "OperationalSpaceController",
+      "environment_identity": {
+        "action_dim": 7,
+        "action_space": "eef_delta",
+        "benchmark": "LIBERO-PRO",
+        "benchmark_identity_sha256": "0559fc9294068ba34cb0f7635b15ca021e9a34c790e4bbf3dbf40ff06f103727",
+        "environment_seed": 0,
+        "episode_index": 0,
+        "libero_version": "0.1.1",
+        "libgl_always_software": "1",
+        "max_episode_steps": 400,
+        "mujoco_gl": "glx",
+        "mujoco_version": "3.6.0",
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "pyopengl_platform": "glx",
+        "renderer_offsamples": 0,
+        "robosuite_version": "1.4.0",
+        "runtime_role": "canonical_simulator_with_official_task_definition",
+        "snapshot_schema": "c3g_libero_replay_snapshot_v1",
+        "suite": "libero_goal_swap",
+        "task_definition_identity": {
+          "bddl_language": "open the middle layer of the drawer",
+          "bddl_sha256": "c89d9a1795775125a8233382317acec699eef865097717b7d0f360ff33842a79",
+          "benchmark": "LIBERO-PRO",
+          "fixture_names": [
+            "flat_stove_1",
+            "main_table",
+            "wine_rack_1",
+            "wooden_cabinet_1"
+          ],
+          "goal_state": [
+            [
+              "open",
+              "wooden_cabinet_1_middle_region"
+            ]
+          ],
+          "identity_sha256": "a427157f9aa3be2b8c6f03451b8dc74e26a0bdc8e77d1c6d887b49b416386f6a",
+          "init_state_sha256": "003535c27714a4cc51cb1574bdf16723597f2a9d932e800fb478f6c0982c772b",
+          "object_names": [
+            "akita_black_bowl_1",
+            "cream_cheese_1",
+            "plate_1",
+            "wine_bottle_1"
+          ],
+          "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "perturbation": "Position",
+          "problem_name": "libero_tabletop_manipulation",
+          "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+          "suite": "libero_goal_swap",
+          "task_id": 0,
+          "task_language": "open the middle drawer of the cabinet",
+          "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+          "task_name": "open_the_middle_drawer_of_the_cabinet"
+        },
+        "task_id": 0,
+        "task_identity": {
+          "benchmark": "LIBERO-PRO",
+          "code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "environment_seed": 0,
+          "episode_index": 0,
+          "perturbation": "Position",
+          "schema_version": "c3g_libero_pro_state_identity_v1",
+          "suite": "libero_goal_swap",
+          "task_id": 0
+        },
+        "task_identity_sha256": "ee7774db1ec0706dc183337986f266490bce7e86d53daa7a9a32c59cb94b0b79"
+      },
+      "fixture_names": [
+        "flat_stove_1",
+        "main_table",
+        "wine_rack_1",
+        "wooden_cabinet_1"
+      ],
+      "goal_state": [
+        [
+          "open",
+          "wooden_cabinet_1_middle_region"
+        ]
+      ],
+      "init_state_table_shape": [
+        50,
+        79
+      ],
+      "max_episode_steps": 400,
+      "object_names": [
+        "akita_black_bowl_1",
+        "cream_cheese_1",
+        "plate_1",
+        "wine_bottle_1"
+      ],
+      "policy_state_shape": [
+        8
+      ],
+      "problem_name": "libero_tabletop_manipulation",
+      "robot_model_class": "MountedPanda",
+      "selected_init_state_shape": [
+        79
+      ],
+      "sim_state_shape": [
+        79
+      ],
+      "suite": "libero_goal_swap",
+      "task_definition_identity": {
+        "bddl_language": "open the middle layer of the drawer",
+        "bddl_sha256": "c89d9a1795775125a8233382317acec699eef865097717b7d0f360ff33842a79",
+        "benchmark": "LIBERO-PRO",
+        "fixture_names": [
+          "flat_stove_1",
+          "main_table",
+          "wine_rack_1",
+          "wooden_cabinet_1"
+        ],
+        "goal_state": [
+          [
+            "open",
+            "wooden_cabinet_1_middle_region"
+          ]
+        ],
+        "identity_sha256": "a427157f9aa3be2b8c6f03451b8dc74e26a0bdc8e77d1c6d887b49b416386f6a",
+        "init_state_sha256": "003535c27714a4cc51cb1574bdf16723597f2a9d932e800fb478f6c0982c772b",
+        "object_names": [
+          "akita_black_bowl_1",
+          "cream_cheese_1",
+          "plate_1",
+          "wine_bottle_1"
+        ],
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "problem_name": "libero_tabletop_manipulation",
+        "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+        "suite": "libero_goal_swap",
+        "task_id": 0,
+        "task_language": "open the middle drawer of the cabinet",
+        "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+        "task_name": "open_the_middle_drawer_of_the_cabinet"
+      },
+      "task_id": 0,
+      "task_language": "open the middle drawer of the cabinet",
+      "task_name": "open_the_middle_drawer_of_the_cabinet"
+    },
+    {
+      "action_dim": 7,
+      "all_checks_pass": true,
+      "bddl_language": "put the bowl on the stove",
+      "camera_shapes": {
+        "agentview_image": [
+          64,
+          64,
+          3
+        ],
+        "robot0_eye_in_hand_image": [
+          64,
+          64,
+          3
+        ]
+      },
+      "checks": {
+        "action_space_eef_delta_7d": true,
+        "asset_references_resolve": true,
+        "bddl_language_exact": true,
+        "bddl_parses": true,
+        "camera_keys_compatible": true,
+        "fixture_names_exact": true,
+        "goal_object_names_resolve": true,
+        "initial_state_dimensionality_exact": true,
+        "max_episode_steps_registered": true,
+        "object_names_exact": true,
+        "robot_embodiment_exact": true,
+        "state_dimension_8": true,
+        "success_predicate_bound_to_exact_goal": true,
+        "task_language_exact": true
+      },
+      "controller_class": "OperationalSpaceController",
+      "environment_identity": {
+        "action_dim": 7,
+        "action_space": "eef_delta",
+        "benchmark": "LIBERO-PRO",
+        "benchmark_identity_sha256": "0559fc9294068ba34cb0f7635b15ca021e9a34c790e4bbf3dbf40ff06f103727",
+        "environment_seed": 0,
+        "episode_index": 0,
+        "libero_version": "0.1.1",
+        "libgl_always_software": "1",
+        "max_episode_steps": 400,
+        "mujoco_gl": "glx",
+        "mujoco_version": "3.6.0",
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "pyopengl_platform": "glx",
+        "renderer_offsamples": 0,
+        "robosuite_version": "1.4.0",
+        "runtime_role": "canonical_simulator_with_official_task_definition",
+        "snapshot_schema": "c3g_libero_replay_snapshot_v1",
+        "suite": "libero_goal_swap",
+        "task_definition_identity": {
+          "bddl_language": "put the bowl on the stove",
+          "bddl_sha256": "64c1cfbd554f241b3881731df9def88e24ae1d9f42896584b7d1b0b3d036dee8",
+          "benchmark": "LIBERO-PRO",
+          "fixture_names": [
+            "flat_stove_1",
+            "main_table",
+            "wine_rack_1",
+            "wooden_cabinet_1"
+          ],
+          "goal_state": [
+            [
+              "on",
+              "akita_black_bowl_1",
+              "flat_stove_1_cook_region"
+            ]
+          ],
+          "identity_sha256": "cad578b3b212b69de8c116eeb38164e8519a6ca36f47e9a0a4dd4b532b48d969",
+          "init_state_sha256": "3bb00b42caa00eea28b1c5b1a730d1cbbf680723c5e71fa53bf7c0d615ed2ce3",
+          "object_names": [
+            "akita_black_bowl_1",
+            "cream_cheese_1",
+            "plate_1",
+            "wine_bottle_1"
+          ],
+          "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "perturbation": "Position",
+          "problem_name": "libero_tabletop_manipulation",
+          "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+          "suite": "libero_goal_swap",
+          "task_id": 1,
+          "task_language": "put the bowl on the stove",
+          "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+          "task_name": "put_the_bowl_on_the_stove"
+        },
+        "task_id": 1,
+        "task_identity": {
+          "benchmark": "LIBERO-PRO",
+          "code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "environment_seed": 0,
+          "episode_index": 0,
+          "perturbation": "Position",
+          "schema_version": "c3g_libero_pro_state_identity_v1",
+          "suite": "libero_goal_swap",
+          "task_id": 1
+        },
+        "task_identity_sha256": "83af183032922a5ec3b644c433e618c673475a2c48889f05c71b65f3e0a1480c"
+      },
+      "fixture_names": [
+        "flat_stove_1",
+        "main_table",
+        "wine_rack_1",
+        "wooden_cabinet_1"
+      ],
+      "goal_state": [
+        [
+          "on",
+          "akita_black_bowl_1",
+          "flat_stove_1_cook_region"
+        ]
+      ],
+      "init_state_table_shape": [
+        50,
+        79
+      ],
+      "max_episode_steps": 400,
+      "object_names": [
+        "akita_black_bowl_1",
+        "cream_cheese_1",
+        "plate_1",
+        "wine_bottle_1"
+      ],
+      "policy_state_shape": [
+        8
+      ],
+      "problem_name": "libero_tabletop_manipulation",
+      "robot_model_class": "MountedPanda",
+      "selected_init_state_shape": [
+        79
+      ],
+      "sim_state_shape": [
+        79
+      ],
+      "suite": "libero_goal_swap",
+      "task_definition_identity": {
+        "bddl_language": "put the bowl on the stove",
+        "bddl_sha256": "64c1cfbd554f241b3881731df9def88e24ae1d9f42896584b7d1b0b3d036dee8",
+        "benchmark": "LIBERO-PRO",
+        "fixture_names": [
+          "flat_stove_1",
+          "main_table",
+          "wine_rack_1",
+          "wooden_cabinet_1"
+        ],
+        "goal_state": [
+          [
+            "on",
+            "akita_black_bowl_1",
+            "flat_stove_1_cook_region"
+          ]
+        ],
+        "identity_sha256": "cad578b3b212b69de8c116eeb38164e8519a6ca36f47e9a0a4dd4b532b48d969",
+        "init_state_sha256": "3bb00b42caa00eea28b1c5b1a730d1cbbf680723c5e71fa53bf7c0d615ed2ce3",
+        "object_names": [
+          "akita_black_bowl_1",
+          "cream_cheese_1",
+          "plate_1",
+          "wine_bottle_1"
+        ],
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "problem_name": "libero_tabletop_manipulation",
+        "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+        "suite": "libero_goal_swap",
+        "task_id": 1,
+        "task_language": "put the bowl on the stove",
+        "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+        "task_name": "put_the_bowl_on_the_stove"
+      },
+      "task_id": 1,
+      "task_language": "put the bowl on the stove",
+      "task_name": "put_the_bowl_on_the_stove"
+    },
+    {
+      "action_dim": 7,
+      "all_checks_pass": true,
+      "bddl_language": "put the wine bottle on the top of the drawer",
+      "camera_shapes": {
+        "agentview_image": [
+          64,
+          64,
+          3
+        ],
+        "robot0_eye_in_hand_image": [
+          64,
+          64,
+          3
+        ]
+      },
+      "checks": {
+        "action_space_eef_delta_7d": true,
+        "asset_references_resolve": true,
+        "bddl_language_exact": true,
+        "bddl_parses": true,
+        "camera_keys_compatible": true,
+        "fixture_names_exact": true,
+        "goal_object_names_resolve": true,
+        "initial_state_dimensionality_exact": true,
+        "max_episode_steps_registered": true,
+        "object_names_exact": true,
+        "robot_embodiment_exact": true,
+        "state_dimension_8": true,
+        "success_predicate_bound_to_exact_goal": true,
+        "task_language_exact": true
+      },
+      "controller_class": "OperationalSpaceController",
+      "environment_identity": {
+        "action_dim": 7,
+        "action_space": "eef_delta",
+        "benchmark": "LIBERO-PRO",
+        "benchmark_identity_sha256": "0559fc9294068ba34cb0f7635b15ca021e9a34c790e4bbf3dbf40ff06f103727",
+        "environment_seed": 0,
+        "episode_index": 0,
+        "libero_version": "0.1.1",
+        "libgl_always_software": "1",
+        "max_episode_steps": 400,
+        "mujoco_gl": "glx",
+        "mujoco_version": "3.6.0",
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "pyopengl_platform": "glx",
+        "renderer_offsamples": 0,
+        "robosuite_version": "1.4.0",
+        "runtime_role": "canonical_simulator_with_official_task_definition",
+        "snapshot_schema": "c3g_libero_replay_snapshot_v1",
+        "suite": "libero_goal_swap",
+        "task_definition_identity": {
+          "bddl_language": "put the wine bottle on the top of the drawer",
+          "bddl_sha256": "5f3ee58250bc20bdf8d4585c858784346cb14df06aa57d8b8fbb12e600bec5e7",
+          "benchmark": "LIBERO-PRO",
+          "fixture_names": [
+            "flat_stove_1",
+            "main_table",
+            "wine_rack_1",
+            "wooden_cabinet_1"
+          ],
+          "goal_state": [
+            [
+              "on",
+              "wine_bottle_1",
+              "wooden_cabinet_1_top_side"
+            ]
+          ],
+          "identity_sha256": "4d5f70097cd8e0e93cb5e4bdacaa542bb81aef8bed7fb5339b3bdf959ff780ac",
+          "init_state_sha256": "66dd3dfdc126653e8c4706c3b6cccea6e0b00d0cefcdaa727aa8245cdbbb8606",
+          "object_names": [
+            "akita_black_bowl_1",
+            "cream_cheese_1",
+            "plate_1",
+            "wine_bottle_1"
+          ],
+          "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "perturbation": "Position",
+          "problem_name": "libero_tabletop_manipulation",
+          "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+          "suite": "libero_goal_swap",
+          "task_id": 2,
+          "task_language": "put the wine bottle on top of the cabinet",
+          "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+          "task_name": "put_the_wine_bottle_on_top_of_the_cabinet"
+        },
+        "task_id": 2,
+        "task_identity": {
+          "benchmark": "LIBERO-PRO",
+          "code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "environment_seed": 0,
+          "episode_index": 0,
+          "perturbation": "Position",
+          "schema_version": "c3g_libero_pro_state_identity_v1",
+          "suite": "libero_goal_swap",
+          "task_id": 2
+        },
+        "task_identity_sha256": "fac93a3882d66bc1a14d1885fd80abe3989865ebbc7eeee88b152e22593fa203"
+      },
+      "fixture_names": [
+        "flat_stove_1",
+        "main_table",
+        "wine_rack_1",
+        "wooden_cabinet_1"
+      ],
+      "goal_state": [
+        [
+          "on",
+          "wine_bottle_1",
+          "wooden_cabinet_1_top_side"
+        ]
+      ],
+      "init_state_table_shape": [
+        50,
+        79
+      ],
+      "max_episode_steps": 400,
+      "object_names": [
+        "akita_black_bowl_1",
+        "cream_cheese_1",
+        "plate_1",
+        "wine_bottle_1"
+      ],
+      "policy_state_shape": [
+        8
+      ],
+      "problem_name": "libero_tabletop_manipulation",
+      "robot_model_class": "MountedPanda",
+      "selected_init_state_shape": [
+        79
+      ],
+      "sim_state_shape": [
+        79
+      ],
+      "suite": "libero_goal_swap",
+      "task_definition_identity": {
+        "bddl_language": "put the wine bottle on the top of the drawer",
+        "bddl_sha256": "5f3ee58250bc20bdf8d4585c858784346cb14df06aa57d8b8fbb12e600bec5e7",
+        "benchmark": "LIBERO-PRO",
+        "fixture_names": [
+          "flat_stove_1",
+          "main_table",
+          "wine_rack_1",
+          "wooden_cabinet_1"
+        ],
+        "goal_state": [
+          [
+            "on",
+            "wine_bottle_1",
+            "wooden_cabinet_1_top_side"
+          ]
+        ],
+        "identity_sha256": "4d5f70097cd8e0e93cb5e4bdacaa542bb81aef8bed7fb5339b3bdf959ff780ac",
+        "init_state_sha256": "66dd3dfdc126653e8c4706c3b6cccea6e0b00d0cefcdaa727aa8245cdbbb8606",
+        "object_names": [
+          "akita_black_bowl_1",
+          "cream_cheese_1",
+          "plate_1",
+          "wine_bottle_1"
+        ],
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "problem_name": "libero_tabletop_manipulation",
+        "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+        "suite": "libero_goal_swap",
+        "task_id": 2,
+        "task_language": "put the wine bottle on top of the cabinet",
+        "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+        "task_name": "put_the_wine_bottle_on_top_of_the_cabinet"
+      },
+      "task_id": 2,
+      "task_language": "put the wine bottle on top of the cabinet",
+      "task_name": "put_the_wine_bottle_on_top_of_the_cabinet"
+    },
+    {
+      "action_dim": 7,
+      "all_checks_pass": true,
+      "bddl_language": "open the top layer of the drawer and put the bowl inside",
+      "camera_shapes": {
+        "agentview_image": [
+          64,
+          64,
+          3
+        ],
+        "robot0_eye_in_hand_image": [
+          64,
+          64,
+          3
+        ]
+      },
+      "checks": {
+        "action_space_eef_delta_7d": true,
+        "asset_references_resolve": true,
+        "bddl_language_exact": true,
+        "bddl_parses": true,
+        "camera_keys_compatible": true,
+        "fixture_names_exact": true,
+        "goal_object_names_resolve": true,
+        "initial_state_dimensionality_exact": true,
+        "max_episode_steps_registered": true,
+        "object_names_exact": true,
+        "robot_embodiment_exact": true,
+        "state_dimension_8": true,
+        "success_predicate_bound_to_exact_goal": true,
+        "task_language_exact": true
+      },
+      "controller_class": "OperationalSpaceController",
+      "environment_identity": {
+        "action_dim": 7,
+        "action_space": "eef_delta",
+        "benchmark": "LIBERO-PRO",
+        "benchmark_identity_sha256": "0559fc9294068ba34cb0f7635b15ca021e9a34c790e4bbf3dbf40ff06f103727",
+        "environment_seed": 0,
+        "episode_index": 0,
+        "libero_version": "0.1.1",
+        "libgl_always_software": "1",
+        "max_episode_steps": 400,
+        "mujoco_gl": "glx",
+        "mujoco_version": "3.6.0",
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "pyopengl_platform": "glx",
+        "renderer_offsamples": 0,
+        "robosuite_version": "1.4.0",
+        "runtime_role": "canonical_simulator_with_official_task_definition",
+        "snapshot_schema": "c3g_libero_replay_snapshot_v1",
+        "suite": "libero_goal_swap",
+        "task_definition_identity": {
+          "bddl_language": "open the top layer of the drawer and put the bowl inside",
+          "bddl_sha256": "b59abad4375fbd0b3898daac0607d2a2303c644ffa17571d046434eee7a118fd",
+          "benchmark": "LIBERO-PRO",
+          "fixture_names": [
+            "flat_stove_1",
+            "main_table",
+            "wine_rack_1",
+            "wooden_cabinet_1"
+          ],
+          "goal_state": [
+            [
+              "in",
+              "akita_black_bowl_1",
+              "wooden_cabinet_1_top_region"
+            ]
+          ],
+          "identity_sha256": "74aac4e33a286436e3b71a75d490ca341e264a40249b9bcb47ee408a72dc32bd",
+          "init_state_sha256": "a62c59a5af059cf77d97bd0b23280d329c2363556fd9dc9c34f34e1412d80571",
+          "object_names": [
+            "akita_black_bowl_1",
+            "cream_cheese_1",
+            "plate_1",
+            "wine_bottle_1"
+          ],
+          "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "perturbation": "Position",
+          "problem_name": "libero_tabletop_manipulation",
+          "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+          "suite": "libero_goal_swap",
+          "task_id": 3,
+          "task_language": "open the top drawer and put the bowl inside",
+          "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+          "task_name": "open_the_top_drawer_and_put_the_bowl_inside"
+        },
+        "task_id": 3,
+        "task_identity": {
+          "benchmark": "LIBERO-PRO",
+          "code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "environment_seed": 0,
+          "episode_index": 0,
+          "perturbation": "Position",
+          "schema_version": "c3g_libero_pro_state_identity_v1",
+          "suite": "libero_goal_swap",
+          "task_id": 3
+        },
+        "task_identity_sha256": "ad7a46a9c62493ff6676f1867ae11ef5b3e18783ad565f856994104231aea465"
+      },
+      "fixture_names": [
+        "flat_stove_1",
+        "main_table",
+        "wine_rack_1",
+        "wooden_cabinet_1"
+      ],
+      "goal_state": [
+        [
+          "in",
+          "akita_black_bowl_1",
+          "wooden_cabinet_1_top_region"
+        ]
+      ],
+      "init_state_table_shape": [
+        50,
+        79
+      ],
+      "max_episode_steps": 400,
+      "object_names": [
+        "akita_black_bowl_1",
+        "cream_cheese_1",
+        "plate_1",
+        "wine_bottle_1"
+      ],
+      "policy_state_shape": [
+        8
+      ],
+      "problem_name": "libero_tabletop_manipulation",
+      "robot_model_class": "MountedPanda",
+      "selected_init_state_shape": [
+        79
+      ],
+      "sim_state_shape": [
+        79
+      ],
+      "suite": "libero_goal_swap",
+      "task_definition_identity": {
+        "bddl_language": "open the top layer of the drawer and put the bowl inside",
+        "bddl_sha256": "b59abad4375fbd0b3898daac0607d2a2303c644ffa17571d046434eee7a118fd",
+        "benchmark": "LIBERO-PRO",
+        "fixture_names": [
+          "flat_stove_1",
+          "main_table",
+          "wine_rack_1",
+          "wooden_cabinet_1"
+        ],
+        "goal_state": [
+          [
+            "in",
+            "akita_black_bowl_1",
+            "wooden_cabinet_1_top_region"
+          ]
+        ],
+        "identity_sha256": "74aac4e33a286436e3b71a75d490ca341e264a40249b9bcb47ee408a72dc32bd",
+        "init_state_sha256": "a62c59a5af059cf77d97bd0b23280d329c2363556fd9dc9c34f34e1412d80571",
+        "object_names": [
+          "akita_black_bowl_1",
+          "cream_cheese_1",
+          "plate_1",
+          "wine_bottle_1"
+        ],
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "problem_name": "libero_tabletop_manipulation",
+        "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+        "suite": "libero_goal_swap",
+        "task_id": 3,
+        "task_language": "open the top drawer and put the bowl inside",
+        "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+        "task_name": "open_the_top_drawer_and_put_the_bowl_inside"
+      },
+      "task_id": 3,
+      "task_language": "open the top drawer and put the bowl inside",
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside"
+    },
+    {
+      "action_dim": 7,
+      "all_checks_pass": true,
+      "bddl_language": "put the bowl on the top of the drawer",
+      "camera_shapes": {
+        "agentview_image": [
+          64,
+          64,
+          3
+        ],
+        "robot0_eye_in_hand_image": [
+          64,
+          64,
+          3
+        ]
+      },
+      "checks": {
+        "action_space_eef_delta_7d": true,
+        "asset_references_resolve": true,
+        "bddl_language_exact": true,
+        "bddl_parses": true,
+        "camera_keys_compatible": true,
+        "fixture_names_exact": true,
+        "goal_object_names_resolve": true,
+        "initial_state_dimensionality_exact": true,
+        "max_episode_steps_registered": true,
+        "object_names_exact": true,
+        "robot_embodiment_exact": true,
+        "state_dimension_8": true,
+        "success_predicate_bound_to_exact_goal": true,
+        "task_language_exact": true
+      },
+      "controller_class": "OperationalSpaceController",
+      "environment_identity": {
+        "action_dim": 7,
+        "action_space": "eef_delta",
+        "benchmark": "LIBERO-PRO",
+        "benchmark_identity_sha256": "0559fc9294068ba34cb0f7635b15ca021e9a34c790e4bbf3dbf40ff06f103727",
+        "environment_seed": 0,
+        "episode_index": 0,
+        "libero_version": "0.1.1",
+        "libgl_always_software": "1",
+        "max_episode_steps": 400,
+        "mujoco_gl": "glx",
+        "mujoco_version": "3.6.0",
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "pyopengl_platform": "glx",
+        "renderer_offsamples": 0,
+        "robosuite_version": "1.4.0",
+        "runtime_role": "canonical_simulator_with_official_task_definition",
+        "snapshot_schema": "c3g_libero_replay_snapshot_v1",
+        "suite": "libero_goal_swap",
+        "task_definition_identity": {
+          "bddl_language": "put the bowl on the top of the drawer",
+          "bddl_sha256": "a62b2bb692f0a2621dee56bf15f456d7342ace4677ba534cc4d65762af80d8c6",
+          "benchmark": "LIBERO-PRO",
+          "fixture_names": [
+            "flat_stove_1",
+            "main_table",
+            "wine_rack_1",
+            "wooden_cabinet_1"
+          ],
+          "goal_state": [
+            [
+              "on",
+              "akita_black_bowl_1",
+              "wooden_cabinet_1_top_side"
+            ]
+          ],
+          "identity_sha256": "9b5c9c513a64afa1ff3cbf326b1deda89882308d90e7a8492460a6461b8a6740",
+          "init_state_sha256": "077a6ba4855cafee642118c22176a4defb07d5cef71e33d7d7258871aeeb2e90",
+          "object_names": [
+            "akita_black_bowl_1",
+            "cream_cheese_1",
+            "plate_1",
+            "wine_bottle_1"
+          ],
+          "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "perturbation": "Position",
+          "problem_name": "libero_tabletop_manipulation",
+          "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+          "suite": "libero_goal_swap",
+          "task_id": 4,
+          "task_language": "put the bowl on top of the cabinet",
+          "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+          "task_name": "put_the_bowl_on_top_of_the_cabinet"
+        },
+        "task_id": 4,
+        "task_identity": {
+          "benchmark": "LIBERO-PRO",
+          "code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "environment_seed": 0,
+          "episode_index": 0,
+          "perturbation": "Position",
+          "schema_version": "c3g_libero_pro_state_identity_v1",
+          "suite": "libero_goal_swap",
+          "task_id": 4
+        },
+        "task_identity_sha256": "085a5806c25bd6999d3eddbbb4ac3444d5ecb8e9c0ea3194da44574c8d4be44c"
+      },
+      "fixture_names": [
+        "flat_stove_1",
+        "main_table",
+        "wine_rack_1",
+        "wooden_cabinet_1"
+      ],
+      "goal_state": [
+        [
+          "on",
+          "akita_black_bowl_1",
+          "wooden_cabinet_1_top_side"
+        ]
+      ],
+      "init_state_table_shape": [
+        50,
+        79
+      ],
+      "max_episode_steps": 400,
+      "object_names": [
+        "akita_black_bowl_1",
+        "cream_cheese_1",
+        "plate_1",
+        "wine_bottle_1"
+      ],
+      "policy_state_shape": [
+        8
+      ],
+      "problem_name": "libero_tabletop_manipulation",
+      "robot_model_class": "MountedPanda",
+      "selected_init_state_shape": [
+        79
+      ],
+      "sim_state_shape": [
+        79
+      ],
+      "suite": "libero_goal_swap",
+      "task_definition_identity": {
+        "bddl_language": "put the bowl on the top of the drawer",
+        "bddl_sha256": "a62b2bb692f0a2621dee56bf15f456d7342ace4677ba534cc4d65762af80d8c6",
+        "benchmark": "LIBERO-PRO",
+        "fixture_names": [
+          "flat_stove_1",
+          "main_table",
+          "wine_rack_1",
+          "wooden_cabinet_1"
+        ],
+        "goal_state": [
+          [
+            "on",
+            "akita_black_bowl_1",
+            "wooden_cabinet_1_top_side"
+          ]
+        ],
+        "identity_sha256": "9b5c9c513a64afa1ff3cbf326b1deda89882308d90e7a8492460a6461b8a6740",
+        "init_state_sha256": "077a6ba4855cafee642118c22176a4defb07d5cef71e33d7d7258871aeeb2e90",
+        "object_names": [
+          "akita_black_bowl_1",
+          "cream_cheese_1",
+          "plate_1",
+          "wine_bottle_1"
+        ],
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "problem_name": "libero_tabletop_manipulation",
+        "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+        "suite": "libero_goal_swap",
+        "task_id": 4,
+        "task_language": "put the bowl on top of the cabinet",
+        "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+        "task_name": "put_the_bowl_on_top_of_the_cabinet"
+      },
+      "task_id": 4,
+      "task_language": "put the bowl on top of the cabinet",
+      "task_name": "put_the_bowl_on_top_of_the_cabinet"
+    },
+    {
+      "action_dim": 7,
+      "all_checks_pass": true,
+      "bddl_language": "push the plate to the front of the stove",
+      "camera_shapes": {
+        "agentview_image": [
+          64,
+          64,
+          3
+        ],
+        "robot0_eye_in_hand_image": [
+          64,
+          64,
+          3
+        ]
+      },
+      "checks": {
+        "action_space_eef_delta_7d": true,
+        "asset_references_resolve": true,
+        "bddl_language_exact": true,
+        "bddl_parses": true,
+        "camera_keys_compatible": true,
+        "fixture_names_exact": true,
+        "goal_object_names_resolve": true,
+        "initial_state_dimensionality_exact": true,
+        "max_episode_steps_registered": true,
+        "object_names_exact": true,
+        "robot_embodiment_exact": true,
+        "state_dimension_8": true,
+        "success_predicate_bound_to_exact_goal": true,
+        "task_language_exact": true
+      },
+      "controller_class": "OperationalSpaceController",
+      "environment_identity": {
+        "action_dim": 7,
+        "action_space": "eef_delta",
+        "benchmark": "LIBERO-PRO",
+        "benchmark_identity_sha256": "0559fc9294068ba34cb0f7635b15ca021e9a34c790e4bbf3dbf40ff06f103727",
+        "environment_seed": 0,
+        "episode_index": 0,
+        "libero_version": "0.1.1",
+        "libgl_always_software": "1",
+        "max_episode_steps": 400,
+        "mujoco_gl": "glx",
+        "mujoco_version": "3.6.0",
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "pyopengl_platform": "glx",
+        "renderer_offsamples": 0,
+        "robosuite_version": "1.4.0",
+        "runtime_role": "canonical_simulator_with_official_task_definition",
+        "snapshot_schema": "c3g_libero_replay_snapshot_v1",
+        "suite": "libero_goal_swap",
+        "task_definition_identity": {
+          "bddl_language": "push the plate to the front of the stove",
+          "bddl_sha256": "ed914104b87b781fd619ccaf92a20cdbeec74220f01851be23dda9587338ac29",
+          "benchmark": "LIBERO-PRO",
+          "fixture_names": [
+            "flat_stove_1",
+            "main_table",
+            "wine_rack_1",
+            "wooden_cabinet_1"
+          ],
+          "goal_state": [
+            [
+              "on",
+              "plate_1",
+              "main_table_stove_front_region"
+            ]
+          ],
+          "identity_sha256": "b011f923227e5c764a235d7a33eb5c13fd9ecab85cad4ba18fb9558516746fa8",
+          "init_state_sha256": "1641d87cb058a6dd80bf0c2dbddef4bb6707398cc0d4ab7a99284ee0a95ea4dd",
+          "object_names": [
+            "akita_black_bowl_1",
+            "cream_cheese_1",
+            "plate_1",
+            "wine_bottle_1"
+          ],
+          "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "perturbation": "Position",
+          "problem_name": "libero_tabletop_manipulation",
+          "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+          "suite": "libero_goal_swap",
+          "task_id": 5,
+          "task_language": "push the plate to the front of the stove",
+          "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+          "task_name": "push_the_plate_to_the_front_of_the_stove"
+        },
+        "task_id": 5,
+        "task_identity": {
+          "benchmark": "LIBERO-PRO",
+          "code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "environment_seed": 0,
+          "episode_index": 0,
+          "perturbation": "Position",
+          "schema_version": "c3g_libero_pro_state_identity_v1",
+          "suite": "libero_goal_swap",
+          "task_id": 5
+        },
+        "task_identity_sha256": "9bc11a452ec0d38f43a3acbb65b2571a9e9c4922318f6c9d33ba6e35df88e677"
+      },
+      "fixture_names": [
+        "flat_stove_1",
+        "main_table",
+        "wine_rack_1",
+        "wooden_cabinet_1"
+      ],
+      "goal_state": [
+        [
+          "on",
+          "plate_1",
+          "main_table_stove_front_region"
+        ]
+      ],
+      "init_state_table_shape": [
+        50,
+        79
+      ],
+      "max_episode_steps": 400,
+      "object_names": [
+        "akita_black_bowl_1",
+        "cream_cheese_1",
+        "plate_1",
+        "wine_bottle_1"
+      ],
+      "policy_state_shape": [
+        8
+      ],
+      "problem_name": "libero_tabletop_manipulation",
+      "robot_model_class": "MountedPanda",
+      "selected_init_state_shape": [
+        79
+      ],
+      "sim_state_shape": [
+        79
+      ],
+      "suite": "libero_goal_swap",
+      "task_definition_identity": {
+        "bddl_language": "push the plate to the front of the stove",
+        "bddl_sha256": "ed914104b87b781fd619ccaf92a20cdbeec74220f01851be23dda9587338ac29",
+        "benchmark": "LIBERO-PRO",
+        "fixture_names": [
+          "flat_stove_1",
+          "main_table",
+          "wine_rack_1",
+          "wooden_cabinet_1"
+        ],
+        "goal_state": [
+          [
+            "on",
+            "plate_1",
+            "main_table_stove_front_region"
+          ]
+        ],
+        "identity_sha256": "b011f923227e5c764a235d7a33eb5c13fd9ecab85cad4ba18fb9558516746fa8",
+        "init_state_sha256": "1641d87cb058a6dd80bf0c2dbddef4bb6707398cc0d4ab7a99284ee0a95ea4dd",
+        "object_names": [
+          "akita_black_bowl_1",
+          "cream_cheese_1",
+          "plate_1",
+          "wine_bottle_1"
+        ],
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "problem_name": "libero_tabletop_manipulation",
+        "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+        "suite": "libero_goal_swap",
+        "task_id": 5,
+        "task_language": "push the plate to the front of the stove",
+        "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+        "task_name": "push_the_plate_to_the_front_of_the_stove"
+      },
+      "task_id": 5,
+      "task_language": "push the plate to the front of the stove",
+      "task_name": "push_the_plate_to_the_front_of_the_stove"
+    },
+    {
+      "action_dim": 7,
+      "all_checks_pass": true,
+      "bddl_language": "put the cream cheese on the bowl",
+      "camera_shapes": {
+        "agentview_image": [
+          64,
+          64,
+          3
+        ],
+        "robot0_eye_in_hand_image": [
+          64,
+          64,
+          3
+        ]
+      },
+      "checks": {
+        "action_space_eef_delta_7d": true,
+        "asset_references_resolve": true,
+        "bddl_language_exact": true,
+        "bddl_parses": true,
+        "camera_keys_compatible": true,
+        "fixture_names_exact": true,
+        "goal_object_names_resolve": true,
+        "initial_state_dimensionality_exact": true,
+        "max_episode_steps_registered": true,
+        "object_names_exact": true,
+        "robot_embodiment_exact": true,
+        "state_dimension_8": true,
+        "success_predicate_bound_to_exact_goal": true,
+        "task_language_exact": true
+      },
+      "controller_class": "OperationalSpaceController",
+      "environment_identity": {
+        "action_dim": 7,
+        "action_space": "eef_delta",
+        "benchmark": "LIBERO-PRO",
+        "benchmark_identity_sha256": "0559fc9294068ba34cb0f7635b15ca021e9a34c790e4bbf3dbf40ff06f103727",
+        "environment_seed": 0,
+        "episode_index": 0,
+        "libero_version": "0.1.1",
+        "libgl_always_software": "1",
+        "max_episode_steps": 400,
+        "mujoco_gl": "glx",
+        "mujoco_version": "3.6.0",
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "pyopengl_platform": "glx",
+        "renderer_offsamples": 0,
+        "robosuite_version": "1.4.0",
+        "runtime_role": "canonical_simulator_with_official_task_definition",
+        "snapshot_schema": "c3g_libero_replay_snapshot_v1",
+        "suite": "libero_goal_swap",
+        "task_definition_identity": {
+          "bddl_language": "put the cream cheese on the bowl",
+          "bddl_sha256": "53ab183c49350548625456d23574023165616a38bc06baf03403112eb47118fd",
+          "benchmark": "LIBERO-PRO",
+          "fixture_names": [
+            "flat_stove_1",
+            "main_table",
+            "wine_rack_1",
+            "wooden_cabinet_1"
+          ],
+          "goal_state": [
+            [
+              "on",
+              "cream_cheese_1",
+              "akita_black_bowl_1"
+            ]
+          ],
+          "identity_sha256": "c92507b8a7f715653a22df352468c0e79baca83aebd92959bf7db02f848d5c50",
+          "init_state_sha256": "99ed286464b1f7c8f852a2e3fe6d4d692a7a44e50d2a5b08d721705c6e390f54",
+          "object_names": [
+            "akita_black_bowl_1",
+            "cream_cheese_1",
+            "plate_1",
+            "wine_bottle_1"
+          ],
+          "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "perturbation": "Position",
+          "problem_name": "libero_tabletop_manipulation",
+          "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+          "suite": "libero_goal_swap",
+          "task_id": 6,
+          "task_language": "put the cream cheese in the bowl",
+          "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+          "task_name": "put_the_cream_cheese_in_the_bowl"
+        },
+        "task_id": 6,
+        "task_identity": {
+          "benchmark": "LIBERO-PRO",
+          "code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "environment_seed": 0,
+          "episode_index": 0,
+          "perturbation": "Position",
+          "schema_version": "c3g_libero_pro_state_identity_v1",
+          "suite": "libero_goal_swap",
+          "task_id": 6
+        },
+        "task_identity_sha256": "423f7be85ac3d4ca7501a5205ddea6dfa31fa119921e5b2cdae37c1f7704b093"
+      },
+      "fixture_names": [
+        "flat_stove_1",
+        "main_table",
+        "wine_rack_1",
+        "wooden_cabinet_1"
+      ],
+      "goal_state": [
+        [
+          "on",
+          "cream_cheese_1",
+          "akita_black_bowl_1"
+        ]
+      ],
+      "init_state_table_shape": [
+        50,
+        79
+      ],
+      "max_episode_steps": 400,
+      "object_names": [
+        "akita_black_bowl_1",
+        "cream_cheese_1",
+        "plate_1",
+        "wine_bottle_1"
+      ],
+      "policy_state_shape": [
+        8
+      ],
+      "problem_name": "libero_tabletop_manipulation",
+      "robot_model_class": "MountedPanda",
+      "selected_init_state_shape": [
+        79
+      ],
+      "sim_state_shape": [
+        79
+      ],
+      "suite": "libero_goal_swap",
+      "task_definition_identity": {
+        "bddl_language": "put the cream cheese on the bowl",
+        "bddl_sha256": "53ab183c49350548625456d23574023165616a38bc06baf03403112eb47118fd",
+        "benchmark": "LIBERO-PRO",
+        "fixture_names": [
+          "flat_stove_1",
+          "main_table",
+          "wine_rack_1",
+          "wooden_cabinet_1"
+        ],
+        "goal_state": [
+          [
+            "on",
+            "cream_cheese_1",
+            "akita_black_bowl_1"
+          ]
+        ],
+        "identity_sha256": "c92507b8a7f715653a22df352468c0e79baca83aebd92959bf7db02f848d5c50",
+        "init_state_sha256": "99ed286464b1f7c8f852a2e3fe6d4d692a7a44e50d2a5b08d721705c6e390f54",
+        "object_names": [
+          "akita_black_bowl_1",
+          "cream_cheese_1",
+          "plate_1",
+          "wine_bottle_1"
+        ],
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "problem_name": "libero_tabletop_manipulation",
+        "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+        "suite": "libero_goal_swap",
+        "task_id": 6,
+        "task_language": "put the cream cheese in the bowl",
+        "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+        "task_name": "put_the_cream_cheese_in_the_bowl"
+      },
+      "task_id": 6,
+      "task_language": "put the cream cheese in the bowl",
+      "task_name": "put_the_cream_cheese_in_the_bowl"
+    },
+    {
+      "action_dim": 7,
+      "all_checks_pass": true,
+      "bddl_language": "turn on the stove",
+      "camera_shapes": {
+        "agentview_image": [
+          64,
+          64,
+          3
+        ],
+        "robot0_eye_in_hand_image": [
+          64,
+          64,
+          3
+        ]
+      },
+      "checks": {
+        "action_space_eef_delta_7d": true,
+        "asset_references_resolve": true,
+        "bddl_language_exact": true,
+        "bddl_parses": true,
+        "camera_keys_compatible": true,
+        "fixture_names_exact": true,
+        "goal_object_names_resolve": true,
+        "initial_state_dimensionality_exact": true,
+        "max_episode_steps_registered": true,
+        "object_names_exact": true,
+        "robot_embodiment_exact": true,
+        "state_dimension_8": true,
+        "success_predicate_bound_to_exact_goal": true,
+        "task_language_exact": true
+      },
+      "controller_class": "OperationalSpaceController",
+      "environment_identity": {
+        "action_dim": 7,
+        "action_space": "eef_delta",
+        "benchmark": "LIBERO-PRO",
+        "benchmark_identity_sha256": "0559fc9294068ba34cb0f7635b15ca021e9a34c790e4bbf3dbf40ff06f103727",
+        "environment_seed": 0,
+        "episode_index": 0,
+        "libero_version": "0.1.1",
+        "libgl_always_software": "1",
+        "max_episode_steps": 400,
+        "mujoco_gl": "glx",
+        "mujoco_version": "3.6.0",
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "pyopengl_platform": "glx",
+        "renderer_offsamples": 0,
+        "robosuite_version": "1.4.0",
+        "runtime_role": "canonical_simulator_with_official_task_definition",
+        "snapshot_schema": "c3g_libero_replay_snapshot_v1",
+        "suite": "libero_goal_swap",
+        "task_definition_identity": {
+          "bddl_language": "turn on the stove",
+          "bddl_sha256": "098b3f1e3685b16296fb77653fa00311945e33243c98e477e859fb6f1a4b1f68",
+          "benchmark": "LIBERO-PRO",
+          "fixture_names": [
+            "flat_stove_1",
+            "main_table",
+            "wine_rack_1",
+            "wooden_cabinet_1"
+          ],
+          "goal_state": [
+            [
+              "turnon",
+              "flat_stove_1"
+            ]
+          ],
+          "identity_sha256": "9a9c0a25a005458bce713a12dd471856c4257e7d12fcdcce210ae64f1acf9b33",
+          "init_state_sha256": "2f34af5e6bfe46bfa247080aa60b342149f0e33692659044481b2ac757a52bd1",
+          "object_names": [
+            "akita_black_bowl_1",
+            "cream_cheese_1",
+            "plate_1",
+            "wine_bottle_1"
+          ],
+          "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "perturbation": "Position",
+          "problem_name": "libero_tabletop_manipulation",
+          "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+          "suite": "libero_goal_swap",
+          "task_id": 7,
+          "task_language": "turn on the stove",
+          "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+          "task_name": "turn_on_the_stove"
+        },
+        "task_id": 7,
+        "task_identity": {
+          "benchmark": "LIBERO-PRO",
+          "code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "environment_seed": 0,
+          "episode_index": 0,
+          "perturbation": "Position",
+          "schema_version": "c3g_libero_pro_state_identity_v1",
+          "suite": "libero_goal_swap",
+          "task_id": 7
+        },
+        "task_identity_sha256": "c7176d0a5c72ad21c2cc40aade933fad02718593d13bdb8be2ac6dc3d73fbb72"
+      },
+      "fixture_names": [
+        "flat_stove_1",
+        "main_table",
+        "wine_rack_1",
+        "wooden_cabinet_1"
+      ],
+      "goal_state": [
+        [
+          "turnon",
+          "flat_stove_1"
+        ]
+      ],
+      "init_state_table_shape": [
+        50,
+        79
+      ],
+      "max_episode_steps": 400,
+      "object_names": [
+        "akita_black_bowl_1",
+        "cream_cheese_1",
+        "plate_1",
+        "wine_bottle_1"
+      ],
+      "policy_state_shape": [
+        8
+      ],
+      "problem_name": "libero_tabletop_manipulation",
+      "robot_model_class": "MountedPanda",
+      "selected_init_state_shape": [
+        79
+      ],
+      "sim_state_shape": [
+        79
+      ],
+      "suite": "libero_goal_swap",
+      "task_definition_identity": {
+        "bddl_language": "turn on the stove",
+        "bddl_sha256": "098b3f1e3685b16296fb77653fa00311945e33243c98e477e859fb6f1a4b1f68",
+        "benchmark": "LIBERO-PRO",
+        "fixture_names": [
+          "flat_stove_1",
+          "main_table",
+          "wine_rack_1",
+          "wooden_cabinet_1"
+        ],
+        "goal_state": [
+          [
+            "turnon",
+            "flat_stove_1"
+          ]
+        ],
+        "identity_sha256": "9a9c0a25a005458bce713a12dd471856c4257e7d12fcdcce210ae64f1acf9b33",
+        "init_state_sha256": "2f34af5e6bfe46bfa247080aa60b342149f0e33692659044481b2ac757a52bd1",
+        "object_names": [
+          "akita_black_bowl_1",
+          "cream_cheese_1",
+          "plate_1",
+          "wine_bottle_1"
+        ],
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "problem_name": "libero_tabletop_manipulation",
+        "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+        "suite": "libero_goal_swap",
+        "task_id": 7,
+        "task_language": "turn on the stove",
+        "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+        "task_name": "turn_on_the_stove"
+      },
+      "task_id": 7,
+      "task_language": "turn on the stove",
+      "task_name": "turn_on_the_stove"
+    },
+    {
+      "action_dim": 7,
+      "all_checks_pass": true,
+      "bddl_language": "put the bowl on the plate",
+      "camera_shapes": {
+        "agentview_image": [
+          64,
+          64,
+          3
+        ],
+        "robot0_eye_in_hand_image": [
+          64,
+          64,
+          3
+        ]
+      },
+      "checks": {
+        "action_space_eef_delta_7d": true,
+        "asset_references_resolve": true,
+        "bddl_language_exact": true,
+        "bddl_parses": true,
+        "camera_keys_compatible": true,
+        "fixture_names_exact": true,
+        "goal_object_names_resolve": true,
+        "initial_state_dimensionality_exact": true,
+        "max_episode_steps_registered": true,
+        "object_names_exact": true,
+        "robot_embodiment_exact": true,
+        "state_dimension_8": true,
+        "success_predicate_bound_to_exact_goal": true,
+        "task_language_exact": true
+      },
+      "controller_class": "OperationalSpaceController",
+      "environment_identity": {
+        "action_dim": 7,
+        "action_space": "eef_delta",
+        "benchmark": "LIBERO-PRO",
+        "benchmark_identity_sha256": "0559fc9294068ba34cb0f7635b15ca021e9a34c790e4bbf3dbf40ff06f103727",
+        "environment_seed": 0,
+        "episode_index": 0,
+        "libero_version": "0.1.1",
+        "libgl_always_software": "1",
+        "max_episode_steps": 400,
+        "mujoco_gl": "glx",
+        "mujoco_version": "3.6.0",
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "pyopengl_platform": "glx",
+        "renderer_offsamples": 0,
+        "robosuite_version": "1.4.0",
+        "runtime_role": "canonical_simulator_with_official_task_definition",
+        "snapshot_schema": "c3g_libero_replay_snapshot_v1",
+        "suite": "libero_goal_swap",
+        "task_definition_identity": {
+          "bddl_language": "put the bowl on the plate",
+          "bddl_sha256": "a601bf1724195336d9eef6b7b4629cbe25b79adaa6112a91547100065c8e2b46",
+          "benchmark": "LIBERO-PRO",
+          "fixture_names": [
+            "flat_stove_1",
+            "main_table",
+            "wine_rack_1",
+            "wooden_cabinet_1"
+          ],
+          "goal_state": [
+            [
+              "on",
+              "akita_black_bowl_1",
+              "plate_1"
+            ]
+          ],
+          "identity_sha256": "8ec325db3faf877158cdbc9fe2034e6027f41d72db7bc373a33d1aa0de052164",
+          "init_state_sha256": "bfc49fc47486fe872210529a8660da66e0eb6d589a28a3e9d924c6a97c13f73d",
+          "object_names": [
+            "akita_black_bowl_1",
+            "cream_cheese_1",
+            "plate_1",
+            "wine_bottle_1"
+          ],
+          "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "perturbation": "Position",
+          "problem_name": "libero_tabletop_manipulation",
+          "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+          "suite": "libero_goal_swap",
+          "task_id": 8,
+          "task_language": "put the bowl on the plate",
+          "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+          "task_name": "put_the_bowl_on_the_plate"
+        },
+        "task_id": 8,
+        "task_identity": {
+          "benchmark": "LIBERO-PRO",
+          "code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "environment_seed": 0,
+          "episode_index": 0,
+          "perturbation": "Position",
+          "schema_version": "c3g_libero_pro_state_identity_v1",
+          "suite": "libero_goal_swap",
+          "task_id": 8
+        },
+        "task_identity_sha256": "ed158870233cb358809021f5d4de11b17a315c644776ad083470fa6c9c1a00a4"
+      },
+      "fixture_names": [
+        "flat_stove_1",
+        "main_table",
+        "wine_rack_1",
+        "wooden_cabinet_1"
+      ],
+      "goal_state": [
+        [
+          "on",
+          "akita_black_bowl_1",
+          "plate_1"
+        ]
+      ],
+      "init_state_table_shape": [
+        50,
+        79
+      ],
+      "max_episode_steps": 400,
+      "object_names": [
+        "akita_black_bowl_1",
+        "cream_cheese_1",
+        "plate_1",
+        "wine_bottle_1"
+      ],
+      "policy_state_shape": [
+        8
+      ],
+      "problem_name": "libero_tabletop_manipulation",
+      "robot_model_class": "MountedPanda",
+      "selected_init_state_shape": [
+        79
+      ],
+      "sim_state_shape": [
+        79
+      ],
+      "suite": "libero_goal_swap",
+      "task_definition_identity": {
+        "bddl_language": "put the bowl on the plate",
+        "bddl_sha256": "a601bf1724195336d9eef6b7b4629cbe25b79adaa6112a91547100065c8e2b46",
+        "benchmark": "LIBERO-PRO",
+        "fixture_names": [
+          "flat_stove_1",
+          "main_table",
+          "wine_rack_1",
+          "wooden_cabinet_1"
+        ],
+        "goal_state": [
+          [
+            "on",
+            "akita_black_bowl_1",
+            "plate_1"
+          ]
+        ],
+        "identity_sha256": "8ec325db3faf877158cdbc9fe2034e6027f41d72db7bc373a33d1aa0de052164",
+        "init_state_sha256": "bfc49fc47486fe872210529a8660da66e0eb6d589a28a3e9d924c6a97c13f73d",
+        "object_names": [
+          "akita_black_bowl_1",
+          "cream_cheese_1",
+          "plate_1",
+          "wine_bottle_1"
+        ],
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "problem_name": "libero_tabletop_manipulation",
+        "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+        "suite": "libero_goal_swap",
+        "task_id": 8,
+        "task_language": "put the bowl on the plate",
+        "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+        "task_name": "put_the_bowl_on_the_plate"
+      },
+      "task_id": 8,
+      "task_language": "put the bowl on the plate",
+      "task_name": "put_the_bowl_on_the_plate"
+    },
+    {
+      "action_dim": 7,
+      "all_checks_pass": true,
+      "bddl_language": "put the wine bottle on the rack",
+      "camera_shapes": {
+        "agentview_image": [
+          64,
+          64,
+          3
+        ],
+        "robot0_eye_in_hand_image": [
+          64,
+          64,
+          3
+        ]
+      },
+      "checks": {
+        "action_space_eef_delta_7d": true,
+        "asset_references_resolve": true,
+        "bddl_language_exact": true,
+        "bddl_parses": true,
+        "camera_keys_compatible": true,
+        "fixture_names_exact": true,
+        "goal_object_names_resolve": true,
+        "initial_state_dimensionality_exact": true,
+        "max_episode_steps_registered": true,
+        "object_names_exact": true,
+        "robot_embodiment_exact": true,
+        "state_dimension_8": true,
+        "success_predicate_bound_to_exact_goal": true,
+        "task_language_exact": true
+      },
+      "controller_class": "OperationalSpaceController",
+      "environment_identity": {
+        "action_dim": 7,
+        "action_space": "eef_delta",
+        "benchmark": "LIBERO-PRO",
+        "benchmark_identity_sha256": "0559fc9294068ba34cb0f7635b15ca021e9a34c790e4bbf3dbf40ff06f103727",
+        "environment_seed": 0,
+        "episode_index": 0,
+        "libero_version": "0.1.1",
+        "libgl_always_software": "1",
+        "max_episode_steps": 400,
+        "mujoco_gl": "glx",
+        "mujoco_version": "3.6.0",
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "pyopengl_platform": "glx",
+        "renderer_offsamples": 0,
+        "robosuite_version": "1.4.0",
+        "runtime_role": "canonical_simulator_with_official_task_definition",
+        "snapshot_schema": "c3g_libero_replay_snapshot_v1",
+        "suite": "libero_goal_swap",
+        "task_definition_identity": {
+          "bddl_language": "put the wine bottle on the rack",
+          "bddl_sha256": "b5c7107ba2eabe12c6ce7017abe72cb068f8d74c88ca65501870f8751d0ee0c1",
+          "benchmark": "LIBERO-PRO",
+          "fixture_names": [
+            "flat_stove_1",
+            "main_table",
+            "wine_rack_1",
+            "wooden_cabinet_1"
+          ],
+          "goal_state": [
+            [
+              "on",
+              "wine_bottle_1",
+              "wine_rack_1_top_region"
+            ]
+          ],
+          "identity_sha256": "b575f3e9e1b96f0dbcc245db89b0505735b5d3eb7334012efaa1b2d9da92a03e",
+          "init_state_sha256": "0f87de72a0dab4cb15efd1aa25fde03d16901c794909b30ea066bed87d75199f",
+          "object_names": [
+            "akita_black_bowl_1",
+            "cream_cheese_1",
+            "plate_1",
+            "wine_bottle_1"
+          ],
+          "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "perturbation": "Position",
+          "problem_name": "libero_tabletop_manipulation",
+          "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+          "suite": "libero_goal_swap",
+          "task_id": 9,
+          "task_language": "put the wine bottle on the rack",
+          "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+          "task_name": "put_the_wine_bottle_on_the_rack"
+        },
+        "task_id": 9,
+        "task_identity": {
+          "benchmark": "LIBERO-PRO",
+          "code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+          "dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+          "environment_seed": 0,
+          "episode_index": 0,
+          "perturbation": "Position",
+          "schema_version": "c3g_libero_pro_state_identity_v1",
+          "suite": "libero_goal_swap",
+          "task_id": 9
+        },
+        "task_identity_sha256": "41767e1a3f42ed8d90326cbd6e7a52f8ae5d07462544c69dcf5ad0e3e6ab82e5"
+      },
+      "fixture_names": [
+        "flat_stove_1",
+        "main_table",
+        "wine_rack_1",
+        "wooden_cabinet_1"
+      ],
+      "goal_state": [
+        [
+          "on",
+          "wine_bottle_1",
+          "wine_rack_1_top_region"
+        ]
+      ],
+      "init_state_table_shape": [
+        50,
+        79
+      ],
+      "max_episode_steps": 400,
+      "object_names": [
+        "akita_black_bowl_1",
+        "cream_cheese_1",
+        "plate_1",
+        "wine_bottle_1"
+      ],
+      "policy_state_shape": [
+        8
+      ],
+      "problem_name": "libero_tabletop_manipulation",
+      "robot_model_class": "MountedPanda",
+      "selected_init_state_shape": [
+        79
+      ],
+      "sim_state_shape": [
+        79
+      ],
+      "suite": "libero_goal_swap",
+      "task_definition_identity": {
+        "bddl_language": "put the wine bottle on the rack",
+        "bddl_sha256": "b5c7107ba2eabe12c6ce7017abe72cb068f8d74c88ca65501870f8751d0ee0c1",
+        "benchmark": "LIBERO-PRO",
+        "fixture_names": [
+          "flat_stove_1",
+          "main_table",
+          "wine_rack_1",
+          "wooden_cabinet_1"
+        ],
+        "goal_state": [
+          [
+            "on",
+            "wine_bottle_1",
+            "wine_rack_1_top_region"
+          ]
+        ],
+        "identity_sha256": "b575f3e9e1b96f0dbcc245db89b0505735b5d3eb7334012efaa1b2d9da92a03e",
+        "init_state_sha256": "0f87de72a0dab4cb15efd1aa25fde03d16901c794909b30ea066bed87d75199f",
+        "object_names": [
+          "akita_black_bowl_1",
+          "cream_cheese_1",
+          "plate_1",
+          "wine_bottle_1"
+        ],
+        "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+        "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+        "perturbation": "Position",
+        "problem_name": "libero_tabletop_manipulation",
+        "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+        "suite": "libero_goal_swap",
+        "task_id": 9,
+        "task_language": "put the wine bottle on the rack",
+        "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+        "task_name": "put_the_wine_bottle_on_the_rack"
+      },
+      "task_id": 9,
+      "task_language": "put the wine bottle on the rack",
+      "task_name": "put_the_wine_bottle_on_the_rack"
+    }
+  ]
+}

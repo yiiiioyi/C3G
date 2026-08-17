@@ -1,0 +1,97 @@
+{
+  "gap_closure_reject_check": {
+    "entries": [
+      {
+        "gap": "No reviewed method jointly provides: (1) a semantic contract proving that every declared recovery option is executable and behaviorally distinct, (2) an observable physical-event termination rule for handoff to a frozen policy, (3) safe abstention when the certificate is unsupported, and (4) a falsifiable harm/coverage guarantee without tuning on the evaluated candidate outcomes.",
+        "main_pattern": "reframe_as_solvable_object",
+        "sub_pattern": "C00 (Reframe as a Solvable Object)",
+        "tactical_failure_mode_quoted": "The signature failure is treating the reframing as a mechanical wrapper: taking an established attribution, decomposition, or estimation tool and pointing it at a new input granularity, a new architecture, or a new domain without re-deriving why the resulting scores are faithful to the model. These papers supply the computation but not the justification — no causal validation that the identified components actually drive behavior (only correlation), no axiomatic or soundness argument for why the proposed definition is the 'real' importance, and no confound control, so a reviewer can point to a methodological artifact (a computation-granularity difference, a degenerate zero baseline, an off-manifold perturbation) that explains the result instead.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "Pointing an off-the-shelf decomposition at a coarser input granularity without showing the coarser units preserve the signal reads as a wrapper, not a contribution.",
+            "candidate_match": "no",
+            "reasoning": "The candidate does not apply a decomposition at a coarser granularity; it defines perturbation blocks as the experimental unit and identifies candidate-specific effects using matched replays."
+          },
+          {
+            "lesson_quoted": "Porting a known attribution technique to a new architecture or domain while ignoring that technique's documented failure modes — and omitting comparisons to alternatives — leaves reviewers unable to see any unique benefit.",
+            "candidate_match": "no",
+            "reasoning": "The mechanism is not an attribution-method port and explicitly compares against the phase selector, default Candidate 2, fixed-boundary handoff, and an oracle control."
+          },
+          {
+            "lesson_quoted": "Proposing a new attribution definition without an axiomatic or causal argument for why it should count as ground-truth collapses the moment a reviewer asks why this is the real importance.",
+            "candidate_match": "no",
+            "reasoning": "Rescue and regression are directly defined from paired final outcomes under randomized matched interventions rather than asserted as a post-hoc importance score."
+          },
+          {
+            "lesson_quoted": "Conflating a methodological artifact — a computation-granularity difference, a degenerate zero baseline — with genuine signal undermines the entire premise once the confound is identified.",
+            "candidate_match": "borderline",
+            "reasoning": "The candidate controls replay order and block leakage, but its unresolved dataflow lets the handoff rule differ between label collection and deployment, so apparent routing signal may concern a different composite intervention."
+          },
+          {
+            "lesson_quoted": "Building a suppression or privacy method without formalizing the threat model leaves the central guarantee unverifiable regardless of strong empirical numbers.",
+            "candidate_match": "no",
+            "reasoning": "The candidate is neither a suppression nor privacy method, and its marginal harm statement names the prospective population and exchangeability assumptions."
+          },
+          {
+            "lesson_quoted": "Surveying or recombining fragmented methods without a unifying axis or a decisive controlled experiment yields a contribution reviewers dismiss as anecdotal.",
+            "candidate_match": "no",
+            "reasoning": "The paired rescue/regression estimand is a unifying causal object and the prospective randomized matched-block experiment is decisive."
+          }
+        ],
+        "verdict": "borderline"
+      }
+    ],
+    "verdict": "borderline",
+    "reasoning": "The sole gap, under reframe_as_solvable_object, is borderline because the lesson 'Conflating a methodological artifact — a computation-granularity difference, a degenerate zero baseline — with genuine signal undermines the entire premise once the confound is identified.' applies to the mismatch between the intervention that generates labels and the deployed event-gated composite. The other reject lessons do not match because the candidate defines paired causal outcomes and proposes controlled prospective comparisons rather than an attribution wrapper."
+  },
+  "recipe_application_check": {
+    "entries": [
+      {
+        "gap": "No reviewed method jointly provides: (1) a semantic contract proving that every declared recovery option is executable and behaviorally distinct, (2) an observable physical-event termination rule for handoff to a frozen policy, (3) safe abstention when the certificate is unsupported, and (4) a falsifiable harm/coverage guarantee without tuning on the evaluated candidate outcomes.",
+        "sub_pattern": "C00 (Reframe as a Solvable Object)",
+        "tactical_pattern_quoted": "This cluster recasts an opaque transparency question about an already-trained model or dataset — which feature/datum/internal component is responsible, how uncertain a prediction is, what a hidden representation encodes — as a concrete measurement over a well-studied object: a manifold-constrained counterfactual optimization, a submodular subset selection, an expectation/estimator over marginal statistics, an additive decomposition into a (often sparse) basis, or an influence/Shapley score accumulated along the optimization trajectory. The decisive move is choosing the right unit of analysis and the right faithfulness constraint so the resulting scores reflect the model's actual computation rather than an off-distribution or post-hoc artifact — e.g., searching counterfactuals only on the learned data manifold, decomposing into monosemantic sparse directions before causal tracing, or embedding the explanatory predictors as the primary decision representation.",
+        "instantiation_in_core_mechanism": "The core mechanism fixes a perturbation block as the unit, formalizes candidate-specific rescue and regression relative to Candidate 2, maps them to paired potential-outcome probabilities estimated from randomized matched replays, compresses them into M_k=L_k-lambda U_k, and validates the score by prospective intervention on the actual candidate controller.",
+        "verdict": "applied"
+      }
+    ],
+    "verdict": "applied",
+    "reasoning": "The sole entry performs C00's signature move by turning opaque candidate advantage into a precise paired causal measurement with a fixed unit, faithfulness constraint, tractable margin, and interventional validation."
+  },
+  "anti_pattern_check": {
+    "composition_set": [
+      "reframe_as_solvable_object",
+      "controlled_diagnostic_design"
+    ],
+    "matched_pattern_id": null,
+    "required_mitigation_quoted": null,
+    "mitigation_substantively_delivered": "n/a",
+    "reasoning": "The composition contains none of the three reject-favored pairs involving heterogeneous_decomposition, so no listed mitigation applies."
+  },
+  "paper_pointed_threat": {
+    "threat_paper_id": "semanticscholar:4c590291dbbefa850d56864639a8fa4d2ada7b8b",
+    "threat_source": "lit_table",
+    "threat_channel": null,
+    "subsumption_argument": "RecoveryChaining is the closest paper-pointed threat because it learns both recovery behavior and when to switch back to nominal control. It does not subsume the candidate's paired, baseline-relative rescue/regression estimation over fixed executable corrections, harm-vetoed abstention, or observable completion gate; the candidate therefore already stands against this threat, although its internal label/deployment coherence remains independently defective.",
+    "addressable_via": "not_needed",
+    "parametric_family_concern": null
+  },
+  "falsification_structure_check": {
+    "minimal_experiment_named": "yes",
+    "outcome_metric_named": "yes",
+    "load_bearing_variable": "the rescue-veto margin M_k",
+    "negative_control_target": "outcome_metric",
+    "verdict": "sound",
+    "reasoning": "The prediction specifies 54 new randomized matched blocks, comparisons to the phase selector at matched coverage, directional success/rescue/regression and false-handoff outcomes, and a phase-stratified permutation of M_k that predicts downstream task success returns toward the phase-selector level."
+  },
+  "blocking_findings_disposition": [
+    {
+      "finding_ref": "The outcome labels used to learn rescue/regression are not coherently tied to the deployed event-gated intervention.",
+      "status": "upheld",
+      "basis": "Step 2 records y_ik before Step 5 chooses w: if Step 2 already used the event gate it requires the not-yet-chosen w, while if it used the fixed-0.50 gate its outcomes identify a different composite from Step 7, so the learned rescue/regression quantities cannot support the deployed selector."
+    }
+  ],
+  "verdict": "abandon",
+  "verdict_layer": "soft_judgment",
+  "verdict_rationale": "The executed blocking finding is upheld and exposes a load-bearing circularity: label collection in Step 2 cannot coherently precede calibration of the event window in Step 5 while still identifying the event-gated intervention deployed in Step 7. This also makes gap_closure_reject_check.entries[0].reject_lessons_evaluated[3].lesson_quoted—'Conflating a methodological artifact — a computation-granularity difference, a degenerate zero baseline — with genuine signal undermines the entire premise once the confound is identified.'—borderline, despite recipe_application_check.entries[0].verdict being applied and the falsification structure being sound. Repair requires redesigning the data-collection order and corresponding experiment, which changes what the joint routing/handoff mechanism is and is not a Phase 3.3 field-level revision.",
+  "revision_targets": []
+}

@@ -1,0 +1,13 @@
+{
+ "signature_terms": [
+  "bilinear candidate-record interaction",
+  "group-robust baseline regret",
+  "identity-free alternating recovery selector",
+  "terminal-free frozen-policy handoff"
+ ],
+ "alias_terms": [
+  "antisymmetric matched-pair classifier",
+  "interaction-only comparative scoring",
+  "minimax cost-sensitive routing"
+ ]
+}

@@ -1,0 +1,102 @@
+[
+ {
+  "title": "On recovery of sparse signals via the fractional optimization Dantzig selector",
+  "title_norm": "on recovery of sparse signals via the fractional optimization dantzig selector",
+  "abstract": "Seeking sparse signals constitutes a fundamental challenge in linear inverse problems. In this paper, we introduce a novel fractional optimization Dantzig selector (FO-DS), a variant of the classical DS that replaces the conventional convex ℓ1-norm regularizer with a scale-invariant and parameter-free regularizer, the ratio of the ℓ1 norm to the ℓ2 norm, to enhance sparse signal recovery. We first establish sufficient conditions for exact sparse recovery via FO-DS under the ( ℓ2,ℓ1)-restricted isometry property (RIP). These conditions are further refined using the ( ℓ2,ℓ2)-RIP, and new theoretical guarantees in the form of an oracle inequality are provided for a bias-removing two-stage procedure. Due to the nonconvex fractional objective and the composite ℓ∞-norm constraint, many standard optimization algorithms are not directly applicable and fail to yield closed-form solutions. To address this, we reformulate FO-DS as a linearly constrained optimization problem and develop an implementable alternating direction method of multipliers, where each subproblem admits a closed-form solution. Finally, extensive numerical experiments on three types of design matrices under three noise scenarios demonstrate the effectiveness of the proposed model and algorithm, confirming that our FO-DS outperforms existing DS variants.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "Inverse Problems",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Jiajun Hao",
+   "Hongjin He",
+   "Peng Li",
+   "Pengcheng Lin"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "c112028ff66e743ded8e84f3fccaad1b21e98fba",
+  "paper_id": "doi:10.1088/1361-6420/ae7cac",
+  "doi": "10.1088/1361-6420/ae7cac",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1088/1361-6420/ae7cac",
+  "published_iso": "2026-06-12"
+ },
+ {
+  "title": "Byzantine Accountability Without Consensus: Strong Eventual Consistency for Non-Associative, Stochastic, Robust Aggregation",
+  "title_norm": "byzantine accountability without consensus strong eventual consistency for non a",
+  "abstract": "Byzantine-robust aggregation rules such as multi-Krum assume a central coordinator, and decentralising them is obstructed by the rules themselves: they are globally coupled, non-associative, and discontinuous, so an ulpscale perturbation can flip the selected subset, moving the output by a non-vanishing amount. None of this prevents coordinator-free replication, because a robust rule needs no agreed order of contributions, only an agreed set and an agreed exclusion predicate, both of which converge without consensus. ACFA (Accountable Consensus-Free Aggregation) replicates a content-addressed OR-Set of signed contributions and a grow-only set of self-authenticating equivocation proofs, offline-verifiable by anyone. Aggregation is a deterministic pure function of the converged product state: fixed-point integer arithmetic over a hash-canonical order, ties broken by content hash. We prove that any pure function of a converged product of CRDTs (non-monotone, non-associative, or stochastic) inherits Strong Eventual Consistency, together with its converse; the contribution is the composition of a data lattice with an evidence lattice applied to a robust selector, not the elementary lifting step. A prototype (10 nodes, 3 Byzantine) passes 16/16 falsification checks: byte-identical roots under adversarial gossip, deterministic re-convergence after late equivocation proofs, partition recovery, and three byte-identity-breaking ablations. The guarantee is consistency, not accuracy; robustness is imported, conditional on 2f + 3 admitted contributions (at most f Byzantine) and a stated quantisation-margin condition.",
+  "tldr": "It is proved that any pure function of a converged product of CRDTs (non-monotone, non-associative, or stochastic) inherits Strong Eventual Consistency, together with its converse; the contribution is the composition of a data lattice with an evidence lattice applied to a robust selector, not the elementary lifting step.",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Ryan Gillespie"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "585f8cf78d8901a90a36dc8b426a83921a440594",
+  "paper_id": "arxiv:2607.10305",
+  "doi": "",
+  "arxiv_id": "2607.10305",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/585f8cf78d8901a90a36dc8b426a83921a440594",
+  "published_iso": "2026-07-11"
+ },
+ {
+  "title": "Host Range and Survival of Xanthomonas hortorum pv. vitians on Leafy Vegetables and Weeds Associated with Lettuce Production",
+  "title_norm": "host range and survival of xanthomonas hortorum pv vitians on leafy vegetables a",
+  "abstract": "\n Bacterial leaf spot (BLS), caused by the bacterium\n Xanthomonas hortorum\n pv.\n vitians\n , is an important disease affecting lettuce (\n Lactuca sativa\n L.) production in the Everglades Agricultural Area (EAA) of Florida. Despite its economic impact, little is known about the potential role of alternate crops and weed hosts in pathogen persistence and epidemiology. This study evaluated the host range and persistence of\n X. hortorum\n pv.\n vitians\n on twelve vegetable crops and eight common weed species found in lettuce fields in the EAA. Vegetables at the three to four true-leaf stage were spray-inoculated under controlled greenhouse conditions, and disease severity (DS) was rated 12 days postinoculation using a 0 to 5 scale. Significant variation was detected for the DS in vegetable crops, and no visible symptoms of disease were seen in weeds. Escarole cultivar Siena was among the most susceptible accessions, whereas coriander cultivars exhibited intermediate disease severity. Parsley and dill (Apiaceae), as well as cabbage, kale, napa cabbage, mustard, and pak choi (Brassicaceae), remained symptom free; however, the bacterium was recovered from these species. Weed species developed no visible symptoms; however, bacterial recovery confirmed survival of the bacterium on several species, including ragweed parthenium, common purslane, southern sida, and Spanish needle. Isolations recovered from both nonsymptomatic vegetable crops and weeds elicited compatible reactions in susceptible lettuce ‘Okeechobee’ and hypersensitive response in resistant lettuce PI 358001-1, confirming identity and virulence. These findings suggest that other crops in the Asteraceae could be secondary hosts for the pathogen causing BLS in lettuce, that Apiaceae could play an intermediate role as a pathogen host, and that Brassicaceae and certain weeds might function as symptomless carriers.\n",
+  "tldr": "It is suggested that other crops in the Asteraceae could be secondary hosts for the pathogen causing BLS in lettuce, that Apiaceae could play an intermediate role as a pathogen host, and that Brassicaceae and certain weeds might function as symptomless carriers.",
+  "year": 2026,
+  "venue": "Hortscience",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Byron R. Manzanero",
+   "Calvin D. Odero",
+   "Germán V. Sandoya"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "7ba9e516a2e294799607b1d5525dd168bd33a52c",
+  "paper_id": "doi:10.21273/hortsci19302-26",
+  "doi": "10.21273/hortsci19302-26",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.21273/hortsci19302-26",
+  "published_iso": "2026-05-01"
+ },
+ {
+  "title": "Genomic and phenotypic impact of FHD-286–induced inhibition of SMARCA4/2 in patients with relapsed/refractory myeloid malignancies",
+  "title_norm": "genomic and phenotypic impact of fhd 286 induced inhibition of smarca4 2 in pati",
+  "abstract": "\n \n \n Background: BAF complexes control chromatin accessibility to regulate gene expression programs important for cellular proliferation and differentiation. BAF activity constitutes a key dependency in several cancer types, including myeloid malignancies. FHD-286 is a first-in-class dual inhibitor of SMARCA4/2 (BRG1/BRM), the ATPase subunits of the BAF complexes. FHD-286 monotherapy induced myeloid differentiation in patients (pts) with relapsed/refractory (R/R) acute myeloid leukemia (AML) or myelodysplastic syndrome (MDS), and the addition of decitabine (DAC) produced objective responses.\n Methods: In a multicenter, open-label, Phase 1 dose escalation study (NCT04891757), pts with R/R AML, MDS, or chronic myelomonocytic leukemia received FHD-286 monotherapy or in combination with DAC. FHD-286 doses ranged from 2.5 to 10mg once daily (QD) as monotherapy and from 1.5 to 7.5/10mg QD (interval dosing: doses alternated every 2 weeks) in combination with DAC, given in 28-day cycles. Bone marrow aspirates (BMA) for mutational, cytogenetic, flow cytometry, and transcriptomic analyses were obtained at screening, on cycle 1 day 15 (C1D15), and the first day of every cycle thereafter. Blood samples for pharmacokinetic and flow cytometry analyses were obtained predose on C1D1 and at multiple on-treatment time points, with more frequent sampling during the first 1-3 cycles.\n Multiparameter flow cytometry was performed on 135 BMA from 51 pts. Ninety samples from 40 pts were also analyzed by single-cell RNA sequencing. High-quality transcriptomes were obtained for 574,966 BM cells. Data were normalized and integrated, enabling dimensionality reduction and clustering of the entire dataset. Cell type identification was conducted using several orthogonal approaches, including singleR (doi: 10.1038/s41590-018-0276-y), Azimuth (doi: 10.1016/j.cell.2021.04.048), and BoneMarrowMap (doi: 10.1158/2643-3230). The identity of the leukemic blast compartment was refined using an AML expression signature (doi: 10.1038/s41467-023-41994-0) and CopyKat aneuploidy analysis (doi: 10.1038/s41587-020-00795-2), identifying 286,655 BM blasts.\n Results: Marked downregulation of leukemic stemness markers CD34 and KIT (CD117) and upregulation of myeloid maturation markers CD11b, CD15, and CD64 were observed in BM blasts by flow cytometry, suggesting blast differentiation. These biomarker changes were dose dependent and correlated with FHD-286 plasma exposure. At similar FHD-286 plasma exposure levels, these biomarker changes were generally less profound with FHD-286+DAC than monotherapy. However, in 3 of the 5 pts with objective responses and paired BM samples in the combination cohort (1 complete remission with incomplete platelet recovery, 1 partial remission, 1 morphological leukemia-free state), changes in differentiation markers, particularly CD34 and CD11b, more closely resembled those observed with monotherapy.\n Differential gene expression analysis of the blast compartment identified several novel genes whose expression was highly correlated with FHD-286 exposure. Broad impacts on leukemic stemness and myeloid and erythroid maturation gene sets were observed, although myeloid maturation effects were weaker with FHD-286+DAC, consistent with flow cytometry results. Inferred copy number analysis using the computational tool NumBat (doi: 10.1038/s41587-022-01468-y) was consistent with cytogenetic lab results, enabling discrimination of the clonal architecture of individual pts. An analysis of clonal architecture dynamics will be presented at the meeting. Additionally, this analysis identified differentiated blasts that clustered with normal monocytes and erythroid cells; these findings were further confirmed using BoneMarrowMap pseudotime analysis.\n Among nonresponders treated with FHD-286+DAC, the magnitude of the transcriptional impact was generally lower than that observed with FHD-286 monotherapy. However, among objective responders to FHD-286+DAC, the magnitude appeared to exceed that of FHD-286 monotherapy.Conclusions: FHD-286 induced broad immunophenotypic and transcriptional changes in leukemic blasts, consistent with decreased stemness and increased myeloid differentiation. In the combination therapy cohort, responders exhibited stronger transcriptional impacts than nonresponders or monotherapy-treated pts. Additional studies will be needed to understand the context in which FHD-286+DAC leads to greater efficacy, and may support pt enrichment strategies.\n",
+  "tldr": "FHD-286 monotherapy induced myeloid differentiation in patients with relapsed/refractory (R/R) acute myeloid leukemia (AML) or myelodysplastic syndrome, and the addition of decitabine (DAC) produced objective responses.",
+  "year": 2025,
+  "venue": "Blood",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "M. Collins",
+   "D. Lahr",
+   "E. Stein",
+   "C. Dinardo",
+   "A. Kishtagari",
+   "B. Ball"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "38a026e8033940f1d5b3ee1fce7486706fc67b8a",
+  "paper_id": "doi:10.1182/blood-2025-655",
+  "doi": "10.1182/blood-2025-655",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/38a026e8033940f1d5b3ee1fce7486706fc67b8a",
+  "published_iso": "2025-11-03"
+ }
+]

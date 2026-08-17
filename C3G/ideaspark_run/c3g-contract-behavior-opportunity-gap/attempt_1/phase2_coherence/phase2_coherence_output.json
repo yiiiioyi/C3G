@@ -1,0 +1,427 @@
+{
+  "trace_report": {
+    "formalized_procedure": [
+      {
+        "step": "S1",
+        "consumes": [
+          "B2 manifest artifacts: 8 arm IDs, B2 metrics, 14 EQCRG checks",
+          "legacy B4-O1 trajectory.npz files"
+        ],
+        "produces": [
+          "versioned manifest M",
+          "deterministic reference arm f",
+          "trajectory-channel schema or an explicit legacy-schema-missing flag"
+        ],
+        "note": "VERBATIM: 1. Freeze a machine-readable audit manifest containing the existing B2 candidate IDs, strongest fixed reference, six pilot parent-task cases, B4-O1 branch horizons, and all fourteen EQCRG check definitions; input is the current audit artifacts and output is a versioned eligibility table. Actual B2 strongest_fixed_arms=[0,4], so the singular f was undefined; actual legacy trajectory.npz keyset is only actions/states/target_contacts, so named EE/object-pose channels are not directly extractable without a schema. The patch chooses the lowest arm ID among tied strongest arms and makes the schema requirement explicit."
+      },
+      {
+        "step": "S2",
+        "consumes": [
+          "C3G parent generator",
+          "task set t in {1,2,3}",
+          "predeclared hash split rule"
+        ],
+        "produces": [
+          "60 parent IDs = 20 parents/task x 3 tasks",
+          "10 development and 10 held-out parents per task"
+        ],
+        "note": "VERBATIM: 2. Build the modest C3G-Parent20 audit split by sampling twenty restored parent checkpoints per existing C3G task with the current parent generator, retaining the six pilot cases only as a labeled pilot partition; input is the existing C3G simulator and output is checkpoint IDs plus task strata. The six old cases are historical pilot rows, not additional rerun branches."
+      },
+      {
+        "step": "S3",
+        "consumes": [
+          "60 restored parents",
+          "8 frozen arms including f",
+          "3 predeclared seeds",
+          "horizon h>=24"
+        ],
+        "produces": [
+          "1440 branch records = 60 x 8 x 3",
+          "named common-clock trajectories X[t,p,c,r,L,C]",
+          "repeat successes Z[t,p,c,r] in {0,1}"
+        ],
+        "note": "VERBATIM: 3. From every checkpoint, run the strongest fixed candidate and each manifest-eligible frozen candidate for three deterministic-seed repeats only at h≥24; input is the frozen policies and restored states, and output is aligned B4-O1-format trajectories and existing C3G binary success labels. Because f is one of the 8 arms, it must be executed once, not once as f plus again as a candidate. 'Aligned' had two readings: same simulator clock versus already temporally registered. DTW contradicts the latter; the patch fixes the former reading."
+      },
+      {
+        "step": "S4",
+        "consumes": [
+          "M",
+          "branch records"
+        ],
+        "produces": [
+          "E[t,p,c] in {0,1}",
+          "failure-code sets"
+        ],
+        "note": "VERBATIM: 4. Execute all fourteen EQCRG checks on each eligible candidate record and emit E plus explicit failure codes; input is the B2 contract checker and output is the semantic-executability layer of the ledger. E is defined per parent/candidate after all three records are present; deterministic checks must agree or the cell is invalid."
+      },
+      {
+        "step": "S5",
+        "consumes": [
+          "named trajectories X",
+          "development-parent IQR scales",
+          "epsilon=1e-6 normalized distance units"
+        ],
+        "produces": [
+          "tau[t,c]=max(empirical q95 of pooled within-parent repeat-pair DTW distances, epsilon)",
+          "d[t,p,c]=median normalized DTW over 3x3 candidate/fixed repeat pairs",
+          "D[t,p,c]=1[d>tau] or missing"
+        ],
+        "note": "VERBATIM: 5. Extract the predeclared B4-O1 trajectory channels, task-normalize them, compute same-candidate repeat thresholds tau and fixed-versus-candidate distances d, and emit D or missing; input is the trajectory log and output is the behavior-witness layer. The original did not define pooling, path normalization, or the all-identical-repeat case. Three identical repeats give tau=0 and make 1e-12 numerical dust count as distinct; the epsilon floor repairs this engineering degeneracy."
+      },
+      {
+        "step": "S6",
+        "consumes": [
+          "repeat successes Z",
+          "reference f",
+          "checkpoint keys"
+        ],
+        "produces": [
+          "S[t,p,c]=1[sum_r Z[t,p,c,r]>=2]",
+          "W[t,p,c]=S[t,p,c](1-S[t,p,f])"
+        ],
+        "note": "VERBATIM: 6. Join candidate and fixed successes by the identical checkpoint key, compute W, and reject any unmatched row; input is the C3G success table and output is the matched opportunity-witness layer. The original omitted how three repeat successes become S without r; majority-of-three is now predeclared."
+      },
+      {
+        "step": "S7",
+        "consumes": [
+          "E, D, W"
+        ],
+        "produces": [
+          "cell breakpoint labels",
+          "complete-parent Bernoulli outcome Y[t,p]=max_c E[t,p,c]D[t,p,c]W[t,p,c]"
+        ],
+        "note": "VERBATIM: 7. Assign each row its first unsupported implication and summarize counts by task without treating missing D or W as failure; input is E, D, W and output is the stage-indexed Breakpoint Ledger. A parent with an unknown D for any otherwise eligible candidate and no observed win has unknown Y and cannot enter the Bernoulli sequence as zero."
+      },
+      {
+        "step": "S8",
+        "consumes": [
+          "complete Y[t,p] values in parent order",
+          "alpha_task=0.05/T",
+          "delta=0.10"
+        ],
+        "produces": [
+          "C[t,n]={q in [0,1]: M[t,n](q)<1/alpha_task}",
+          "L[t,n]=inf C[t,n], U[t,n]=sup C[t,n]",
+          "task label and stopping decision"
+        ],
+        "note": "VERBATIM: 8. Update simultaneous one-sided confidence sequences for q_t after each complete parent block and stop only at the predeclared parent cap or when every task is certified complementary, utility-redundant, or unresolved; input is matched opportunity witnesses and output is the finite-parent resolution certificate. Use M_n(q)=B(s_n+1/2,n-s_n+1/2)/(B(1/2,1/2)q^s_n(1-q)^(n-s_n)), with continuous boundary conventions. Stop early only when every task is resolved as complementary or utility-redundant. Since 'unresolved' is the exhaustive else branch, the original rule otherwise stopped after the first block."
+      },
+      {
+        "step": "S9",
+        "consumes": [
+          "frozen 10-parent development ledger",
+          "10 held-out parents/task"
+        ],
+        "produces": [
+          "paired predictor q_pair[t]=mean_dev A[t,p](1-F[t,p])",
+          "unpaired predictor q_unpaired[t]=mean_dev A[t,p](1-mean_dev F[t,p])",
+          "held-out Brier scores",
+          "descriptive held-out-rate inclusion indicator"
+        ],
+        "note": "VERBATIM: 9. On the held-out half of C3G-Parent20, score the certificate's predicted marginal-win incidence and interval coverage, then compare against the naive Oracle-minus-fixed point estimate; input is the frozen development ledger and held-out successes, and output is Brier score, coverage, and stage-label stability. Here A=max_c EDS_c and F=S_f. The literal product of candidate-success and fixed-success marginals predicts co-success, not rescue; rescue needs p(A=1)(1-p(F=1)). One fixed holdout cannot estimate frequentist confidence-sequence coverage, so inclusion is explicitly descriptive and Brier is the operational negative-control score."
+      },
+      {
+        "step": "S10",
+        "consumes": [
+          "pilot ledger",
+          "expanded ledger",
+          "CS and holdout scores"
+        ],
+        "produces": [
+          "selector-free report with pilot/expanded partitions and instrumentation failures separated"
+        ],
+        "note": "VERBATIM: 10. Publish the pilot rows separately from expanded rows and report contract pass count, repeat-calibrated K_eff, marginal Rescue bounds, and unresolved rate per task; input is all ledger outputs and output is the final selector-free audit report. Legacy B4 rows cannot receive the new D label unless a valid state-column schema is supplied."
+      }
+    ],
+    "dry_run": {
+      "instance": "Three tasks, 20 parents/task, 8 arms including the tie-broken fixed reference, 3 repeats; a micro-instance uses three identical repeats, a 1e-12 trajectory perturbation, n=10 Bernoulli outcomes, and a four-parent development/four-parent held-out negative-control example.",
+      "execution": {
+        "mode": "executed",
+        "script": "import math,random\nfrom itertools import combinations\ndef l1(a,b): return sum(abs(x-y) for x,y in zip(a,b))\ndef dtw(xs,ys):\n n,m=len(xs),len(ys); d=[[math.inf]*(m+1) for _ in range(n+1)]; d[0][0]=0.0\n for i in range(1,n+1):\n  for j in range(1,m+1): d[i][j]=l1(xs[i-1],ys[j-1])+min(d[i-1][j],d[i][j-1],d[i-1][j-1])\n return d[n][m]\ndef q95(v):\n v=sorted(v); p=.95*(len(v)-1); lo=int(p); hi=min(lo+1,len(v)-1); return v[lo]*(hi-p)+v[hi]*(p-lo)\ndef mixe(n,s,q):\n if q==0: return math.inf if s else math.exp(math.lgamma(s+.5)+math.lgamma(n-s+.5)-math.lgamma(n+1)-2*math.lgamma(.5))\n if q==1: return math.inf if s<n else math.exp(math.lgamma(s+.5)+math.lgamma(n-s+.5)-math.lgamma(n+1)-2*math.lgamma(.5))\n return math.exp(math.lgamma(s+.5)+math.lgamma(n-s+.5)-math.lgamma(n+1)-2*math.lgamma(.5)-s*math.log(q)-(n-s)*math.log1p(-q))\ndef gridcs(n,s,thr):\n a=[q/10000 for q in range(10001) if mixe(n,s,q/10000)<thr]; return min(a),max(a)\nprint('expanded_branches=20*3*8*3=',20*3*8*3)\nr=[[(0.,),(0.,),(0.,)]]*3; pd=[dtw(r[i],r[j]) for i,j in combinations(range(3),2)]; tau=q95(pd); tiny=[[(0.,),(1e-12,),(0.,)]]*3; ds=sorted(dtw(x,y) for x in tiny for y in r); print('repeat',pd,tau,ds[4],int(ds[4]>tau))\nx=[(0.,),(1.,),(0.,),(0.,)]; y=[(0.,),(0.,),(1.,),(0.,)]; print('aligned_vs_dtw',sum(l1(a,b) for a,b in zip(x,y)),dtw(x,y))\nthr=1/(.05/3)\nfor s in (0,2,10): print('cs',s,gridcs(10,s,thr),thr)\nrng=random.Random(20260803); ok=0\nfor z in range(10000):\n ss=[0,0,0]; good=True\n for n in range(1,21):\n  for t,q in enumerate((.05,.1,.2)):\n   ss[t]+=rng.random()<q; good &= mixe(n,ss[t],q)<thr\n ok+=good\nprint('mc_coverage',ok/10000)\nA=[1,1,0,1];F=[0,1,0,0];Y=[1,0,0,1];pa=sum(A)/4;pf=sum(F)/4; pu=pa*(1-pf); pl=pa*pf; print('unpaired',pa,pf,pu,pl,sum((pu-y)**2 for y in Y)/4,sum((pl-y)**2 for y in Y)/4)\nprint('vacuous_stop',all(x in ('complementary','utility-redundant','unresolved') for x in ['unresolved']*3))",
+        "output": "expanded_branches=20*3*8*3= 1440\nrepeat [0.0, 0.0, 0.0] 0.0 1e-12 1\naligned_vs_dtw 2.0 0.0\ncs 0 (0.0, 0.4418) 60.0\ncs 2 (0.0054, 0.7068) 60.0\ncs 10 (0.5582, 1.0) 60.0\nmc_coverage 0.9865\nunpaired 0.75 0.25 0.5625 0.1875 0.25390625 0.34765625\nvacuous_stop True"
+      },
+      "computed_quantities": [
+        {
+          "quantity": "expanded branch workload",
+          "value": "1440 branch rollouts",
+          "arithmetic": "20 parents/task x 3 tasks x 8 arms x 3 repeats = 1440; f is one of the 8 arms"
+        },
+        {
+          "quantity": "legacy B4-O1 workload and key schema",
+          "value": "144 files; every keyset is exactly actions/states/target_contacts",
+          "arithmetic": "6 parent-task cases x 8 arms x 3 repeats = 144; executed scan found 144/144 identical keysets and no named EE/object-pose key"
+        },
+        {
+          "quantity": "strongest fixed multiplicity",
+          "value": "2 tied arms: [0,4]",
+          "arithmetic": "directly read B2_FROZEN_METRICS.json strongest_fixed_arms"
+        },
+        {
+          "quantity": "identical-repeat threshold",
+          "value": "tau95=0 and D(1e-12 perturbation)=1",
+          "arithmetic": "q95([0,0,0])=0; 1e-12>0"
+        },
+        {
+          "quantity": "DTW versus fixed-time distance",
+          "value": "same-clock L1=2, DTW=0",
+          "arithmetic": "a one-step delayed pulse is different at fixed timestamps but DTW warps it to zero cost"
+        },
+        {
+          "quantity": "mixture-CS executable example",
+          "value": "n=10,s=2 gives [0.0054,0.7068] at threshold 60",
+          "arithmetic": "T=3, alpha_task=.05/3, threshold=1/alpha_task=60; grid inversion of the stated beta-mixture likelihood ratio"
+        },
+        {
+          "quantity": "mixture-CS statistical arbitration",
+          "value": "simultaneous sequential coverage 0.9865",
+          "arithmetic": "9865/10000 Monte Carlo replications covered q=(.05,.10,.20) for every n=1..20"
+        },
+        {
+          "quantity": "negative-control predictor semantics",
+          "value": "rescue predictor 0.5625 versus literal co-success product 0.1875",
+          "arithmetic": "pA=.75,pF=.25; rescue independence gives pA(1-pF)=.5625, whereas pA*pF=.1875 predicts co-success"
+        }
+      ],
+      "anomalies": [
+        "The original S3 wording can execute f twice: 20x3x9x3=1620 rather than the intended 1440, because B2's f is an arm in the eight-arm library.",
+        "All 144 legacy trajectory.npz files lack named EE/object-pose keys; treating them as already named is not executable without an external state-column schema.",
+        "B2 strongest fixed is not unique: arms 0 and 4 tie, so W changes with an unspecified f.",
+        "Under identical repeats tau95=0; a 1e-12 numerical perturbation produces D=1, so repeat calibration degenerates to exact non-equality.",
+        "'Time-aligned' and DTW are not the same operation: the executed delayed-pulse example has fixed-time L1=2 but DTW=0.",
+        "The named Beta(1/2,1/2) mixture alone did not specify M_n(q), inversion, endpoint conventions, or alpha use; S8 therefore could not be executed as written.",
+        "Because unresolved is the else label, 'stop when every task is complementary, redundant, or unresolved' is true even for [0,1] bounds and causes immediate stopping.",
+        "The literal product p(candidate success)p(fixed success) is a co-success predictor, not the unpaired rescue predictor p(candidate success)(1-p(fixed success))."
+      ]
+    },
+    "degenerate_probes": [
+      {
+        "probe": "empty parent set / n=0",
+        "behavior": "M_0(q)=1 and C_0=[0,1]; all task labels are unresolved.",
+        "finding": "Original S8 nevertheless allows immediate stop because unresolved is listed as a stopping certificate; repaired to require a minimum complete block and to stop early only when every task is resolved."
+      },
+      {
+        "probe": "k=0 eligible non-reference candidates",
+        "behavior": "Define max over the empty set as Y=0 only when eligibility is known complete; repeated complete parents can support utility redundancy.",
+        "finding": "The empty-max convention was undefined and is now stated in S7."
+      },
+      {
+        "probe": "all-identical repeat trajectories",
+        "behavior": "All three pair distances are zero, empirical q95 is zero, and any positive float dust passes D.",
+        "finding": "Patched with a predeclared 1e-6 normalized distance floor."
+      },
+      {
+        "probe": "ties at strongest-fixed selection",
+        "behavior": "Actual B2 metrics return arms [0,4], so singular f and hence W are multivalued.",
+        "finding": "Patched with deterministic lowest-arm-ID tie breaking frozen in the manifest."
+      },
+      {
+        "probe": "single candidate equal to f",
+        "behavior": "d=0, tau>=1e-6, D=0, W=0; the ledger halts and assigns behavioral collapse rather than a marginal win.",
+        "finding": null
+      },
+      {
+        "probe": "missing named trajectory channels",
+        "behavior": "D is missing. If no other candidate establishes Y=1, the parent outcome is unknown and is excluded from the Bernoulli sequence rather than counted as zero.",
+        "finding": "All legacy B4 files hit this probe unless a valid state-column schema is supplied; the patch forbids using them as behavior calibration evidence by key name alone."
+      },
+      {
+        "probe": "maximum specified workload",
+        "behavior": "At 20 complete parents/task, 8 arms, 3 repeats, execution halts after exactly 1440 branches; unresolved tasks remain honestly unresolved.",
+        "finding": null
+      }
+    ],
+    "claim_step_map": [
+      {
+        "claim": "B4-O1 already records named time-aligned end-effector pose, gripper state, and object pose channels.",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "144/144 inspected legacy npz files have only actions/states/target_contacts keys"
+      },
+      {
+        "claim": "The strongest fixed candidate defines a unique matched reference f.",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "actual strongest_fixed_arms=[0,4]"
+      },
+      {
+        "claim": "Repeat-calibrated D distinguishes behavior beyond repeat noise.",
+        "established_by": "S5",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "the pooled development repeat distances represent future parent noise",
+          "the named channel schema and IQR scales are valid",
+          "the normalized epsilon floor exceeds logging dust without erasing meaningful motion"
+        ],
+        "arbitration": "executed-mc",
+        "measured": "deterministic edge execution: tau=0 without floor and D=1 for a 1e-12 perturbation; no population calibration claim can be settled from three equal repeats"
+      },
+      {
+        "claim": "The confidence sequence is simultaneous over tasks and valid under adaptive stopping.",
+        "established_by": "S8",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "parents are iid Bernoulli draws from the declared per-task generation process",
+          "only complete parent outcomes enter in predeclared order",
+          "the beta-mixture likelihood-ratio formula and taskwise alpha allocation are used exactly"
+        ],
+        "arbitration": "executed-mc",
+        "measured": "0.9865 simultaneous sequential coverage over 10000 simulations for T=3 and n<=20 after formula completion"
+      },
+      {
+        "claim": "The ledger localizes the first unsupported contract-to-behavior-to-opportunity implication.",
+        "established_by": "S4-S7",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "E is a valid executability proxy",
+          "D is a valid behavioral-separation proxy",
+          "missing D does not get silently encoded as failure"
+        ],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "No selector is trained and no recovery policy is modified.",
+        "established_by": "S1-S10",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "The unpaired negative control has a held-out parent-level Brier and coverage comparison.",
+        "established_by": "S9",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "the split is frozen before outcomes are examined",
+          "A and F are the intended marginals",
+          "coverage from one held-out block is described as inclusion rather than estimated frequentist coverage"
+        ],
+        "arbitration": "executed-mc",
+        "measured": "micro-instance Brier=0.253906 for pA(1-pF), versus 0.347656 for the erroneous literal pA*pF"
+      }
+    ],
+    "naive_comparison": {
+      "declared_branch": "(i) false-premise",
+      "naive_version": "For each task, compute the six-case Oracle@8-minus-best-fixed point difference and attach an ordinary fixed-n binomial interval, with no contract/D decomposition and no time-uniform multiplicity adjustment.",
+      "instance_behavior": {
+        "naive": "With two pilot parents and zero observed marginal wins, the point estimate is 0 and can be narrated as no rescue; it provides no taskwise first-break label and is not valid for repeated optional stopping.",
+        "mechanism": "For n=10,s=0, the completed simultaneous mixture CS is [0,0.4418], which remains unresolved at delta=0.10; E/D/W rows additionally identify where evidence is missing or fails.",
+        "divergence": "naive point 0 versus mechanism upper bound 0.4418 on the executed small instance; the full mechanism refuses a redundancy label"
+      },
+      "verdict": "confronts_obstacle",
+      "reasoning": "After the procedural repairs, the extra matched layers and time-uniform taskwise CS directly prevent the candidate's declared failure mode: a sparse max-over-library pilot being turned into a structural zero. The original stopping sentence would have erased this advantage by halting on 'unresolved'; that defect is patched."
+    }
+  },
+  "verdict": "patched",
+  "unrepaired": [
+    {
+      "finding": "A single fixed 10-parent held-out block per task can score Brier loss but cannot empirically estimate frequentist confidence-sequence coverage; the locked falsification paragraph's 'Brier score or simultaneous interval coverage' is operational only through its Brier alternative unless repeated independent audit splits are added.",
+      "severity": "note",
+      "why_not_repaired": "The falsification_prediction field is merger-forbidden in Phase 2.3. S9 is repaired to define the predictor and split and to label holdout interval inclusion as descriptive, avoiding a false coverage claim without altering the locked kill switch.",
+      "verbatim_step_quote": "9. On the held-out half of C3G-Parent20, score the certificate's predicted marginal-win incidence and interval coverage, then compare against the naive Oracle-minus-fixed point estimate; input is the frozen development ledger and held-out successes, and output is Brier score, coverage, and stage-label stability.",
+      "executed_evidence": "For development A=[1,1,0,1], F=[0,1,0,0], the unpaired rescue predictor is pA(1-pF)=0.75*0.75=0.5625 and held-out W=[1,0,0,1] gives Brier=0.253906. This is a defined predictive score. By contrast, one held-out count supplies one inclusion indicator, not repeated-sampling coverage frequency.",
+      "reading_dependence": "reading_robust"
+    }
+  ],
+  "applied_revisions": [
+    {
+      "scope": "coherence",
+      "op": "replace",
+      "field": "core_mechanism",
+      "value": "The method builds a Contract-Behavior-Opportunity Breakpoint Ledger from the B2 EQCRG audit and a 20-parent-per-task C3G audit split. The manifest contains all eight arms exactly once and resolves B2's observed strongest-fixed tie by choosing the lowest arm ID among tied strongest arms before expanded outcomes are read. Legacy B4-O1 trajectory.npz files expose only actions, states, and target_contacts keys; they are not claimed to contain named pose channels unless a versioned state-column schema maps them. The expanded logger must therefore export named end-effector pose, gripper state, and object-pose channels on the common simulator clock, or mark D missing. For each task t, parent p, arm c, and three repeats r, let E_tpc indicate all 14 deterministic EQCRG checks pass. Let S_tpc be majority success across the three repeats. Trajectories are sampled on the same clock before DTW; DTW is permitted to warp timestamps, so they are not described as already temporally registered. Channel scales are frozen from the 10-parent development half. For each t,c, tau_tc is max(1e-6 normalized units, the empirical 95th percentile of pooled within-parent pairwise-repeat, path-normalized DTW distances on development parents). d_tpc is the median path-normalized DTW distance over all 3x3 candidate/fixed repeat pairs, and D_tpc=1[d_tpc>tau_tc]. Let W_tpc=S_tpc(1-S_tpf) and Y_tp=max_c E_tpc D_tpc W_tpc, with max(empty)=0 only when eligibility and all required D values are completely observed; otherwise Y is missing. The estimand is q_t=P_p(Y_tp=1) for the declared parent generator. After each complete parent block, with s_n=sum_p Y_tp, compute M_tn(q)=B(s_n+1/2,n-s_n+1/2)/(B(1/2,1/2)q^s_n(1-q)^(n-s_n)) using continuous boundary conventions, alpha_t=0.05/T, C_tn={q in [0,1]: M_tn(q)<1/alpha_t}, and endpoints L_tn,U_tn. A task is complementary when L_tn>0.10, utility-redundant when U_tn<0.10, and unresolved otherwise. Stop early only when every task is resolved as complementary or utility-redundant; otherwise continue to the 20-parent cap. The predeclared hash split is 10 development and 10 held-out parents per task. For the negative control define A_tp=max_c E_tpc D_tpc S_tpc and F_tp=S_tpf, freeze q_unpaired,t=mean_dev(A)(1-mean_dev(F)), and score that constant predictor against held-out Y by Brier loss; the literal product mean(A)mean(F) is co-success, not rescue. Holdout interval inclusion is descriptive, not an empirical estimate of frequentist coverage. Pilot rows remain separate and cannot receive the new behavior label without a valid legacy channel schema. No selector is trained, arm is chosen online, or recovery policy is modified.",
+      "outcome": "applied",
+      "delta_summary": "Repairs T1-T4 findings on the non-unique fixed reference, absent named legacy channels, repeat aggregation, DTW semantics, zero threshold, complete mixture-CS formula, vacuous stopping, and undefined unpaired predictor/split."
+    },
+    {
+      "scope": "coherence",
+      "op": "replace",
+      "field": "core_mechanism_steps",
+      "value": "1. Freeze a manifest with the eight B2 arm IDs, all 14 EQCRG checks, horizons, pilot IDs, and a trajectory-channel schema; set f to the lowest arm ID among the tied strongest-fixed arms, and flag legacy pose channels unavailable when no schema exists.\n2. Sample exactly 20 parents per each of the three tasks and freeze a task-stratified hash split of 10 development and 10 held-out parents; retain the six old cases as historical pilot rows, not additional reruns.\n3. At h>=24, execute each of the eight arms exactly once for each of three predeclared seeds from every parent, producing 20*3*8*3=1440 branches, named common-clock trajectories, and repeat-level binary successes.\n4. Run all 14 checks and emit E plus failure codes; invalidate a cell if supposedly deterministic checks disagree across repeats.\n5. On development parents, freeze channel IQR scales and tau_tc=max(1e-6, pooled within-parent repeat-pair DTW q95); compute path-normalized DTW, d_tpc as the median of the 3x3 candidate/fixed distances, and D=1[d>tau], marking D missing if any required named channel or scale is unavailable.\n6. Define S_tpc by majority of three repeat successes, join c and f on the identical parent key, compute W_tpc=S_tpc(1-S_tpf), and reject unmatched rows.\n7. Assign the first unsupported implication. Define Y_tp=max_c EDW, using max(empty)=0 only for fully observed eligibility; if a missing D could conceal a win, keep Y missing and exclude that parent from the Bernoulli sequence.\n8. For each task and complete-parent prefix, compute M_n(q)=B(s+1/2,n-s+1/2)/(B(1/2,1/2)q^s(1-q)^(n-s)), alpha_t=.05/T, and C_n={q:M_n(q)<1/alpha_t}; label from its endpoints and stop early only when every task is complementary or utility-redundant, otherwise at 20 parents.\n9. Freeze q_pair=mean_dev[A(1-F)] and q_unpaired=mean_dev(A)(1-mean_dev(F)), where A=max_c EDS_c and F=S_f; score both on held-out Y with Brier loss. Report development-CS versus held-out-rate inclusion only as descriptive stability, not estimated frequentist coverage.\n10. Publish pilot and expanded rows separately and report the exact 1440-branch workload, contract pass count, repeat-calibrated K_eff, marginal Rescue bounds, unresolved rate, Brier comparison, missingness, and schema failures per task.",
+      "outcome": "applied",
+      "delta_summary": "Repairs T1-T3 dataflow holes and makes the branch workload, dimensions, missingness, stopping, predictor, and split directly executable."
+    },
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "core_mechanism_reasoning",
+      "value": "IMPLEMENTATION CLARIFICATIONS FROM COHERENCE TRACE. B2 has a strongest-fixed tie (arms 0 and 4), resolved by lowest arm ID before expanded outcomes; f is included once among eight arms. The expanded workload is 20 parents/task x 3 tasks x 8 arms x 3 repeats = 1440 branches. Legacy trajectory.npz keys do not themselves name EE/object-pose channels, so legacy D is missing absent a versioned state schema. Common-clock sampling precedes DTW and is not claimed to prevent warping. Same-candidate thresholds are pooled on the development half with a 1e-6 normalized floor. The Beta(1/2,1/2) mixture likelihood ratio and inversion are given in the mechanism, and unresolved never triggers early stopping. The negative-control rescue predictor is p(A=1)(1-p(F=1)), frozen on a predeclared 10/10 split and evaluated by held-out Brier loss; one holdout inclusion indicator is not claimed to estimate frequentist coverage.",
+      "outcome": "applied",
+      "delta_summary": "Aligns the premises and naive-baseline rationale with the executed T1-T5 repairs without changing the declared estimand or falsification kill switch."
+    },
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "gap_closure[0].how_closed",
+      "value": "The diagnostic is valid only for complete named-channel cells; legacy generic state arrays without a versioned schema are reported as instrumentation-missing rather than behavioral collapse.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the T1/T3 narrative implication that the actual legacy B4 files can already support the named-channel behavior witness."
+    },
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "gap_closure[1].how_closed",
+      "value": "Resolution uses the explicit beta-mixture likelihood-ratio inversion and continues through unresolved labels until the parent cap unless every task receives a directional label.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the T1/T3 missing formula and vacuous unresolved-stopping defect in the finite-parent certificate narrative."
+    }
+  ],
+  "final_candidate": {
+    "title": "Breakpoint Ledger for Auditing Frozen Recovery Libraries",
+    "hook": "We test the prediction that a frozen recovery library can remain contract-complete and repeat-distinct yet fail specifically at the behavior→opportunity boundary. On an expanded matched-parent set, repeat-calibrated realized candidate count should remain high while the simultaneous lower bound on marginal Rescue remains at zero.",
+    "hook_shape_rationale": "This is shape (a), a surprising empirical reveal: the named metrics are repeat-calibrated realized candidate count and the simultaneous lower confidence bound on parent-level marginal Rescue, predicted to separate in opposite diagnostic directions. Shape (c) was viable because the audit trains no selector and adds no policy parameters, but was rejected because zero added parameters is less scientifically informative than the predicted stage-localized split.",
+    "gap_closure": [
+      {
+        "gap": "No retrieved frontier leaf yields an outcome-level diagnosis that separately identifies attrition at semantic executability, realized behavioral separation, and marginal recovery complementarity when the first two appear high and the last is near zero — stakes: practitioners can deploy large but useless recovery libraries, while researchers can mistake distinct trajectories for evidence that repertoire diversity transfers to recovery value.",
+        "main_pattern": "controlled_diagnostic_design",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "companion_pattern": "heterogeneous_decomposition",
+        "how_closed": "Corpus support is thin for robot QD; C02 supplies matched restored-checkpoint instances that independently expose contract, repeat-calibrated behavior, and parent-level wins, while heterogeneous decomposition turns their evidence tensor into first-breakpoint labels rather than an aggregate oracle score. The diagnostic is valid only for complete named-channel cells; legacy generic state arrays without a versioned schema are reported as instrumentation-missing rather than behavioral collapse."
+      },
+      {
+        "gap": "No retrieved frontier leaf determines whether a near-zero oracle gap under only two parents per task is a structural absence of complementary wins or an unresolved finite-sample quantity — stakes: practitioners may discard useful candidates or retain dead weight, while the pilot cannot support a transferable conclusion about the diversity-opportunity relationship.",
+        "main_pattern": "controlled_diagnostic_design",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "companion_pattern": null,
+        "how_closed": "Corpus support is thin for frozen manipulation recovery; C02 replaces the two-parent point estimate with task-stratified matched-parent evidence and a predeclared three-way certificate—complementary, utility-redundant, or unresolved—whose ground truth is observed success rather than the library's own diversity score. Resolution uses the explicit beta-mixture likelihood-ratio inversion and continues through unresolved labels until the parent cap unless every task receives a directional label."
+      }
+    ],
+    "core_mechanism": "The method builds a Contract-Behavior-Opportunity Breakpoint Ledger from the B2 EQCRG audit and a 20-parent-per-task C3G audit split. The manifest contains all eight arms exactly once and resolves B2's observed strongest-fixed tie by choosing the lowest arm ID among tied strongest arms before expanded outcomes are read. Legacy B4-O1 trajectory.npz files expose only actions, states, and target_contacts keys; they are not claimed to contain named pose channels unless a versioned state-column schema maps them. The expanded logger must therefore export named end-effector pose, gripper state, and object-pose channels on the common simulator clock, or mark D missing. For each task t, parent p, arm c, and three repeats r, let E_tpc indicate all 14 deterministic EQCRG checks pass. Let S_tpc be majority success across the three repeats. Trajectories are sampled on the same clock before DTW; DTW is permitted to warp timestamps, so they are not described as already temporally registered. Channel scales are frozen from the 10-parent development half. For each t,c, tau_tc is max(1e-6 normalized units, the empirical 95th percentile of pooled within-parent pairwise-repeat, path-normalized DTW distances on development parents). d_tpc is the median path-normalized DTW distance over all 3x3 candidate/fixed repeat pairs, and D_tpc=1[d_tpc>tau_tc]. Let W_tpc=S_tpc(1-S_tpf) and Y_tp=max_c E_tpc D_tpc W_tpc, with max(empty)=0 only when eligibility and all required D values are completely observed; otherwise Y is missing. The estimand is q_t=P_p(Y_tp=1) for the declared parent generator. After each complete parent block, with s_n=sum_p Y_tp, compute M_tn(q)=B(s_n+1/2,n-s_n+1/2)/(B(1/2,1/2)q^s_n(1-q)^(n-s_n)) using continuous boundary conventions, alpha_t=0.05/T, C_tn={q in [0,1]: M_tn(q)<1/alpha_t}, and endpoints L_tn,U_tn. A task is complementary when L_tn>0.10, utility-redundant when U_tn<0.10, and unresolved otherwise. Stop early only when every task is resolved as complementary or utility-redundant; otherwise continue to the 20-parent cap. The predeclared hash split is 10 development and 10 held-out parents per task. For the negative control define A_tp=max_c E_tpc D_tpc S_tpc and F_tp=S_tpf, freeze q_unpaired,t=mean_dev(A)(1-mean_dev(F)), and score that constant predictor against held-out Y by Brier loss; the literal product mean(A)mean(F) is co-success, not rescue. Holdout interval inclusion is descriptive, not an empirical estimate of frequentist coverage. Pilot rows remain separate and cannot receive the new behavior label without a valid legacy channel schema. No selector is trained, arm is chosen online, or recovery policy is modified.",
+    "core_mechanism_reasoning": "BLOCK 1 — PREMISES ledger:\nP1. Deterministic EQCRG checks operationalize semantic executability for the frozen B2/B4-O1 contract; believed because each check is evaluated offline on the same immutable candidate specification, but this does not prove task success.\nP2. Same-candidate repeat dispersion is an appropriate task-local noise floor for declaring realized behavioral separation; untested — falsification target, because repeat stability has only been observed in the pilot and may vary over new parents.\nP3. Observed binary success on matched restored checkpoints is an outcome oracle independent of contract and trajectory-diversity scores; believed because success is computed by the existing C3G task evaluator, not by the candidate library.\nOBSERVATION-MODEL. Parent checkpoints are sampled from the existing C3G parent-generation process and every eligible frozen candidate plus the fixed reference is rolled out from the identical restored checkpoint; the present two-parent pilot is incomplete, and branch availability is horizon-dependent, so inference is restricted to h≥24 where the pilot recorded K_eff=7 and new missing candidates remain explicitly missing.\nESTIMAND. q_t=P_p[max over eligible c of E_tpc D_tpc W_tpc=1] under task t's C3G parent-checkpoint generation process, with delta=0.10 fixed before examining the expanded split.\nBLOCK 2 — NAIVE-BASELINE AUDIT. The naive runnable audit computes Oracle@8 minus strongest-fixed success on the six B2 parent-task cases and reports a binomial interval; branch (i) applies because it silently treats a two-parent-per-task, paired and max-selected observation with horizon-varying candidate availability as if it were an adequately resolved independent sample. A matched-binomial interval is textbook, but the unsolved domain-specific structure is the nested contract→repeat-calibrated-trajectory→rare-win process, shared restored-state dependence among candidates, and K_eff eligibility that changes before h=24; the ledger and simultaneous task-wise stopping rule model those couplings together rather than cosmetically replotting the oracle gap.\nBLOCK 3 — The finite-parent gap shares machinery with breakpoint localization because both require the same candidate-by-restored-parent tensor; removing the resolution certificate would make the opportunity-stage label unverifiable, so a separate module would duplicate observations and weaken pairing. I rejected descriptor coverage, option/successor-feature diversity, ensemble disagreement, a bare virtual-best portfolio score, and contingency replanning because each is an occupied lineage node or presumes the implication being audited; I also rejected candidate selection and all previously failed mechanism families because they change the library or re-encode geometry instead of diagnosing its contract→behavior→opportunity break. IMPLEMENTATION CLARIFICATIONS FROM COHERENCE TRACE. B2 has a strongest-fixed tie (arms 0 and 4), resolved by lowest arm ID before expanded outcomes; f is included once among eight arms. The expanded workload is 20 parents/task x 3 tasks x 8 arms x 3 repeats = 1440 branches. Legacy trajectory.npz keys do not themselves name EE/object-pose channels, so legacy D is missing absent a versioned state schema. Common-clock sampling precedes DTW and is not claimed to prevent warping. Same-candidate thresholds are pooled on the development half with a 1e-6 normalized floor. The Beta(1/2,1/2) mixture likelihood ratio and inversion are given in the mechanism, and unresolved never triggers early stopping. The negative-control rescue predictor is p(A=1)(1-p(F=1)), frozen on a predeclared 10/10 split and evaluated by held-out Brier loss; one holdout inclusion indicator is not claimed to estimate frequentist coverage.",
+    "core_mechanism_steps": "1. Freeze a manifest with the eight B2 arm IDs, all 14 EQCRG checks, horizons, pilot IDs, and a trajectory-channel schema; set f to the lowest arm ID among the tied strongest-fixed arms, and flag legacy pose channels unavailable when no schema exists.\n2. Sample exactly 20 parents per each of the three tasks and freeze a task-stratified hash split of 10 development and 10 held-out parents; retain the six old cases as historical pilot rows, not additional reruns.\n3. At h>=24, execute each of the eight arms exactly once for each of three predeclared seeds from every parent, producing 20*3*8*3=1440 branches, named common-clock trajectories, and repeat-level binary successes.\n4. Run all 14 checks and emit E plus failure codes; invalidate a cell if supposedly deterministic checks disagree across repeats.\n5. On development parents, freeze channel IQR scales and tau_tc=max(1e-6, pooled within-parent repeat-pair DTW q95); compute path-normalized DTW, d_tpc as the median of the 3x3 candidate/fixed distances, and D=1[d>tau], marking D missing if any required named channel or scale is unavailable.\n6. Define S_tpc by majority of three repeat successes, join c and f on the identical parent key, compute W_tpc=S_tpc(1-S_tpf), and reject unmatched rows.\n7. Assign the first unsupported implication. Define Y_tp=max_c EDW, using max(empty)=0 only for fully observed eligibility; if a missing D could conceal a win, keep Y missing and exclude that parent from the Bernoulli sequence.\n8. For each task and complete-parent prefix, compute M_n(q)=B(s+1/2,n-s+1/2)/(B(1/2,1/2)q^s(1-q)^(n-s)), alpha_t=.05/T, and C_n={q:M_n(q)<1/alpha_t}; label from its endpoints and stop early only when every task is complementary or utility-redundant, otherwise at 20 parents.\n9. Freeze q_pair=mean_dev[A(1-F)] and q_unpaired=mean_dev(A)(1-mean_dev(F)), where A=max_c EDS_c and F=S_f; score both on held-out Y with Brier loss. Report development-CS versus held-out-rate inclusion only as descriptive stability, not estimated frequentist coverage.\n10. Publish pilot and expanded rows separately and report the exact 1440-branch workload, contract pass count, repeat-calibrated K_eff, marginal Rescue bounds, unresolved rate, Brier comparison, missingness, and schema failures per task.",
+    "falsification_prediction": "Run the frozen B2 candidate library and strongest fixed candidate from twenty restored C3G parent checkpoints per existing task, with three repeats and the existing B2 EQCRG and B4-O1 logging pathways, then measure contract-pass count, repeat-calibrated behavioral K_eff, matched marginal Rescue, and its simultaneous bounds. The predicted signature is that contract-pass and behavioral K_eff remain high while the lower bound on marginal Rescue stays at zero and most resolved attrition, if any, is assigned to behavior→opportunity; a shift to semantic or behavioral attrition falsifies that stage-localization claim, and an upper Rescue bound below delta is not predicted from the current pilot. The single load-bearing variable is the matched opportunity witness W_tpc; as a negative control, replace its matched construction with the product of unpaired candidate and fixed marginal success rates while preserving task totals. If checkpoint pairing is mechanistically necessary, this control must worsen held-out parent-level Rescue Brier score or simultaneous interval coverage; failure to do so reduces the proposal to a standard unpaired oracle-gap report.",
+    "compute_budget": "18 GPU-days on 80GB-class GPUs for the full twenty-parent-per-task, three-repeat frozen-policy campaign and analysis; $0 paid API cost. The modest self-built C3G-Parent20 audit split requires simulator checkpoint generation and approximately two researcher-days of manifest and log validation.",
+    "differentiation_from_lit": [
+      {
+        "paper_id": "arxiv:2407.17515",
+        "delta": "At abstract-only evidence strength, that work identifies redundant bounded QD archives and weak generalization, whereas this candidate constructs matched restored-checkpoint witnesses and simultaneous finite-parent certificates that localize the first failed contract→behavior→opportunity implication."
+      },
+      {
+        "paper_id": "openreview:b8RqTaDyb3",
+        "delta": "At abstract-only evidence strength, that work demonstrates downstream adaptation after real-world repertoire discovery, whereas this candidate measures whether a frozen repertoire contains any parent-conditional win over its strongest fixed member without training a selector or adapting a behavior."
+      },
+      {
+        "paper_id": "pmlr:v330:chen26a",
+        "delta": "At abstract-only evidence strength, that work selects and modulates pretrained behaviors online, whereas this candidate leaves all behaviors frozen and emits an auditable unresolved-versus-utility-redundant certificate for the repertoire before selection is considered."
+      }
+    ],
+    "almost_prior_paper_id": "arxiv:2407.17515",
+    "what_step_was_missed": "It would have needed to construct matched parent-level semantic, repeat-calibrated trajectory, and marginal-win witnesses plus a simultaneous finite-parent resolution rule that can refuse a utility-redundancy conclusion when the oracle gap is under-resolved.",
+    "signature_terms": [
+      "contract behavior opportunity breakpoint",
+      "matched parent recovery audit",
+      "finite parent rescue certificate",
+      "repeat calibrated behavioral witness"
+    ],
+    "alias_terms": [
+      "paired potential outcome decomposition",
+      "multistate attrition endpoint analysis",
+      "portfolio complementarity uncertainty quantification"
+    ],
+    "composition_note": ""
+  },
+  "falsification_rewritten": false
+}

@@ -1,0 +1,15 @@
+{
+  "bind_address": "127.0.0.1",
+  "device": "cuda",
+  "environment_action_transform_id": "libero_osc_pose_clip_panda_gripper_sign_v2",
+  "ghost_gripper_repo": "/home/yixiuhong/ghost_gripper_experiments",
+  "lerobot_src": "/home/yixiuhong/lerobot_src/src",
+  "max_observation_bytes": 16777216,
+  "max_request_bytes": 33554432,
+  "observation_size": 64,
+  "policy_path": "/home/yixiuhong/outputs_old_backup/pi05_libero_finetune/checkpoints/050000/pretrained_model",
+  "policy_protocol_version": "c3g_frozen_policy_v3",
+  "port": 8765,
+  "suite": "libero_spatial",
+  "torch_threads": 4
+}

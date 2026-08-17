@@ -1,0 +1,28 @@
+{
+  "schema_version": "c3g_f3_d_r1_attempt_3_failure_archive_v1",
+  "status": "F3_D_R1_ATTEMPT_3_FAILED_NO_RETRY_ARCHIVED",
+  "formal_command": "python scripts/run_f3_d_r1_recovery.py",
+  "failure_coordinate": {"parent_row": 2, "candidate_index": 7, "repeat_index": 0},
+  "failure_phase": "adapter.reset import before simulator construction",
+  "error_type": "ModuleNotFoundError",
+  "error": "No module named 'libero'",
+  "root_cause": "wrong Python runtime; /opt/miniconda3/bin/python lacks frozen LIBERO runtime",
+  "correct_frozen_python": "/home/yixiuhong/.conda/envs/pi0lerobot/bin/python",
+  "completed_recovery_branches": 0,
+  "simulator_environment_steps": 0,
+  "provider_requests": 0,
+  "automatic_retry": false,
+  "retry_executed": false,
+  "recovery_archive": "outputs/f3_d_candidate_truth_recovery_r1_attempt_3_failed",
+  "work_archive": "work/f3_d_candidate_truth_recovery_r1_attempt_3_failed",
+  "archived_file_sha256": {
+    "outputs/f3_d_candidate_truth_recovery_r1_attempt_3_failed/F3_D_R1_EXECUTION.log": "633572883423b6d8dad0eac813a04af02bb09d38d25950a7c8d690c66cfb3949",
+    "outputs/f3_d_candidate_truth_recovery_r1_attempt_3_failed/F3_D_R1_MANIFEST.json": "3645db985f0245383fb50e7951b65fd803b95c33544394fc101631e00b7d4a34",
+    "outputs/f3_d_candidate_truth_recovery_r1_attempt_3_failed/F3_D_R1_ROUTE.json": "6e254e75ad8b90f9edf4f69a9acfc1a21817d4c781e04a36e76b00034ab25838",
+    "work/f3_d_candidate_truth_recovery_r1_attempt_3_failed/F3_D_R1_FAILURE.json": "7389211943d6709aed0464da70354c046073eb570aed9cdf99f031daa0d85028",
+    "work/f3_d_candidate_truth_recovery_r1_attempt_3_failed/F3_D_R1_T0_PREFLIGHT.json": "873bf6b63eb97ee69a9081f702828b203c0e814102d237a00f54849fa15e8e67"
+  },
+  "formal_metrics_computed": false,
+  "critic_trained": false,
+  "f3_e_executed": false
+}

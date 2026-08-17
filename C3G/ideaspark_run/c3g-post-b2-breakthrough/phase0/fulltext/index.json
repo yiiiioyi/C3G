@@ -1,0 +1,92 @@
+{
+  "semanticscholar:8a340822717cb795e448631529d2fefbc588809c": {
+    "file": "fulltext/semanticscholar_8a340822717cb795e448631529d2fefbc588809c.md",
+    "title": "RACER: Rich Language-Guided Failure Recovery Policies for Imitation Learning",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 5386,
+    "method_chars": 40615,
+    "warning": null
+  },
+  "semanticscholar:4c590291dbbefa850d56864639a8fa4d2ada7b8b": {
+    "file": "fulltext/semanticscholar_4c590291dbbefa850d56864639a8fa4d2ada7b8b.md",
+    "title": "RecoveryChaining: Learning Local Recovery Policies for Robust Manipulation",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 4255,
+    "method_chars": 16260,
+    "warning": null
+  },
+  "semanticscholar:bb9d1e2de8d4a982b5c8d0e407abadfe11432246": {
+    "file": "fulltext/semanticscholar_bb9d1e2de8d4a982b5c8d0e407abadfe11432246.md",
+    "title": "Closed-Loop Open-Vocabulary Mobile Manipulation with GPT-4V",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 5457,
+    "method_chars": 7165,
+    "warning": null
+  },
+  "semanticscholar:adf2864e8e4d29599ed69022994d4e58d4b0b5e9": {
+    "file": "fulltext/semanticscholar_adf2864e8e4d29599ed69022994d4e58d4b0b5e9.md",
+    "title": "Phase-Conditioned Imitation Learning with Autonomous Failure Recovery for Robust Deformable Object Manipulation",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 5356,
+    "method_chars": 8841,
+    "warning": null
+  },
+  "semanticscholar:256d0ee85480fbece495fa5b67501b7c9eb3ef57": {
+    "file": "fulltext/semanticscholar_256d0ee85480fbece495fa5b67501b7c9eb3ef57.md",
+    "title": "MoE-DP: An MoE-Enhanced Diffusion Policy for Robust Long-Horizon Robotic Manipulation with Skill Decomposition and Failure Recovery",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 3149,
+    "method_chars": 11742,
+    "warning": null
+  },
+  "openalex:W7166870768": {
+    "file": "fulltext/openalex_W7166870768.md",
+    "title": "MIRTH: Mutual-Information Reasoning with Temporal Hubs for Vision-Language-Action Agents",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 6019,
+    "method_chars": 14152,
+    "warning": null
+  },
+  "openalex:W7101420021": {
+    "file": "fulltext/openalex_W7101420021.md",
+    "title": "Adaptive Intervention Planning for Autism Care: A Reinforcement Learning Framework for Real-Time Escalation Prevention",
+    "tier": "T2",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "openalex:W7124117795": {
+    "file": "fulltext/openalex_W7124117795.md",
+    "title": "PALM: Progress-Aware Policy Learning via Affordance Reasoning for Long-Horizon Robotic Manipulation",
+    "tier": "T2",
+    "source_used": "pdf_paper_url_pymupdf",
+    "intro_chars": 4728,
+    "method_chars": 1066,
+    "warning": null
+  },
+  "openalex:W4416246949": {
+    "file": "fulltext/openalex_W4416246949.md",
+    "title": "NeSyPr: Neurosymbolic Proceduralization For Efficient Embodied Reasoning",
+    "tier": "T2",
+    "source_used": "pdf_arxiv_pymupdf",
+    "intro_chars": 6252,
+    "method_chars": 11388,
+    "warning": null
+  },
+  "openalex:W4415199941": {
+    "file": "fulltext/openalex_W4415199941.md",
+    "title": "Efficient Adaptation of Reinforcement Learning Agents to Sudden Environmental Change",
+    "tier": "T2",
+    "source_used": "pdf_arxiv_pymupdf",
+    "intro_chars": 10000,
+    "method_chars": 1064,
+    "warning": null
+  }
+}

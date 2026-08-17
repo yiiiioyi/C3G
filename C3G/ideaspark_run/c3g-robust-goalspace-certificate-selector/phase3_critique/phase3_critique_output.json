@@ -1,0 +1,37 @@
+{
+  "gap_closure_reject_check": {
+    "entries": [
+      {
+        "gap": "The retrieved recovery and monitoring leaves inherit the assumption that candidate utility must be estimated from labeled rollouts or a learned dynamics/risk model; none tests whether that supervision is necessary for a restricted finite intervention contract — stakes: if unnecessary, current conclusions overstate data requirements; if necessary, the C3G selector line should be closed rather than repeatedly mined.",
+        "main_pattern": "assumption_audit_and_pivot",
+        "sub_pattern": "C01 (Audit and Pivot an Assumption)",
+        "tactical_failure_mode_quoted": "The recurring failure is a successful relocation that is demonstrated but not adversarially closed. Another failure is offering only a demonstration with no mechanistic account of why the locus carries the signal.",
+        "reject_lessons_evaluated": [
+          {"lesson_quoted":"Claiming a relocated signal is 'stealthier' or 'harder to remove' without defeating an adaptive defender who searches the same new locus leaves the central claim unverified.","candidate_match":"no","reasoning":"The candidate makes no adversarial stealth or robustness claim."},
+          {"lesson_quoted":"Relocating to a locus already exploited by published work — normalization statistics, activation-similarity losses, semantic concept triggers — collapses the novelty boundary unless the difference is made explicit and measured.","candidate_match":"borderline","reasoning":"Partial-observability aliasing is an established family, but the candidate explicitly narrows its delta to byte-identical physical twins plus a frozen finite recovery library; the full older-family collision still needs a scoop check."},
+          {"lesson_quoted":"A defense whose relocation silently depends on a clean reference model or a known anomaly distribution reintroduces precisely the strong assumption the move was supposed to eliminate.","candidate_match":"no","reasoning":"The exact bound consumes only twin outcome tables and does not need a clean reference predictor or anomaly law."},
+          {"lesson_quoted":"Demonstrating the new locus only on fixed, non-adaptive or outdated baselines while omitting any account of why it works reads as a stacked pipeline of existing components rather than a principled shift.","candidate_match":"no","reasoning":"The inequality covers every deterministic or stochastic O-measurable selector, not only the listed empirical baselines, and its cause is exact observation equality."},
+          {"lesson_quoted":"Wiring off-the-shelf generators or tools into a new attack setting without a structural reason for the locus change gets judged as engineering integration, not insight.","candidate_match":"no","reasoning":"The locus change is tied to a formal indistinguishability condition and a capacity-independent regret floor."}
+        ],
+        "verdict":"borderline"
+      }
+    ],
+    "verdict":"borderline",
+    "reasoning":"The only concern is the C01 lesson about relocating to an already-known locus: POMDP aliasing is old, so the contribution must remain the controlled recovery-library instrument and measured gap, not the elementary inequality alone. No other reject lesson matches."
+  },
+  "recipe_application_check": {
+    "entries": [
+      {"gap":"The retrieved recovery and monitoring leaves inherit the assumption that candidate utility must be estimated from labeled rollouts or a learned dynamics/risk model; none tests whether that supervision is necessary for a restricted finite intervention contract — stakes: if unnecessary, current conclusions overstate data requirements; if necessary, the C3G selector line should be closed rather than repeatedly mined.","sub_pattern":"C01 (Audit and Pivot an Assumption)","tactical_pattern_quoted":"Relocate the load-bearing safety/detection signal from the locus the field assumed sufficient to a different locus, and validate structurally why the new locus exposes what the old one discards.","instantiation_in_core_mechanism":"The mechanism moves the explanation from selector capacity at O to hidden contact physics outside O, constructs O-byte-identical states, and proves the resulting finite-library value separation cannot be removed by changing the O-only selector.","verdict":"applied"}
+    ],
+    "verdict":"applied",
+    "reasoning":"Exact O equality and the O-measurable policy ceiling instantiate the locus relocation rather than merely invoking the parent pattern generically."
+  },
+  "anti_pattern_check": {"composition_set":["assumption_audit_and_pivot","controlled_diagnostic_design"],"matched_pattern_id":null,"required_mitigation_quoted":null,"mitigation_substantively_delivered":"n/a","reasoning":"The composition does not match a registered reject-favored pair."},
+  "paper_pointed_threat": {"threat_paper_id":"no_threat_found","threat_source":"n/a","threat_channel":null,"subsumption_argument":null,"addressable_via":null,"parametric_family_concern":"POMDP observational aliasing, state abstraction/bisimulation and latent-context decision processes; scoop-check 'observation-equivalent states different optimal actions', 'perceptual aliasing policy regret', and 'hidden dynamics manipulation benchmark'."},
+  "falsification_structure_check": {"minimal_experiment_named":"yes","outcome_metric_named":"yes","load_bearing_variable":"hidden friction-side contrast","negative_control_target":"outcome_metric","verdict":"sound","reasoning":"The 18-pair K8 experiment, A_bar direction, canonical/canonical replacement and predicted collapse of A_j are all explicit."},
+  "blocking_findings_disposition": [],
+  "verdict":"advance",
+  "verdict_layer":"soft_judgment",
+  "verdict_rationale":"The recipe_application_check is applied because byte-identical O twins and the O-measurable policy ceiling make the locus shift structural, and the falsification check is sound. The sole borderline C01 lesson concerns possible collision with established POMDP observational aliasing; no retrieved paper exactly subsumes the controlled frozen-K8 diagnostic, so this remains a reviewer concern rather than an abandon trigger, with claims restricted to the instrument and measured gap.",
+  "revision_targets": []
+}

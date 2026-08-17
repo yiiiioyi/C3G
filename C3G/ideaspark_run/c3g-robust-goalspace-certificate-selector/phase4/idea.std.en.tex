@@ -1,0 +1,80 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.55cm]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{fontspec}
+\usepackage[CJKmath=true]{xeCJK}
+% CJK main font is resolved at COMPILE time on the actual machine, not baked in at
+% generation time, so a .tex generated on one OS still renders on another (the older
+% Python-side probe hardcoded one OS's font name into the file and broke when moved).
+% Walk a cross-platform priority list and use the first font that exists; AutoFakeBold
+% + AutoFakeSlant give bold/italic CJK even on faces that ship no bold/italic cut.
+\newcommand{\setCJKto}[1]{\setCJKmainfont{#1}[AutoFakeBold=true,AutoFakeSlant=0.2]}
+\IfFontExistsTF{Noto Sans CJK SC}{\setCJKto{Noto Sans CJK SC}}{%        % Linux (fonts-noto-cjk); cross-platform if installed
+ \IfFontExistsTF{Source Han Sans SC}{\setCJKto{Source Han Sans SC}}{%   % Adobe 思源黑体; cross-platform
+  \IfFontExistsTF{PingFang SC}{\setCJKto{PingFang SC}}{%               % macOS 10.11+
+   \IfFontExistsTF{Hiragino Sans GB}{\setCJKto{Hiragino Sans GB}}{%    % older macOS
+    \IfFontExistsTF{Microsoft YaHei}{\setCJKto{Microsoft YaHei}}{%     % Windows
+     \IfFontExistsTF{WenQuanYi Micro Hei}{\setCJKto{WenQuanYi Micro Hei}}{% % older Linux
+      \setCJKto{Songti SC}}}}}}}                                       % macOS bottom fallback
+\definecolor{cblue}{HTML}{4C72B0}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\setlist[enumerate]{topsep=2pt,itemsep=2pt,parsep=1pt,partopsep=0pt}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,parsep=1pt,partopsep=0pt}
+% Let prose-embedded inline math break across lines and absorb small overflows, so simple
+% formulas inserted mid-sentence stop running past the right margin.
+\tolerance=1200
+\emergencystretch=2.5em
+\relpenalty=20
+\binoppenalty=40
+\hfuzz=1pt
+\begin{document}
+
+\section*{Observation-Equivalent Physical Twins Expose Recovery Selector Limits}
+\textbf{Method.} Observation-Equivalent Twin Audit (OETA)
+\section*{Motivation}
+A recovery system may have several short action paths available, but it must choose one from the information visible before acting. If two physical states provide exactly the same visible input yet need different paths, no larger classifier can solve the problem: it must make the same decision on both.
+
+Earlier work learns risk estimators, recovery policies, or latent dynamics models. Those methods improve prediction, but they do not first test whether the input given to the predictor contains enough information. OETA (Observation-Equivalent Twin Audit) tests that missing premise directly. It creates two simulator states with identical policy-visible bytes and different hidden object friction, executes the same frozen eight-arm library on both, and measures the value lost because an observation-only Selector cannot tell the twins apart.
+
+Exact simulator restoration, frozen VLA services, atomic branch evidence, and repeat validation make this controlled test possible now. A positive gap means that the current interface is missing necessary physical information and further capacity-only Selector searches are unjustified. A zero gap rejects hidden friction as the explanation and leaves task-semantic or learned routing open without claiming that every hidden variable is irrelevant.
+\section*{Method}
+\subsection*{M1-TwinConstruction}
+\emph{Construct and validate physically different but policy-input-identical parent pairs.}
+\begin{enumerate}[leftmargin=*,start=1]
+  \item Create one frozen protocol file that lists every field the Selector may see, including dtype and shape, plus 18 experimental pairs split evenly across the three tasks and one identical-physics control pair per task. Resolve each task's target object to its MuJoCo collision geometry and record candidate-contract hashes, episode seeds, and friction multipliers 0.5 and 1.5. 【author decision: for objects with several collision geometries, choose one canonical geometry or the complete ordered geometry set;\allowbreak{} this decides whether one scalar or several object-level scalars change.】 Hash the protocol and coordinate list before any outcome is opened.
+\par\emph{Why:} This defines what the Selector may use and prevents the experiment from choosing twins after seeing which candidates work.
+  \item Create two fresh simulator copies for each coordinate and restore exactly the same positions, velocities, controller caches, observable state, timestep, and random state. Copy the canonical MuJoCo friction array, then change only sliding-friction component 0 for the registered target geometry to \(0.5 \mu \) on one side and \(1.5 \mu \) on the other;\allowbreak{} do not change torsional friction, rolling friction, mass, geometry, or state. Refresh the model without taking an environment step and save byte hashes plus a full before/after field-difference list.
+\par\emph{Why:} The two states then differ in one hidden contact parameter while their kinematic state and intended policy input remain fixed.
+  \item Use a separate validator to compare both twin sides without loading the construction code. Check positions, velocities, controller state, instruction bytes, candidate contracts, observation field order, every observation array's dtype, shape, and bytes, and the final provider-request payload. Accept a pair only when all Selector-visible inputs are exactly equal and the only model difference is the registered sliding-friction entry.
+\noindent\emph{The twin identity gate requires exact equality of every selector-visible input.}
+\par\noindent{\small\ttfamily [eq~1, raw LaTeX, not typeset] O(s\_j\textasciicircum{}-)=O(s\_j\textasciicircum{}+)}
+\par\emph{Why:} The Selector bound is valid only when the two inputs are genuinely indistinguishable.
+  \item For each twin side, perform three fresh restores and then 60 passive steps using action [0,0,0,0,0,0,-1]. Save object pose, target and support contacts, terminal state, controller-state hash, and observation hash at every step. Apply the already frozen drift, contact, terminal, and repeat-equality rules to each side separately, and keep the pair only when all six passive trajectories pass.
+\par\emph{Why:} This prevents an invalid or drifting parent from being counted as evidence about Selector information.
+\end{enumerate}
+\subsection*{M2-SelectorCeiling}
+\emph{Enumerate K8 and convert paired outcomes into the exact observation-only value ceiling.}
+\begin{enumerate}[leftmargin=*,start=5]
+  \item Create a fixed execution list containing pair ID, twin side, arm 0 through 7, and repeat 0 through 2, using the same repeat seed for matching twin sides. Each branch restores the registered state, checks the pre-action identity, runs the frozen intervention and frozen handoff policy, and atomically saves actions, states, contacts, events, and outcome. Infrastructure faults stop the run without retry, while unsuccessful tasks do not.
+\par\emph{Why:} The complete paired K8 table supplies every counterfactual value needed by the bound without training a new model.
+  \item Convert every repeat-stable branch to the frozen binary task-success value. For each pair, test all eight choices under the rule that both twins must receive the same arm, then compare that best value with the value obtained when each twin may use its own best arm;\allowbreak{} their difference is \(A_{j}.\) Keep all tied best arms, summarize \(A_{j}\) over admitted pairs, and form the preregistered 95\% pair-level bootstrap interval. 【author decision: choose percentile or bias-corrected and accelerated bootstrap, the number of resamples, and the random seed before outcomes.】 Never fill in missing or unstable cells.
+\noindent\emph{Best paired success attainable when the same arm must be used on both indistinguishable states.}
+\par\noindent{\small\ttfamily [eq~2, raw LaTeX, not typeset] V\_\{\textbackslash\{\}mathrm\{obs\},j\}=\textbackslash\{\}max\_\{k\textbackslash\{\}in\textbackslash\{\}\{0,\textbackslash\{\}ldots,7\textbackslash\{\}\}\}\textbackslash\{\}frac\{Y\_j\textasciicircum{}\{-,k\}+Y\_j\textasciicircum{}\{+,k\}\}\{2\}}
+\noindent\emph{Hidden-state oracle value and the exact aliasing gap.}
+\par\noindent{\small\ttfamily [eq~3, raw LaTeX, not typeset] V\_\{\textbackslash\{\}mathrm\{full\},j\}=\textbackslash\{\}frac\{\textbackslash\{\}max\_k Y\_j\textasciicircum{}\{-,k\}+\textbackslash\{\}max\_k Y\_j\textasciicircum{}\{+,k\}\}\{2\},\textbackslash\{\}qquad A\_j=V\_\{\textbackslash\{\}mathrm\{full\},j\}-V\_\{\textbackslash\{\}mathrm\{obs\},j\}\textbackslash\{\}ge 0}
+\noindent\emph{Every stochastic observation-only selector incurs at least the aliasing gap relative to the hidden-state oracle.}
+\par\noindent{\small\ttfamily [eq~4, raw LaTeX, not typeset] V(q\textbackslash\{\}mid O\_j)\textbackslash\{\}le V\_\{\textbackslash\{\}mathrm\{obs\},j\}\textbackslash\{\};\textbackslash\{\}Longrightarrow\textbackslash\{\};V\_\{\textbackslash\{\}mathrm\{full\},j\}-V(q\textbackslash\{\}mid O\_j)\textbackslash\{\}ge A\_j}
+\par\emph{Why:} \(V_{obs}\) is the best value available when both twins must receive the same decision;\allowbreak{} the difference from \(V_{full}\) is the exact information-loss floor.
+\end{enumerate}
+\subsection*{M3-ValidityAudit}
+\emph{Use identical-physics controls and independent recomputation to validate the scientific route.}
+\begin{enumerate}[leftmargin=*,start=7]
+  \item For one control coordinate per task, create two sides that both keep canonical \(\mu \) but still use separate branch IDs and matched repeat seeds. Run the same identity, passive, K8, and bound calculations. The two sides must have identical per-arm outcomes and \(A_{j}\) must equal 0;\allowbreak{} otherwise the audit instrument is invalid and the hidden-friction result cannot be interpreted.
+\par\emph{Why:} The control checks that nondeterminism or duplicate execution is not creating a false aliasing gap.
+  \item Build a separate read-only validator with independent hashing and independent code for the bound. It must reconstruct protocol and execution-order hashes, verify the one-field model difference and exact visible-input equality, check every passive and formal coordinate, recompute outcomes, ceilings, \(A_{j},\) ties, controls, interval, and route, and confirm that no training, mutation, old branch reuse, automatic retry, Calibration, or Locked stage occurred.
+\par\emph{Why:} Independent reconstruction makes the negative or positive scientific conclusion auditable and fail-closed.
+\end{enumerate}
+\end{document}

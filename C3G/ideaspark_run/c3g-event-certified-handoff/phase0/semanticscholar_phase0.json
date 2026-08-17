@@ -1,0 +1,359 @@
+[
+ {
+  "title": "RACER: Rich Language-Guided Failure Recovery Policies for Imitation Learning",
+  "title_norm": "racer rich language guided failure recovery policies for imitation learning",
+  "abstract": "Developing robust and correctable visuomotor policies for robotic manipulation is challenging due to the lack of self-recovery mechanisms from failures and the limitations of simple language instructions in guiding robot actions. To address these issues, we propose a scalable data generation pipeline that automatically augments expert demonstrations with failure recovery trajectories and fine-grained language annotations for training. We then introduce Rich languAge-guided failure reCovERy (RACER), a supervisor-actor frame-work, which combines failure recovery data with rich language descriptions to enhance robot control. RACER features a vision-language model (VLM) that acts as an online supervisor, providing detailed language guidance for error correction and task execution, and a language-conditioned visuomotor policy as an actor to predict the next actions. Our experimental results show that RACER outperforms the state-of-the-art Robotic View Transformer (RVT) on RLbench across various evaluation settings, including standard long-horizon tasks, dynamic goal-change tasks and zero-shot unseen tasks, achieving superior performance in both simulated and real world environments. Videos and code are available at: https://rich-language-failure-recovery.github.io.",
+  "tldr": "This work proposes a scalable data generation pipeline that automatically augments expert demonstrations with failure recovery trajectories and fine-grained language annotations for training, and introduces Rich languAge-guided failure reCovERy (RACER), a supervisor-actor frame-work, which combines failure recovery data with rich language descriptions to enhance robot control.",
+  "year": 2024,
+  "venue": "IEEE International Conference on Robotics and Automation",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Yinpei Dai",
+   "Jayjun Lee",
+   "Nima Fazeli",
+   "Joyce Chai"
+  ],
+  "citations": 49,
+  "source": "semanticscholar",
+  "source_id": "8a340822717cb795e448631529d2fefbc588809c",
+  "paper_id": "dblp:conf/icra/DaiLFC25",
+  "doi": "10.1109/ICRA55743.2025.11127799",
+  "arxiv_id": "2409.14674",
+  "dblp_key": "conf/icra/DaiLFC25",
+  "paper_url": "https://www.semanticscholar.org/paper/8a340822717cb795e448631529d2fefbc588809c",
+  "published_iso": "2024-09-23"
+ },
+ {
+  "title": "Failure-Aware RL: Reliable Offline-to-Online Reinforcement Learning with Self-Recovery for Real-World Manipulation",
+  "title_norm": "failure aware rl reliable offline to online reinforcement learning with self rec",
+  "abstract": "Post-training algorithms based on deep reinforcement learning can push the limits of robotic models for specific objectives, such as generalizability, accuracy, and robustness. However, Intervention-requiring Failures (IR Failures) (e.g., a robot spilling water or breaking fragile glass) during real-world exploration happen inevitably, hindering the practical deployment of such a paradigm. To tackle this, we introduce Failure-Aware Offline-to-Online Reinforcement Learning (FARL), a new paradigm minimizing failures during real-world reinforcement learning. We create FailureBench, a benchmark that incorporates common failure scenarios requiring human intervention, and propose an algorithm that integrates a world-model-based safety critic and a recovery policy trained offline to prevent failures during online exploration. Extensive simulation and real-world experiments demonstrate the effectiveness of FARL in significantly reducing IR Failures while improving performance and generalization during online reinforcement learning post-training. FARL reduces IR Failures by 73.1% while elevating performance by 11.3% on average during real-world RL post-training. Videos and code are available at https://failure-aware-rl.github.io.",
+  "tldr": "Failure-Aware Offline-to-Online Reinforcement Learning (FARL), a new paradigm minimizing failures during real-world reinforcement learning, is introduced and an algorithm that integrates a world-model-based safety critic and a recovery policy trained offline to prevent failures during online exploration is proposed.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Huanyu Li",
+   "Kun Lei",
+   "Sheng Zang",
+   "Kaizhe Hu",
+   "Yongyuan Liang",
+   "Bo An"
+  ],
+  "citations": 10,
+  "source": "semanticscholar",
+  "source_id": "0b8f1de4afdf8e4d6b9fdb88d2d005171da9b5fb",
+  "paper_id": "dblp:journals/corr/abs-2601-07821",
+  "doi": "10.48550/arXiv.2601.07821",
+  "arxiv_id": "2601.07821",
+  "dblp_key": "journals/corr/abs-2601-07821",
+  "paper_url": "https://www.semanticscholar.org/paper/0b8f1de4afdf8e4d6b9fdb88d2d005171da9b5fb",
+  "published_iso": "2026-01-12"
+ },
+ {
+  "title": "RecoveryChaining: Learning Local Recovery Policies for Robust Manipulation",
+  "title_norm": "recoverychaining learning local recovery policies for robust manipulation",
+  "abstract": "Model-based planners and controllers are commonly used to solve complex manipulation problems as they can efficiently optimize diverse objectives and generalize to long horizon tasks. However, they often fail during deployment due to noisy actuation, partial observability and imperfect models. To enable a robot to recover from such failures, we propose to use hierarchical reinforcement learning to learn a recovery policy. The recovery policy is triggered when a failure is detected based on sensory observations and seeks to take the robot to a state from which it can complete the task using the nominal model-based controllers. Our approach, called RecoveryChaining, uses a hybrid action space, where the model-based controllers are provided as additional nominal options which allows the recovery policy to decide how to recover, when to switch to a nominal controller and which controller to switch to even with sparse rewards. We evaluate our approach in three multi-step manipulation tasks with sparse rewards, where it learns significantly more robust recovery policies than those learned by baselines. We successfully transfer recovery policies learned in simulation to a physical robot to demonstrate the feasibility of sim-to-real transfer with our method.",
+  "tldr": "This work uses hierarchical reinforcement learning to use hierarchical reinforcement learning to learn a recovery policy and successfully transfers recovery policies learned in simulation to a physical robot to demonstrate the feasibility of sim-to-real transfer with this method.",
+  "year": 2024,
+  "venue": "IEEE/RJS International Conference on Intelligent RObots and Systems",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Shivam Vats",
+   "Devesh K. Jha",
+   "Maxim Likhachev",
+   "Oliver Kroemer",
+   "Diego Romeres"
+  ],
+  "citations": 10,
+  "source": "semanticscholar",
+  "source_id": "4c590291dbbefa850d56864639a8fa4d2ada7b8b",
+  "paper_id": "dblp:journals/corr/abs-2410-13979",
+  "doi": "10.1109/IROS60139.2025.11245856",
+  "arxiv_id": "2410.13979",
+  "dblp_key": "journals/corr/abs-2410-13979",
+  "paper_url": "https://www.semanticscholar.org/paper/4c590291dbbefa850d56864639a8fa4d2ada7b8b",
+  "published_iso": "2024-10-17"
+ },
+ {
+  "title": "Rewind-IL: Online Failure Detection and State Respawning for Imitation Learning",
+  "title_norm": "rewind il online failure detection and state respawning for imitation learning",
+  "abstract": "Imitation learning has enabled robots to acquire complex visuomotor manipulation skills from demonstrations, but deployment failures remain a major obstacle, especially for long-horizon action-chunked policies. Once execution drifts off the demonstration manifold, these policies often continue producing locally plausible actions without recovering from the failure. Existing runtime monitors either require failure data, over-trigger under benign feature drift, or stop at failure detection without providing a recovery mechanism. We present Rewind-IL, a training-free online safeguard framework for generative action-chunked imitation policies. Rewind-IL combines a zero-shot failure detector based on Temporal Inter-chunk Discrepancy Estimate (TIDE), calibrated with split conformal prediction, with a state-respawning mechanism that returns the robot to a semantically verified safe intermediate state. Offline, a vision-language model identifies recovery checkpoints in demonstrations, and the frozen policy encoder is used to construct a compact checkpoint feature database. Online, Rewind-IL monitors self-consistency in overlapping action chunks, tracks similarity to the checkpoint library, and, upon failure, rewinds execution to the latest verified safe state before restarting inference from a clean policy state. Experiments on real-world and simulated long-horizon manipulation tasks, including transfer to flow-matching action-chunked policies, demonstrate that policy-internal consistency coupled with semantically grounded respawning offers a practical route to improved reliability in imitation learning. Supplemental materials are available at https://sjay05.github.io/rewind-il",
+  "tldr": "Experiments on real-world and simulated long-horizon manipulation tasks, including transfer to flow-matching action-chunked policies, demonstrate that policy-internal consistency coupled with semantically grounded respawning offers a practical route to improved reliability in imitation learning.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Gehan Zheng",
+   "S.N. Seenivasan",
+   "Matthew Johnson-Roberson",
+   "Weiming Zhi"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "31aa1da03b31cf1e83af874c98d68d6888bd105f",
+  "paper_id": "dblp:journals/corr/abs-2604-16683",
+  "doi": "10.48550/arXiv.2604.16683",
+  "arxiv_id": "2604.16683",
+  "dblp_key": "journals/corr/abs-2604-16683",
+  "paper_url": "https://www.semanticscholar.org/paper/31aa1da03b31cf1e83af874c98d68d6888bd105f",
+  "published_iso": "2026-04-17"
+ },
+ {
+  "title": "A Factory-Floor Deployment Case Study of VLA Pipelines for Industrial Packaging Task: Workflow, Failures, and Lessons",
+  "title_norm": "a factory floor deployment case study of vla pipelines for industrial packaging ",
+  "abstract": "Vision-Language-Action (VLA) policies have shown promising manipulation capabilities, yet their practical impact is often limited by the reliability demands of real-world deployment. We present a deployment study of an industrial packaging task at Siemens Factory (GWE, Erlangen, Germany), where a robot must pick a transparent accessory bag from a cluttered pile, insert it into the remaining cavity of a cardboard package, and ensure that the bag and its contents remain below the closing plane. Our goal is to understand the practical effort required to adapt a pretrained Pi0.5 policy to a single factory-floor task through iterative fine-tuning and deployment-driven refinement. The pipeline consists of repeated loops of data collection, curation, fine-tuning, evaluation, and targeted recovery data collection. We have accumulated 2535 episodes (10 hours) from the on-site factory settings. In this paper, we contribute an empirical account of a factory-floor VLA deployment, highlighting recurring failure modes and lessons that inform how to improve the deployment workflow.",
+  "tldr": "The goal is to understand the practical effort required to adapt a pretrained Pi0.5 policy to a single factory-floor task through iterative fine-tuning and deployment-driven refinement.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Brian Zhu",
+   "Philipp S. Schmitt",
+   "Philine Meister",
+   "L. Gensler",
+   "Momen Khalil",
+   "Emmanuele Poggi"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "0302fc633cb2e203d5bdc0699cf9faad4456d202",
+  "paper_id": "dblp:journals/corr/abs-2605-27461",
+  "doi": "10.48550/arXiv.2605.27461",
+  "arxiv_id": "2605.27461",
+  "dblp_key": "journals/corr/abs-2605-27461",
+  "paper_url": "https://www.semanticscholar.org/paper/0302fc633cb2e203d5bdc0699cf9faad4456d202",
+  "published_iso": "2026-05-25"
+ },
+ {
+  "title": "MoE-DP: An MoE-Enhanced Diffusion Policy for Robust Long-Horizon Robotic Manipulation with Skill Decomposition and Failure Recovery",
+  "title_norm": "moe dp an moe enhanced diffusion policy for robust long horizon robotic manipula",
+  "abstract": "Diffusion policies have emerged as a powerful framework for robotic visuomotor control, yet they often lack the robustness to recover from subtask failures in long-horizon, multi-stage tasks and their learned representations of observations are often difficult to interpret. In this work, we propose the Mixture of Experts-Enhanced Diffusion Policy (MoE-DP), where the core idea is to insert a Mixture of Experts (MoE) layer between the visual encoder and the diffusion model. This layer decomposes the policy's knowledge into a set of specialized experts, which are dynamically activated to handle different phases of a task. We demonstrate through extensive experiments that MoE-DP exhibits a strong capability to recover from disturbances, significantly outperforming standard baselines in robustness. On a suite of 6 long-horizon simulation tasks, this leads to a 36% average relative improvement in success rate under disturbed conditions. This enhanced robustness is further validated in the real world, where MoE-DP also shows significant performance gains. We further show that MoE-DP learns an interpretable skill decomposition, where distinct experts correspond to semantic task primitives (e.g., approaching, grasping). This learned structure can be leveraged for inference-time control, allowing for the rearrangement of subtasks without any re-training.Our video and code are available at the https://moe-dp-website.github.io/MoE-DP-Website/.",
+  "tldr": "It is demonstrated through extensive experiments that MoE-DP exhibits a strong capability to recover from disturbances, significantly outperforming standard baselines in robustness and can be leveraged for inference-time control, allowing for the rearrangement of subtasks without any re-training.",
+  "year": 2025,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Baiye Cheng",
+   "Tianhai Liang",
+   "Suning Huang",
+   "Maanping Shao",
+   "Feihong Zhang",
+   "Botian Xu"
+  ],
+  "citations": 13,
+  "source": "semanticscholar",
+  "source_id": "256d0ee85480fbece495fa5b67501b7c9eb3ef57",
+  "paper_id": "dblp:journals/corr/abs-2511-05007",
+  "doi": "10.48550/arXiv.2511.05007",
+  "arxiv_id": "2511.05007",
+  "dblp_key": "journals/corr/abs-2511-05007",
+  "paper_url": "https://www.semanticscholar.org/paper/256d0ee85480fbece495fa5b67501b7c9eb3ef57",
+  "published_iso": "2025-11-07"
+ },
+ {
+  "title": "Visuotactile Diffusion Policy: Automated Failure Recovery in Assistive Tasks with Tactile Manipulation Using Imitation Learning",
+  "title_norm": "visuotactile diffusion policy automated failure recovery in assistive tasks with",
+  "abstract": "Imitation learning is a powerful technique for teaching autonomous agents a variety of tasks. However, many imitation learning algorithms suffer from the fundamental problem of error propagation. Typically, imitation learning is framed as a supervised learning problem; however, during live operation, the agent operates in a state space generated by its own actions instead of expert demonstrations. This co-variate shift can lead to agents either failing to complete designated tasks, taking dangerous actions which can lead to damage or harm, or simply copying expert behavior without completing the task (copycat problem). The problems of co-variate shift and expert copying is especially important in safety-critical environments, such as assistive robotics, where simple errors can bear high costs. While algorithmic solutions exist for this problem, these often rely on constraining the agent policy or simply improving decision making without resolving the issue of error propagation. To address these challenges, we present an efficient solution for resolving error propagation by introducing the tactile modality in fine-grained grasping and manipulation tasks. To this end, we present Visuotactile Diffusion Policy, a policy learning framework which allows for automated failure recovery. The purpose of this study was to explore an out-of-the-box technique for preventing co-variate shift and the copycat problem, especially in grasping tasks for assistive robotic systems. The primary contribution of this study was to develop a robotic system and policy learning framework capable of automated failure recovery in grasping tasks. Along with this, we demonstrate how tactile sensing can lead to more robust robotic control policies and provide a generalizable solution for co-variate shift in robotic control tasks.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "2025 22nd International Conference on Ubiquitous Robots (UR)",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Sagar Sharma",
+   "Yonghyun Kim",
+   "Chung Hyuk Park"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "2a080824b9a566231a2beea666b6c6ba7eb06f09",
+  "paper_id": "dblp:conf/urai/SharmaKP25",
+  "doi": "10.1109/UR65550.2025.11077988",
+  "arxiv_id": "",
+  "dblp_key": "conf/urai/SharmaKP25",
+  "paper_url": "https://www.semanticscholar.org/paper/2a080824b9a566231a2beea666b6c6ba7eb06f09",
+  "published_iso": "2025-06-30"
+ },
+ {
+  "title": "RoPESim: A Framework for Robot Manipulation Policy Evaluation via Simulation",
+  "title_norm": "ropesim a framework for robot manipulation policy evaluation via simulation",
+  "abstract": "Predicting the robot manipulation plan prior to real-world execution is an important capability for robots to complete tasks in manufacturing environments. However, current AI-based manipulation planning methods lack this capability, making it difficult to deploy them in real-world manufacturing scenarios. In this work, we propose a simulation-based human-robot collaboration framework to evaluate predicted robot actions before real-world execution. The framework consists of a VLM-based scenario generator, a diffusion-based action simulator, and an evaluator. First, the scenario generator automatically creates a simulation scenario with objects and obstacles identified and placed. Then, the action simulator generates a series of manipulation action trajectories using a diffusion model in the simulation environment. Each action trajectory is assessed by the evaluator for collision failure, manipulation failure, and completion rate. The final evaluation results are returned to the user for verification and approval. In our experiment, we apply our framework to five chosen scenarios with highly potential collision failures. For each scenario, at least one feasible planned action trajectory is generated. It is then verified through real robot execution, demonstrating the effectiveness of the proposed framework.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "2025 IEEE 21st International Conference on Automation Science and Engineering (CASE)",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Xueting Wang",
+   "Xiwen Dengxiong",
+   "Shi Bai",
+   "Yunbo Zhang"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "f94bb9d84a1bbf1ca6b6dd4ffd92865f2e770a4a",
+  "paper_id": "dblp:conf/case/WangDBZ25",
+  "doi": "10.1109/CASE58245.2025.11163845",
+  "arxiv_id": "",
+  "dblp_key": "conf/case/WangDBZ25",
+  "paper_url": "https://www.semanticscholar.org/paper/f94bb9d84a1bbf1ca6b6dd4ffd92865f2e770a4a",
+  "published_iso": "2025-08-17"
+ },
+ {
+  "title": "RoboMIND: Benchmark on Multi-embodiment Intelligence Normative Data for Robot Manipulation",
+  "title_norm": "robomind benchmark on multi embodiment intelligence normative data for robot man",
+  "abstract": "In this paper, we introduce RoboMIND (Multi-embodiment Intelligence Normative Data for Robot Manipulation), a dataset containing 107k demonstration trajectories across 479 diverse tasks involving 96 object classes. RoboMIND is collected through human teleoperation and encompasses comprehensive robotic-related information, including multi-view observations, proprioceptive robot state information, and linguistic task descriptions. To ensure data consistency and reliability for imitation learning, RoboMIND is built on a unified data collection platform and a standardized protocol, covering four distinct robotic embodiments: the Franka Emika Panda, the UR5e, the AgileX dual-arm robot, and a humanoid robot with dual dexterous hands. Our dataset also includes 5k real-world failure demonstrations, each accompanied by detailed causes, enabling failure reflection and correction during policy learning. Additionally, we created a digital twin environment in the Isaac Sim simulator, replicating the real-world tasks and assets, which facilitates the low-cost collection of additional training data and enables efficient evaluation. To demonstrate the quality and diversity of our dataset, we conducted extensive experiments using various imitation learning methods for single-task settings and state-of-the-art Vision-Language-Action (VLA) models for multi-task scenarios. By leveraging RoboMIND, the VLA models achieved high manipulation success rates and demonstrated strong generalization capabilities. To the best of our knowledge, RoboMIND is the largest multi-embodiment teleoperation dataset collected on a unified platform, providing large-scale and high-quality robotic training data. Our project is at https://x-humanoid-robomind.github.io/.",
+  "tldr": "This paper introduces RoboMIND (Multi-embodiment Intelligence Normative Data for Robot Manipulation), a dataset containing 107k demonstration trajectories across 479 diverse tasks involving 96 object classes, the largest multi-embodiment teleoperation dataset collected on a unified platform.",
+  "year": 2024,
+  "venue": "Robotics",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Kun Wu",
+   "Chengkai Hou",
+   "Jiaming Liu",
+   "Zhengping Che",
+   "Xiaozhu Ju",
+   "Zhuqin Yang"
+  ],
+  "citations": 198,
+  "source": "semanticscholar",
+  "source_id": "a4af09dfbb5a302d22408628ea4ac1ca5dc7993c",
+  "paper_id": "dblp:journals/corr/abs-2412-13877",
+  "doi": "10.15607/RSS.2025.XXI.152",
+  "arxiv_id": "2412.13877",
+  "dblp_key": "journals/corr/abs-2412-13877",
+  "paper_url": "https://doi.org/10.15607/rss.2025.xxi.152",
+  "published_iso": "2024-12-18"
+ },
+ {
+  "title": "Diffusion Trajectory-Guided Policy for Long-Horizon Robot Manipulation",
+  "title_norm": "diffusion trajectory guided policy for long horizon robot manipulation",
+  "abstract": "Recently, Vision-Language-Action models (VLA) have advanced robot imitation learning, but high data collection costs and limited demonstrations hinder generalization and current imitation learning methods struggle in out-of-distribution scenarios, especially for long-horizon tasks. A key challenge is how to mitigate compounding errors in imitation learning, which lead to cascading failures over extended trajectories. To address these challenges, we propose the Diffusion Trajectory-guided Policy (DTP) framework, which generates 2D trajectories through a diffusion model to guide policy learning for long-horizon tasks. By leveraging task-relevant trajectories, DTP provides trajectory-level guidance to reduce error accumulation. Our two-stage approach first trains a generative vision-language model to create diffusion-based trajectories, then refines the imitation policy using them. Experiments on the CALVIN benchmark show that DTP outperforms state-of-the-art baselines by 25% in success rate, starting from scratch without external pretraining. Moreover, DTP significantly improves real-world robot performance.",
+  "tldr": "The Diffusion Trajectory-guided Policy (DTP) framework is proposed, which generates 2D trajectories through a diffusion model to guide policy learning for long-horizon tasks and significantly improves real-world robot performance.",
+  "year": 2025,
+  "venue": "IEEE Robotics and Automation Letters",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Shichao Fan",
+   "Quantao Yang",
+   "Yajie Liu",
+   "Kun Wu",
+   "Zhengping Che",
+   "Qingjie Liu"
+  ],
+  "citations": 23,
+  "source": "semanticscholar",
+  "source_id": "f488c633e6d685d90a1f5085444a3bca73c8bb38",
+  "paper_id": "dblp:journals/corr/abs-2502-10040",
+  "doi": "10.1109/LRA.2025.3619794",
+  "arxiv_id": "2502.10040",
+  "dblp_key": "journals/corr/abs-2502-10040",
+  "paper_url": "https://www.semanticscholar.org/paper/f488c633e6d685d90a1f5085444a3bca73c8bb38",
+  "published_iso": "2025-02-14"
+ },
+ {
+  "title": "Learning Manipulation Skills through Robot Chain-of-Thought with Sparse Failure Guidance",
+  "title_norm": "learning manipulation skills through robot chain of thought with sparse failure ",
+  "abstract": "Reward engineering for policy learning has been a long-standing challenge in robotics. Recently, to avoid manual reward designs, vision-language models (VLMs) have shown promise in defining rewards for teaching robots manipulation skills. However, existing work often provides reward guidance that is too coarse, leading to insufficient learning processes. In this paper, we address this issue by implementing more fine-grained reward guidance. Specifically, we decompose tasks into simpler sub-tasks, using this decomposition to offer more informative reward guidance with VLMs. We also propose a VLM-based self imitation learning process to speed up learning. Empirical evidence demonstrates that our algorithm consistently outperforms baselines such as CLIP, LIV, and RoboCLIP. Specifically, our algorithm achieves a 5:4 higher average success rates compared to the best baseline, RoboCLIP, across a series of manipulation tasks.",
+  "tldr": "This paper decompose tasks into simpler sub-tasks, using this decomposition to offer more informative reward guidance with VLMs, and proposes a VLM-based self imitation learning process to speed up learning.",
+  "year": 2024,
+  "venue": "IEEE/RJS International Conference on Intelligent RObots and Systems",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Kaifeng Zhang",
+   "Zhaoheng Yin",
+   "Weirui Ye",
+   "Yang Gao"
+  ],
+  "citations": 12,
+  "source": "semanticscholar",
+  "source_id": "d18554cfa740cc9fe7cafaa2b2d578f4512ca18e",
+  "paper_id": "dblp:conf/iros/ZhangYYG25",
+  "doi": "10.1109/IROS60139.2025.11247602",
+  "arxiv_id": "2405.13573",
+  "dblp_key": "conf/iros/ZhangYYG25",
+  "paper_url": "https://www.semanticscholar.org/paper/d18554cfa740cc9fe7cafaa2b2d578f4512ca18e",
+  "published_iso": "2024-05-22"
+ },
+ {
+  "title": "TCoT: Trajectory Chain-of-Thoughts for Robotic Manipulation with Failure Recovery in Vision-Language-Action Model",
+  "title_norm": "tcot trajectory chain of thoughts for robotic manipulation with failure recovery",
+  "abstract": "Recent advances in vision-language-action (VLA) models\nhave demonstrated impressive generalization for robotic manipulation.\nHowever, these models often operate by directly mapping visual and linguistic inputs to subsequent actions, lacking intermediate task planning, along with failure detection and recovery ability.\nThese limitations prevent them from effectively decomposing complex tasks, recognizing problems, and correcting erroneous actions, ultimately resulting in complete task failure. This significantly hinders their ability to perform long-horizon tasks and generalization ability.\nTo this end, we introduce TCoT: Trajectory Chain-of-Thought, a unified VLA framework that enhances this direct mapping with trajectory planning as well as failure detection and recovery.\nTCoT leverages hierarchy trajectories as a precise and compact representation of CoT reasoning for manipulation: global planning provides a high-level, goal-oriented trajectory to guide the robot toward its task objective, while local planning focuses on real-time adjustments to address dynamic changes.\nMoreover, we designed the Global-Local Switching Recovery algorithm that detects and effectively recovers from failures. \nExperimental results reveal that TCoT surpasses the state-of-the-art methods across both real and simulated scenarios and exhibits superior generalization capabilities.",
+  "tldr": "Experimental results reveal that TCoT surpasses the state-of-the-art methods across both real and simulated scenarios and exhibits superior generalization capabilities.",
+  "year": 2026,
+  "venue": "AAAI Conference on Artificial Intelligence",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Xiang Li",
+   "Yalin Li",
+   "Yuan Wang",
+   "Huaqiang Wang",
+   "Shen Wang"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "3e70433fec5209000598761c3d246acf4d82dc15",
+  "paper_id": "dblp:conf/aaai/LiLWWW26",
+  "doi": "10.1609/aaai.v40i8.37577",
+  "arxiv_id": "",
+  "dblp_key": "conf/aaai/LiLWWW26",
+  "paper_url": "https://doi.org/10.1609/aaai.v40i8.37577",
+  "published_iso": "2026-03-14"
+ },
+ {
+  "title": "RaC: Robot Learning for Long-Horizon Tasks by Scaling Recovery and Correction",
+  "title_norm": "rac robot learning for long horizon tasks by scaling recovery and correction",
+  "abstract": "Modern paradigms for robotic learning train expressive policy architectures on large amounts of human demonstration data. Yet performance on contact-rich, deformable-object, and long-horizon tasks plateau far below perfect execution, even with thousands of expert demonstrations. This is due to the inefficiency of existing “expert” data collection procedures based on human teleoperation. To address this issue, we introduce RaC, a new phase of training on human-in-the-loop rollouts after imitation learning pretraining. In RaC, we fine-tune a robotic policy on human intervention trajectories that illustrate recovery and correction behaviors. Specifically, during a policy rollout, human operators intervene when failure appears imminent, first rewinding the robot back to a familiar, in-distribution state and then providing a corrective segment that completes the current subtask. Training on this data composition expands the robotic skill repertoire to include retry and adaptation behaviors, which we show are crucial for boosting both efficiency and robustness on long-horizon tasks. Across three real-world bimanual control tasks: shirt hanging, airtight container lid sealing, takeout box packing, and a simulated assembly task, RaC outperforms standard imitation learning by over 2×. To contextualize our results against the best known prior work, we note that RaC outperforms them while requiring roughly $\\text{10}\\times$ less data collection time and fewer samples.",
+  "tldr": "In RaC, a new phase of training on human-in-the-loop rollouts after imitation learning pretraining is introduced, which fine-tune a robotic policy on human intervention trajectories that illustrate recovery and correction behaviors.",
+  "year": 2025,
+  "venue": "IEEE Transactions on robotics",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Zheyuan Hu",
+   "Robyn Wu",
+   "Naveen Enock",
+   "Jasmine Li",
+   "Riya Kadakia",
+   "Zackory Erickson"
+  ],
+  "citations": 35,
+  "source": "semanticscholar",
+  "source_id": "22c099753403e7b56739aee366bf5b46d553c144",
+  "paper_id": "dblp:journals/corr/abs-2509-07953",
+  "doi": "10.1109/TRO.2026.3706552",
+  "arxiv_id": "2509.07953",
+  "dblp_key": "journals/corr/abs-2509-07953",
+  "paper_url": "https://www.semanticscholar.org/paper/22c099753403e7b56739aee366bf5b46d553c144",
+  "published_iso": "2025-09-09"
+ }
+]

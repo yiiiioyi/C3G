@@ -1,0 +1,40 @@
+{
+  "selected_gaps": [
+    {
+      "gap": "No retrieved frontier method establishes whether a recovery candidate has positive rescue value relative to its own Base when task identity and rollout seed can reverse candidate rankings and prior outcome labels are unavailable for selection — stakes: robot-learning practitioners can deploy interventions that are merely different rather than better, while pooled benchmark conclusions fail to transfer across parent failures.",
+      "chosen_pattern_id": "assumption_audit_and_pivot",
+      "anchor_alternates": [],
+      "companion_pattern": "structural_prior_encoding",
+      "companion_rationale": "Audit-and-pivot yields a parent-indexed typed comparison object O that replaces the global-score assumption; structural_prior_encoding operates on O to make Base-relative candidate edges, progress coordinates, and harm coordinates immutable in the selector topology, producing a runnable parent-grouped decision rule rather than only an assumption critique.",
+      "selection_rationale": "This is the load-bearing gap because rescue selection is undefined until value is candidate-relative within a parent rather than globally absolute. The assumption_audit_and_pivot move replaces globally comparable action scores with a parent-indexed partial-order rule, while explicitly forbidding regression to ordinary reject-option confidence, conformal filtering, pairwise ranking alone, or a task-phase lookup."
+    },
+    {
+      "gap": "No retrieved frontier method determines when the evidence supports recovery, harmless non-intervention, or abstention while treating physical harm as a coequal outcome rather than a secondary safety screen — stakes: forced selection can turn recoverable failures into damaging actions, and the field lacks a falsifiable account of the rescue-safety tradeoff for frozen stochastic policies.",
+      "chosen_pattern_id": "assumption_audit_and_pivot",
+      "anchor_alternates": [],
+      "companion_pattern": null,
+      "companion_rationale": "",
+      "selection_rationale": "This sibling shares the parent-indexed candidate-effect object with the anchor and passes the removal test: without an explicit coequal harm relation and an unresolved region, the anchor selector can still force a damaging candidate and its claim is not deployable. The same selection-rule pivot replaces scalar maximize-then-screen with a three-way partial-order decision whose abstention is caused by incomparable or seed-unstable Base-relative effects."
+    }
+  ],
+  "coherence_thread_type": "shared_object",
+  "deliverable_coverage": "method — the anchor's assumption_audit_and_pivot rule defines the candidate-relative choice mechanism, and companion structural_prior_encoding makes its parent/candidate/progress/harm relation graph a runnable selector by construction.",
+  "composition_note": "",
+  "pattern_saturation": {
+    "assumption_audit_and_pivot": {
+      "share": 0.13,
+      "saturation_band": "mid_frequency",
+      "selection_note": ""
+    }
+  },
+  "deferred_gaps": [
+    {
+      "gap": "No retrieved frontier paper tests whether absolute per-action acceptability is an adequate basis for choosing among recovery candidates whose meaning is defined by improvement over a parent-specific Base — stakes: systems calibrated globally can reverse their choices across tasks, and published aggregate gains may rest on an unexamined comparison assumption.",
+      "reason": "fails removal test — the selected anchor already replaces absolute acceptability with parent-relative typed comparisons and can be falsified without a separate diagnostic paper"
+    },
+    {
+      "gap": "No retrieved frontier method shows that a decision rule learned or calibrated on one labeled cohort remains informative when evaluated prospectively on a disjoint cohort whose parent mixture and candidate action realizations change — stakes: practitioners risk leakage-driven selector gains, and the intellectual claim of general recovery selection becomes indistinguishable from memorizing cohort-specific outcomes.",
+      "reason": "fails removal test — prospective disjoint-cohort evaluation is essential protocol evidence but does not require a second mechanism beyond the label-free parent-relative selector"
+    }
+  ]
+}

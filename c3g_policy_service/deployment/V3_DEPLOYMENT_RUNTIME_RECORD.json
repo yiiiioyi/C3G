@@ -1,0 +1,95 @@
+{
+  "archived_v2": {
+    "archive_directory": "/home/yixiuhong/c3g_policy_service/deployment/archive_v2",
+    "archive_read_only": true,
+    "final_v2_log_sha256": "d825e5d182961dc16d50cbf462b5718f6753c85762d09a690e8344c0c74437a5",
+    "old_pid": 3302281,
+    "old_pid_exited": true,
+    "port_released_before_v3_start": true,
+    "v2_frozen_identity_sha256": "45ef75b50fa2a127b2c9942340f940075619572f722209fede9c3ad88f30a8b3",
+    "v2_live_identity_sha256": "067ebcf7869a5a3a2af77a84fe182023bef61f090fe6072e117239f0f5ebc945",
+    "v2_runtime_config_sha256": "bd8da6de58db23483939334dc9e06104e05f5a088cad4a317ea4a9bc5cf4f6b7"
+  },
+  "checkpoint_sha256": "279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c",
+  "client_boundaries": {
+    "candidate_generation": false,
+    "c3g_experiment": false,
+    "ccd": false,
+    "critic": false,
+    "environment_created_or_stepped_by_validator": false,
+    "fresh_lineage": false,
+    "local_policy_loaded": false,
+    "opportunity_audit": false,
+    "service_started_by_validation_client": false
+  },
+  "deployment_action_request_count": 9,
+  "deployment_finished_at": "2026-07-14T22:29:09+08:00",
+  "disposition": "POLICY_SERVICE_READY_FOR_C3G_V3",
+  "endpoint": "http://127.0.0.1:8765",
+  "environment_action_transform_id": "libero_osc_pose_clip_panda_gripper_sign_v2",
+  "environment_action_transform_sha256": "0a10b74702f67f8c88664493df820bd78786c763cfe4964a1e624b3350efa883",
+  "failed_state_replay": {
+    "artifact_sha256": "db560ec11f625d3abbf5febd8ffe36f1dff412f5d86abc39c1a21c173667d9f1",
+    "environment_action_hash": "888ed18bafa8c85927d5d06000203bdf2a6ef1f11ba7cfe8bbc042b02abade9b",
+    "gripper_sign_exact_count": 50,
+    "http_200_count": 3,
+    "observation_sha256": "32f04f759d0f3a66d3ecf01a57e8cddd4c0292b6d9e816e0bfd8f0911172d640",
+    "pose_clip_details": [
+      {
+        "action_dimension": 0,
+        "action_step": 46,
+        "environment_value": -1.0,
+        "postprocessed_value": -1.0061368942260742
+      },
+      {
+        "action_dimension": 0,
+        "action_step": 47,
+        "environment_value": -1.0,
+        "postprocessed_value": -1.0021593570709229
+      }
+    ],
+    "pose_clipped_component_count": 2,
+    "postprocessed_action_hash": "f0ace77a9a97bfebc5bd998e7715187d306b0ae1833f16ff68ebd66d083c44e2",
+    "raw_action_hash": "c5e7d9d1c8b6cce20fc54477b7e8b869b20b2397fb599ac78b340e0cce772c1b",
+    "repeat_count": 3,
+    "source_request_metadata_sha256": "9329a6fb8eb16acfba1db25616b1ffbd1e1c8c66acd82379db214197605c91c9",
+    "status": "POLICY_SERVICE_V3_ACTION_VALIDATION_PASS"
+  },
+  "freeze_commit": "4cbb06b51e9969f7b8e847fac03c57c552ea9fc5",
+  "gpu_index": 2,
+  "gpu_uuid": "GPU-eb22e795-17aa-d14d-4ed6-dff343fbaaeb",
+  "helper_entry_failure_preserved": {
+    "action_requests_sent_before_failure": 0,
+    "error": "ModuleNotFoundError: No module named 'c3g_policy_service'",
+    "fixed_by": "explicit repository-root bootstrap in the deployment validator",
+    "validation_artifact_created": false
+  },
+  "listener_count": 1,
+  "live_health_sha256": "1335df4be37d3392baccd063c680b47c78a0dabcbe118fef4fa6d75285f97064",
+  "live_identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+  "log_path": "/home/yixiuhong/c3g_policy_service/logs/policy_service_v3_8765.log",
+  "log_sha256_after_validation": "bcfe0ee4de241e718e13db66e6654e4966f937e653baa597fb12c3f3da881145",
+  "normal_action_validation": {
+    "artifact_sha256": "1227f7c44ca066f257706d0e730cdda4fbea28eb0e843abf96c5b78bf5fe838a",
+    "environment_action_hash": "0010da3cf3bf211956eecaafc8addc8e0390ea335fed2a8981ec2effc2ed1dee",
+    "gripper_sign_exact_count": 50,
+    "http_200_count": 3,
+    "observation_sha256": "f2561fa6940e8090ea160216aeffd596278389f2ecd6611186b84d3868cfe241",
+    "pose_clipped_component_count": 0,
+    "postprocessed_action_hash": "f4b3f6b4280f1bd2bb8864411e4482805f8815f02466f3723137b304d154dae9",
+    "raw_action_hash": "1957db519941949af28b4a55bca92c22b8b73d536a888ea0a55a0cf50eefc03e",
+    "repeat_count": 3,
+    "status": "POLICY_SERVICE_V3_ACTION_VALIDATION_PASS"
+  },
+  "policy_protocol_version": "c3g_frozen_policy_v3",
+  "postprocessor_sha256": "7a52cdcfbc09b2cd62f44988216c04da56b85ffccaea5534ac34c778c6c75a43",
+  "preprocessor_sha256": "f686c160c2004c981c09ef38e85cd2eb84fe9d1f7270d7931b7c85576595dd6f",
+  "service_code_commit": "88cd89391e001f01e907714f196de9764b0fd28a",
+  "service_config_sha256": "7f1cda2d4ee163798e5404d63c3d693a78bb058b9d911326e7ef9fe74302b7a3",
+  "service_pid": 656874,
+  "service_process_count": 1,
+  "service_started_at": "2026-07-14T22:01:40+08:00",
+  "start_command": "cd /home/yixiuhong/c3g_policy_service && export CUDA_VISIBLE_DEVICES=2 C3G_DEVICE=cpu OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 && exec /home/yixiuhong/.conda/envs/lerobotpi0/bin/python -u server.py --config deployment/runtime_service_config_v3.json --identity deployment/FROZEN_POLICY_DEPLOYMENT_IDENTITY_V3.json >> logs/policy_service_v3_8765.log 2>&1",
+  "tmux_session": "c3g_pi05_service_8765",
+  "v3_frozen_identity_sha256": "d9940a95a40020d59d95653b4076eba6cb639f42a1894057d738eee674816dc1"
+}

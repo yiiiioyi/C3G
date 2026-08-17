@@ -1,0 +1,17 @@
+{
+  "attempt_index": 0,
+  "device": "cpu",
+  "environment_seed": 20260720,
+  "episode_index": 0,
+  "execution_prefix": 10,
+  "max_steps": 400,
+  "observation_size": 64,
+  "output_dir": "outputs/f0_t4_422_root_cause/replay_attempt_0",
+  "policy_seed": 0,
+  "renderer_offsamples": 0,
+  "required_service_identity_sha256": "067ebcf7869a5a3a2af77a84fe182023bef61f090fe6072e117239f0f5ebc945",
+  "service_config": "configs/external_policy_identity.json",
+  "settle_steps": 10,
+  "suite": "libero_spatial",
+  "task_id": 0
+}

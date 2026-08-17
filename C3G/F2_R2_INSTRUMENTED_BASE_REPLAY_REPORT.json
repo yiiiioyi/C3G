@@ -1,0 +1,3312 @@
+{
+  "attempt_index": 2,
+  "candidate_generation_used": false,
+  "collector_git_commit": "1bc676af567f97f6edb04c32b005fe82eb31740f",
+  "critic_trained": false,
+  "episode_summaries": [
+    {
+      "action_sequence_hash": "5082d54450f0d9b7f67cf3e6513e98f381c475cca4b5fc11cbf64be430c4e8f3",
+      "candidate_parent_decision_index": 29,
+      "candidate_parent_environment_timestep": 300,
+      "candidate_parent_evidence": {
+        "black_bowl_pose": {
+          "position_xyz_m": [
+            -0.2172574172214495,
+            0.16979399351343122,
+            0.9404154315361166
+          ],
+          "quaternion": [
+            0.7630860790994866,
+            7.156120298685696e-06,
+            -1.9854851152359067e-05,
+            0.6462968632440873
+          ],
+          "quaternion_order": "wxyz"
+        },
+        "bowl_contact_plate": false,
+        "bowl_displacement_from_initial_pose": 0.0024073184707424453,
+        "bowl_grasp_state": false,
+        "bowl_height_above_plate": 0.020230961157010285,
+        "bowl_height_relative_to_ramekin": 0.04107324965669645,
+        "bowl_motion_since_previous_step_m": 0.0,
+        "bowl_on_plate_geometry": false,
+        "bowl_stable_on_plate_evidence": false,
+        "bowl_to_plate_distance": 0.33923260902098296,
+        "bowl_to_plate_xy_distance": 0.3386288104013695,
+        "bowl_vertical_displacement_from_initial": -0.0024037101968997776,
+        "drop_slip_event": false,
+        "eef_pose": {
+          "position_xyz_m": [
+            0.09861375740231522,
+            0.01421160048348958,
+            1.0409862681734314
+          ],
+          "quaternion": [
+            0.7576688112754231,
+            -0.6459525052552875,
+            -0.07335744731273096,
+            0.05746319081519759
+          ],
+          "quaternion_order": "xyzw"
+        },
+        "eef_to_black_bowl_distance": 0.3661898048294758,
+        "environment_timestep": 300,
+        "gripper_opening_or_command": {
+          "last_environment_command": -1.0,
+          "qpos": [
+            0.03560117954487315,
+            -0.03560350319554986
+          ]
+        },
+        "gripper_to_bowl_contact": false,
+        "irrecoverable_geometry": false,
+        "left_finger_to_bowl_contact": false,
+        "left_finger_to_bowl_distance": 0.2863153528229896,
+        "maximum_reached_stage": "S0_APPROACH_BLACK_BOWL",
+        "object_attributed_collision_pairs": [],
+        "object_attributed_contact_pairs": [
+          {
+            "geom_a": "akita_black_bowl_1_g36",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g36",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g18",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g36",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g5",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g36",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g6",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g37",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g7",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g37",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g7",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g40",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g16",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g40",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g16",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g40",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g17",
+            "geom_b": "gripper0_finger1_collision",
+            "object_a": "other:akita_black_bowl_2_g17",
+            "object_b": "left_finger"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g18",
+            "geom_b": "gripper0_finger1_collision",
+            "object_a": "other:akita_black_bowl_2_g18",
+            "object_b": "left_finger"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g26",
+            "geom_b": "gripper0_finger2_collision",
+            "object_a": "other:akita_black_bowl_2_g26",
+            "object_b": "right_finger"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g27",
+            "geom_b": "gripper0_finger2_collision",
+            "object_a": "other:akita_black_bowl_2_g27",
+            "object_b": "right_finger"
+          },
+          {
+            "geom_a": "cookies_1_g1",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:cookies_1_g1",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "cookies_1_g1",
+            "geom_b": "plate_1_g2",
+            "object_a": "other:cookies_1_g1",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "cookies_1_g1",
+            "geom_b": "plate_1_g3",
+            "object_a": "other:cookies_1_g1",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "cookies_1_g1",
+            "geom_b": "plate_1_g6",
+            "object_a": "other:cookies_1_g1",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g10",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g10",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g11",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g11",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g12",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g12",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g13",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g13",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g14",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g14",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g15",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g15",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g16",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g16",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g18",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g18",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g2",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g2",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g3",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g3",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g4",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g4",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g5",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g5",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g6",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g6",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g7",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g7",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g8",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g8",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g9",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g9",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          }
+        ],
+        "plate_pose": {
+          "position_xyz_m": [
+            0.0782206983664278,
+            0.004378896129656569,
+            0.9201844703791063
+          ],
+          "quaternion": [
+            0.7016112131520573,
+            0.04196300220813484,
+            -0.006532111510625728,
+            0.7112932893990999
+          ],
+          "quaternion_order": "wxyz"
+        },
+        "ramekin_pose": {
+          "position_xyz_m": [
+            -0.20280105516820263,
+            0.20398328662568074,
+            0.8993421818794202
+          ],
+          "quaternion": [
+            0.7028082113638348,
+            5.35822591289009e-06,
+            -2.007504638223201e-05,
+            0.7113793767096784
+          ],
+          "quaternion_order": "wxyz"
+        },
+        "remaining_horizon": 100,
+        "right_finger_to_bowl_contact": false,
+        "right_finger_to_bowl_distance": 0.34343729193765565,
+        "schema_version": "c3g_f2_r2_object_observability_v1",
+        "stable_consecutive_sim_steps": 0,
+        "task_success": false,
+        "terminal_reason": null
+      },
+      "candidate_parent_observation_hash": "ca17c77ba2872aaceeef166bc93f0b16dd52e08030b9a50c2562812ae83d42a8",
+      "candidate_parent_remaining_horizon": 100,
+      "candidate_parent_snapshot_hash": "09c33e54cbfb94c67a848efe75e6934ac913c7a062d0e26dc365eb3322da9705",
+      "decision_count": 39,
+      "environment_seed": 20261216,
+      "evidence_complete": true,
+      "final_observation_hash": "92badfbfd0e1107f81e72f1614c8610652e916f316d101737007cac721588aaf",
+      "final_state_closure_hash": "e9a94029f530b6fdf833af540d1e82ccdecca19a8f48ab5c4d9b09dd8e5fc410",
+      "infrastructure_failure_count": 0,
+      "init_row": 1,
+      "initial_observation_hash": "41b853b918d21f450eece204bc022ca7b5ea37bf81374489eb9a91628bd68601",
+      "initial_state_closure_hash": "91165f40b79ad6cdb7fe8d416e77baf41e83497bd2f291f90b5bd90c2495c814",
+      "maximum_reached_stage": "S0_APPROACH_BLACK_BOWL",
+      "object_event_sequence_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "position_init_state_identity_sha256": "417043b56659ff0542f549bf1974f6094f146244701db8d413282c326c7b99c8",
+      "post_terminal_step_attempts": 0,
+      "primary_failure_type": "NO_CONTACT",
+      "provider_calls_after_terminal": 0,
+      "provider_request_count": 39,
+      "repeat_index": 0,
+      "repeat_role": "FORMAL_INSTRUMENTED",
+      "schema_version": "c3g_f2_r2_instrumented_episode_v1",
+      "service_identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+      "stage_transition_sequence_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "step_count": 390,
+      "suite": "libero_spatial_swap",
+      "task_definition_identity_sha256": "0c63b5ce16374ff83d2b46f9a06e4406cfb1386927e6288f514e878d80c23dd0",
+      "task_id": 5,
+      "terminal_success": false,
+      "termination_reason": "TIME_LIMIT"
+    },
+    {
+      "action_sequence_hash": "5082d54450f0d9b7f67cf3e6513e98f381c475cca4b5fc11cbf64be430c4e8f3",
+      "candidate_parent_decision_index": 29,
+      "candidate_parent_environment_timestep": 300,
+      "candidate_parent_evidence": {
+        "black_bowl_pose": {
+          "position_xyz_m": [
+            -0.2172574172214495,
+            0.16979399351343122,
+            0.9404154315361166
+          ],
+          "quaternion": [
+            0.7630860790994866,
+            7.156120298685696e-06,
+            -1.9854851152359067e-05,
+            0.6462968632440873
+          ],
+          "quaternion_order": "wxyz"
+        },
+        "bowl_contact_plate": false,
+        "bowl_displacement_from_initial_pose": 0.0024073184707424453,
+        "bowl_grasp_state": false,
+        "bowl_height_above_plate": 0.020230961157010285,
+        "bowl_height_relative_to_ramekin": 0.04107324965669645,
+        "bowl_motion_since_previous_step_m": 0.0,
+        "bowl_on_plate_geometry": false,
+        "bowl_stable_on_plate_evidence": false,
+        "bowl_to_plate_distance": 0.33923260902098296,
+        "bowl_to_plate_xy_distance": 0.3386288104013695,
+        "bowl_vertical_displacement_from_initial": -0.0024037101968997776,
+        "drop_slip_event": false,
+        "eef_pose": {
+          "position_xyz_m": [
+            0.09861375740231522,
+            0.01421160048348958,
+            1.0409862681734314
+          ],
+          "quaternion": [
+            0.7576688112754231,
+            -0.6459525052552875,
+            -0.07335744731273096,
+            0.05746319081519759
+          ],
+          "quaternion_order": "xyzw"
+        },
+        "eef_to_black_bowl_distance": 0.3661898048294758,
+        "environment_timestep": 300,
+        "gripper_opening_or_command": {
+          "last_environment_command": -1.0,
+          "qpos": [
+            0.03560117954487315,
+            -0.03560350319554986
+          ]
+        },
+        "gripper_to_bowl_contact": false,
+        "irrecoverable_geometry": false,
+        "left_finger_to_bowl_contact": false,
+        "left_finger_to_bowl_distance": 0.2863153528229896,
+        "maximum_reached_stage": "S0_APPROACH_BLACK_BOWL",
+        "object_attributed_collision_pairs": [],
+        "object_attributed_contact_pairs": [
+          {
+            "geom_a": "akita_black_bowl_1_g36",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g36",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g18",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g36",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g5",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g36",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g6",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g37",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g7",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g37",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g7",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g40",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g16",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g40",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g16",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g40",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g17",
+            "geom_b": "gripper0_finger1_collision",
+            "object_a": "other:akita_black_bowl_2_g17",
+            "object_b": "left_finger"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g18",
+            "geom_b": "gripper0_finger1_collision",
+            "object_a": "other:akita_black_bowl_2_g18",
+            "object_b": "left_finger"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g26",
+            "geom_b": "gripper0_finger2_collision",
+            "object_a": "other:akita_black_bowl_2_g26",
+            "object_b": "right_finger"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g27",
+            "geom_b": "gripper0_finger2_collision",
+            "object_a": "other:akita_black_bowl_2_g27",
+            "object_b": "right_finger"
+          },
+          {
+            "geom_a": "cookies_1_g1",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:cookies_1_g1",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "cookies_1_g1",
+            "geom_b": "plate_1_g2",
+            "object_a": "other:cookies_1_g1",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "cookies_1_g1",
+            "geom_b": "plate_1_g3",
+            "object_a": "other:cookies_1_g1",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "cookies_1_g1",
+            "geom_b": "plate_1_g6",
+            "object_a": "other:cookies_1_g1",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g10",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g10",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g11",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g11",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g12",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g12",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g13",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g13",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g14",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g14",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g15",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g15",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g16",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g16",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g18",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g18",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g2",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g2",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g3",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g3",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g4",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g4",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g5",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g5",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g6",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g6",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g7",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g7",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g8",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g8",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g9",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g9",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          }
+        ],
+        "plate_pose": {
+          "position_xyz_m": [
+            0.0782206983664278,
+            0.004378896129656569,
+            0.9201844703791063
+          ],
+          "quaternion": [
+            0.7016112131520573,
+            0.04196300220813484,
+            -0.006532111510625728,
+            0.7112932893990999
+          ],
+          "quaternion_order": "wxyz"
+        },
+        "ramekin_pose": {
+          "position_xyz_m": [
+            -0.20280105516820263,
+            0.20398328662568074,
+            0.8993421818794202
+          ],
+          "quaternion": [
+            0.7028082113638348,
+            5.35822591289009e-06,
+            -2.007504638223201e-05,
+            0.7113793767096784
+          ],
+          "quaternion_order": "wxyz"
+        },
+        "remaining_horizon": 100,
+        "right_finger_to_bowl_contact": false,
+        "right_finger_to_bowl_distance": 0.34343729193765565,
+        "schema_version": "c3g_f2_r2_object_observability_v1",
+        "stable_consecutive_sim_steps": 0,
+        "task_success": false,
+        "terminal_reason": null
+      },
+      "candidate_parent_observation_hash": "ca17c77ba2872aaceeef166bc93f0b16dd52e08030b9a50c2562812ae83d42a8",
+      "candidate_parent_remaining_horizon": 100,
+      "candidate_parent_snapshot_hash": "09c33e54cbfb94c67a848efe75e6934ac913c7a062d0e26dc365eb3322da9705",
+      "decision_count": 39,
+      "environment_seed": 20261216,
+      "evidence_complete": true,
+      "final_observation_hash": "92badfbfd0e1107f81e72f1614c8610652e916f316d101737007cac721588aaf",
+      "final_state_closure_hash": "e9a94029f530b6fdf833af540d1e82ccdecca19a8f48ab5c4d9b09dd8e5fc410",
+      "infrastructure_failure_count": 0,
+      "init_row": 1,
+      "initial_observation_hash": "41b853b918d21f450eece204bc022ca7b5ea37bf81374489eb9a91628bd68601",
+      "initial_state_closure_hash": "91165f40b79ad6cdb7fe8d416e77baf41e83497bd2f291f90b5bd90c2495c814",
+      "maximum_reached_stage": "S0_APPROACH_BLACK_BOWL",
+      "object_event_sequence_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "position_init_state_identity_sha256": "417043b56659ff0542f549bf1974f6094f146244701db8d413282c326c7b99c8",
+      "post_terminal_step_attempts": 0,
+      "primary_failure_type": "NO_CONTACT",
+      "provider_calls_after_terminal": 0,
+      "provider_request_count": 39,
+      "repeat_index": 1,
+      "repeat_role": "DETERMINISTIC_VERIFICATION",
+      "schema_version": "c3g_f2_r2_instrumented_episode_v1",
+      "service_identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+      "stage_transition_sequence_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "step_count": 390,
+      "suite": "libero_spatial_swap",
+      "task_definition_identity_sha256": "0c63b5ce16374ff83d2b46f9a06e4406cfb1386927e6288f514e878d80c23dd0",
+      "task_id": 5,
+      "terminal_success": false,
+      "termination_reason": "TIME_LIMIT"
+    },
+    {
+      "action_sequence_hash": "962adb66054c157feeaf8e52da707e8d95aff14976e354de8fe5d98586781143",
+      "candidate_parent_decision_index": 29,
+      "candidate_parent_environment_timestep": 300,
+      "candidate_parent_evidence": {
+        "black_bowl_pose": {
+          "position_xyz_m": [
+            -0.2667717579030316,
+            0.12192545315648519,
+            0.9067228000613479
+          ],
+          "quaternion": [
+            0.798283683748119,
+            0.1076872084303526,
+            -0.15040218950834766,
+            0.5731717079489407
+          ],
+          "quaternion_order": "wxyz"
+        },
+        "bowl_contact_plate": false,
+        "bowl_displacement_from_initial_pose": 0.079464327412647,
+        "bowl_grasp_state": false,
+        "bowl_height_above_plate": -0.02391116056471909,
+        "bowl_height_relative_to_ramekin": -0.028660791796171092,
+        "bowl_motion_since_previous_step_m": 0.0,
+        "bowl_on_plate_geometry": false,
+        "bowl_stable_on_plate_evidence": false,
+        "bowl_to_plate_distance": 0.36297170612973306,
+        "bowl_to_plate_xy_distance": 0.362183262798238,
+        "bowl_vertical_displacement_from_initial": -0.03609634167215381,
+        "drop_slip_event": false,
+        "eef_pose": {
+          "position_xyz_m": [
+            0.196373403412395,
+            0.0071084932109169215,
+            0.9864942190309586
+          ],
+          "quaternion": [
+            0.6404799983781195,
+            -0.5728010668943047,
+            0.34520390383164823,
+            -0.37751632311954286
+          ],
+          "quaternion_order": "xyzw"
+        },
+        "eef_to_black_bowl_distance": 0.4837869924103581,
+        "environment_timestep": 300,
+        "gripper_opening_or_command": {
+          "last_environment_command": -1.0,
+          "qpos": [
+            0.040036991277393866,
+            -0.03835827054537793
+          ]
+        },
+        "gripper_to_bowl_contact": false,
+        "irrecoverable_geometry": false,
+        "left_finger_to_bowl_contact": false,
+        "left_finger_to_bowl_distance": 0.3911739290215023,
+        "maximum_reached_stage": "S1_CONTACT_BLACK_BOWL",
+        "object_attributed_collision_pairs": [
+          {
+            "geom_a": "table_collision",
+            "geom_b": "akita_black_bowl_1_g39",
+            "object_a": "other:table_collision",
+            "object_b": "black_bowl"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "akita_black_bowl_1_g39",
+            "object_a": "other:table_collision",
+            "object_b": "black_bowl"
+          }
+        ],
+        "object_attributed_contact_pairs": [
+          {
+            "geom_a": "akita_black_bowl_1_g11",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g12",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g38",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g18",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "akita_black_bowl_1_g39",
+            "object_a": "other:table_collision",
+            "object_b": "black_bowl"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "akita_black_bowl_1_g39",
+            "object_a": "other:table_collision",
+            "object_b": "black_bowl"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g5",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g6",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          }
+        ],
+        "plate_pose": {
+          "position_xyz_m": [
+            0.07982131402692327,
+            0.016806671098592962,
+            0.930633960626067
+          ],
+          "quaternion": [
+            0.8127313937291896,
+            0.2257059891744318,
+            0.1833102106735477,
+            0.5048978656724747
+          ],
+          "quaternion_order": "wxyz"
+        },
+        "ramekin_pose": {
+          "position_xyz_m": [
+            -0.22685079556103513,
+            0.18696147211792327,
+            0.935383591857519
+          ],
+          "quaternion": [
+            0.6101020832552029,
+            0.22346242619728288,
+            -0.5060458584245008,
+            0.5672367946960927
+          ],
+          "quaternion_order": "wxyz"
+        },
+        "remaining_horizon": 100,
+        "right_finger_to_bowl_contact": false,
+        "right_finger_to_bowl_distance": 0.44805326156822467,
+        "schema_version": "c3g_f2_r2_object_observability_v1",
+        "stable_consecutive_sim_steps": 0,
+        "task_success": false,
+        "terminal_reason": null
+      },
+      "candidate_parent_observation_hash": "1161a81b4baa4c809dd1f1dd3a1d88e79a43c7053609dceb6b0864101bf9da48",
+      "candidate_parent_remaining_horizon": 100,
+      "candidate_parent_snapshot_hash": "3a214f3d0eba3465a0fca2ac63003f1434aecfd14d0ad957e058171cc4d527fd",
+      "decision_count": 39,
+      "environment_seed": 20261217,
+      "evidence_complete": true,
+      "final_observation_hash": "366d29ae81316dbf2b8dcf38f42f89115d4ebc7dc87984b26411e02c80cc61f9",
+      "final_state_closure_hash": "651defdf35fe61953e27405219916956e3b1fa267440b1e45f35ee1be8fe3ed8",
+      "infrastructure_failure_count": 0,
+      "init_row": 2,
+      "initial_observation_hash": "281d18b96e9b7f72e8606f6271f1a70a3c5ff0f2950d68ea70788173fa054edc",
+      "initial_state_closure_hash": "a1cec35906eb79fa36a265ada1769512ad3cc08c602531ff4a03022f62edd023",
+      "maximum_reached_stage": "S1_CONTACT_BLACK_BOWL",
+      "object_event_sequence_hash": "ba40b2782c7ab67802baed211a19b4e8ebf4a8e074b68152493b66a7e6b4170a",
+      "position_init_state_identity_sha256": "3cd2156211def1e20d44ebbf7b59f34288aade8f36c438890fb49496d8510c81",
+      "post_terminal_step_attempts": 0,
+      "primary_failure_type": "FAILED_GRASP",
+      "provider_calls_after_terminal": 0,
+      "provider_request_count": 39,
+      "repeat_index": 0,
+      "repeat_role": "FORMAL_INSTRUMENTED",
+      "schema_version": "c3g_f2_r2_instrumented_episode_v1",
+      "service_identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+      "stage_transition_sequence_hash": "6e00b0366d6d7db91050c22836909098ba8217d730f72ecd8b8052661f26188d",
+      "step_count": 390,
+      "suite": "libero_spatial_swap",
+      "task_definition_identity_sha256": "0c63b5ce16374ff83d2b46f9a06e4406cfb1386927e6288f514e878d80c23dd0",
+      "task_id": 5,
+      "terminal_success": false,
+      "termination_reason": "TIME_LIMIT"
+    },
+    {
+      "action_sequence_hash": "962adb66054c157feeaf8e52da707e8d95aff14976e354de8fe5d98586781143",
+      "candidate_parent_decision_index": 29,
+      "candidate_parent_environment_timestep": 300,
+      "candidate_parent_evidence": {
+        "black_bowl_pose": {
+          "position_xyz_m": [
+            -0.2667717579030316,
+            0.12192545315648519,
+            0.9067228000613479
+          ],
+          "quaternion": [
+            0.798283683748119,
+            0.1076872084303526,
+            -0.15040218950834766,
+            0.5731717079489407
+          ],
+          "quaternion_order": "wxyz"
+        },
+        "bowl_contact_plate": false,
+        "bowl_displacement_from_initial_pose": 0.079464327412647,
+        "bowl_grasp_state": false,
+        "bowl_height_above_plate": -0.02391116056471909,
+        "bowl_height_relative_to_ramekin": -0.028660791796171092,
+        "bowl_motion_since_previous_step_m": 0.0,
+        "bowl_on_plate_geometry": false,
+        "bowl_stable_on_plate_evidence": false,
+        "bowl_to_plate_distance": 0.36297170612973306,
+        "bowl_to_plate_xy_distance": 0.362183262798238,
+        "bowl_vertical_displacement_from_initial": -0.03609634167215381,
+        "drop_slip_event": false,
+        "eef_pose": {
+          "position_xyz_m": [
+            0.196373403412395,
+            0.0071084932109169215,
+            0.9864942190309586
+          ],
+          "quaternion": [
+            0.6404799983781195,
+            -0.5728010668943047,
+            0.34520390383164823,
+            -0.37751632311954286
+          ],
+          "quaternion_order": "xyzw"
+        },
+        "eef_to_black_bowl_distance": 0.4837869924103581,
+        "environment_timestep": 300,
+        "gripper_opening_or_command": {
+          "last_environment_command": -1.0,
+          "qpos": [
+            0.040036991277393866,
+            -0.03835827054537793
+          ]
+        },
+        "gripper_to_bowl_contact": false,
+        "irrecoverable_geometry": false,
+        "left_finger_to_bowl_contact": false,
+        "left_finger_to_bowl_distance": 0.3911739290215023,
+        "maximum_reached_stage": "S1_CONTACT_BLACK_BOWL",
+        "object_attributed_collision_pairs": [
+          {
+            "geom_a": "table_collision",
+            "geom_b": "akita_black_bowl_1_g39",
+            "object_a": "other:table_collision",
+            "object_b": "black_bowl"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "akita_black_bowl_1_g39",
+            "object_a": "other:table_collision",
+            "object_b": "black_bowl"
+          }
+        ],
+        "object_attributed_contact_pairs": [
+          {
+            "geom_a": "akita_black_bowl_1_g11",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g12",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g38",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g18",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "akita_black_bowl_1_g39",
+            "object_a": "other:table_collision",
+            "object_b": "black_bowl"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "akita_black_bowl_1_g39",
+            "object_a": "other:table_collision",
+            "object_b": "black_bowl"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g5",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g6",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          }
+        ],
+        "plate_pose": {
+          "position_xyz_m": [
+            0.07982131402692327,
+            0.016806671098592962,
+            0.930633960626067
+          ],
+          "quaternion": [
+            0.8127313937291896,
+            0.2257059891744318,
+            0.1833102106735477,
+            0.5048978656724747
+          ],
+          "quaternion_order": "wxyz"
+        },
+        "ramekin_pose": {
+          "position_xyz_m": [
+            -0.22685079556103513,
+            0.18696147211792327,
+            0.935383591857519
+          ],
+          "quaternion": [
+            0.6101020832552029,
+            0.22346242619728288,
+            -0.5060458584245008,
+            0.5672367946960927
+          ],
+          "quaternion_order": "wxyz"
+        },
+        "remaining_horizon": 100,
+        "right_finger_to_bowl_contact": false,
+        "right_finger_to_bowl_distance": 0.44805326156822467,
+        "schema_version": "c3g_f2_r2_object_observability_v1",
+        "stable_consecutive_sim_steps": 0,
+        "task_success": false,
+        "terminal_reason": null
+      },
+      "candidate_parent_observation_hash": "1161a81b4baa4c809dd1f1dd3a1d88e79a43c7053609dceb6b0864101bf9da48",
+      "candidate_parent_remaining_horizon": 100,
+      "candidate_parent_snapshot_hash": "3a214f3d0eba3465a0fca2ac63003f1434aecfd14d0ad957e058171cc4d527fd",
+      "decision_count": 39,
+      "environment_seed": 20261217,
+      "evidence_complete": true,
+      "final_observation_hash": "366d29ae81316dbf2b8dcf38f42f89115d4ebc7dc87984b26411e02c80cc61f9",
+      "final_state_closure_hash": "651defdf35fe61953e27405219916956e3b1fa267440b1e45f35ee1be8fe3ed8",
+      "infrastructure_failure_count": 0,
+      "init_row": 2,
+      "initial_observation_hash": "281d18b96e9b7f72e8606f6271f1a70a3c5ff0f2950d68ea70788173fa054edc",
+      "initial_state_closure_hash": "a1cec35906eb79fa36a265ada1769512ad3cc08c602531ff4a03022f62edd023",
+      "maximum_reached_stage": "S1_CONTACT_BLACK_BOWL",
+      "object_event_sequence_hash": "ba40b2782c7ab67802baed211a19b4e8ebf4a8e074b68152493b66a7e6b4170a",
+      "position_init_state_identity_sha256": "3cd2156211def1e20d44ebbf7b59f34288aade8f36c438890fb49496d8510c81",
+      "post_terminal_step_attempts": 0,
+      "primary_failure_type": "FAILED_GRASP",
+      "provider_calls_after_terminal": 0,
+      "provider_request_count": 39,
+      "repeat_index": 1,
+      "repeat_role": "DETERMINISTIC_VERIFICATION",
+      "schema_version": "c3g_f2_r2_instrumented_episode_v1",
+      "service_identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+      "stage_transition_sequence_hash": "6e00b0366d6d7db91050c22836909098ba8217d730f72ecd8b8052661f26188d",
+      "step_count": 390,
+      "suite": "libero_spatial_swap",
+      "task_definition_identity_sha256": "0c63b5ce16374ff83d2b46f9a06e4406cfb1386927e6288f514e878d80c23dd0",
+      "task_id": 5,
+      "terminal_success": false,
+      "termination_reason": "TIME_LIMIT"
+    },
+    {
+      "action_sequence_hash": "2f0041cd91397fb133032e01447ac7d512647d0c01a234b70945a57cf20d375f",
+      "candidate_parent_decision_index": 29,
+      "candidate_parent_environment_timestep": 300,
+      "candidate_parent_evidence": {
+        "black_bowl_pose": {
+          "position_xyz_m": [
+            -0.2279811181289749,
+            0.17244071607364964,
+            0.9404154315361165
+          ],
+          "quaternion": [
+            0.7630860790945089,
+            7.156120298410528e-06,
+            -1.9854851151702884e-05,
+            0.6462968632499638
+          ],
+          "quaternion_order": "wxyz"
+        },
+        "bowl_contact_plate": false,
+        "bowl_displacement_from_initial_pose": 0.0024073184693863617,
+        "bowl_grasp_state": false,
+        "bowl_height_above_plate": 0.019315161086106758,
+        "bowl_height_relative_to_ramekin": 0.04107324965669645,
+        "bowl_motion_since_previous_step_m": 0.0,
+        "bowl_on_plate_geometry": false,
+        "bowl_stable_on_plate_evidence": false,
+        "bowl_to_plate_distance": 0.3327101712244983,
+        "bowl_to_plate_xy_distance": 0.33214903671161344,
+        "bowl_vertical_displacement_from_initial": -0.0024037101955148854,
+        "drop_slip_event": false,
+        "eef_pose": {
+          "position_xyz_m": [
+            0.036684185547054105,
+            -0.029130658355834387,
+            1.0490076075210917
+          ],
+          "quaternion": [
+            0.7678565316305273,
+            -0.6344532292861935,
+            0.08550948767090094,
+            -0.023528157575914966
+          ],
+          "quaternion_order": "xyzw"
+        },
+        "eef_to_black_bowl_distance": 0.3499585727546444,
+        "environment_timestep": 300,
+        "gripper_opening_or_command": {
+          "last_environment_command": -1.0,
+          "qpos": [
+            0.03594549138481021,
+            -0.035527099422107446
+          ]
+        },
+        "gripper_to_bowl_contact": false,
+        "irrecoverable_geometry": false,
+        "left_finger_to_bowl_contact": false,
+        "left_finger_to_bowl_distance": 0.2680608153411297,
+        "maximum_reached_stage": "S0_APPROACH_BLACK_BOWL",
+        "object_attributed_collision_pairs": [],
+        "object_attributed_contact_pairs": [
+          {
+            "geom_a": "akita_black_bowl_1_g36",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g36",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g18",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g36",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g5",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g36",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g6",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g37",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g7",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g37",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g7",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g40",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g16",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g40",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g16",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g40",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g37",
+            "geom_b": "plate_1_g7",
+            "object_a": "other:akita_black_bowl_2_g37",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g40",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g40",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g40",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g40",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "cookies_1_g1",
+            "geom_b": "plate_1_g2",
+            "object_a": "other:cookies_1_g1",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "cookies_1_g1",
+            "geom_b": "plate_1_g3",
+            "object_a": "other:cookies_1_g1",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "cookies_1_g1",
+            "geom_b": "plate_1_g6",
+            "object_a": "other:cookies_1_g1",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "cookies_1_g1",
+            "geom_b": "plate_1_g7",
+            "object_a": "other:cookies_1_g1",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g10",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g10",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g11",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g11",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g12",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g12",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g13",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g13",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g14",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g14",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g15",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g15",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g16",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g16",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g18",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g18",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g2",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g2",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g3",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g3",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g4",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g4",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g5",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g5",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g6",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g6",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g7",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g7",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g8",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g8",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g9",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g9",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          }
+        ],
+        "plate_pose": {
+          "position_xyz_m": [
+            0.07097582809860797,
+            0.02770742035103141,
+            0.9211002704500098
+          ],
+          "quaternion": [
+            0.8362205397561817,
+            0.003962899660013767,
+            0.00013896769277528455,
+            0.5483789611246446
+          ],
+          "quaternion_order": "wxyz"
+        },
+        "ramekin_pose": {
+          "position_xyz_m": [
+            -0.213524756077224,
+            0.2066300091866126,
+            0.89934218187942
+          ],
+          "quaternion": [
+            0.7028082113647596,
+            5.3582259138499985e-06,
+            -2.0075046381695844e-05,
+            0.7113793767087636
+          ],
+          "quaternion_order": "wxyz"
+        },
+        "remaining_horizon": 100,
+        "right_finger_to_bowl_contact": false,
+        "right_finger_to_bowl_distance": 0.3238922360521338,
+        "schema_version": "c3g_f2_r2_object_observability_v1",
+        "stable_consecutive_sim_steps": 0,
+        "task_success": false,
+        "terminal_reason": null
+      },
+      "candidate_parent_observation_hash": "fe16a8e0a4ef6e460f534d0c8bd84fadd65f78eccaf3dcf89b6092fa54cb14d5",
+      "candidate_parent_remaining_horizon": 100,
+      "candidate_parent_snapshot_hash": "3b0497ad3d9abe47316b4b9daf8f04fe61b9a597e4e9435b4b8aeaa3d6f7da40",
+      "decision_count": 39,
+      "environment_seed": 20261218,
+      "evidence_complete": true,
+      "final_observation_hash": "41203c2e79e99c6e95e926fdea6dc20af5c2d5513f4426ef25c2b063d60d0fd1",
+      "final_state_closure_hash": "3b08446f0903dfde820b0a0c886225ea073f8e1c29a05ffa43cea550f7e7d316",
+      "infrastructure_failure_count": 0,
+      "init_row": 3,
+      "initial_observation_hash": "2d7f4cc830b9fb716bed4dff035cceb68b9f31ff8ba50266933e9bbdd2e18492",
+      "initial_state_closure_hash": "0ca811538dde0e74d6d9c7ccae502cf53156e070d0f84337591f41f1f1308da9",
+      "maximum_reached_stage": "S0_APPROACH_BLACK_BOWL",
+      "object_event_sequence_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "position_init_state_identity_sha256": "e3a1bcf4e7e056b0c2aa806bbe935c6dc3badf26992460576b848e1e94b43ef9",
+      "post_terminal_step_attempts": 0,
+      "primary_failure_type": "NO_CONTACT",
+      "provider_calls_after_terminal": 0,
+      "provider_request_count": 39,
+      "repeat_index": 0,
+      "repeat_role": "FORMAL_INSTRUMENTED",
+      "schema_version": "c3g_f2_r2_instrumented_episode_v1",
+      "service_identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+      "stage_transition_sequence_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "step_count": 390,
+      "suite": "libero_spatial_swap",
+      "task_definition_identity_sha256": "0c63b5ce16374ff83d2b46f9a06e4406cfb1386927e6288f514e878d80c23dd0",
+      "task_id": 5,
+      "terminal_success": false,
+      "termination_reason": "TIME_LIMIT"
+    },
+    {
+      "action_sequence_hash": "2f0041cd91397fb133032e01447ac7d512647d0c01a234b70945a57cf20d375f",
+      "candidate_parent_decision_index": 29,
+      "candidate_parent_environment_timestep": 300,
+      "candidate_parent_evidence": {
+        "black_bowl_pose": {
+          "position_xyz_m": [
+            -0.2279811181289749,
+            0.17244071607364964,
+            0.9404154315361165
+          ],
+          "quaternion": [
+            0.7630860790945089,
+            7.156120298410528e-06,
+            -1.9854851151702884e-05,
+            0.6462968632499638
+          ],
+          "quaternion_order": "wxyz"
+        },
+        "bowl_contact_plate": false,
+        "bowl_displacement_from_initial_pose": 0.0024073184693863617,
+        "bowl_grasp_state": false,
+        "bowl_height_above_plate": 0.019315161086106758,
+        "bowl_height_relative_to_ramekin": 0.04107324965669645,
+        "bowl_motion_since_previous_step_m": 0.0,
+        "bowl_on_plate_geometry": false,
+        "bowl_stable_on_plate_evidence": false,
+        "bowl_to_plate_distance": 0.3327101712244983,
+        "bowl_to_plate_xy_distance": 0.33214903671161344,
+        "bowl_vertical_displacement_from_initial": -0.0024037101955148854,
+        "drop_slip_event": false,
+        "eef_pose": {
+          "position_xyz_m": [
+            0.036684185547054105,
+            -0.029130658355834387,
+            1.0490076075210917
+          ],
+          "quaternion": [
+            0.7678565316305273,
+            -0.6344532292861935,
+            0.08550948767090094,
+            -0.023528157575914966
+          ],
+          "quaternion_order": "xyzw"
+        },
+        "eef_to_black_bowl_distance": 0.3499585727546444,
+        "environment_timestep": 300,
+        "gripper_opening_or_command": {
+          "last_environment_command": -1.0,
+          "qpos": [
+            0.03594549138481021,
+            -0.035527099422107446
+          ]
+        },
+        "gripper_to_bowl_contact": false,
+        "irrecoverable_geometry": false,
+        "left_finger_to_bowl_contact": false,
+        "left_finger_to_bowl_distance": 0.2680608153411297,
+        "maximum_reached_stage": "S0_APPROACH_BLACK_BOWL",
+        "object_attributed_collision_pairs": [],
+        "object_attributed_contact_pairs": [
+          {
+            "geom_a": "akita_black_bowl_1_g36",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g36",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g18",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g36",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g5",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g36",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g6",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g37",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g7",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g37",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g7",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g40",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g16",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g40",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g16",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g40",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g37",
+            "geom_b": "plate_1_g7",
+            "object_a": "other:akita_black_bowl_2_g37",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g40",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g40",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g40",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g40",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "cookies_1_g1",
+            "geom_b": "plate_1_g2",
+            "object_a": "other:cookies_1_g1",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "cookies_1_g1",
+            "geom_b": "plate_1_g3",
+            "object_a": "other:cookies_1_g1",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "cookies_1_g1",
+            "geom_b": "plate_1_g6",
+            "object_a": "other:cookies_1_g1",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "cookies_1_g1",
+            "geom_b": "plate_1_g7",
+            "object_a": "other:cookies_1_g1",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g10",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g10",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g11",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g11",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g12",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g12",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g13",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g13",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g14",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g14",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g15",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g15",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g16",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g16",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g18",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g18",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g2",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g2",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g3",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g3",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g4",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g4",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g5",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g5",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g6",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g6",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g7",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g7",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g8",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g8",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g9",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g9",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          }
+        ],
+        "plate_pose": {
+          "position_xyz_m": [
+            0.07097582809860797,
+            0.02770742035103141,
+            0.9211002704500098
+          ],
+          "quaternion": [
+            0.8362205397561817,
+            0.003962899660013767,
+            0.00013896769277528455,
+            0.5483789611246446
+          ],
+          "quaternion_order": "wxyz"
+        },
+        "ramekin_pose": {
+          "position_xyz_m": [
+            -0.213524756077224,
+            0.2066300091866126,
+            0.89934218187942
+          ],
+          "quaternion": [
+            0.7028082113647596,
+            5.3582259138499985e-06,
+            -2.0075046381695844e-05,
+            0.7113793767087636
+          ],
+          "quaternion_order": "wxyz"
+        },
+        "remaining_horizon": 100,
+        "right_finger_to_bowl_contact": false,
+        "right_finger_to_bowl_distance": 0.3238922360521338,
+        "schema_version": "c3g_f2_r2_object_observability_v1",
+        "stable_consecutive_sim_steps": 0,
+        "task_success": false,
+        "terminal_reason": null
+      },
+      "candidate_parent_observation_hash": "fe16a8e0a4ef6e460f534d0c8bd84fadd65f78eccaf3dcf89b6092fa54cb14d5",
+      "candidate_parent_remaining_horizon": 100,
+      "candidate_parent_snapshot_hash": "3b0497ad3d9abe47316b4b9daf8f04fe61b9a597e4e9435b4b8aeaa3d6f7da40",
+      "decision_count": 39,
+      "environment_seed": 20261218,
+      "evidence_complete": true,
+      "final_observation_hash": "41203c2e79e99c6e95e926fdea6dc20af5c2d5513f4426ef25c2b063d60d0fd1",
+      "final_state_closure_hash": "3b08446f0903dfde820b0a0c886225ea073f8e1c29a05ffa43cea550f7e7d316",
+      "infrastructure_failure_count": 0,
+      "init_row": 3,
+      "initial_observation_hash": "2d7f4cc830b9fb716bed4dff035cceb68b9f31ff8ba50266933e9bbdd2e18492",
+      "initial_state_closure_hash": "0ca811538dde0e74d6d9c7ccae502cf53156e070d0f84337591f41f1f1308da9",
+      "maximum_reached_stage": "S0_APPROACH_BLACK_BOWL",
+      "object_event_sequence_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "position_init_state_identity_sha256": "e3a1bcf4e7e056b0c2aa806bbe935c6dc3badf26992460576b848e1e94b43ef9",
+      "post_terminal_step_attempts": 0,
+      "primary_failure_type": "NO_CONTACT",
+      "provider_calls_after_terminal": 0,
+      "provider_request_count": 39,
+      "repeat_index": 1,
+      "repeat_role": "DETERMINISTIC_VERIFICATION",
+      "schema_version": "c3g_f2_r2_instrumented_episode_v1",
+      "service_identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+      "stage_transition_sequence_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "step_count": 390,
+      "suite": "libero_spatial_swap",
+      "task_definition_identity_sha256": "0c63b5ce16374ff83d2b46f9a06e4406cfb1386927e6288f514e878d80c23dd0",
+      "task_id": 5,
+      "terminal_success": false,
+      "termination_reason": "TIME_LIMIT"
+    },
+    {
+      "action_sequence_hash": "754c89cedcc4be1cbc433b5861cf64a8d94770533c0194d7466f4851e9e3c5a1",
+      "candidate_parent_decision_index": 29,
+      "candidate_parent_environment_timestep": 300,
+      "candidate_parent_evidence": {
+        "black_bowl_pose": {
+          "position_xyz_m": [
+            -0.22252425694573072,
+            0.15824890633837793,
+            0.9404154315361165
+          ],
+          "quaternion": [
+            0.7630860790907805,
+            7.156120300805196e-06,
+            -1.9854851150609147e-05,
+            0.646296863254366
+          ],
+          "quaternion_order": "wxyz"
+        },
+        "bowl_contact_plate": false,
+        "bowl_displacement_from_initial_pose": 0.002407318468669205,
+        "bowl_grasp_state": false,
+        "bowl_height_above_plate": 0.01938344243386647,
+        "bowl_height_relative_to_ramekin": 0.04107324965669645,
+        "bowl_motion_since_previous_step_m": 0.0,
+        "bowl_on_plate_geometry": false,
+        "bowl_stable_on_plate_evidence": false,
+        "bowl_to_plate_distance": 0.33722532128284627,
+        "bowl_to_plate_xy_distance": 0.3366677879954242,
+        "bowl_vertical_displacement_from_initial": -0.0024037101947829154,
+        "drop_slip_event": false,
+        "eef_pose": {
+          "position_xyz_m": [
+            -0.03192857660784258,
+            0.009366117699530545,
+            1.0075653808388845
+          ],
+          "quaternion": [
+            0.6436353935911696,
+            -0.7612738318302348,
+            -0.024489479876990364,
+            0.07480573816629593
+          ],
+          "quaternion_order": "xyzw"
+        },
+        "eef_to_black_bowl_distance": 0.25100182032747587,
+        "environment_timestep": 300,
+        "gripper_opening_or_command": {
+          "last_environment_command": 1.0,
+          "qpos": [
+            0.037249039349395836,
+            -0.037551054527009076
+          ]
+        },
+        "gripper_to_bowl_contact": false,
+        "irrecoverable_geometry": false,
+        "left_finger_to_bowl_contact": false,
+        "left_finger_to_bowl_distance": 0.16535235797423053,
+        "maximum_reached_stage": "S0_APPROACH_BLACK_BOWL",
+        "object_attributed_collision_pairs": [],
+        "object_attributed_contact_pairs": [
+          {
+            "geom_a": "akita_black_bowl_1_g36",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g36",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g18",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g36",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g5",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g36",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g6",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g37",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g7",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g37",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g7",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g40",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g16",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g40",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g16",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g40",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g36",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g36",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g36",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g36",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g36",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g36",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g36",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g36",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g37",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g37",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g37",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g37",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g37",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g37",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g37",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g37",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g37",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g37",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g38",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g38",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g38",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g38",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g38",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g38",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g38",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g38",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g39",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g39",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g39",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g39",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g39",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g39",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g39",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g39",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g40",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g40",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g40",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g40",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g40",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g40",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g40",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g40",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "cookies_1_g1",
+            "geom_b": "plate_1_g2",
+            "object_a": "other:cookies_1_g1",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "cookies_1_g1",
+            "geom_b": "plate_1_g3",
+            "object_a": "other:cookies_1_g1",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "cookies_1_g1",
+            "geom_b": "plate_1_g7",
+            "object_a": "other:cookies_1_g1",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "cookies_1_g1",
+            "geom_b": "plate_1_g7",
+            "object_a": "other:cookies_1_g1",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g10",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g10",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g11",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g11",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g12",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g12",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g13",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g13",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g14",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g14",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g15",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g15",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g16",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g16",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g18",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g18",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g2",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g2",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g3",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g3",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g4",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g4",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g5",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g5",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g6",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g6",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g7",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g7",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g8",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g8",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g9",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g9",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          }
+        ],
+        "plate_pose": {
+          "position_xyz_m": [
+            0.083669082848094,
+            0.018281631092929056,
+            0.92103198910225
+          ],
+          "quaternion": [
+            0.8043883842646211,
+            0.013584290855247863,
+            -0.0048909154226728134,
+            0.593928340162718
+          ],
+          "quaternion_order": "wxyz"
+        },
+        "ramekin_pose": {
+          "position_xyz_m": [
+            -0.2080678948946756,
+            0.19243819945206372,
+            0.89934218187942
+          ],
+          "quaternion": [
+            0.7028082113652251,
+            5.358225914460638e-06,
+            -2.0075046381884536e-05,
+            0.7113793767083034
+          ],
+          "quaternion_order": "wxyz"
+        },
+        "remaining_horizon": 100,
+        "right_finger_to_bowl_contact": false,
+        "right_finger_to_bowl_distance": 0.23386414795257465,
+        "schema_version": "c3g_f2_r2_object_observability_v1",
+        "stable_consecutive_sim_steps": 0,
+        "task_success": false,
+        "terminal_reason": null
+      },
+      "candidate_parent_observation_hash": "aafb9f6ad29af919d395f7696464ebf9be49ff714aa1bc26fa78c10822f28ccf",
+      "candidate_parent_remaining_horizon": 100,
+      "candidate_parent_snapshot_hash": "149c744c25926f8b7a414177dbe32f1e8cd39b06585499b44e5c905cd1c23c47",
+      "decision_count": 39,
+      "environment_seed": 20261220,
+      "evidence_complete": true,
+      "final_observation_hash": "2de261aad4fc5c8fabd25b27dfce0edaef1de69543557ed4126945c0789509eb",
+      "final_state_closure_hash": "37fe1fa1816a53fa7be7315ff3d61ddb9259cd155562cef827b91be7acca67bb",
+      "infrastructure_failure_count": 0,
+      "init_row": 5,
+      "initial_observation_hash": "4d29559d2b2da62e7b3a3797b503c11324a72b9efaa70ef0822a8ab093e11ec2",
+      "initial_state_closure_hash": "93170aa32742f9181c6b8b9f4bc5b8aa9a4360c83216fdfd9c9a3ba738b2e33f",
+      "maximum_reached_stage": "S0_APPROACH_BLACK_BOWL",
+      "object_event_sequence_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "position_init_state_identity_sha256": "8b7e4374de8975f347a818e2753f75de9d54d599d13f93557bc6cb1cd40e030b",
+      "post_terminal_step_attempts": 0,
+      "primary_failure_type": "NO_CONTACT",
+      "provider_calls_after_terminal": 0,
+      "provider_request_count": 39,
+      "repeat_index": 0,
+      "repeat_role": "FORMAL_INSTRUMENTED",
+      "schema_version": "c3g_f2_r2_instrumented_episode_v1",
+      "service_identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+      "stage_transition_sequence_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "step_count": 390,
+      "suite": "libero_spatial_swap",
+      "task_definition_identity_sha256": "0c63b5ce16374ff83d2b46f9a06e4406cfb1386927e6288f514e878d80c23dd0",
+      "task_id": 5,
+      "terminal_success": false,
+      "termination_reason": "TIME_LIMIT"
+    },
+    {
+      "action_sequence_hash": "754c89cedcc4be1cbc433b5861cf64a8d94770533c0194d7466f4851e9e3c5a1",
+      "candidate_parent_decision_index": 29,
+      "candidate_parent_environment_timestep": 300,
+      "candidate_parent_evidence": {
+        "black_bowl_pose": {
+          "position_xyz_m": [
+            -0.22252425694573072,
+            0.15824890633837793,
+            0.9404154315361165
+          ],
+          "quaternion": [
+            0.7630860790907805,
+            7.156120300805196e-06,
+            -1.9854851150609147e-05,
+            0.646296863254366
+          ],
+          "quaternion_order": "wxyz"
+        },
+        "bowl_contact_plate": false,
+        "bowl_displacement_from_initial_pose": 0.002407318468669205,
+        "bowl_grasp_state": false,
+        "bowl_height_above_plate": 0.01938344243386647,
+        "bowl_height_relative_to_ramekin": 0.04107324965669645,
+        "bowl_motion_since_previous_step_m": 0.0,
+        "bowl_on_plate_geometry": false,
+        "bowl_stable_on_plate_evidence": false,
+        "bowl_to_plate_distance": 0.33722532128284627,
+        "bowl_to_plate_xy_distance": 0.3366677879954242,
+        "bowl_vertical_displacement_from_initial": -0.0024037101947829154,
+        "drop_slip_event": false,
+        "eef_pose": {
+          "position_xyz_m": [
+            -0.03192857660784258,
+            0.009366117699530545,
+            1.0075653808388845
+          ],
+          "quaternion": [
+            0.6436353935911696,
+            -0.7612738318302348,
+            -0.024489479876990364,
+            0.07480573816629593
+          ],
+          "quaternion_order": "xyzw"
+        },
+        "eef_to_black_bowl_distance": 0.25100182032747587,
+        "environment_timestep": 300,
+        "gripper_opening_or_command": {
+          "last_environment_command": 1.0,
+          "qpos": [
+            0.037249039349395836,
+            -0.037551054527009076
+          ]
+        },
+        "gripper_to_bowl_contact": false,
+        "irrecoverable_geometry": false,
+        "left_finger_to_bowl_contact": false,
+        "left_finger_to_bowl_distance": 0.16535235797423053,
+        "maximum_reached_stage": "S0_APPROACH_BLACK_BOWL",
+        "object_attributed_collision_pairs": [],
+        "object_attributed_contact_pairs": [
+          {
+            "geom_a": "akita_black_bowl_1_g36",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g36",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g18",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g36",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g5",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g36",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g6",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g37",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g7",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g37",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g7",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g40",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g16",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g40",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g16",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_1_g40",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "black_bowl",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g36",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g36",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g36",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g36",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g36",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g36",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g36",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g36",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g37",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g37",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g37",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g37",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g37",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g37",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g37",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g37",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g37",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g37",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g38",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g38",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g38",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g38",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g38",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g38",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g38",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g38",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g39",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g39",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g39",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g39",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g39",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g39",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g39",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g39",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g40",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g40",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g40",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g40",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g40",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g40",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "akita_black_bowl_2_g40",
+            "geom_b": "plate_1_g1",
+            "object_a": "other:akita_black_bowl_2_g40",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "cookies_1_g1",
+            "geom_b": "plate_1_g2",
+            "object_a": "other:cookies_1_g1",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "cookies_1_g1",
+            "geom_b": "plate_1_g3",
+            "object_a": "other:cookies_1_g1",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "cookies_1_g1",
+            "geom_b": "plate_1_g7",
+            "object_a": "other:cookies_1_g1",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "cookies_1_g1",
+            "geom_b": "plate_1_g7",
+            "object_a": "other:cookies_1_g1",
+            "object_b": "plate"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g10",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g10",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g11",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g11",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g12",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g12",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g13",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g13",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g14",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g14",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g15",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g15",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g16",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g16",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g17",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g18",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g18",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g2",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g2",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g3",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g3",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g4",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g4",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g5",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g5",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g6",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g6",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g7",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g7",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g8",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g8",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g9",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          },
+          {
+            "geom_a": "table_collision",
+            "geom_b": "glazed_rim_porcelain_ramekin_1_g9",
+            "object_a": "other:table_collision",
+            "object_b": "ramekin"
+          }
+        ],
+        "plate_pose": {
+          "position_xyz_m": [
+            0.083669082848094,
+            0.018281631092929056,
+            0.92103198910225
+          ],
+          "quaternion": [
+            0.8043883842646211,
+            0.013584290855247863,
+            -0.0048909154226728134,
+            0.593928340162718
+          ],
+          "quaternion_order": "wxyz"
+        },
+        "ramekin_pose": {
+          "position_xyz_m": [
+            -0.2080678948946756,
+            0.19243819945206372,
+            0.89934218187942
+          ],
+          "quaternion": [
+            0.7028082113652251,
+            5.358225914460638e-06,
+            -2.0075046381884536e-05,
+            0.7113793767083034
+          ],
+          "quaternion_order": "wxyz"
+        },
+        "remaining_horizon": 100,
+        "right_finger_to_bowl_contact": false,
+        "right_finger_to_bowl_distance": 0.23386414795257465,
+        "schema_version": "c3g_f2_r2_object_observability_v1",
+        "stable_consecutive_sim_steps": 0,
+        "task_success": false,
+        "terminal_reason": null
+      },
+      "candidate_parent_observation_hash": "aafb9f6ad29af919d395f7696464ebf9be49ff714aa1bc26fa78c10822f28ccf",
+      "candidate_parent_remaining_horizon": 100,
+      "candidate_parent_snapshot_hash": "149c744c25926f8b7a414177dbe32f1e8cd39b06585499b44e5c905cd1c23c47",
+      "decision_count": 39,
+      "environment_seed": 20261220,
+      "evidence_complete": true,
+      "final_observation_hash": "2de261aad4fc5c8fabd25b27dfce0edaef1de69543557ed4126945c0789509eb",
+      "final_state_closure_hash": "37fe1fa1816a53fa7be7315ff3d61ddb9259cd155562cef827b91be7acca67bb",
+      "infrastructure_failure_count": 0,
+      "init_row": 5,
+      "initial_observation_hash": "4d29559d2b2da62e7b3a3797b503c11324a72b9efaa70ef0822a8ab093e11ec2",
+      "initial_state_closure_hash": "93170aa32742f9181c6b8b9f4bc5b8aa9a4360c83216fdfd9c9a3ba738b2e33f",
+      "maximum_reached_stage": "S0_APPROACH_BLACK_BOWL",
+      "object_event_sequence_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "position_init_state_identity_sha256": "8b7e4374de8975f347a818e2753f75de9d54d599d13f93557bc6cb1cd40e030b",
+      "post_terminal_step_attempts": 0,
+      "primary_failure_type": "NO_CONTACT",
+      "provider_calls_after_terminal": 0,
+      "provider_request_count": 39,
+      "repeat_index": 1,
+      "repeat_role": "DETERMINISTIC_VERIFICATION",
+      "schema_version": "c3g_f2_r2_instrumented_episode_v1",
+      "service_identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+      "stage_transition_sequence_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "step_count": 390,
+      "suite": "libero_spatial_swap",
+      "task_definition_identity_sha256": "0c63b5ce16374ff83d2b46f9a06e4406cfb1386927e6288f514e878d80c23dd0",
+      "task_id": 5,
+      "terminal_success": false,
+      "termination_reason": "TIME_LIMIT"
+    }
+  ],
+  "failure_init_rows": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "infrastructure_failure_count": 0,
+  "locked_init_preflight": {
+    "environment_resets": 0,
+    "failure_init_identity_sha256": {
+      "1": "417043b56659ff0542f549bf1974f6094f146244701db8d413282c326c7b99c8",
+      "2": "3cd2156211def1e20d44ebbf7b59f34288aade8f36c438890fb49496d8510c81",
+      "3": "e3a1bcf4e7e056b0c2aa806bbe935c6dc3badf26992460576b848e1e94b43ef9",
+      "5": "8b7e4374de8975f347a818e2753f75de9d54d599d13f93557bc6cb1cd40e030b"
+    },
+    "init_state_file_sha256": "06bcf32eb88b0f3b51faf19d5cd4f0a8149024699f695f81673cb99113b32977",
+    "init_table_dtype": "float64",
+    "init_table_shape": [
+      50,
+      92
+    ],
+    "policy_inference_requests": 0,
+    "simulation_executed": false,
+    "status": "F2_R2_LOCKED_FAILURE_INIT_IDENTITIES_PASS",
+    "task_definition_identity_sha256": "0c63b5ce16374ff83d2b46f9a06e4406cfb1386927e6288f514e878d80c23dd0"
+  },
+  "material_passport": {
+    "origin_date": "2026-07-16T07:58:17.838621+00:00",
+    "origin_mode": "run",
+    "origin_skill": "experiment-agent",
+    "verification_status": "UNVERIFIED",
+    "version_label": "f2_r2_instrumented_base_replay_v1"
+  },
+  "output_subdir": "instrumented_base_replay_attempt_2",
+  "post_terminal_step_attempts": 0,
+  "protocol_sha256": "5f40abb5c99f1f84962ec7f81a81124d2cc2ceb9bdc6780b9ceb72671a8939fe",
+  "provider_calls_after_terminal": 0,
+  "provider_request_count": 312,
+  "recovery_protocol_sha256": "bf4b9355a2c926eda01fba7a3b284eeb5bf5a4afa8aa5c4a7d37767acf4b61e4",
+  "repeat_checks": {
+    "1": {
+      "all_exact": true,
+      "fields": {
+        "action_sequence_hash": true,
+        "candidate_parent_snapshot_hash": true,
+        "final_observation_hash": true,
+        "final_state_closure_hash": true,
+        "initial_observation_hash": true,
+        "initial_state_closure_hash": true,
+        "maximum_reached_stage": true,
+        "object_event_sequence_hash": true,
+        "stage_transition_sequence_hash": true,
+        "termination_reason": true
+      }
+    },
+    "2": {
+      "all_exact": true,
+      "fields": {
+        "action_sequence_hash": true,
+        "candidate_parent_snapshot_hash": true,
+        "final_observation_hash": true,
+        "final_state_closure_hash": true,
+        "initial_observation_hash": true,
+        "initial_state_closure_hash": true,
+        "maximum_reached_stage": true,
+        "object_event_sequence_hash": true,
+        "stage_transition_sequence_hash": true,
+        "termination_reason": true
+      }
+    },
+    "3": {
+      "all_exact": true,
+      "fields": {
+        "action_sequence_hash": true,
+        "candidate_parent_snapshot_hash": true,
+        "final_observation_hash": true,
+        "final_state_closure_hash": true,
+        "initial_observation_hash": true,
+        "initial_state_closure_hash": true,
+        "maximum_reached_stage": true,
+        "object_event_sequence_hash": true,
+        "stage_transition_sequence_hash": true,
+        "termination_reason": true
+      }
+    },
+    "5": {
+      "all_exact": true,
+      "fields": {
+        "action_sequence_hash": true,
+        "candidate_parent_snapshot_hash": true,
+        "final_observation_hash": true,
+        "final_state_closure_hash": true,
+        "initial_observation_hash": true,
+        "initial_state_closure_hash": true,
+        "maximum_reached_stage": true,
+        "object_event_sequence_hash": true,
+        "stage_transition_sequence_hash": true,
+        "termination_reason": true
+      }
+    }
+  },
+  "repeats_per_row": 2,
+  "rollout_count": 8,
+  "schema_sha256": "2dac6cbdae8bd35695cb8d527c813cc27490145be25346ce37413b873fa2d91f",
+  "schema_version": "c3g_f2_r2_instrumented_base_replay_report_v1",
+  "service_health_after": {
+    "pid": 656874,
+    "policy_loaded": true,
+    "policy_protocol_version": "c3g_frozen_policy_v3",
+    "service_started_by_c3g": false,
+    "status": "healthy"
+  },
+  "service_health_before": {
+    "pid": 656874,
+    "policy_loaded": true,
+    "policy_protocol_version": "c3g_frozen_policy_v3",
+    "service_started_by_c3g": false,
+    "status": "healthy"
+  },
+  "service_identity_drift": false,
+  "service_identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+  "status": "F2_R2_INSTRUMENTED_BASE_REPLAY_PASS"
+}

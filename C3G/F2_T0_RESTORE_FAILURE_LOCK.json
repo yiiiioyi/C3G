@@ -1,0 +1,33 @@
+{
+  "schema_version": "c3g_f2_t0_restore_failure_lock_v1",
+  "status": "F2_T0_RESTORE_FAILURE_LOCKED",
+  "source_commit": "2fe0448108f18e1ae0ef03c87b2156a66b9c8db3",
+  "libero_pro_native_runtime": "BENCHMARK_INCOMPATIBLE_CONFIRMED",
+  "libero_pro_native_base_screen": "NOT_RUN",
+  "formal_report": {
+    "path": "outputs/f1_r1_libero_pro_restore_gate_20260715/LIBERO_PRO_RESTORE_REPORT.json",
+    "file_sha256": "2aeba835cbdf8e6ecc6089020cd5cffe9a10c91b237e3147ed5b818865f76d7f",
+    "status": "LIBERO_PRO_REAL_RESTORE_FAIL",
+    "reason": "LiberoStateError: restored state closure hash differs from captured snapshot",
+    "comparison_count": 0,
+    "base_screen_authorized": false
+  },
+  "formal_manifest": {
+    "path": "outputs/f1_r1_libero_pro_restore_gate_20260715/LIBERO_PRO_RESTORE_MANIFEST.json",
+    "file_sha256": "038716d7229ae86fae5ccb8728f939f6c00c6c9a2a81bd9fcf87012439467308",
+    "status": "LIBERO_PRO_REAL_RESTORE_FAIL"
+  },
+  "disposition": {
+    "json_path": "F1_R1_RESTORE_DISPOSITION.json",
+    "json_file_sha256": "aeaad450e3f6ca8f506b08788e99ad61346b6b5cd1612693430fb4fe59eb156f",
+    "markdown_path": "F1_R1_RESTORE_DISPOSITION.md",
+    "markdown_file_sha256": "9c9d193cf2129b1de7b878c544afe33a705ac91b8f42c09ce6759275e90ee614",
+    "route": "BENCHMARK_INCOMPATIBLE_CONFIRMED"
+  },
+  "isolated_restore_rerun": false,
+  "isolated_restore_schema_modified": false,
+  "closure_hash_relaxed": false,
+  "task_transplant": "PENDING",
+  "formal_opportunity": "NOT_RUN",
+  "critic": "NOT_AUTHORIZED"
+}

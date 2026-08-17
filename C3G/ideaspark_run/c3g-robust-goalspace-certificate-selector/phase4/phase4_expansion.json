@@ -1,0 +1,521 @@
+{
+  "title": "Observation-Equivalent Physical Twins Expose Recovery Selector Limits",
+  "title_zh": "观测等价物理双生体揭示恢复 Selector 的能力边界",
+  "method_name": "Observation-Equivalent Twin Audit (OETA)",
+  "hook": "A recovery selector can fail even with unlimited model capacity when two physically different parents present exactly the same legal observation but require different interventions. We make this failure measurable with observation-equivalent MuJoCo twins and an exact finite-library selector ceiling.",
+  "abstract_draft": "Frozen-policy recovery systems often choose among a small intervention library using a single pre-action observation, yet repeated classifier failures are usually attributed to model capacity or limited labels. Failure Prevention Skills (user_ref:arxiv_id:2305.02807), RecoveryChaining (user_ref:arxiv_id:2410.13979), and model-based runtime monitoring (user_ref:arxiv_id:2310.17552) learn risk, recovery, or counterfactual dynamics, but do not first establish whether their legal observation can identify the useful intervention. We introduce the Observation-Equivalent Twin Audit (OETA): pairs of MuJoCo states with byte-identical policy observations, controller state, instructions, and frozen candidate contracts, but different hidden object friction. Enumerating the same K8 library on both twins yields an exact ceiling for every deterministic or stochastic selector measurable from the legal observation, and a nonnegative aliasing gap to a hidden-state oracle. The proposal is falsified if 18 preregistered low/high-friction pairs yield a bootstrap interval containing zero, fewer than four positive-gap pairs across two tasks, repeat instability, or any positive gap in canonical/canonical controls. A positive result would not supply a new selector; it would establish that additional information is necessary and prevent further capacity-only selector searches under the same interface.",
+  "motivation": {
+    "problem_framing": "Any recovery system that selects a short intervention before returning control to a frozen policy faces two distinct questions: whether a predictor can fit the data, and whether the information exposed to that predictor can distinguish states that need different actions. The second question is logically prior. If two physical states yield exactly the same legal observation but have different best interventions, no increase in network size, regularization, or training labels can make an observation-only selector choose differently on those states.\n\nCurrent recovery work largely learns risk estimators, local recovery policies, or latent counterfactual models. Failure Prevention Skills (user_ref:arxiv_id:2305.02807) and RecoveryChaining (user_ref:arxiv_id:2410.13979) therefore treat the observation-to-action relation as learnable, while model-based runtime monitoring (user_ref:arxiv_id:2310.17552) augments it with learned dynamics. OETA isolates a narrower structural failure: under hidden contact physics, the legal observation itself may merge states whose frozen K8 utility tables disagree. The method measures that information loss directly rather than diagnosing another classifier after it fails.",
+    "why_now": "Frozen VLA services and exact simulator-state reconstruction now make it possible to hold the complete policy-visible input byte-identical while intervening on one hidden physical parameter and replaying an immutable action library. Recent safety and recovery systems still rely on learned risk or model predictions, whereas the existing C3G infrastructure supplies atomic K8 branches, repeat checks, blind artifact access, and exact restoration; together these make a controlled observation-sufficiency audit technically possible without retraining the policy.",
+    "why_prior_stopped": [
+      {
+        "paper_id": "user_ref:arxiv_id:2305.02807",
+        "venue_year": "robotics preprint 2023",
+        "what_they_did": "Learning Failure Prevention Skills factorized task execution into risk estimators and learned prevention skills selected at runtime.",
+        "what_they_did_not_do": "It did not construct physically distinct states with identical selector inputs or bound the best performance achievable from those inputs.",
+        "structural_reason_they_stopped": "Its formulation assumes risk is learnable from the provided state rather than treating observation sufficiency as an independently testable condition."
+      },
+      {
+        "paper_id": "user_ref:arxiv_id:2410.13979",
+        "venue_year": "IROS 2024",
+        "what_they_did": "RecoveryChaining learned local recovery policies and the regions in which they should hand control back to a nominal controller.",
+        "what_they_did_not_do": "It did not enumerate one immutable intervention library on observation-equivalent hidden-physics twins.",
+        "structural_reason_they_stopped": "Reward-bearing recovery rollouts support policy learning but do not isolate whether the observation map aliases incompatible recovery choices."
+      },
+      {
+        "paper_id": "user_ref:arxiv_id:2310.17552",
+        "venue_year": "CoRL-era preprint 2023",
+        "what_they_did": "Model-based runtime monitoring learned latent dynamics and a failure classifier from robot rollouts and human interventions.",
+        "what_they_did_not_do": "It did not replace learned counterfactual prediction with a controlled paired-state construction and exact finite-library ceiling.",
+        "structural_reason_they_stopped": "The work addresses prediction under partial observability, not a capacity-independent test of whether the chosen observation is sufficient for recovery selection."
+      }
+    ],
+    "what_changes_when_gap_closes": "A positive aliasing gap changes the research decision from 'train a better selector' to 'expose or acquire the missing physical information,' placing an exact limit on all selectors using the current interface. A zero gap is equally actionable: it rejects hidden friction as the explanation and keeps task-semantic or learned routing scientifically viable without claiming that all hidden variables are irrelevant."
+  },
+  "core_claim": "Byte-identical physical twins with different K8 optima impose an exact, model-capacity-independent regret floor on every selector restricted to the frozen pre-action observation.",
+  "sub_claims": [
+    {
+      "id": "c1",
+      "statement": "Exact equality of legal observations forces deterministic selectors to choose the same arm and stochastic selectors to use the same arm distribution on both twin sides.",
+      "supports_which_aspect": "observation-level indistinguishability"
+    },
+    {
+      "id": "c2",
+      "statement": "The difference between the hidden-state oracle value and the best same-arm paired value is an exact lower bound on observation-only selector regret.",
+      "supports_which_aspect": "capacity-independent selector ceiling"
+    },
+    {
+      "id": "c3",
+      "statement": "Canonical/canonical twins isolate duplicated-run noise, so a positive gap is attributed only when hidden-physics pairs exceed this control and repeats remain stable.",
+      "supports_which_aspect": "causal validity of the diagnostic"
+    },
+    {
+      "id": "c4",
+      "statement": "The conclusion is local to the registered observation, friction range, K8 library, tasks, and simulator rather than a universal impossibility theorem.",
+      "supports_which_aspect": "claim scope and external validity"
+    }
+  ],
+  "key_equations": [
+    {
+      "id": "e1",
+      "linked_step_id": "S3",
+      "latex": "O(s_j^-)=O(s_j^+)",
+      "description": "The twin identity gate requires exact equality of every selector-visible input.",
+      "description_zh": "双生体身份门要求所有 Selector 可见输入逐字节一致。"
+    },
+    {
+      "id": "e2",
+      "linked_step_id": "S6",
+      "latex": "V_{\\mathrm{obs},j}=\\max_{k\\in\\{0,\\ldots,7\\}}\\frac{Y_j^{-,k}+Y_j^{+,k}}{2}",
+      "description": "Best paired success attainable when the same arm must be used on both indistinguishable states.",
+      "description_zh": "当两个不可区分状态必须使用同一候选时，可达到的最佳成对成功率。"
+    },
+    {
+      "id": "e3",
+      "linked_step_id": "S6",
+      "latex": "V_{\\mathrm{full},j}=\\frac{\\max_k Y_j^{-,k}+\\max_k Y_j^{+,k}}{2},\\qquad A_j=V_{\\mathrm{full},j}-V_{\\mathrm{obs},j}\\ge 0",
+      "description": "Hidden-state oracle value and the exact aliasing gap.",
+      "description_zh": "完整隐藏状态 Oracle 的价值，以及精确的混叠差距 A_j。"
+    },
+    {
+      "id": "e4",
+      "linked_step_id": "S6",
+      "latex": "V(q\\mid O_j)\\le V_{\\mathrm{obs},j}\\;\\Longrightarrow\\;V_{\\mathrm{full},j}-V(q\\mid O_j)\\ge A_j",
+      "description": "Every stochastic observation-only selector incurs at least the aliasing gap relative to the hidden-state oracle.",
+      "description_zh": "任意仅依赖 observation 的随机 Selector，相对隐藏状态 Oracle 的损失至少为 A_j。"
+    }
+  ],
+  "method_flow": {
+    "high_level_pipeline": "OETA first freezes the selector-visible observation schema and an outcome-blind set of fresh parent coordinates. Each parent becomes a low/high-friction twin pair that differs in exactly one hidden MuJoCo field while retaining identical state and observation bytes, followed by exact identity and passive-stability gates. The frozen K8 library is then executed on both sides, yielding a paired utility table from which the observation-only ceiling and hidden-state oracle gap are computed exactly. Canonical/canonical twins and an independent validator distinguish real hidden-physics aliasing from repeat or infrastructure noise.",
+    "steps": [
+      {
+        "step_id": "S1",
+        "title": "Freeze the observable contract",
+        "what_changes": "Register O's byte schema, fresh pair coordinates, target geom IDs, friction multipliers, controls, and all hashes before outcomes.",
+        "why_this_step": "Prevents outcome-guided twin selection and makes the bounded policy class explicit.",
+        "linked_component": "engineering",
+        "linked_falsification": "metric_specification",
+        "input": "task registry, episode seeds, frozen K8 contracts",
+        "output": "hashed twin protocol and inventory"
+      },
+      {
+        "step_id": "S2",
+        "title": "Materialize one-field twins",
+        "what_changes": "Restore one snapshot twice and modify only geom_friction[target_geom,0] to 0.5 mu or 1.5 mu before observable refresh.",
+        "why_this_step": "Creates the hidden-physics intervention while holding kinematic state and policy inputs fixed.",
+        "linked_component": "engineering",
+        "linked_falsification": "mechanism_distinguisher",
+        "input": "base snapshot, target geom ID, canonical mu",
+        "output": "low/high twin artifacts and field-diff inventory"
+      },
+      {
+        "step_id": "S3",
+        "title": "Prove input indistinguishability",
+        "what_changes": "Independently compare qpos, qvel, controller closure, instruction, candidate contracts, and O bytes and reject every extra difference.",
+        "why_this_step": "Exact O equality is the premise that converts classifier failure into an information bound.",
+        "linked_component": "theory",
+        "linked_falsification": "mechanism_distinguisher",
+        "input": "both twin artifacts",
+        "output": "pair identity pass/fail"
+      },
+      {
+        "step_id": "S4",
+        "title": "Gate passive physical validity",
+        "what_changes": "Run three fixed-action 60-step passive repeats per side and admit only pairs whose two sides satisfy the frozen stability/contact criteria.",
+        "why_this_step": "Prevents unstable parent construction from masquerading as selector aliasing.",
+        "linked_component": "engineering",
+        "linked_falsification": "metric_specification",
+        "input": "identity-passing twins",
+        "output": "stable admitted pair inventory"
+      },
+      {
+        "step_id": "S5",
+        "title": "Enumerate frozen K8",
+        "what_changes": "Execute both sides under all eight arms and three matched repeats with atomic publication and infrastructure hard stops.",
+        "why_this_step": "Produces the complete counterfactual table without training or candidate mutation.",
+        "linked_component": "engineering",
+        "linked_falsification": "metric_specification",
+        "input": "admitted twins and frozen execution order",
+        "output": "complete paired K8 branches"
+      },
+      {
+        "step_id": "S6",
+        "title": "Compute the aliasing ceiling",
+        "what_changes": "Collapse stable repeats and calculate V_obs, V_full, A, best-arm intersections, and task-stratified aggregates.",
+        "why_this_step": "Turns byte-level indistinguishability into the exact capacity-independent selector bound.",
+        "linked_component": "theory",
+        "linked_falsification": "both",
+        "input": "paired binary parent-arm table",
+        "output": "alias-gap table and bootstrap interval"
+      },
+      {
+        "step_id": "S7",
+        "title": "Run identical-physics controls",
+        "what_changes": "Apply the same computation to canonical/canonical twins using matched repeat seeds and invalidate the instrument if any stable control has positive A.",
+        "why_this_step": "Separates the hidden-friction effect from duplicate execution noise or nondeterminism.",
+        "linked_component": "engineering",
+        "linked_falsification": "mechanism_distinguisher",
+        "input": "control-pair branches",
+        "output": "negative-control validity report"
+      },
+      {
+        "step_id": "S8",
+        "title": "Independently reproduce the route",
+        "what_changes": "Recompute one-field diffs, identity, gates, coordinates, equations, intervals, and the final route without importing the builder.",
+        "why_this_step": "Makes the scientific claim auditable and fail-closed.",
+        "linked_component": "engineering",
+        "linked_falsification": "both",
+        "input": "all canonical evidence",
+        "output": "independent validation and unique route"
+      }
+    ],
+    "design_reasoning_echo": "The design refuses to solve an unidentifiable prediction problem with a larger model. It isolates the observation-sufficiency premise, constructs twins that are identical exactly at that locus, and uses the complete frozen K8 table to obtain a finite inequality rather than a learned forward estimate. The paired control and scope restriction are essential: they prevent simulator nondeterminism from appearing as aliasing and prevent a textbook POMDP fact from being inflated into a universal selector-impossibility claim."
+  },
+  "plain_motivation_en": "A recovery system may have several short action paths available, but it must choose one from the information visible before acting. If two physical states provide exactly the same visible input yet need different paths, no larger classifier can solve the problem: it must make the same decision on both.\n\nEarlier work learns risk estimators, recovery policies, or latent dynamics models. Those methods improve prediction, but they do not first test whether the input given to the predictor contains enough information. OETA (Observation-Equivalent Twin Audit) tests that missing premise directly. It creates two simulator states with identical policy-visible bytes and different hidden object friction, executes the same frozen eight-arm library on both, and measures the value lost because an observation-only Selector cannot tell the twins apart.\n\nExact simulator restoration, frozen VLA services, atomic branch evidence, and repeat validation make this controlled test possible now. A positive gap means that the current interface is missing necessary physical information and further capacity-only Selector searches are unjustified. A zero gap rejects hidden friction as the explanation and leaves task-semantic or learned routing open without claiming that every hidden variable is irrelevant.",
+  "plain_motivation_zh": "恢复系统可能拥有多条短动作路径，但它必须只根据执行前可见的信息选择其中一条。如果两个物理状态给出的可见输入完全相同，却需要不同的路径，那么再大的分类器也无法解决问题，因为它在两个状态上只能作出相同决策。\n\n已有工作通常学习风险估计器、恢复策略或隐空间动力学模型。这些方法改善的是预测，却没有先验证预测器得到的输入是否包含足够信息。OETA（Observation-Equivalent Twin Audit）直接检验这一前提：构造 policy 可见字节完全一致、但隐藏物体摩擦不同的两个 simulator 状态，在两侧执行同一个冻结 K8 候选库，并测量仅依赖 observation 的 Selector 因无法区分双生体而必然损失的价值。\n\n精确 simulator 恢复、冻结 VLA 服务、原子化 branch 证据和 repeat 验证，使这个受控实验现在可以执行。若混叠差距为正，说明当前接口缺少必要的物理信息，不应继续只靠扩大 Selector 容量；若差距为零，则排除隐藏摩擦这一解释，同时仍允许继续检验任务语义或学习式路由，但不能据此声称所有隐藏变量都无关。",
+  "plain_method_steps_en": [
+    {
+      "step_id": "S1",
+      "what_to_do": "Freeze the exact visible-input schema O, 18 fresh pair coordinates, three control coordinates, target geometry identifiers, friction multipliers, and all hashes before reading outcomes.",
+      "why_this_makes_sense": "This defines what the Selector may use and prevents the experiment from choosing twins after seeing which candidates work."
+    },
+    {
+      "step_id": "S2",
+      "what_to_do": "Restore each base snapshot twice and change only geom_friction[target_geom,0] to 0.5 μ or 1.5 μ before refreshing observables.",
+      "why_this_makes_sense": "The two states then differ in one hidden contact parameter while their kinematic state and intended policy input remain fixed."
+    },
+    {
+      "step_id": "S3",
+      "what_to_do": "Compare qpos, qvel, controller closure, instruction, candidate contracts, and O bytes exactly; reject the pair if any additional field differs.",
+      "why_this_makes_sense": "The Selector bound is valid only when the two inputs are genuinely indistinguishable."
+    },
+    {
+      "step_id": "S4",
+      "what_to_do": "Run three 60-step passive repeats on both sides and admit only pairs that pass the same frozen stability and contact gates.",
+      "why_this_makes_sense": "This prevents an invalid or drifting parent from being counted as evidence about Selector information."
+    },
+    {
+      "step_id": "S5",
+      "what_to_do": "Execute both twin sides with all eight frozen arms and three matched repeats, using atomic branch publication and infrastructure hard stops.",
+      "why_this_makes_sense": "The complete paired K8 table supplies every counterfactual value needed by the bound without training a new model."
+    },
+    {
+      "step_id": "S6",
+      "what_to_do": "Collapse stable repeats and compute V_obs, V_full, A, best-arm-set overlap, and task-stratified summaries for every pair.",
+      "why_this_makes_sense": "V_obs is the best value available when both twins must receive the same decision; the difference from V_full is the exact information-loss floor."
+    },
+    {
+      "step_id": "S7",
+      "what_to_do": "Repeat the calculation on canonical/canonical twins with identical physics and matched seeds; invalidate the instrument if any stable control has A > 0.",
+      "why_this_makes_sense": "The control checks that nondeterminism or duplicate execution is not creating a false aliasing gap."
+    },
+    {
+      "step_id": "S8",
+      "what_to_do": "Independently recompute the one-field differences, identity gates, branch coordinates, bounds, intervals, and final route without importing the builder.",
+      "why_this_makes_sense": "Independent reconstruction makes the negative or positive scientific conclusion auditable and fail-closed."
+    }
+  ],
+  "plain_method_steps_zh": [
+    {
+      "step_id": "S1",
+      "what_to_do": "在读取 outcome 之前，冻结可见输入 O 的精确 schema、18 个新实验 pair、3 个 control pair、target geometry 标识、摩擦倍数和全部 hash。",
+      "why_this_makes_sense": "这一步明确 Selector 可以使用哪些信息，并阻止根据 Candidate 结果挑选双生体。"
+    },
+    {
+      "step_id": "S2",
+      "what_to_do": "将每个 base snapshot 分别恢复两次，只把 geom_friction[target_geom,0] 改成 0.5 μ 或 1.5 μ，然后刷新 observable。",
+      "why_this_makes_sense": "两个状态只在一个隐藏接触参数上不同，而运动学状态和预期 policy 输入保持不变。"
+    },
+    {
+      "step_id": "S3",
+      "what_to_do": "精确比较 qpos、qvel、controller closure、instruction、Candidate contracts 和 O bytes；任何额外字段不同都拒绝该 pair。",
+      "why_this_makes_sense": "只有两个输入确实不可区分时，Selector 的数学上界才成立。"
+    },
+    {
+      "step_id": "S4",
+      "what_to_do": "在双生体两侧各执行 3 次、每次 60 steps 的 passive 检查，仅接纳同时通过冻结稳定性和接触 gate 的 pair。",
+      "why_this_makes_sense": "这样可以避免把无效或漂移的 parent 错当成 Selector 信息不足的证据。"
+    },
+    {
+      "step_id": "S5",
+      "what_to_do": "对双生体两侧执行全部 8 个冻结 arms 和 3 个匹配 repeats，并使用原子 branch 发布及基础设施 hard stop。",
+      "why_this_makes_sense": "完整的成对 K8 表提供计算上界所需的全部反事实价值，不需要训练新模型。"
+    },
+    {
+      "step_id": "S6",
+      "what_to_do": "合并稳定 repeats，逐 pair 计算 V_obs、V_full、A、最佳 arm 集合重叠和 task 分层汇总。",
+      "why_this_makes_sense": "V_obs 是两个 twin 必须采用同一决策时的最佳价值；它与 V_full 的差就是精确的信息损失下界。"
+    },
+    {
+      "step_id": "S7",
+      "what_to_do": "用物理完全相同且 seed 匹配的 canonical/canonical twins 重复计算；若任何稳定 control 出现 A > 0，则判定工具无效。",
+      "why_this_makes_sense": "该 control 用来排除 simulator 非确定性或重复执行噪声造成的假混叠差距。"
+    },
+    {
+      "step_id": "S8",
+      "what_to_do": "独立重算单字段差异、identity gates、branch 坐标、数学上界、区间和最终 route，且不导入 builder。",
+      "why_this_makes_sense": "独立复算使正负科学结论都可审计，并保持 fail-closed。"
+    }
+  ],
+  "plain_method_modules_en": [
+    {
+      "module_id": "M1-TwinConstruction",
+      "purpose_oneline": "Construct and validate physically different but policy-input-identical parent pairs.",
+      "step_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ]
+    },
+    {
+      "module_id": "M2-SelectorCeiling",
+      "purpose_oneline": "Enumerate K8 and convert paired outcomes into the exact observation-only value ceiling.",
+      "step_ids": [
+        "S5",
+        "S6"
+      ]
+    },
+    {
+      "module_id": "M3-ValidityAudit",
+      "purpose_oneline": "Use identical-physics controls and independent recomputation to validate the scientific route.",
+      "step_ids": [
+        "S7",
+        "S8"
+      ]
+    }
+  ],
+  "plain_method_modules_zh": [
+    {
+      "module_id": "M1-TwinConstruction",
+      "purpose_oneline": "构造并验证物理属性不同、但 policy 输入完全一致的 parent pairs。",
+      "step_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ]
+    },
+    {
+      "module_id": "M2-SelectorCeiling",
+      "purpose_oneline": "执行 K8，并把成对 outcome 转换为精确的 observation-only 价值上界。",
+      "step_ids": [
+        "S5",
+        "S6"
+      ]
+    },
+    {
+      "module_id": "M3-ValidityAudit",
+      "purpose_oneline": "通过 identical-physics controls 和独立复算验证科学 route。",
+      "step_ids": [
+        "S7",
+        "S8"
+      ]
+    }
+  ],
+  "falsification_prediction": "On 18 fresh byte-identical low/high-friction twin pairs across three tasks, execute frozen K8 x3 and measure the mean aliasing gap A_bar, the number of A_j>0 pairs, and task coverage; run matched canonical/canonical twins as the negative control. The mechanism is supported only if the 95% parent-pair bootstrap lower endpoint for A_bar is above zero, at least four twin pairs spanning at least two tasks have A_j>0, all scientific repeats agree, and every canonical/canonical control has A_j=0. The load-bearing variable is the hidden friction-side contrast: replacing [0.5 mu,1.5 mu] with [mu,mu] must drive the downstream A_j and disjoint-best-arm frequency to zero. If the hidden-friction cohort also yields A_bar=0, or the identical-physics control yields positive A_j, the observation-aliasing innovation is falsified.",
+  "compute_budget": "Approximately 1008 simulator branches for 18 low/high twin pairs plus 3 canonical/canonical control pairs, each K8 x3; about 6-10 CPU/GPU service days depending on frozen provider throughput, 0 model-training GPU-days, and $0 paid API cost.",
+  "almost_prior_paper_id": "user_ref:arxiv_id:2305.02807",
+  "almost_prior_venue_year": "",
+  "what_step_was_missed": "It would have needed to construct physically different states with identical selector inputs, enumerate the same fixed intervention library on both, and derive the resulting observation-measurable value ceiling before training its risk selector.",
+  "feasibility_validation": {
+    "compute": {
+      "verdict": "infeasible",
+      "rationale": "GPU line ≈ 1008 vs 150 GPU-day (672%) → infeasible; API line ≈ $0 vs $10000 (0%) → feasible. Overall (worse line) → infeasible."
+    },
+    "data": {
+      "verdict": "feasible",
+      "rationale": "All snapshots, MuJoCo model fields, LIBERO observations, frozen K8 contracts, and outcome bundles are locally available; no private dataset is required."
+    },
+    "theoretical": {
+      "verdict": "feasible",
+      "rationale": "The policy ceiling follows from exact observation equality and a finite maximization; the main theoretical risk is novelty, not proof completion."
+    },
+    "engineering": {
+      "verdict": "tight",
+      "rationale": "One-field model mutation and identity validation are straightforward, but 1008 fresh branches and strict matched-repeat controls impose substantial runtime and infrastructure cost."
+    },
+    "falsification": {
+      "verdict": "tight",
+      "rationale": "The experiment and negative control are fully specified, but statistical support depends on enough passively stable twin pairs and friction-induced best-arm reversals."
+    },
+    "overall": "infeasible"
+  },
+  "differentiation_from_lit": [
+    {
+      "paper_id": "user_ref:arxiv_id:2305.02807",
+      "venue_year": "",
+      "delta": "Rather than learn risk estimators over the available state, this method constructs byte-identical physical twins and derives an exact upper bound on every policy measurable with respect to that state."
+    },
+    {
+      "paper_id": "user_ref:arxiv_id:2410.13979",
+      "venue_year": "",
+      "delta": "Rather than learn recovery and handoff from reward-bearing rollouts, this method holds the recovery library fixed and measures whether the observation can identify different optimal interventions at all."
+    },
+    {
+      "paper_id": "user_ref:arxiv_id:2310.17552",
+      "venue_year": "",
+      "delta": "Rather than predict counterfactual failures with a learned latent dynamics model, this method obtains counterfactual evidence from controlled hidden-physics twins and a finite-library inequality requiring no learned model."
+    }
+  ],
+  "reviewer_concerns_and_responses": [
+    {
+      "attack": "Un-retrieved mechanism family flagged by the audit (parametric knowledge, not in the retrieved pool): POMDP observational aliasing, state abstraction/bisimulation and latent-context decision processes; scoop-check 'observation-equivalent states different optimal actions', 'perceptual aliasing policy regret', and 'hidden dynamics manipulation benchmark'. — novelty vs this family is UNVERIFIED; run a targeted scoop-check on that vocabulary before investing.",
+      "severity": "non_blocking",
+      "response": "A targeted full-text scoop check must establish that prior POMDP aliasing, bisimulation, or latent-context work has not already constructed byte-identical manipulation states, enumerated an immutable recovery library, and reported the same finite paired ceiling. If it has, OETA must be demoted to an application/diagnostic component rather than claimed as a new method.",
+      "fields_changed_to_address": []
+    },
+    {
+      "attack": "Gap-closure reject-check borderline on gap 1 (C01 (Audit and Pivot an Assumption)): Relocating to a locus already exploited by published work — normalization statistics, activation-similarity losses, semantic concept triggers — collapses the novelty boundary unless the difference is ",
+      "severity": "non_blocking",
+      "response": "The defense is anchored in core_mechanism's exact O-byte identity and the finite O-measurable policy inequality, not merely in observing that a classifier fails. Novelty still rests on the controlled physical-twin instrument and frozen-library measurement; the elementary partial-observability principle is explicitly not claimed as new.",
+      "fields_changed_to_address": []
+    }
+  ],
+  "domain_landscape": {
+    "n_papers": 7,
+    "pattern_distribution": [
+      {
+        "pattern_id": "heterogeneous_decomposition",
+        "count": 3,
+        "share": 0.43,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "adapt_via_conditioning",
+        "count": 1,
+        "share": 0.14,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "decompose_and_delegate",
+        "count": 1,
+        "share": 0.14,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot",
+        "count": 2,
+        "share": 0.29,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "characterize_limit_then_surpass",
+        "count": 2,
+        "share": 0.29,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering",
+        "count": 3,
+        "share": 0.43,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "count": 1,
+        "share": 0.14,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design",
+        "count": 1,
+        "share": 0.14,
+        "saturation_band": "untested"
+      }
+    ],
+    "candidate_uses": [
+      {
+        "pattern_id": "assumption_audit_and_pivot",
+        "role": "closes Gap 1",
+        "sub_pattern_id": "C01 (Audit and Pivot an Assumption)",
+        "saturation_in_domain": "mid_frequency"
+      }
+    ],
+    "position_note": "OETA combines a mid-frequency assumption audit with a comparatively untested controlled-diagnostic move, shifting emphasis from learned recovery components to a directly falsifiable information-sufficiency instrument."
+  },
+  "literature_breakdown": {
+    "summary": {
+      "n_phase0_total": 7,
+      "n_phase0_on_topic": 7,
+      "n_phase0_outside_taxonomy": 0,
+      "n_phase3_collision": 0
+    },
+    "phase0_by_pattern": [
+      {
+        "pattern_id": "assumption_audit_and_pivot",
+        "pattern_name": "Audit and Pivot an Assumption",
+        "papers": [
+          {
+            "paper_id": "user_ref:arxiv_id:2208.00724",
+            "title": "Safe Policy Improvement Approaches and their Limitations",
+            "venue_year": "NeurIPS-era preprint 2022",
+            "bottleneck_targeted": "Audits high-probability safety claims for baseline-bootstrapped policy improvement"
+          },
+          {
+            "paper_id": "user_ref:arxiv_id:2410.09486",
+            "title": "ActSafe: Active Exploration with Safety Constraints for Reinforcement Learning",
+            "venue_year": "arXiv 2024-10",
+            "bottleneck_targeted": "Combines optimistic exploration with pessimistic dynamics-based safety constraints"
+          }
+        ]
+      },
+      {
+        "pattern_id": "characterize_limit_then_surpass",
+        "pattern_name": "Characterize a Limit, Then Surpass It",
+        "papers": [
+          {
+            "paper_id": "user_ref:arxiv_id:2501.04823",
+            "title": "Learning Robot Safety from Sparse Human Feedback using Conformal Prediction",
+            "venue_year": "arXiv 2025-01",
+            "bottleneck_targeted": "Uses conformal prediction to bound missed human-defined unsafe behavior"
+          }
+        ]
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design",
+        "pattern_name": "Design a Confound-Isolating Diagnostic",
+        "papers": [
+          {
+            "paper_id": "user_ref:arxiv_id:2310.17552",
+            "title": "Model-Based Runtime Monitoring with Interactive Imitation Learning",
+            "venue_year": "CoRL-era preprint 2023",
+            "bottleneck_targeted": "Predicts policy failures with a learned latent dynamics model and human-intervention feedback"
+          }
+        ]
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition",
+        "pattern_name": "Decompose for Differentiated Treatment",
+        "papers": [
+          {
+            "paper_id": "user_ref:arxiv_id:2410.13979",
+            "title": "RecoveryChaining: Learning Local Recovery Policies for Robust Manipulation",
+            "venue_year": "IROS 2024 2024",
+            "bottleneck_targeted": "Learns local recovery policies and when to hand control back to a nominal policy"
+          },
+          {
+            "paper_id": "user_ref:arxiv_id:2305.02807",
+            "title": "Learning Failure Prevention Skills for Safe Robot Manipulation",
+            "venue_year": "robotics preprint 2023",
+            "bottleneck_targeted": "Selects learned prevention skills using explicit risk estimates"
+          }
+        ]
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering",
+        "pattern_name": "Manufacture the Supervisory Signal",
+        "papers": [
+          {
+            "paper_id": "user_ref:arxiv_id:2404.12308",
+            "title": "ASID: Active Exploration for System Identification in Robotic Manipulation",
+            "venue_year": "ICLR 2024 2024",
+            "bottleneck_targeted": "Selects informative actions to identify physical parameters in manipulation"
+          }
+        ]
+      }
+    ],
+    "phase0_outside_taxonomy": [],
+    "phase3_collision": []
+  }
+}

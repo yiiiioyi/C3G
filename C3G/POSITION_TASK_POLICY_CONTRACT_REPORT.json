@@ -1,0 +1,198 @@
+{
+  "bddl_language": "pick the akita black bowl between the plate and the ramekin and place it on the plate",
+  "bddl_language_used_as_policy_instruction": false,
+  "candidate_generated": false,
+  "closed_loop_all_exact": true,
+  "closed_loop_comparison": {
+    "all_exact": true,
+    "exact_fields": {
+      "action_sequence_hash": true,
+      "decision_count": true,
+      "episode_steps": true,
+      "failure_signals": true,
+      "final_observation_hash": true,
+      "final_state_closure_hash": true,
+      "gripper_sign_component_count": true,
+      "initial_observation_hash": true,
+      "initial_state_closure_hash": true,
+      "pose_clipped_component_count": true,
+      "provider_call_count": true,
+      "terminal_success": true,
+      "termination_reason": true
+    }
+  },
+  "closure_modified_or_relaxed": false,
+  "collector_git_commit": "37be4b914cd680ba2376cd932c0f0b6cf35c4831",
+  "config_sha256": "8d27f4651bc71fb2d12be69b88265b868b9b9df9a6ee2156d92ef1ba1892cd36",
+  "created_at_utc": "2026-07-15T10:00:37.061982+00:00",
+  "f2_t4_authorized": true,
+  "failure_evidence": [],
+  "first_response_contract": {
+    "all_action_arrays_finite": true,
+    "environment_action_dtype": "<f8",
+    "environment_action_in_valid_range": true,
+    "environment_action_shape": [
+      50,
+      7
+    ],
+    "environment_gripper_transform_exact": true,
+    "environment_pose_transform_exact": true,
+    "gripper_sign_component_count": 50,
+    "observation_hash": "0359c081b69bb37485fecbd08a0790cc5eefa844682fedc93ba147f92c0beab3",
+    "observation_hash_echo_exact": true,
+    "pose_clipped_component_count": 0,
+    "position_init_state_identity_sha256": "eeb9a1686154312ce4230537cf734f8c3f11d477ce8647a5f4e7bc8746abf3ac",
+    "postprocessed_action_dtype": "<f8",
+    "postprocessed_action_shape": [
+      50,
+      7
+    ],
+    "raw_action_dtype": "<f8",
+    "raw_action_shape": [
+      50,
+      7
+    ],
+    "request_body_sha256": "4efed46d76086f34d9a88755a86e47692b6894f293238c7b4b8ed5b1554b6595",
+    "request_id": "f2-t3:37be4b914cd6:repeat-0:decision-0",
+    "request_id_echo_exact": true,
+    "request_sha256": "4efed46d76086f34d9a88755a86e47692b6894f293238c7b4b8ed5b1554b6595",
+    "task_definition_identity_sha256": "265f5a7b75ac3dd2e3d7101a135c00bc76905e06bdec3bbdd28e2050cb49856a"
+  },
+  "health_after": {
+    "pid": 656874,
+    "policy_loaded": true,
+    "policy_protocol_version": "c3g_frozen_policy_v3",
+    "service_started_by_c3g": false,
+    "status": "healthy"
+  },
+  "health_before": {
+    "pid": 656874,
+    "policy_loaded": true,
+    "policy_protocol_version": "c3g_frozen_policy_v3",
+    "service_started_by_c3g": false,
+    "status": "healthy"
+  },
+  "legacy_cache_used": false,
+  "local_policy_loaded": false,
+  "native_isolated_worker_used": false,
+  "observation_contract": {
+    "image2_dtype": "|u1",
+    "image2_key": "robot0_eye_in_hand_image",
+    "image2_key_exists": true,
+    "image2_shape": [
+      64,
+      64,
+      3
+    ],
+    "image_dtype": "|u1",
+    "image_key": "agentview_image",
+    "image_key_exists": true,
+    "image_shape": [
+      64,
+      64,
+      3
+    ],
+    "state_all_finite": true,
+    "state_dtype": "<f4",
+    "state_shape": [
+      8
+    ]
+  },
+  "official_policy_instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+  "policy_called": true,
+  "policy_protocol": "c3g_frozen_policy_v3",
+  "protocol_sha256": "4e1520f129985967737c2024209bd52e1f904d66830b0560d77f21b867234f64",
+  "provider_call_count": 27,
+  "reason": "Position observation, v3 action transform, and three closed loops are exact",
+  "repeat_count": 3,
+  "repeat_summaries": [
+    {
+      "action_sequence_hash": "f4e3e19da2628324ba3a0eaf9775315a2c7b8d930bfd5e68e1435087a84e1a60",
+      "decision_count": 9,
+      "episode_steps": 89,
+      "failure_signals": {
+        "contact_present": true,
+        "nonfinite_state": false,
+        "robot_collision_present": false
+      },
+      "final_observation_hash": "94eadee67c3119ef6a9ceac1adb9c0cad5146e23d7b8f718ad8408465bd65828",
+      "final_state_closure_hash": "561e76160b7b391a2dad66a72db0d42a8e0b9ca08da83649725da642a290a7c5",
+      "gripper_sign_component_count": 450,
+      "initial_observation_hash": "0359c081b69bb37485fecbd08a0790cc5eefa844682fedc93ba147f92c0beab3",
+      "initial_state_closure_hash": "4bd73956da07f8ccba7542044e09bc5b2bf739d48c2491335a05d351d31de01a",
+      "pose_clipped_component_count": 11,
+      "position_init_state_identity_sha256": "eeb9a1686154312ce4230537cf734f8c3f11d477ce8647a5f4e7bc8746abf3ac",
+      "provider_call_count": 9,
+      "repeat_index": 0,
+      "task_definition_identity_sha256": "265f5a7b75ac3dd2e3d7101a135c00bc76905e06bdec3bbdd28e2050cb49856a",
+      "terminal_success": true,
+      "termination_reason": "terminal_success"
+    },
+    {
+      "action_sequence_hash": "f4e3e19da2628324ba3a0eaf9775315a2c7b8d930bfd5e68e1435087a84e1a60",
+      "decision_count": 9,
+      "episode_steps": 89,
+      "failure_signals": {
+        "contact_present": true,
+        "nonfinite_state": false,
+        "robot_collision_present": false
+      },
+      "final_observation_hash": "94eadee67c3119ef6a9ceac1adb9c0cad5146e23d7b8f718ad8408465bd65828",
+      "final_state_closure_hash": "561e76160b7b391a2dad66a72db0d42a8e0b9ca08da83649725da642a290a7c5",
+      "gripper_sign_component_count": 450,
+      "initial_observation_hash": "0359c081b69bb37485fecbd08a0790cc5eefa844682fedc93ba147f92c0beab3",
+      "initial_state_closure_hash": "4bd73956da07f8ccba7542044e09bc5b2bf739d48c2491335a05d351d31de01a",
+      "pose_clipped_component_count": 11,
+      "position_init_state_identity_sha256": "eeb9a1686154312ce4230537cf734f8c3f11d477ce8647a5f4e7bc8746abf3ac",
+      "provider_call_count": 9,
+      "repeat_index": 1,
+      "task_definition_identity_sha256": "265f5a7b75ac3dd2e3d7101a135c00bc76905e06bdec3bbdd28e2050cb49856a",
+      "terminal_success": true,
+      "termination_reason": "terminal_success"
+    },
+    {
+      "action_sequence_hash": "f4e3e19da2628324ba3a0eaf9775315a2c7b8d930bfd5e68e1435087a84e1a60",
+      "decision_count": 9,
+      "episode_steps": 89,
+      "failure_signals": {
+        "contact_present": true,
+        "nonfinite_state": false,
+        "robot_collision_present": false
+      },
+      "final_observation_hash": "94eadee67c3119ef6a9ceac1adb9c0cad5146e23d7b8f718ad8408465bd65828",
+      "final_state_closure_hash": "561e76160b7b391a2dad66a72db0d42a8e0b9ca08da83649725da642a290a7c5",
+      "gripper_sign_component_count": 450,
+      "initial_observation_hash": "0359c081b69bb37485fecbd08a0790cc5eefa844682fedc93ba147f92c0beab3",
+      "initial_state_closure_hash": "4bd73956da07f8ccba7542044e09bc5b2bf739d48c2491335a05d351d31de01a",
+      "pose_clipped_component_count": 11,
+      "position_init_state_identity_sha256": "eeb9a1686154312ce4230537cf734f8c3f11d477ce8647a5f4e7bc8746abf3ac",
+      "provider_call_count": 9,
+      "repeat_index": 2,
+      "task_definition_identity_sha256": "265f5a7b75ac3dd2e3d7101a135c00bc76905e06bdec3bbdd28e2050cb49856a",
+      "terminal_success": true,
+      "termination_reason": "terminal_success"
+    }
+  ],
+  "schema_version": "c3g_f2_t3_position_policy_contract_report_v1",
+  "selector_or_critic_trained": false,
+  "service_identity": {
+    "action_space": "eef_delta",
+    "chunk_size": 50,
+    "environment_action_transform_hash": "0a10b74702f67f8c88664493df820bd78786c763cfe4964a1e624b3350efa883",
+    "environment_action_transform_id": "libero_osc_pose_clip_panda_gripper_sign_v2",
+    "normalization_id": "lerobot-quantiles-sha256:e2007a17900c64a3992f8a3af45169815466131f6fcace8281e15db30cc22b37",
+    "policy_checkpoint_hash": "279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c",
+    "policy_checkpoint_revision": "model.safetensors@sha256:279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c",
+    "policy_protocol_version": "c3g_frozen_policy_v3",
+    "postprocessor_hash": "7a52cdcfbc09b2cd62f44988216c04da56b85ffccaea5534ac34c778c6c75a43",
+    "preprocessor_hash": "f686c160c2004c981c09ef38e85cd2eb84fe9d1f7270d7931b7c85576595dd6f",
+    "response_schema_version": "c3g_frozen_policy_response_v3",
+    "server_code_commit": "88cd89391e001f01e907714f196de9764b0fd28a",
+    "server_config_hash": "7f1cda2d4ee163798e5404d63c3d693a78bb058b9d911326e7ef9fe74302b7a3"
+  },
+  "service_identity_drift": false,
+  "service_identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+  "service_started_or_restarted_by_collector": false,
+  "status": "POSITION_TASK_POLICY_CONTRACT_PASS",
+  "step_row_count": 27
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "c3g_f4_a1_success_skill_collection_protocol_v1",
+  "status": "F4_A1_SUCCESS_SKILL_COLLECTION_AUTHORIZED_NOT_RUN_AFTER_F4_A0_PASS",
+  "execution_authorized_by_f4_a0_route_only": true,
+  "executed": false,
+  "task": "libero_spatial_swap/task5",
+  "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+  "source_init_rows": [0, 4],
+  "source_type_priority": ["new instrumented frozen-Base successful rollout", "explicitly frozen task5 demonstration"],
+  "new_rollout_repeat_indices": [0, 1, 2],
+  "required_terminal_outcome": "frozen LIBERO terminal success",
+  "instrumentation": [
+    "full environment actions", "EEF and bowl SE3", "T_bowl^-1*T_eef", "gripper events",
+    "attributed contact", "bilateral grasp", "initial lift", "segment boundaries", "segment durations"
+  ],
+  "segmentation": [
+    "MOVE_TO_PREGRASP", "ALIGN_WITH_BOWL", "DESCEND_TO_CONTACT", "CLOSE_AND_HOLD",
+    "VERIFY_GRASP", "INITIAL_LIFT", "HANDOFF_TO_PI05"
+  ],
+  "collection_acceptance": {
+    "identity_and_manifest_closure": true,
+    "repeat_exactness_reported": true,
+    "terminal_success_required": true,
+    "stable_grasp_and_initial_lift_required": true,
+    "candidate_outcomes_used_for_selection": false
+  },
+  "budget_derivation": {
+    "corrective_skill_budget": "maximum actual total corrective segment length across accepted sources plus 20 actions",
+    "per_segment_timeout": "maximum actual segment length across accepted sources plus 5 actions",
+    "pi05_continuation_reserve_actions": 100,
+    "must_freeze_before_f4_a2_outcomes": true
+  },
+  "new_simulator_branches_in_f4_a0": 0,
+  "new_provider_requests_in_f4_a0": 0,
+  "critic_training_authorized": false,
+  "formal_held_out_authorized": false
+}

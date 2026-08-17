@@ -1,0 +1,66 @@
+{
+  "schema_version": "c3g_f4_a1c_sparse_skill_bank_protocol_v1",
+  "task_id": "F4-A1c sparse object-centric skill-bank build",
+  "authorization_text": "授权执行 F4-A1c sparse object-centric skill-bank build：仅从 row0、row4 的锁定 landmarks 构建两个稀疏 source skill graphs；几何节点只保留 pregrasp、alignment、contact、stable grasp、initial lift、handoff，夹爪节点只保留 close onset、closing、hold、release；禁止复制 dense actions、禁止运行 Generator 或 Critic，并完成独立验证。",
+  "supersedes_incompatible_fields_in": "protocols/F4_A1C_SKILL_BANK_BUILD_PROTOCOL.json",
+  "superseded_fields": [
+    "required_segment_fields.executed_action_row_indices",
+    "canonical_template_rules.required_fields.event_aligned_object_frame_trajectory",
+    "stage_enum.S0_through_S6_dense_segmentation"
+  ],
+  "historical_protocol_preserved": true,
+  "source_rows": [0, 4],
+  "canonical_repeat": 0,
+  "geometry_nodes_exact": [
+    "pregrasp",
+    "alignment",
+    "contact",
+    "stable_grasp",
+    "initial_lift",
+    "handoff"
+  ],
+  "gripper_nodes_exact": [
+    "close_onset",
+    "closing",
+    "hold",
+    "release"
+  ],
+  "node_payload": {
+    "geometry": "one landmark timestep plus one object-frame T_bowl_eef target and symbolic event condition",
+    "gripper": "one event/phase interval plus symbolic state; no numeric action sequence"
+  },
+  "edge_payload": {
+    "geometry": "closed-loop SE(3) target transition, event termination and sparse timeout",
+    "gripper": "symbolic phase transition",
+    "coupling": "event dependency encoding the source mode"
+  },
+  "forbidden_payloads": [
+    "executed action rows",
+    "action arrays",
+    "dense pose trajectory",
+    "per-timestep replay sequence",
+    "full source observation sequence"
+  ],
+  "required_graph_properties": {
+    "templates": 2,
+    "geometry_nodes_per_template": 6,
+    "gripper_nodes_per_template": 4,
+    "object_frame": "bowl",
+    "acyclic": true,
+    "source_modes_preserved": true,
+    "templates_distinguishable": true,
+    "dense_action_count": 0
+  },
+  "runtime_boundaries": {
+    "simulator_resets": 0,
+    "provider_requests": 0,
+    "failure_parent_rows_read": 0,
+    "candidate_branches": 0,
+    "generator_runs": 0,
+    "critic_runs": 0,
+    "rescue_outcomes_read": 0
+  },
+  "success_status": "F4_A1C_SPARSE_OBJECT_CENTRIC_SKILL_BANK_PASS",
+  "next_status": "TASK5_GENERATOR_GO_NO_GO_AWAITING_AUTHORIZATION",
+  "automatic_downstream_execution": false
+}

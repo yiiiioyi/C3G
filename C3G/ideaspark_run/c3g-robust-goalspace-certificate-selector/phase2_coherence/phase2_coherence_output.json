@@ -1,0 +1,52 @@
+{
+  "trace_report": {
+    "formalized_procedure": [
+      {"step":"S1","consumes":["task registry","fresh episode seeds","frozen O schema"],"produces":["18 experimental pair coordinates","3 control-pair coordinates","hashed protocol"],"note":"Coordinates and friction multipliers are outcome-blind."},
+      {"step":"S2","consumes":["one base snapshot per pair","target geom id","multiplier"],"produces":["low/high simulator models","model-field diff inventory","pre-action O bytes"],"note":"Only geom_friction[target_geom,0] may differ; state and observation equality are explicit gates."},
+      {"step":"S3","consumes":["both twin artifacts"],"produces":["identity pass/fail"],"note":"Any extra model or state difference rejects the pair."},
+      {"step":"S4","consumes":["identity-passing twins","fixed passive action"],"produces":["admitted stable pair inventory"],"note":"The estimand is explicitly conditional on this pre-outcome admission gate."},
+      {"step":"S5","consumes":["admitted twins","frozen K8","matched repeat seeds"],"produces":["complete 2x8x3 branches per pair"],"note":"Scientific negatives do not stop execution."},
+      {"step":"S6","consumes":["repeat-stable binary Y[z,k]"],"produces":["V_obs","V_full","A","best-arm intersections"],"note":"No learned model or forward prediction is consumed."},
+      {"step":"S7","consumes":["canonical/canonical controls with matched seeds"],"produces":["A_control"],"note":"Any A_control>0 invalidates the instrument rather than supporting the claim."},
+      {"step":"S8","consumes":["all canonical evidence"],"produces":["independent validation and route"],"note":"Builder-independent recomputation is specified."}
+    ],
+    "dry_run": {
+      "instance":"One experimental twin pair and one identical-physics control, two arms, deterministic repeat-stable binary outcomes. Experimental Y-=[1,0], Y+=[0,1]; control Y-=[1,0], Y+=[1,0].",
+      "execution": {
+        "mode":"executed",
+        "script":"def gap(y0,y1):\n    v_obs=max((a+b)/2 for a,b in zip(y0,y1))\n    v_full=(max(y0)+max(y1))/2\n    return v_obs,v_full,v_full-v_obs\nprint('experimental',gap([1,0],[0,1]))\nprint('control',gap([1,0],[1,0]))\nfor q in [0.0,0.25,0.5,0.75,1.0]:\n    value=(q*1+(1-q)*0 + q*0+(1-q)*1)/2\n    print(q,value,1-value)",
+        "output":"experimental (0.5, 1.0, 0.5)\ncontrol (1.0, 1.0, 0.0)\n0.0 0.5 0.5\n0.25 0.5 0.5\n0.5 0.5 0.5\n0.75 0.5 0.5\n1.0 0.5 0.5"
+      },
+      "computed_quantities": [
+        {"quantity":"experimental V_obs,V_full,A","value":"0.5,1.0,0.5","arithmetic":"max((1+0)/2,(0+1)/2)=0.5; (1+1)/2=1; A=0.5"},
+        {"quantity":"control V_obs,V_full,A","value":"1.0,1.0,0.0","arithmetic":"max((1+1)/2,(0+0)/2)=1; (1+1)/2=1; A=0"},
+        {"quantity":"stochastic O-only value","value":"0.5 for all q in [0,1]","arithmetic":"[q+(1-q)]/2=0.5"}
+      ],
+      "anomalies": []
+    },
+    "degenerate_probes": [
+      {"probe":"both twins all arms fail","behavior":"V_obs=V_full=A=0","finding":null},
+      {"probe":"both twins share at least one successful arm","behavior":"A may be zero even if other best-arm labels differ","finding":null},
+      {"probe":"best-arm ties","behavior":"max definitions remain total; disjoint-best-set statistic uses complete argmax sets","finding":null},
+      {"probe":"repeat disagreement","behavior":"cell and experiment fail the preregistered repeat-stability gate","finding":null},
+      {"probe":"zero admitted experimental pairs","behavior":"no A_bar is published and route is instrument infeasible","finding":null},
+      {"probe":"canonical/canonical A>0","behavior":"instrument invalid rather than positive evidence","finding":null}
+    ],
+    "claim_step_map": [
+      {"claim":"every O-measurable selector has the same action distribution on a byte-identical twin pair","established_by":"S2,S3,S6","strength_grade":"established","assumptions_missing":[],"arbitration":"argument","measured":null},
+      {"claim":"A_j lower-bounds paired regret relative to the hidden-state oracle","established_by":"S6","strength_grade":"established","assumptions_missing":[],"arbitration":"proof-obligations","measured":null},
+      {"claim":"friction changes contact dynamics enough to create positive A_j","established_by":"UNESTABLISHED","strength_grade":"empirical","assumptions_missing":[],"arbitration":"argument","measured":null},
+      {"claim":"the result applies only to registered O, K8, tasks, range and simulator","established_by":"S1-S6","strength_grade":"established","assumptions_missing":[],"arbitration":"argument","measured":null}
+    ],
+    "naive_comparison": {
+      "declared_branch":"(i) false-premise",
+      "naive_version":"Train an arbitrarily large classifier from legal O to the successful arm and attribute any error to insufficient capacity.",
+      "instance_behavior":{"naive":"must emit the same q on both byte-identical twins and obtains value 0.5","mechanism":"computes V_obs=0.5, V_full=1.0, A=0.5","divergence":"the diagnostic proves a 0.5 capacity-independent regret floor instead of merely observing classifier error"},
+      "verdict":"confronts_obstacle",
+      "reasoning":"Exact O equality removes capacity as an explanation, and the finite-library max inequality certifies the information restriction on the same instance."
+    }
+  },
+  "verdict":"pass",
+  "unrepaired":[],
+  "applied_revisions":[]
+}

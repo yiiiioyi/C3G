@@ -1,0 +1,15 @@
+{
+  "schema_version": "c3g_f6_a_independent_validation_failure_v1",
+  "status": "F6_A_METHOD_LOCK_VALIDATION_FAILED",
+  "attempt": 1,
+  "validation_file_sha256": "c44ea435c4f26044506a261c299a708a4588829a52ee73ea3c48597a8821c380",
+  "failed_check": "frozen_evidence_hashes_exact",
+  "failure_class": "METHOD_LOCK_HASH_LITERAL_TRANSCRIPTION_ERROR",
+  "mismatched_path": "protocols/F3_EQUAL_BUDGET_TEMPORAL_RESIDUAL_K8.json",
+  "registered_sha256": "1261d47a775aa2c443f1b51d68c1023bf3a46a163f34c94124eb69cd614e86c",
+  "actual_sha256": "1261d47a775aa2c443f1b51d68c1023bf23a46a163f34c94124eb69cd614e86c",
+  "scientific_content_failure": false,
+  "simulation_runs": 0,
+  "automatic_experiment_retry": false,
+  "repair_scope": "correct the single malformed SHA256 literal and rerun the independent validator; no method, claim, task selection or experiment change"
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "c3g_f4_a1b_attempt_3_execution_protocol_v1",
+  "task_id": "F4-A1b Calibration Attempt-3",
+  "authority_commit": "aab501b3d01fdfed80f8e47c315a8ffa285f7657",
+  "locked_input_sha256": {
+    "F4_A1A_COMPLETION.json": "307dbedfd282ea8ff5e39bdde3ea941dff99134ca77f4b2397342f1583c9f1ee",
+    "outputs/f4_a1a_raw_success_collection/F4_A1A_MANIFEST.json": "9e074663e2aa7a9ad31353c96a7fa1930984e7a8aa703b2466facdcbe1dacbc0",
+    "outputs/f4_a1b_r1_event_factorized_protocol/F4_A1B_R1_REPORT.json": "1d868735fafc27aeb4bceb4ba38b8650c205a33618a5f44464dbc11c78c1ed7e",
+    "outputs/f4_a1b_r1_event_factorized_protocol/F4_A1B_R1_INDEPENDENT_VALIDATION.json": "3ee804bd0a9b76d11b195285031e0836d78a228bd1007b8d0d3ab0121007b759",
+    "outputs/f4_a1b_r1_event_factorized_protocol/F4_A1B_R1_MANIFEST.json": "afd8a5cf77c87b2546cc354ca7bf1b984e7b8cc18833a1f8da80b304b353053b",
+    "protocols/F4_A1B_CALIBRATION_ATTEMPT_3_PROTOCOL.json": "c3c309bb00273fe7f19a252b6eb4ed602f13e6bf60a6f5c0dd88c1beb13979b6",
+    "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL_V2.json": "4f90c69e24bfa2e672b08eed6cd38e511c771eb266fbe6b73ec11bfc7306ef79"
+  },
+  "locked_source_sha256": {
+    "c3g/experiments/f4_a1b_attempt_3.py": "21d7e5b0408d55601d06c68c5e4cf75f7132c1fa6d6702e05a9ac1ccc0c9ae86",
+    "scripts/run_f4_a1b_attempt_3_independent_validation.py": "9c2895ab1c9e6b35a797f59c0b653488f0613677e8c5c291f64b5e41a75119e6",
+    "tests/test_f4_a1b_attempt_3.py": "b98eba575000e52f93602692dd2f4ee93c14dff0068ae8beba38f476a27cdd3d"
+  },
+  "numeric_decode_allowlist": [
+    "outputs/f4_a1a_raw_success_collection/rollouts/row-00/repeat-0/step_object_rows.jsonl",
+    "outputs/f4_a1a_raw_success_collection/rollouts/row-04/repeat-0/step_object_rows.jsonl"
+  ],
+  "formal_commands": [
+    "/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f4_a1b_attempt_3.py",
+    "/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m c3g.experiments.f4_a1b_attempt_3",
+    "/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f4_a1b_attempt_3_independent_validation.py"
+  ],
+  "preflight_observation_not_a_result": {
+    "modes": {"row0": "OPEN_CONTACT_THEN_CLOSE", "row4": "PRECLOSE_THEN_CONTACT"},
+    "pregrasp": {"row0": 36, "row4": 35},
+    "stable_lift_endpoint": {"row0": 70, "row4": 70},
+    "handoff": {"row0": 80, "row4": 80},
+    "expected_frozen_rule_self_contradiction": {"row0_false_positive_timesteps": [73,74,75,76,77,78,79,80], "row4_false_positive_timesteps": []}
+  },
+  "automatic_retry": false,
+  "A1c_not_authorized_on_any_failed_gate": true
+}

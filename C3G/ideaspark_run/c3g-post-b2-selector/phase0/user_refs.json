@@ -1,0 +1,12 @@
+[
+  {
+    "type": "title",
+    "value": "Rewind-IL: Online Failure Detection and State Respawning for Imitation Learning",
+    "raw_match": "TIDE-like policy inconsistency is already claimed by Rewind-IL"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "2604.16683",
+    "raw_match": "https://arxiv.org/abs/2604.16683"
+  }
+]

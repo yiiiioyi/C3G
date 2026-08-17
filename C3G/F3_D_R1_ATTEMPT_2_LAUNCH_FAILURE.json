@@ -1,0 +1,20 @@
+{
+  "schema_version": "c3g_f3_d_r1_launch_failure_v1",
+  "status": "F3_D_R1_ATTEMPT_2_FAILED_BEFORE_COLLECTOR_IMPORT",
+  "command": "python scripts/run_f3_d_r1_recovery.py",
+  "exit_code": 1,
+  "error_type": "ModuleNotFoundError",
+  "error": "No module named 'c3g'",
+  "root_cause": "launcher did not add repository root to sys.path",
+  "collector_module_imported": false,
+  "simulator_created": false,
+  "provider_requests": 0,
+  "completed_recovery_branches": 0,
+  "recovery_output_created": false,
+  "complete_output_created": false,
+  "work_output_created": false,
+  "automatic_retry": false,
+  "retry_executed": false,
+  "critic_trained": false,
+  "f3_e_executed": false
+}

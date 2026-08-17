@@ -1,0 +1,12 @@
+{
+  "archived_at": "2026-07-14T18:14:43+08:00",
+  "bind_address": "127.0.0.1",
+  "endpoint": "http://127.0.0.1:8765",
+  "identity_response_sha256": "0bc717c81331a91bfed62a9852920f5dce6d2ed2ded7381d1eb43b23b8cff57d",
+  "log_path": "/home/yixiuhong/c3g_policy_service/logs/policy_service_8765.log",
+  "pid": 963750,
+  "policy_protocol_version": "c3g_frozen_policy_v1",
+  "service_start_time": "2026-07-13T21:04:07+08:00",
+  "start_command": "cd /home/yixiuhong/c3g_policy_service && export CUDA_VISIBLE_DEVICES=2 C3G_DEVICE=cpu OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 && exec /home/yixiuhong/.conda/envs/lerobotpi0/bin/python -u server.py --config deployment/runtime_service_config.json --identity deployment/FROZEN_POLICY_DEPLOYMENT_IDENTITY.json >> logs/policy_service_8765.log 2>&1",
+  "tmux_session": "c3g_pi05_service_8765"
+}

@@ -1,0 +1,43 @@
+{
+  "gap_closure_reject_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier method establishes whether a frozen candidate's short state transition preserves the task-relevant contact relation while making monotone progress toward the language-specified goal before any outcome is observed — stakes: without this evidence, rare-parent ranking overfits and deployed interventions can trade silent harm for apparent diversity.",
+        "main_pattern": "reframe_as_solvable_object",
+        "sub_pattern": "C00 (Reframe as a Solvable Object)",
+        "tactical_failure_mode_quoted": "The signature failure is treating the reframing as a mechanical wrapper without re-deriving why the scores are faithful. A second variant under-specifies the object itself, leaving the central claim unverifiable.",
+        "reject_lessons_evaluated": [
+          {"lesson_quoted":"Pointing an off-the-shelf decomposition at a coarser input granularity without showing the coarser units preserve the signal reads as a wrapper, not a contribution.","candidate_match":"borderline","reasoning":"A scalar pose residual is lifted to a hybrid contact/collision tube without a preservation map."},
+          {"lesson_quoted":"Porting a known attribution technique to a new architecture or domain while ignoring that technique's documented failure modes — and omitting comparisons to alternatives — leaves reviewers unable to see any unique benefit.","candidate_match":"no","reasoning":"The proposal explicitly limits the conformal claim and includes Base/C1 comparisons."},
+          {"lesson_quoted":"Proposing a new attribution definition without an axiomatic or causal argument for why it should count as ground-truth collapses the moment a reviewer asks why this is the real importance.","candidate_match":"yes","reasoning":"G[p,k] is called robust physical dominance although no nominal object-motion or hybrid-mode producer establishes that it measures recoverable task progress."},
+          {"lesson_quoted":"Conflating a methodological artifact — a computation-granularity difference, a degenerate zero baseline — with genuine signal undermines the entire premise once the confound is identified.","candidate_match":"yes","reasoning":"The undefined Base lower bound and scalar-to-hybrid lift can create apparent certification through representation choice rather than physical dominance."},
+          {"lesson_quoted":"Building a suppression or privacy method without formalizing the threat model leaves the central guarantee unverifiable regardless of strong empirical numbers.","candidate_match":"no","reasoning":"Not a suppression/privacy mechanism."},
+          {"lesson_quoted":"Surveying or recombining fragmented methods without a unifying axis or a decisive controlled experiment yields a contribution reviewers dismiss as anecdotal.","candidate_match":"no","reasoning":"The falsification specifies a held-out controlled experiment."}
+        ],
+        "verdict":"triggered"
+      }
+    ],
+    "verdict":"triggered",
+    "reasoning":"The C00 anchor triggers the lessons on an ungrounded measurement definition and methodological artifacts: the proposed dominance score has neither a produced object trajectory nor a defined Base comparator."
+  },
+  "recipe_application_check": {
+    "entries":[
+      {"gap":"No retrieved frontier method establishes whether a frozen candidate's short state transition preserves the task-relevant contact relation while making monotone progress toward the language-specified goal before any outcome is observed — stakes: without this evidence, rare-parent ranking overfits and deployed interventions can trade silent harm for apparent diversity.","sub_pattern":"C00 (Reframe as a Solvable Object)","tactical_pattern_quoted":"Recast an opaque question about a fixed artifact as a concrete measurement over a well-studied object, with a faithfulness constraint and causal or proof-based certification.","instantiation_in_core_mechanism":"The split-conformal residual tube is the proposed measurement object and radius permutation is the causal control, but the faithfulness constraint does not bridge end-effector commands to object/contact evolution.","verdict":"borderline"}
+    ],
+    "verdict":"borderline",
+    "reasoning":"The measurement reframe is present, but its defining fidelity bridge is absent at the central physical transition."
+  },
+  "anti_pattern_check": {"composition_set":["reframe_as_solvable_object","decompose_and_delegate"],"matched_pattern_id":null,"required_mitigation_quoted":null,"mitigation_substantively_delivered":"n/a","reasoning":"This pair is not one of the registered reject-favored compositions."},
+  "paper_pointed_threat": {"threat_paper_id":"no_threat_found","threat_source":"n/a","threat_channel":null,"subsumption_argument":null,"addressable_via":null,"parametric_family_concern":"runtime assurance filters and conformalized predictive control; scoop-check 'set-valued safety filter' and 'conformal trajectory screening'"},
+  "falsification_structure_check": {"minimal_experiment_named":"yes","outcome_metric_named":"yes","load_bearing_variable":"arm-specific radius R_k","negative_control_target":"outcome_metric","verdict":"sound","reasoning":"The held-out 36-parent comparison, success/rescue/harm direction, radius permutation, and downstream effect are explicit."},
+  "blocking_findings_disposition": [
+    {"finding_ref":"The candidate never produces nominal task-object motion from the frozen","status":"upheld","basis":"No quoted step maps end-effector commands to a test-parent object trajectory; adding one changes the mechanism."},
+    {"finding_ref":"A scalar SE(3) tracking radius does not construct the claimed","status":"upheld","basis":"No set-valued map from the scalar order statistic to discrete contact/collision modes is defined."},
+    {"finding_ref":"The selector compares each candidate certificate to a Base lower","status":"upheld","basis":"Base is a provider continuation and no pre-query Base contract appears in the candidate."},
+    {"finding_ref":"The full mechanism is equivalent to the naive endpoint heuristic","status":"upheld","basis":"Both procedures require the same missing command-to-object transport map, so the tube does not confront the declared obstacle."}
+  ],
+  "verdict":"abandon",
+  "verdict_layer":"hard_floor",
+  "verdict_rationale":"The C00 reject check is triggered by the lessons 'Proposing a new attribution definition without an axiomatic or causal argument...' and 'Conflating a methodological artifact...' because robust dominance is undefined without an object-motion producer and Base comparator. The recipe_application_check is only borderline, and all four executed blocking findings are upheld; repairing them requires a new forward/hybrid model or provider query rather than a field-level revision.",
+  "revision_targets":[]
+}

@@ -1,0 +1,6 @@
+#!/usr/bin/env python3
+import json,sys
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
+from c3g.experiments.f7_e_fixed_rule_execution import run
+if __name__=="__main__": print(json.dumps(run(ROOT),sort_keys=True))

@@ -1,0 +1,105 @@
+{
+  "schema_version": "c3g_f2_t2_position_restore_gate_v1",
+  "experiment_name": "f2_t2_position_canonical_exact_restore",
+  "device": "cpu",
+  "canonical_runtime_root": "/home/yixiuhong/.conda/envs/pi0lerobot",
+  "canonical_simulator_identity": {
+    "libero": "0.1.1",
+    "robosuite": "1.4.0",
+    "mujoco": "3.6.0",
+    "torch": "2.7.1"
+  },
+  "code_root": "/home/yixiuhong/c3g_benchmarks/LIBERO-PRO",
+  "data_root": "/home/yixiuhong/c3g_benchmarks/LIBERO-PRO-DATA",
+  "benchmark_identity_path": "LIBERO_PRO_BENCHMARK_IDENTITY.json",
+  "suite": "libero_spatial_swap",
+  "task_id": 0,
+  "task_definition_identity": {
+    "bddl_language": "pick the akita black bowl between the plate and the ramekin and place it on the plate",
+    "bddl_sha256": "d48b60ebde545e9de0bae54a72633532833d9c5feea88687c0e020c27ee70269",
+    "benchmark": "LIBERO-PRO",
+    "fixture_names": [
+      "flat_stove_1",
+      "main_table",
+      "wooden_cabinet_1"
+    ],
+    "goal_state": [
+      [
+        "on",
+        "akita_black_bowl_1",
+        "plate_1"
+      ]
+    ],
+    "identity_sha256": "265f5a7b75ac3dd2e3d7101a135c00bc76905e06bdec3bbdd28e2050cb49856a",
+    "init_state_sha256": "b03c5dcddce5c6e2cf687861caed0b677faab935ee5a1513a69eb4bb6caf5589",
+    "object_names": [
+      "akita_black_bowl_1",
+      "akita_black_bowl_2",
+      "cookies_1",
+      "glazed_rim_porcelain_ramekin_1",
+      "plate_1"
+    ],
+    "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+    "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+    "perturbation": "Position",
+    "problem_name": "libero_tabletop_manipulation",
+    "schema_version": "c3g_libero_pro_position_task_transplant_v1",
+    "suite": "libero_spatial_swap",
+    "task_id": 0,
+    "task_language": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "task_map_sha256": "0feec8499da91e25a134273b6624ffa7adb9c6dc7da23f8cb5e3cd8998d1c80f",
+    "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
+  },
+  "parent_selection": [
+    {
+      "parent_index": 0,
+      "episode_index": 0,
+      "environment_seed": 20260715,
+      "init_state_row_sha256": "eeb9a1686154312ce4230537cf734f8c3f11d477ce8647a5f4e7bc8746abf3ac"
+    },
+    {
+      "parent_index": 1,
+      "episode_index": 1,
+      "environment_seed": 20260716,
+      "init_state_row_sha256": "4a47c357942dfb08bd9072b2765b1f3b0206ea2bda2c6e35493b45d8954b330b"
+    }
+  ],
+  "parents": 2,
+  "actions_per_parent": 2,
+  "repeats": 3,
+  "execution_prefix": 5,
+  "action_horizon": 10,
+  "action_normalization_id": "c3g-f2-t2-deterministic-safe-v1",
+  "deterministic_safe_actions": [
+    {
+      "name": "safe_hold_open",
+      "translation": [0.0, 0.0, 0.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "gripper": -1.0,
+      "executed_prefix_sha256": "85c88bf6f952a8b6d852dc288d3fe0632b1d3b9d77fce1afd15521976d008c74"
+    },
+    {
+      "name": "safe_tiny_positive_x",
+      "translation": [0.01, 0.0, 0.0],
+      "rotation": [0.0, 0.0, 0.0],
+      "gripper": -1.0,
+      "executed_prefix_sha256": "f47ff3a01b50004a44e55bd059af67e003d74a78934ade08e2bb9ec2e0393113"
+    }
+  ],
+  "closure_schema": "c3g_libero_replay_snapshot_v1",
+  "expected_closure_field_count": 203,
+  "observation_size": 64,
+  "settle_steps": 10,
+  "renderer_offsamples": 0,
+  "control_mode": "relative",
+  "max_episode_steps": 400,
+  "renderer_identity": {
+    "mujoco_gl": "glx",
+    "pyopengl_platform": "glx",
+    "libgl_always_software": "1",
+    "mesa_loader_driver_override": "llvmpipe"
+  },
+  "policy_called": false,
+  "candidate_generated": false,
+  "selector_or_critic_trained": false
+}

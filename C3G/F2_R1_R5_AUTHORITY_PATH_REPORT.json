@@ -1,0 +1,32 @@
+{
+  "acceptance_commit": "aae22501fda9aca1fbd26a8abf7088c94de94e33",
+  "audited_task_count": 20,
+  "authority_path": "POSITION_TASK_TRANSPLANT_AUDIT.json",
+  "authority_path_resolved": "/home/__compress_data/yixiuhong/C3G/POSITION_TASK_TRANSPLANT_AUDIT.json",
+  "authority_sha256": "9456a2f0fda770bea3aed440ebc9e23e23e117ab1e1233b6571ab50fbcf1f5e9",
+  "authority_status": "POSITION_TASK_TRANSPLANT_COMPATIBLE",
+  "created_at_utc": "2026-07-15T11:46:24.100067+00:00",
+  "failed_archive_preserved": true,
+  "locked_report_statuses": {
+    "canonical_restore_report": "POSITION_TASK_CANONICAL_RESTORE_PASS",
+    "policy_contract_report": "POSITION_TASK_POLICY_CONTRACT_PASS"
+  },
+  "new_output_dir": "outputs/f2_r1_episode_termination/deterministic_revalidation_recovery_v1",
+  "new_output_fresh": true,
+  "only_authority_path_corrected": true,
+  "patch_commit": "d5778ba5e36fa70318dcfed2f58862907cdd4e77",
+  "schema_version": "c3g_f2_r1_r5_authority_path_report_v1",
+  "scientific_protocol_changed": false,
+  "service_health": {
+    "pid": 656874,
+    "policy_loaded": true,
+    "policy_protocol_version": "c3g_frozen_policy_v3",
+    "service_started_by_c3g": false,
+    "status": "healthy"
+  },
+  "service_identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+  "status": "F2_R1_R5_LOCKED_INPUT_PATH_PASS",
+  "task_selection_authorized": false,
+  "termination_root_cause": "TIME_LIMIT_TERMINATION_NOT_HANDLED",
+  "termination_semantics_changed": false
+}

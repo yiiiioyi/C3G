@@ -1,0 +1,102 @@
+{
+  "gap_closure_reject_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier leaf tests whether informative interaction for contact-rich recovery must be chosen with respect to a task controller, a reconstruction target, or an evolving dynamics model at all; that dependence is inherited by user_ref:arxiv_id:2210.12806, user_ref:arxiv_id:2310.08745, and user_ref:arxiv_id:2404.12308 — stakes: frozen-policy systems cannot use methods that require controller modification or task-directed continuation, and conclusions about the value of active sensing may conflate information about the environment with information about which recovery is safer.",
+        "main_pattern": "generative_process_redesign",
+        "sub_pattern": "C15 (Liberate a Fixed Generative Component)",
+        "tactical_failure_mode_quoted": "The reject papers do execute the representation swap, but fall short on proving necessity. The most common shape: the new representation is adopted to handle a harder input regime (sparse or unevenly sampled data, environment-specific signals, higher resolution) but the paper never exhibits a controlled setting where the prior representation provably fails and theirs does not — so reviewers read the swap as an incremental extension of an existing representation rather than the liberation of a false constraint.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "Swapping a representation to survive a harder input regime, without exhibiting a controlled setting where the old representation provably fails, reads as an extension rather than a liberation.",
+            "candidate_match": "no",
+            "reasoning": "The candidate explicitly compares the pulse-derived chi with the unperturbed pre-pulse drift b and cites prior static/zero-step failure, although the deeper problem is that its pulse is not a representation-class swap at all."
+          },
+          {
+            "lesson_quoted": "Sound theoretical correctness of a new representation does not survive review when empirical gains over strong baselines are marginal and not shown to fix a real downstream failure mode of competitors.",
+            "candidate_match": "no",
+            "reasoning": "No theoretical correctness or empirical-gain claim is made; the artifact is explicitly scoped as a falsifiable simulator feasibility assay."
+          },
+          {
+            "lesson_quoted": "A representation borrowed from a neighboring subfield and ported into a new domain is judged incremental unless the paper states exactly what the port resolves that prior representations could not.",
+            "candidate_match": "no",
+            "reasoning": "The candidate names passive system identification as textbook and specifically states that task-schema geometry intervention supplies counterfactual mobility absent from static and zero-step signals."
+          },
+          {
+            "lesson_quoted": "Stacking auxiliary encoders, conditioning tokens, and loss terms around the core substitution without justifying each component's necessity dissolves the contribution into engineering integration with thin novelty.",
+            "candidate_match": "no",
+            "reasoning": "The mechanism adds no learned encoder, token, or loss stack; the registry, fixed projection, and exact enumeration are direct assay components."
+          },
+          {
+            "lesson_quoted": "Claiming a structural property the chosen representation should confer — cross-view consistency, validity under symmetry, generalization — without demonstrating it leaves reviewers unconvinced the representation actually delivers the advertised benefit.",
+            "candidate_match": "no",
+            "reasoning": "The candidate does not assert that rank separation is delivered; it preregisters a negative outcome and limits any pass to hypothesis-generating simulator feasibility."
+          }
+        ],
+        "verdict": "clear"
+      }
+    ],
+    "verdict": "clear",
+    "reasoning": "The sole gap_closure entry, for generative_process_redesign, avoids directly claiming that an untested representation already delivers the advertised property and includes an unperturbed comparator. None of C15's quoted Reject lessons is directly matched, though the separate recipe check finds that the mechanism does not instantiate C15's representation-substitution tactic."
+  },
+  "recipe_application_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier leaf tests whether informative interaction for contact-rich recovery must be chosen with respect to a task controller, a reconstruction target, or an evolving dynamics model at all; that dependence is inherited by user_ref:arxiv_id:2210.12806, user_ref:arxiv_id:2310.08745, and user_ref:arxiv_id:2404.12308 — stakes: frozen-policy systems cannot use methods that require controller modification or task-directed continuation, and conclusions about the value of active sensing may conflate information about the environment with information about which recovery is safer.",
+        "sub_pattern": "C15 (Liberate a Fixed Generative Component)",
+        "tactical_pattern_quoted": "These papers re-choose the geometric/structural representation that a 3D synthesis or reconstruction procedure operates over, treating the conventionally-inherited parameterization as a tractability convenience rather than an actual requirement. The free variable being liberated is the spatial substrate the engine reads and writes, not the engine.",
+        "instantiation_in_core_mechanism": "No specific step performs C15's signature representation substitution. Steps 5-6 mutate model.geom_pos inside the same MuJoCo geometry representation and observe the response; calling a static scene a 'static-scene representation' and its edited state a 'time-indexed geometry-pulse representation' changes the state/intervention schedule, not the spatial substrate or parameterization consumed by the fixed engine.",
+        "verdict": "bypassed"
+      }
+    ],
+    "verdict": "bypassed",
+    "reasoning": "The sole entry bypasses C15: core_mechanism edits values within MuJoCo's inherited collision-geometry representation rather than substituting a representation whose intrinsic property removes the failure by construction."
+  },
+  "anti_pattern_check": {
+    "composition_set": [
+      "generative_process_redesign",
+      "structural_prior_encoding"
+    ],
+    "matched_pattern_id": null,
+    "required_mitigation_quoted": null,
+    "mitigation_substantively_delivered": "n/a",
+    "reasoning": "The composition contains no heterogeneous_decomposition component and therefore matches none of the three reject-favored pairs."
+  },
+  "paper_pointed_threat": {
+    "threat_paper_id": "user_ref:arxiv_id:2404.12308",
+    "threat_source": "lit_table",
+    "threat_channel": null,
+    "subsumption_argument": "ASID is the closest retrieved competitor because it uses informative manipulation interactions to expose task-level physical properties. It does not subsume the candidate's claimed delta: the table describes action selection for parameter identification, whereas the candidate proposes no parameter estimate or controller update and instead intervenes directly on registered support collision geometry to test a paired frozen-recovery association.",
+    "addressable_via": "not_needed",
+    "parametric_family_concern": "Passive system identification and finite-difference mechanical transfer-function estimation; scoop-check 'impulse response mechanical coupling' and 'finite-difference mobility identification'."
+  },
+  "falsification_structure_check": {
+    "minimal_experiment_named": "yes",
+    "outcome_metric_named": "yes",
+    "load_bearing_variable": "geometry-pulse susceptibility chi",
+    "negative_control_target": "outcome_metric",
+    "verdict": "sound",
+    "reasoning": "The prediction fixes the existing cohort, one eight-step pulse branch, exact label enumeration, and an upper-5% direction for downstream D=|AUC-0.5|. Replacing chi with pre-pulse drift b predicts D decreases toward its null, so the control targets the downstream outcome metric rather than chi itself; the separate fresh-cohort finding invalidates confirmatory interpretation but not this structural checklist."
+  },
+  "blocking_findings_disposition": [
+    {
+      "finding_ref": "The confirmation cohort is not fresh or prospectively outcome-blind: the candidate explicitly reuses the existing labeled",
+      "status": "upheld",
+      "basis": "The candidate repeatedly fixes the historical 54-parent cohort and its already-known 3-rescue/7-harm discordant labels; sealing chi before rejoining those labels cannot restore exchangeability after adaptive mechanism and metric design, so repair requires a fresh prospective cohort and falsification redesign."
+    },
+    {
+      "finding_ref": "The operative intervention is a collision-shape teleport, not a physical support displacement: directly editing model.geom_pos shifts",
+      "status": "upheld",
+      "basis": "Step 5 changes geom-local collision positions while leaving the owning body's pose, mass, inertia, and momentum unchanged, so the measured response can arise from discontinuous contact refresh rather than physical support motion; fixing this changes the intervention itself."
+    },
+    {
+      "finding_ref": "A goal-support-only pulse is not defined across all task families. Under the defensible reading where a",
+      "status": "upheld",
+      "basis": "The candidate explicitly makes absent or ambiguous S/a registrations invalid and removes them from chi, so family-correlated absence yields a support-representable subset rather than the stated cohort; resolving this requires family-specific intervention surfaces or an explicit target-population redesign."
+    }
+  ],
+  "verdict": "abandon",
+  "verdict_layer": "soft_judgment",
+  "verdict_rationale": "All three executed blocking findings are upheld and each requires redesign rather than a field-level rework: fresh prospective parents, a physically coherent support actuation instead of geom_pos teleportation, and intervention coverage for goal relations without unique collision supports. Independently, recipe_application_check.entries[0].verdict is bypassed because no core step performs C15's quoted representation substitution; the absence of a retrieved exact-mechanism collision and the soundly structured falsification paragraph cannot rescue these load-bearing failures.",
+  "revision_targets": []
+}

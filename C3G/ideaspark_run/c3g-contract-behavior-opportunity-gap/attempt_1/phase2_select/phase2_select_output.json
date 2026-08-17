@@ -1,0 +1,43 @@
+{
+  "selected_gaps": [
+    {
+      "gap": "No retrieved frontier leaf yields an outcome-level diagnosis that separately identifies attrition at semantic executability, realized behavioral separation, and marginal recovery complementarity when the first two appear high and the last is near zero — stakes: practitioners can deploy large but useless recovery libraries, while researchers can mistake distinct trajectories for evidence that repertoire diversity transfers to recovery value.",
+      "chosen_pattern_id": "controlled_diagnostic_design",
+      "anchor_alternates": [
+        "assumption_audit_and_pivot"
+      ],
+      "companion_pattern": "heterogeneous_decomposition",
+      "companion_rationale": "controlled_diagnostic_design's move yields a matched candidate-by-parent evidence tensor O in which contract validity, trajectory separation, and marginal wins are independently varied or held fixed; heterogeneous_decomposition operates on O to produce stage-specific attrition assignments instead of one undifferentiated oracle gap.",
+      "selection_rationale": "This is the most load-bearing gap because the bottleneck is not low diversity itself but the inability to localize why apparently executable and behaviorally distinct candidates produce no marginal wins. Controlled diagnostic design isolates each implication in matched comparisons, while heterogeneous decomposition converts the resulting evidence into stage-specific attrition without regressing to descriptor coverage, option diversity, disagreement, a bare virtual-best oracle gap, or contingency replanning."
+    },
+    {
+      "gap": "No retrieved frontier leaf determines whether a near-zero oracle gap under only two parents per task is a structural absence of complementary wins or an unresolved finite-sample quantity — stakes: practitioners may discard useful candidates or retain dead weight, while the pilot cannot support a transferable conclusion about the diversity-opportunity relationship.",
+      "chosen_pattern_id": "controlled_diagnostic_design",
+      "anchor_alternates": [],
+      "companion_pattern": null,
+      "companion_rationale": "",
+      "selection_rationale": "This sibling shares the audit framework with the anchor and passes the removal test: without an explicit finite-parent resolution control, any opportunity-stage diagnosis would invite the decisive objection that two parents per task cannot distinguish structural utility redundancy from an unresolved marginal-win rate. Controlled diagnostic design holds task and fixed-candidate reference constant while varying parent evidence or its uncertainty representation, making the structural-versus-unresolved distinction an auditable output rather than an interpretation of the 4/6 pilot tie."
+    }
+  ],
+  "coherence_thread_type": "shared_evaluation",
+  "deliverable_coverage": "method — anchor gap → controlled_diagnostic_design ships the runnable confound-isolating audit and companion heterogeneous_decomposition produces its stage-specific attrition ledger.",
+  "composition_note": "",
+  "pattern_saturation": {
+    "heterogeneous_decomposition": {
+      "share": 0.17,
+      "saturation_band": "untested",
+      "selection_note": "untested lane — differentiation_from_lit must substantively defend the choice"
+    },
+    "controlled_diagnostic_design": {
+      "share": 0.0,
+      "saturation_band": "untested",
+      "selection_note": "untested lane — differentiation_from_lit must substantively defend the choice"
+    }
+  },
+  "deferred_gaps": [
+    {
+      "gap": "No retrieved frontier leaf tests whether descriptor or trajectory diversity must be treated as evidence of downstream utility complementarity at all — stakes: a field-wide inference used to justify repertoire quality may be invalid even when its coverage metrics are internally correct, blocking principled comparison of frozen recovery libraries.",
+      "reason": "fails removal test — anchor stands without it; the anchor audit can report stage-specific attrition without elevating a field-wide assumption test into a second headline claim"
+    }
+  ]
+}

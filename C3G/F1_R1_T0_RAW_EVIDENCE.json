@@ -1,0 +1,37 @@
+{
+  "captured_at": "2026-07-15T15:42:23+08:00",
+  "c3g_commit": "c4042df6b0f4bcf33c61ed32e1c0a29050cb11d5",
+  "failed_gate": {
+    "manifest_path": "outputs/libero_pro_restore_gate_20260715/LIBERO_PRO_RESTORE_MANIFEST.json",
+    "manifest_sha256": "cb665e519c3f3b8a285035797979033e06330a817d29f6e8eae3600a948fe127",
+    "report_path": "outputs/libero_pro_restore_gate_20260715/LIBERO_PRO_RESTORE_REPORT.json",
+    "report_sha256": "626bbf7bddfa59c08b9c139d139e5c440e5939ce66f27c357690a3feb7da9785"
+  },
+  "git_status_short": [],
+  "service": {
+    "base_url": "http://127.0.0.1:8765",
+    "health_response": {
+      "pid": 656874,
+      "policy_loaded": true,
+      "policy_protocol_version": "c3g_frozen_policy_v3",
+      "service_started_by_c3g": false,
+      "status": "healthy"
+    },
+    "identity_response": {
+      "action_space": "eef_delta",
+      "chunk_size": 50,
+      "environment_action_transform_hash": "0a10b74702f67f8c88664493df820bd78786c763cfe4964a1e624b3350efa883",
+      "environment_action_transform_id": "libero_osc_pose_clip_panda_gripper_sign_v2",
+      "normalization_id": "lerobot-quantiles-sha256:e2007a17900c64a3992f8a3af45169815466131f6fcace8281e15db30cc22b37",
+      "policy_checkpoint_hash": "279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c",
+      "policy_checkpoint_revision": "model.safetensors@sha256:279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c",
+      "policy_protocol_version": "c3g_frozen_policy_v3",
+      "postprocessor_hash": "7a52cdcfbc09b2cd62f44988216c04da56b85ffccaea5534ac34c778c6c75a43",
+      "preprocessor_hash": "f686c160c2004c981c09ef38e85cd2eb84fe9d1f7270d7931b7c85576595dd6f",
+      "response_schema_version": "c3g_frozen_policy_response_v3",
+      "server_code_commit": "88cd89391e001f01e907714f196de9764b0fd28a",
+      "server_config_hash": "7f1cda2d4ee163798e5404d63c3d693a78bb058b9d911326e7ef9fe74302b7a3"
+    },
+    "registered_identity_response_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64"
+  }
+}

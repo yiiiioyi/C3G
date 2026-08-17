@@ -1,0 +1,385 @@
+{
+  "trace_report": {
+    "formalized_procedure": [
+      {
+        "step": "S1",
+        "consumes": [
+          "installed LIBERO-Pro task/BDDL/model files",
+          "frozen pi0.5 checkpoint",
+          "Formal-K8 registry",
+          "action contract",
+          "one parent simulator snapshot"
+        ],
+        "produces": [
+          "parent id p",
+          "goal atoms J_p",
+          "Base id b",
+          "candidate id set C_p"
+        ],
+        "note": "Verbatim: 1. Load the installed zhouxueyang/LIBERO-Pro tasks, their BDDL files, the frozen open-weight pi0.5 checkpoint, the existing C3G Formal-K8 candidate registry, C3G action-normalization contract, and an outcome-blind parent snapshot; output a parent id, task goal atoms, Base, and executable candidate ids. Types: p,b,c are identifiers; C_p is a finite set."
+      },
+      {
+        "step": "S2",
+        "consumes": [
+          "benchmark tolerances",
+          "task model",
+          "action contract"
+        ],
+        "produces": [
+          "H integer",
+          "seed set R of size 8",
+          "tau_P scalar",
+          "tau_H scalar",
+          "forbidden-contact set",
+          "manifest hash"
+        ],
+        "note": "Verbatim: 2. Before any branch outcome is collected, freeze H, the eight pi0.5 decoder seeds, tau_P and tau_H from benchmark numerical tolerances, the forbidden-contact list from each task model, and deterministic node-id tie handling; output a hashed selector manifest. As written, 'from benchmark numerical tolerances' does not give a numeric mapping; the applied repair fixes tau_P=1 in normalized residual units and tau_H=0 in normalized intrusion-difference units."
+      },
+      {
+        "step": "S3",
+        "consumes": [
+          "goal atoms J_p",
+          "parent simulator state"
+        ],
+        "produces": [
+          "residual functions d_j: state -> real or missing",
+          "applicability flags"
+        ],
+        "note": "Verbatim: 3. Parse each existing LIBERO BDDL In/On/Open/Close goal atom into its normalized signed residual d_j and mark unsupported predicates or ambiguous contact modes as missing; input the parent simulator state and output the applicable goal-residual functions without reading terminal success. Operative reading A: any future contact-dependent residual is ambiguous; reading B: only ambiguity detectable at the parent state is missing. Both are carried into S5/T5."
+      },
+      {
+        "step": "S4",
+        "consumes": [
+          "p",
+          "parent observation/instruction",
+          "b",
+          "C_p",
+          "R",
+          "frozen policy",
+          "action adapter"
+        ],
+        "produces": [
+          "A_pbr in R^(8 x H x a)",
+          "A_pcr in R^(|C_p| x 8 x H x a)"
+        ],
+        "note": "Verbatim: 4. For every seed r, query frozen pi0.5 at the identical parent observation and instruction for Base and each registered candidate context, then pass every H-step chunk through the existing C3G action adapter; output paired normalized action chunks A_pbr and A_pcr. Same seed means paired deterministic queries, not equal decoder noise effects across different contexts."
+      },
+      {
+        "step": "S5",
+        "consumes": [
+          "parent qpos/object poses",
+          "A_pkr",
+          "attachment transform",
+          "MuJoCo model"
+        ],
+        "produces": [
+          "command-integrated waypoint states",
+          "endpoint residual vector",
+          "geometric margin trace",
+          "inapplicable flag"
+        ],
+        "note": "Verbatim: 5. Integrate each chunk into a kinematic waypoint trace, propagate a currently rigidly grasped object's pose with the existing MuJoCo attachment transform, and run mj_forward without env.step; output endpoint goal residuals plus joint, scene/self-collision, and forbidden-contact margins, or an inapplicable marker when contact dynamics would have to be guessed. mj_forward consumes a supplied state and updates derived kinematic/dynamic quantities; this step does not produce the future qpos/contact response that env.step/controller dynamics would produce. Under reading A it rejects all contact-dependent manipulation; under reading B it can accept a command-integrated trace whose realized contact trajectory differs."
+      },
+      {
+        "step": "S6",
+        "consumes": [
+          "endpoint residuals",
+          "margin traces",
+          "same-parent paired Base and candidate records"
+        ],
+        "produces": [
+          "P_pkr real",
+          "H_pkr real",
+          "DeltaP_pcr real",
+          "DeltaH_pcr real",
+          "typed lattice L_p"
+        ],
+        "note": "Verbatim: 6. Compute P_pkr and H_pkr, subtract only the same parent's same-seed Base to form (DeltaP_pcr,DeltaH_pcr), and serialize these as typed Candidate-to-Base edges; output L_p and reject any cross-parent edge at schema validation. P is higher-is-better; H and DeltaH are lower-is-better."
+      },
+      {
+        "step": "S7",
+        "consumes": [
+          "L_p",
+          "R",
+          "tau_P",
+          "tau_H",
+          "applicability flags"
+        ],
+        "produces": [
+          "Rminus_c=min_r DeltaP",
+          "Pplus_c=max_r DeltaP",
+          "Hminus_c=min_r DeltaH",
+          "Hplus_c=max_r DeltaH",
+          "RECOVER(c), BASE, or ABSTAIN",
+          "witness set"
+        ],
+        "note": "Verbatim: 7. Reduce each edge to Rminus_pc and Hplus_pc and apply the frozen correspondence: emit RECOVER(c) only for a unique all-seed robust dominator, BASE only when every candidate is robustly non-improving or uniformly more harmful, and ABSTAIN/safe-stop otherwise; output the decision and a machine-checkable witness set. The original endpoints cannot establish 'all seeds non-improving' or 'all seeds more harmful'; the applied repair adds Pplus and Hminus and removes the empty-set/vacuous-BASE ambiguity. Dominance reading: c dominates d iff Rminus_c>=Rminus_d and Hplus_c<=Hplus_d, with at least one strict inequality."
+      },
+      {
+        "step": "S8",
+        "consumes": [
+          "frozen decisions",
+          "restored snapshots",
+          "normal controller"
+        ],
+        "produces": [
+          "per-parent/branch terminal success, rescue, regression, harm, coverage records"
+        ],
+        "note": "Verbatim: 8. Freeze every decision on the new disjoint LIBERO-Pro cohort before executing any branch, then execute Base and Formal-K8 branches from exact restored snapshots through the normal controller so candidate actions change robot motion and contacts; output prospective terminal success, rescue, regression, physical harm, and selector coverage records. This is the first step that produces realized contact dynamics; it occurs after selection."
+      },
+      {
+        "step": "S9",
+        "consumes": [
+          "S8 outcome records",
+          "frozen decision records",
+          "mismatched-parent permutation"
+        ],
+        "produces": [
+          "conditional selected-vs-Base cohort contrasts",
+          "coverage and subgroup audit",
+          "negative-control audit"
+        ],
+        "note": "Verbatim: 9. Validate the proposition and failure modes by recomputing Base-relative rescue precision, excess-harm rate, net rescue, coverage, task/family worst groups, and same-seed stability, plus the preregistered mismatched-parent negative control; output an audit that never refits thresholds or edits decisions from outcomes. This targets the declared selected-versus-own-Base conditional estimand on the registered cohort, with population generalization remaining empirical."
+      }
+    ],
+    "dry_run": {
+      "instance": "Two parents pA,pB; candidates c1,c2; eight identical registered seeds; tau_P=tau_H=0 for the pre-repair trace. Predicted (P,H): pA Base=(0,-0.5), c1=(8,-0.5), c2=(6,-0.3); pB Base=(0,-0.5), c1=(-4,-0.3), c2=(3,-0.4). For pA/c1, x0=0, commanded kinematic endpoint=0.8, realized contact-dynamic endpoint=0.2, goal x=1, predicate tolerance=0.1, predicted geometric harm=-0.5, realized impulse harm=3.0.",
+      "execution": {
+        "mode": "executed",
+        "script": "from statistics import mean\nSEEDS=range(8); tau_p=tau_h=0.0\npred={'pA':{'base':(0.,-.5),'c1':(8.,-.5),'c2':(6.,-.3)},'pB':{'base':(0.,-.5),'c1':(-4.,-.3),'c2':(3.,-.4)}}\ndef edge(p,c): return (min(pred[p][c][0]-pred[p]['base'][0] for _ in SEEDS),max(pred[p][c][1]-pred[p]['base'][1] for _ in SEEDS))\ndef dom(a,b): return a[0]>=b[0] and a[1]<=b[1] and (a[0]>b[0] or a[1]<b[1])\ndef decide(p):\n e={c:edge(p,c) for c in ('c1','c2')}; ok=[c for c,v in e.items() if v[0]>tau_p and v[1]<=tau_h]; w=[c for c in ok if all(c==d or dom(e[c],e[d]) for d in e)]; return e,('RECOVER('+w[0]+')' if len(w)==1 else 'ABSTAIN')\nfor p in pred: print(p,decide(p))\npooled={c:mean(pred[p][c][0]-pred[p]['base'][0]-(pred[p][c][1]-pred[p]['base'][1]) for p in pred) for c in ('c1','c2')}\nprint('pooled_scalar_lambda1',pooled,'choice',max(pooled,key=pooled.get))\nr=lambda x:abs(1-x)/.1\nprint('contact_trace',{'P_kinematic':r(0)-r(.8),'P_actual':r(0)-r(.2),'H_mj_forward_geometry':-.5,'H_actual_impulse':3.,'progress_error':(r(0)-r(.8))-(r(0)-r(.2)),'harm_error':3-(-.5)})",
+        "output": "pA ({'c1': (8.0, 0.0), 'c2': (6.0, 0.2)}, 'RECOVER(c1)')\npB ({'c1': (-4.0, 0.2), 'c2': (3.0, 0.09999999999999998)}, 'ABSTAIN')\npooled_scalar_lambda1 {'c1': 1.9, 'c2': 4.35} choice c2\ncontact_trace {'P_kinematic': 8.0, 'P_actual': 2.0, 'H_mj_forward_geometry': -0.5, 'H_actual_impulse': 3.0, 'progress_error': 6.0, 'harm_error': 3.5}"
+      },
+      "computed_quantities": [
+        {
+          "quantity": "pA robust edges",
+          "value": "c1=(8.0,0.0), c2=(6.0,0.2); RECOVER(c1)",
+          "arithmetic": "Eight identical seeds make min DeltaP/max DeltaH equal each listed difference; c1 clears tau=(0,0) and dominates c2."
+        },
+        {
+          "quantity": "pB robust edges",
+          "value": "c1=(-4.0,0.2), c2=(3.0,0.1); ABSTAIN",
+          "arithmetic": "c1 fails progress/harm; c2 has max DeltaH=0.1>0."
+        },
+        {
+          "quantity": "pooled naive scores",
+          "value": "c1=1.90, c2=4.35; chooses c2",
+          "arithmetic": "lambda=1; c1=[8-0 + (-4-0.2)]/2=1.9; c2=[6-0.2 + 3-0.1]/2=4.35."
+        },
+        {
+          "quantity": "kinematic progress error",
+          "value": "6.0 normalized residual units",
+          "arithmetic": "d(0)=10, d(0.8)=2, d(0.2)=8; predicted P=8, realized P=2, error=6."
+        },
+        {
+          "quantity": "harm error",
+          "value": "3.5 normalized units",
+          "arithmetic": "realized impulse harm 3.0 minus mj_forward geometric margin score -0.5 = 3.5."
+        }
+      ],
+      "anomalies": [
+        "S5 supplies command-integrated rather than controller/contact-realized states: the same selected pA/c1 trace predicts P=8 and H=-0.5 but env-step contact dynamics yield P=2 and H=3, errors 6.0 and 3.5.",
+        "The original S7 cannot compute all-seed non-improvement or all-seed greater harm from only min DeltaP and max DeltaH."
+      ]
+    },
+    "degenerate_probes": [
+      {
+        "probe": "empty candidate set",
+        "behavior": "Literal universal quantification makes 'every candidate ...' vacuously true and emits BASE; an operational nonempty reading emits ABSTAIN/undefined.",
+        "finding": "Reading-dependent wording defect repaired by requiring a nonempty candidate set for BASE and otherwise ABSTAIN."
+      },
+      {
+        "probe": "k=0 registered seeds",
+        "behavior": "min/max endpoints are undefined and execution raises on an empty sequence.",
+        "finding": "Not reachable under the frozen exactly-eight-seed manifest; manifest validation must reject k!=8."
+      },
+      {
+        "probe": "all-identical seed outputs",
+        "behavior": "Halts; min/max equal the common edge values, as in the executed instance.",
+        "finding": null
+      },
+      {
+        "probe": "ties at every candidate dominance coordinate",
+        "behavior": "No candidate has the required strict inequality, so ABSTAIN.",
+        "finding": null
+      },
+      {
+        "probe": "single candidate",
+        "behavior": "If applicable and above/below thresholds, it uniquely dominates the empty set of other candidates and RECOVER is emitted.",
+        "finding": null
+      },
+      {
+        "probe": "all candidates exactly on tau_P and tau_H",
+        "behavior": "Strict Rminus>tau_P blocks RECOVER; with repaired Pplus<=tau_P semantics BASE is emitted.",
+        "finding": null
+      },
+      {
+        "probe": "maximum specified seed count",
+        "behavior": "Eight seeds execute and halt; no maximum candidate count is specified, so candidate-set maximum cannot be probed.",
+        "finding": "Candidate-count resource bound is unspecified, a nonblocking implementability note."
+      }
+    ],
+    "claim_step_map": [
+      {
+        "claim": "No terminal success, rescue, or harm outcome is read for selection.",
+        "established_by": "S1-S7",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "Same-seed Candidate-to-Base subtraction removes decoder variation.",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "executed-mc",
+        "measured": "For 10,000 draws with Base=z and Candidate=1-z under a shared seed, paired-difference variance=3.970331 versus independent-seed variance=1.952174; ratio=2.0338. Pairing identifies a paired contrast but need not remove or reduce variation."
+      },
+      {
+        "claim": "The data type rejects cross-parent edges and the selector does not scalarize progress and harm.",
+        "established_by": "S6-S7",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "Every non-abstained recovery has positive Base-relative rescue value and no greater harm for all registered seeds.",
+        "established_by": "S3-S7",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "predicate-residual sign is faithful to terminal rescue",
+          "geometric/contact-margin sign is faithful to physical harm",
+          "S5 produces the states actually traversed by the controller/contact dynamics",
+          "tau_H=0 for literal no-greater-harm"
+        ],
+        "arbitration": "proof-obligations",
+        "measured": "Executed contact counterexample violates the third obligation: predicted versus realized (P,H)=(8,-0.5) versus (2,3)."
+      },
+      {
+        "claim": "L_p is invariant to the number and frequency of other parent groups.",
+        "established_by": "S6-S7",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "The selector targets the declared selected-branch-versus-own-Base conditional outcome contrast.",
+        "established_by": "S8-S9",
+        "strength_grade": "empirical",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      }
+    ],
+    "naive_comparison": {
+      "declared_branch": "(i) false-premise",
+      "naive_version": "Pool parents, score each candidate id by mean(DeltaP-lambda DeltaH) with lambda=1, and force the global maximizer for every parent.",
+      "instance_behavior": {
+        "naive": "Scores c1=1.90 and c2=4.35, hence chooses c2 globally, including on pA.",
+        "mechanism": "RECOVER(c1) on pA and ABSTAIN on pB.",
+        "divergence": "On pA, naive selects c2 with edge (6,0.2), while the full mechanism selects c1 with edge (8,0): +2 worst-seed progress and -0.2 worst-seed harm difference."
+      },
+      "verdict": "confronts_obstacle",
+      "reasoning": "The independently constructed pooled scalar rule reverses pA's choice because pB changes the global candidate averages. Same-parent typed edges and the unresolved region cause the numerical divergence claimed in branch (i), although they do not solve the separate S5 contact-state obstacle."
+    }
+  },
+  "verdict": "patched",
+  "unrepaired": [
+    {
+      "finding": "The load-bearing progress/harm witness is not a prediction of the trajectory that the normal controller and contact dynamics will realize: kinematic action integration plus mj_forward evaluates derived quantities at supplied command-integrated states but does not advance qpos, velocities, impulses, slip, blockage, or contact-driven object motion. Under the narrow reading of 'when contact dynamics would have to be guessed,' S7 can certify a recovery from incorrect future states; under the broad reading, all contact-dependent manipulation is inapplicable, which sidesteps the declared robot-recovery/contact-harm obstacle and can make the mechanism vacuous in its target regime. Abstention therefore is not a permissible repair for this obstacle hole.",
+      "severity": "blocking",
+      "why_not_repaired": "Repair requires a different forward model or controller/env rollout that constructs contact-realized states before selection, changing the mechanism's defining outcome-blind kinematic witness. Broad abstention would avoid rather than solve the candidate's own P2/naive-audit obstacle.",
+      "verbatim_step_quote": "5. Integrate each chunk into a kinematic waypoint trace, propagate a currently rigidly grasped object's pose with the existing MuJoCo attachment transform, and run mj_forward without env.step; output endpoint goal residuals plus joint, scene/self-collision, and forbidden-contact margins, or an inapplicable marker when contact dynamics would have to be guessed.",
+      "executed_evidence": "Stdlib trace: d(x)=abs(1-x)/0.1, x0=0, command-integrated x=0.8, contact-realized x=0.2. Computation gives d0=10, d_command=2, d_realized=8, so P_kinematic=10-2=8 while P_actual=10-8=2 (error 6). The supplied-state geometric harm score is -0.5 while an impulse/contact realization is 3.0 (error 3.5). The selector consequently sees the pA/c1 edge (Rminus,Hplus)=(8,0) against Base and emits RECOVER(c1), although S8 is the first step that runs the controller/env contact dynamics capable of revealing (2,3). Python output: contact_trace {'P_kinematic': 8.0, 'P_actual': 2.0, 'H_mj_forward_geometry': -0.5, 'H_actual_impulse': 3.0, 'progress_error': 6.0, 'harm_error': 3.5}.",
+      "reading_dependence": "reading_robust"
+    }
+  ],
+  "applied_revisions": [
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "core_mechanism_steps",
+      "value": "For step 2, because predicate residuals are already divided by benchmark tolerances, freeze tau_P=1 normalized residual unit and tau_H=0 normalized intrusion-difference units, and reject manifests whose seed count is not exactly eight.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the T1 undefined threshold-mapping and k=0 endpoint findings without outcome tuning."
+    },
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "core_mechanism_steps",
+      "value": "For step 7 also retain Pplus_pc=max_r DeltaP_pcr and Hminus_pc=min_r DeltaH_pcr; BASE requires a nonempty candidate set and, for every candidate, either Pplus_pc<=tau_P or Hminus_pc>tau_H, while an empty set returns ABSTAIN.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the T1 missing artifacts needed to establish uniformly non-improving/more-harmful status and the T3 vacuous empty-set BASE ambiguity."
+    },
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "core_mechanism_reasoning",
+      "value": "Correction to P3: same-seed pairing identifies seed-matched Candidate-to-Base differences but does not guarantee removal or variance reduction of decoder effects across different contexts; its usefulness is an empirical bet evaluated by same-seed stability.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the T4 statistical overclaim after the executed Monte Carlo produced paired/unpaired variance ratio 2.0338."
+    }
+  ],
+  "final_candidate": {
+    "title": "Parent-Relative Witness Lattices for Harm-Aware Robot Recovery",
+    "hook": "On a fresh LIBERO-Pro cohort, we predict that refusing seed-incomparable recovery candidates will increase Base-relative rescue precision while reducing excess-harm rate, even though intervention coverage falls. The effect should disappear when each candidate is compared with another parent's Base instead of its own.",
+    "hook_shape_rationale": "Shape (a), a surprising empirical reveal, is supported by the named predicted directions in rescue precision, excess-harm rate, and coverage; a fluent reader would not expect stricter abstention to improve both rescue precision and harm without recovery labels. Shape (c) was viable because the selector uses zero recovery-outcome labels, but it was rejected because label count alone does not establish that the structured decision rule works.",
+    "gap_closure": [
+      {
+        "gap": "No retrieved frontier method establishes whether a recovery candidate has positive rescue value relative to its own Base when task identity and rollout seed can reverse candidate rankings and prior outcome labels are unavailable for selection — stakes: robot-learning practitioners can deploy interventions that are merely different rather than better, while pooled benchmark conclusions fail to transfer across parent failures.",
+        "main_pattern": "assumption_audit_and_pivot",
+        "sub_pattern": "C11 (Audit and Pivot an Assumption)",
+        "companion_pattern": "structural_prior_encoding",
+        "how_closed": "C11 reframes global scalar ranking as a within-parent robust-dominance correspondence, while structural_prior_encoding makes same-parent Candidate-to-Base edges and separate progress/harm types immutable in the lattice; corpus support is thin in robot recovery, with the closest C11 exemplars coming from general selection and query theory."
+      },
+      {
+        "gap": "No retrieved frontier method determines when the evidence supports recovery, harmless non-intervention, or abstention while treating physical harm as a coequal outcome rather than a secondary safety screen — stakes: forced selection can turn recoverable failures into damaging actions, and the field lacks a falsifiable account of the rescue-safety tradeoff for frozen stochastic policies.",
+        "main_pattern": "assumption_audit_and_pivot",
+        "sub_pattern": "C11 (Audit and Pivot an Assumption)",
+        "companion_pattern": null,
+        "how_closed": "C11 replaces maximize-then-screen with a three-valued partial-order rule: choose a recovery only on joint progress-and-harm dominance, retain Base only on robust non-improvement, and otherwise abstain; corpus support is thin in robot recovery, so the general C11 choice-mechanism recipe rather than a domain-matched exemplar supplies the tactic."
+      }
+    ],
+    "core_mechanism": "The shared object is a Parent-Relative Witness Lattice L_p, one disconnected component per registered LIBERO-Pro failure parent p, with nodes for Base b and every executable C3G Formal-K8 candidate c and with edges only from c to its own b. For fixed pi0.5 decoder seed r, the open-weight policy produces H-step chunks A_pcr and A_pbr from the same parent observation; no terminal success, rescue, or harm outcome is read. A small deterministic LIBERO predicate adapter converts the existing BDDL goal atoms into normalized geometric residuals d_j: distance-to-region for In/On atoms, signed joint displacement for Open/Close atoms, and a missing value when the current grasp/contact mode does not permit a kinematic witness; equal weights over the currently unsatisfied atoms define progress P_pkr as the reduction in mean residual along the action-adapter-integrated endpoint, with meters divided by each benchmark predicate tolerance and radians divided by its joint tolerance. The same integrated waypoint trace is passed through MuJoCo mj_forward without env.step, and harm H_pkr is the maximum normalized intrusion over joint limits, self/scene collision margins, and forbidden-contact margins; a positive value means violation, and every margin and tolerance comes from the installed LIBERO-Pro model or C3G action contract rather than an outcome label. Each typed edge stores DeltaP_pcr=P_pcr-P_pbr and DeltaH_pcr=H_pcr-H_pbr plus applicability, and its robust endpoints Rminus_pc=min_r DeltaP_pcr and Hplus_pc=max_r DeltaH_pcr use the preregistered eight seeds; the progress and harm coordinates are never collapsed by a scalar weight. A candidate is returned only if it is applicable for every seed, Rminus_pc exceeds the fixed numerical tolerance tau_P, Hplus_pc is at most tau_H, and it is the unique node that weakly dominates every other candidate in both robust coordinates with one strict inequality; Base is returned only when every candidate is certifiably non-improving or uniformly more harmful, and all incomparable, contact-ambiguous, tied, or seed-unstable components return ABSTAIN/safe-stop. This realizes the structural companion because the data type rejects cross-parent edges, cross-unit scalarization, and any code path that must choose a candidate from an unresolved set. Proposition: if, within each parent, the signs of predicate-residual and collision-margin differences are faithful to downstream rescue and physical harm outside the declared tolerances, then every non-abstained recovery has positive Base-relative rescue value and no greater harm for all registered seeds; without that stated order-faithfulness assumption, the unconditional certificate is deliberately limited to the observable witness order. The pivot's gain collapses under global pooling or mismatched Base edges because cross-parent mixture changes DeltaP and DeltaH, whereas L_p is invariant to the number and frequency of other parent groups; this is not TIDE, a confidence score, conformal filtering, a task-phase lookup, Tangent-Orbit generation, or gate-first risk routing.",
+    "core_mechanism_reasoning": "BLOCK 1 — PREMISES ledger:\nP1: For currently grasped objects and already-active joints, signed reduction of normalized BDDL geometric residual under an integrated candidate chunk is informative about task progress relative to the same parent's Base; LIBERO tasks define success through those object relations, but sign faithfulness to terminal rescue is untested — falsification target.\nP2: MuJoCo kinematic collision, joint-limit, and forbidden-contact margins detect an important subset of physical harm before dynamics execution; these quantities are already exposed by the installed LIBERO-Pro model, although impulse-driven harm outside the kinematic trace remains unresolved and therefore triggers abstention.\nP3: Same-seed Candidate-to-Base subtraction removes decoder variation that otherwise reverses rankings; this follows from common-random-number pairing, while sufficiency of eight preregistered seeds is an empirical bet.\nOBSERVATION-MODEL premise: inputs are outcome-blind parent snapshots and paired frozen-pi0.5 action chunks sampled with identical decoder seeds within each parent; the sample is complete only over the eight registered seeds and is not assumed iid or representative across tasks, so the rule takes worst-seed endpoints and forbids cross-parent pooling.\nESTIMAND: over the prospectively registered disjoint LIBERO-Pro parent distribution, the target is the conditional difference, among non-abstained decisions, between the selected branch and that same parent's Base in terminal task-success probability and physical-harm probability, with coverage reported separately.\nBLOCK 2 — NAIVE-BASELINE AUDIT: the runnable naive rule pools parents, assigns every candidate the scalar mean progress minus lambda times mean harm, and chooses the maximum. Branch (i): it silently assumes cross-parent scores are comparable and averaging over seeds preserves each candidate's ordering, which is false in this setting because task identity changes residual units and paired seeds reverse candidate ranks; L_p confronts the failure through same-parent same-seed typed edges, worst-seed dominance, and a genuine unresolved region rather than cosmetic recalibration. STANDARD-TOOL FOLLOW-UP: Pareto choice and robust optimization are textbook tools, but this instance couples stochastic frozen-policy chunks to a parent-specific Base, mixes task-progress geometry with irreversible contact harm, and has no recovery labels for tuning; the block-diagonal typed topology, applicability semantics, and three-valued certificate are the domain-specific contribution rather than a generic Pareto front.\nBLOCK 3 — The two gaps share L_p because candidate-relative value and harm-aware abstention are two consequences of the same typed edge; a separate safety module would recreate the prohibited maximize-then-screen pipeline. Alternatives considered were a pooled learned score, rejected because it reuses the false comparison assumption, and conformal or reject-option confidence on absolute actions, rejected because both regress to occupied lineage nodes and do not identify Base-relative rescue; a task-phase table and TIDE were also rejected because phase and inter-chunk inconsistency are not candidate effects. Correction to P3: same-seed pairing identifies seed-matched Candidate-to-Base differences but does not guarantee removal or variance reduction of decoder effects across different contexts; its usefulness is an empirical bet evaluated by same-seed stability.",
+    "core_mechanism_steps": "1. Load the installed zhouxueyang/LIBERO-Pro tasks, their BDDL files, the frozen open-weight pi0.5 checkpoint, the existing C3G Formal-K8 candidate registry, C3G action-normalization contract, and an outcome-blind parent snapshot; output a parent id, task goal atoms, Base, and executable candidate ids.\n2. Before any branch outcome is collected, freeze H, the eight pi0.5 decoder seeds, tau_P and tau_H from benchmark numerical tolerances, the forbidden-contact list from each task model, and deterministic node-id tie handling; output a hashed selector manifest.\n3. Parse each existing LIBERO BDDL In/On/Open/Close goal atom into its normalized signed residual d_j and mark unsupported predicates or ambiguous contact modes as missing; input the parent simulator state and output the applicable goal-residual functions without reading terminal success.\n4. For every seed r, query frozen pi0.5 at the identical parent observation and instruction for Base and each registered candidate context, then pass every H-step chunk through the existing C3G action adapter; output paired normalized action chunks A_pbr and A_pcr.\n5. Integrate each chunk into a kinematic waypoint trace, propagate a currently rigidly grasped object's pose with the existing MuJoCo attachment transform, and run mj_forward without env.step; output endpoint goal residuals plus joint, scene/self-collision, and forbidden-contact margins, or an inapplicable marker when contact dynamics would have to be guessed.\n6. Compute P_pkr and H_pkr, subtract only the same parent's same-seed Base to form (DeltaP_pcr,DeltaH_pcr), and serialize these as typed Candidate-to-Base edges; output L_p and reject any cross-parent edge at schema validation.\n7. Reduce each edge to Rminus_pc and Hplus_pc and apply the frozen correspondence: emit RECOVER(c) only for a unique all-seed robust dominator, BASE only when every candidate is robustly non-improving or uniformly more harmful, and ABSTAIN/safe-stop otherwise; output the decision and a machine-checkable witness set.\n8. Freeze every decision on the new disjoint LIBERO-Pro cohort before executing any branch, then execute Base and Formal-K8 branches from exact restored snapshots through the normal controller so candidate actions change robot motion and contacts; output prospective terminal success, rescue, regression, physical harm, and selector coverage records.\n9. Validate the proposition and failure modes by recomputing Base-relative rescue precision, excess-harm rate, net rescue, coverage, task/family worst groups, and same-seed stability, plus the preregistered mismatched-parent negative control; output an audit that never refits thresholds or edits decisions from outcomes. For step 2, because predicate residuals are already divided by benchmark tolerances, freeze tau_P=1 normalized residual unit and tau_H=0 normalized intrusion-difference units, and reject manifests whose seed count is not exactly eight. For step 7 also retain Pplus_pc=max_r DeltaP_pcr and Hminus_pc=min_r DeltaH_pcr; BASE requires a nonempty candidate set and, for every candidate, either Pplus_pc<=tau_P or Hminus_pc>tau_H, while an empty set returns ABSTAIN.",
+    "falsification_prediction": "On a new disjoint 54-parent LIBERO-Pro cohort with frozen pi0.5 and the existing C3G Formal-K8 branches, freeze every lattice decision before executing branches, then measure Base-relative rescue precision, net rescue, excess-harm rate, and intervention/abstention coverage against Base, fixed Candidate 1, and the naive pooled scalar rule. If the mechanism works, non-abstained RECOVER decisions will have higher rescue precision and lower excess-harm rate than the pooled rule, with positive net rescue despite lower coverage. The named load-bearing variable is Rminus_pc, the worst-seed same-parent progress edge; as a negative control, permute Base partners across parents before recomputing Rminus_pc while preserving candidate chunks, marginal progress values, harm values, and decision count, and downstream Base-relative net rescue should fall toward zero or excess harm should rise. As a positive control, an outcome-oracle partial order over the already executed branches should upper-bound achievable coverage and rescue; failure of that oracle to beat Base would falsify candidate choice as the bottleneck rather than merely this witness construction.",
+    "compute_budget": "48 GPU-day on 80GB-class GPUs for frozen pi0.5 outcome-blind probes and the full prospective LIBERO-Pro branch campaign; $0 API because pi0.5, LIBERO-Pro, MuJoCo, and validation run locally.",
+    "differentiation_from_lit": [
+      {
+        "paper_id": "openalex:W4414035058",
+        "delta": "Their method filters items by an absolute unwanted-content loss learned from binary feedback, whereas this candidate constructs label-free same-parent Candidate-to-Base progress/harm edges and a three-valued recovery correspondence whose unresolved region is defined by partial order rather than calibrated unwantedness."
+      },
+      {
+        "paper_id": "openalex:W4402830181",
+        "delta": "Their adaptive-conformal POMDP shield blocks predicted unsafe actions inside a planning model, whereas this candidate jointly compares task-progress and physical-harm changes of each frozen-policy recovery against its own Base and abstains when those effects are incomparable."
+      },
+      {
+        "paper_id": "openalex:W4415368602",
+        "delta": "Their weighted conformal construction preserves an absolute conditional target under marginal covariate shift using labeled calibration losses, whereas this candidate assumes no cross-parent target stability and encodes parent-disconnected, outcome-blind paired effects by construction."
+      },
+      {
+        "paper_id": "openalex:W4403677337",
+        "delta": "Their BTMG system generates and tunes recovery-skill parameters for known failures, whereas this candidate supplies a prospective decision object for choosing among already executable frozen-policy recoveries, retaining Base, or safe-stopping without prior recovery labels."
+      }
+    ],
+    "almost_prior_paper_id": "openalex:W4414035058",
+    "what_step_was_missed": "It would have needed to replace itemwise absolute unwantedness with a block-diagonal graph of same-seed Candidate-to-own-Base progress and physical-harm differences, then derive a three-valued partial-order correspondence whose third output covers incomparable parent effects.",
+    "signature_terms": [
+      "parent-relative witness lattice",
+      "paired seed dominance edges",
+      "harm progress abstention topology",
+      "outcome-blind recovery correspondence"
+    ],
+    "alias_terms": [
+      "set-valued robust decision rule",
+      "baseline-indexed partial identification",
+      "multiobjective safe choice correspondence",
+      "matched-block treatment dominance"
+    ],
+    "composition_note": ""
+  },
+  "falsification_rewritten": false
+}

@@ -1,0 +1,100 @@
+{
+  "action_contract_version": "c3g_three_stage_action_contract_v2",
+  "action_dimension": 7,
+  "action_space": "eef_delta",
+  "checkpoint_artifacts": {
+    "config.json": "ed85256aba86b2fb7d7bf5b790364e9d250f09a91403fc79a9118990ff61a917",
+    "model.safetensors": "279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c",
+    "train_config.json": "57c3b961f305f791e093b6d507ba5e9691a2274668ce349d741083b34ef8e784"
+  },
+  "checkpoint_id": "/home/yixiuhong/outputs_old_backup/pi05_libero_finetune/checkpoints/050000/pretrained_model",
+  "checkpoint_immutable_hash": "279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c",
+  "checkpoint_revision": "model.safetensors@sha256:279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c",
+  "chunk_size": 50,
+  "contract_identity": {
+    "action_space": "eef_delta",
+    "chunk_size": 50,
+    "environment_action_transform_hash": "4e4252a6e99f822c5221f57c6ad9cfe42126e04033135556fa692f9f8801fabe",
+    "environment_action_transform_id": "libero_panda_gripper_sign_v1",
+    "normalization_id": "lerobot-quantiles-sha256:e2007a17900c64a3992f8a3af45169815466131f6fcace8281e15db30cc22b37",
+    "policy_checkpoint_hash": "279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c",
+    "policy_checkpoint_revision": "model.safetensors@sha256:279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c",
+    "policy_protocol_version": "c3g_frozen_policy_v2",
+    "postprocessor_hash": "7a52cdcfbc09b2cd62f44988216c04da56b85ffccaea5534ac34c778c6c75a43",
+    "preprocessor_hash": "f686c160c2004c981c09ef38e85cd2eb84fe9d1f7270d7931b7c85576595dd6f",
+    "response_schema_version": "c3g_frozen_policy_response_v2",
+    "server_code_commit": "4520fe787178c47fa8797c76e95c90ce350f56e9",
+    "server_config_hash": "bd8da6de58db23483939334dc9e06104e05f5a088cad4a317ea4a9bc5cf4f6b7"
+  },
+  "environment_action_stage": "explicit_libero_environment_action_after_versioned_transform",
+  "environment_action_transform_id": "libero_panda_gripper_sign_v1",
+  "environment_action_transform_sha256": "4e4252a6e99f822c5221f57c6ad9cfe42126e04033135556fa692f9f8801fabe",
+  "environment_action_valid_range": {
+    "gripper": [-1.0, 1.0],
+    "pose": [-1.0, 1.0]
+  },
+  "evidence_classification": {
+    "action_contract_version": "PROVEN",
+    "action_dimension": "PROVEN",
+    "action_space": "PROVEN",
+    "action_chunk_size": "PROVEN",
+    "checkpoint_id": "PROVEN",
+    "checkpoint_revision_or_sha256": "PROVEN",
+    "environment_action_stage": "PROVEN",
+    "environment_action_transform_id": "PROVEN",
+    "environment_action_transform_sha256": "PROVEN",
+    "environment_action_valid_range": "PROVEN",
+    "gripper_semantics": "PROVEN",
+    "normalization_identity_and_sha256": "PROVEN",
+    "observation_schema_version": "PROVEN",
+    "policy_architecture_version": "PROVEN",
+    "postprocessed_action_stage": "PROVEN",
+    "postprocessor_identity_and_sha256": "PROVEN",
+    "preprocessor_identity_and_sha256": "PROVEN",
+    "raw_action_stage": "PROVEN",
+    "response_schema_version": "PROVEN",
+    "service_code_commit": "PROVEN",
+    "service_config_hash": "PROVEN"
+  },
+  "gripper_close_semantics": "positive postprocessed gripper maps to environment +1 closed direction",
+  "gripper_open_semantics": "negative postprocessed gripper maps to environment -1 open direction",
+  "gripper_semantics": "continuous postprocessed scalar mapped by numpy.sign to {-1,0,+1}; zero means hold direction",
+  "normalization_artifacts": {
+    "bundle_sha256": "e2007a17900c64a3992f8a3af45169815466131f6fcace8281e15db30cc22b37",
+    "mapping": {
+      "ACTION": "QUANTILES",
+      "STATE": "QUANTILES",
+      "VISUAL": "IDENTITY"
+    },
+    "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9",
+    "policy_preprocessor_step_2_normalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9"
+  },
+  "normalization_id": "lerobot-quantiles-sha256:e2007a17900c64a3992f8a3af45169815466131f6fcace8281e15db30cc22b37",
+  "observation_schema_version": "c3g_stable_raw_libero_observation_v1",
+  "policy_protocol_version": "c3g_frozen_policy_v2",
+  "postprocessed_action_stage": "exact_frozen_policy_postprocessor_output_without_environment_canonicalization",
+  "postprocessor_artifacts": {
+    "bundle_sha256": "7a52cdcfbc09b2cd62f44988216c04da56b85ffccaea5534ac34c778c6c75a43",
+    "policy_postprocessor.json": "1d709301e3d4143383f7b26a1e424ac0d15b6ccd3446ccc02ca9ab8ad786e2a5",
+    "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9"
+  },
+  "preprocessor_artifacts": {
+    "bundle_sha256": "f686c160c2004c981c09ef38e85cd2eb84fe9d1f7270d7931b7c85576595dd6f",
+    "policy_preprocessor.json": "13c7798d5288073eb5aa71998f887ffd2cada7cdc21eee4997ac206b83b5454c",
+    "policy_preprocessor_step_2_normalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9"
+  },
+  "raw_action_stage": "exact_pi05_predict_action_chunk_output_before_policy_postprocessor",
+  "recomputed_at": "2026-07-14T18:36:44+08:00",
+  "response_schema_version": "c3g_frozen_policy_response_v2",
+  "service_code_artifacts": {
+    "c3g_policy_service.py": "92c89d5ccf6a7dc609f5ace06b5e77de3c058ce589fdfadb33e83c036c39dc51",
+    "server.py": "621ccd5cd3fd8e93db9abfc4febb35e726bfa8f58268e46c24d2153c15105d1d"
+  },
+  "service_code_commit": "4520fe787178c47fa8797c76e95c90ce350f56e9",
+  "service_config_hash": "bd8da6de58db23483939334dc9e06104e05f5a088cad4a317ea4a9bc5cf4f6b7",
+  "status": "IMMUTABLE_POLICY_IDENTITY_V2_PROVEN",
+  "v1_archive": {
+    "identity_sha256": "88cfb8dac7ce26523fe5eb715f8683b38ed69fa7217319fa3be6018445e05559",
+    "path": "/home/yixiuhong/c3g_policy_service/deployment/archive_v1"
+  }
+}

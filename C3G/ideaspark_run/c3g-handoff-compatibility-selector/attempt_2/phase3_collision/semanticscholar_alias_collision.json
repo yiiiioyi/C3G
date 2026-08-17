@@ -1,0 +1,1292 @@
+[
+ {
+  "title": "3WD-DRT: A three-way decision enhanced dynamic routing transformer for cost-sensitive multimodal sentiment analysis",
+  "title_norm": "3wd drt a three way decision enhanced dynamic routing transformer for cost sensi",
+  "abstract": "",
+  "tldr": "",
+  "year": 2025,
+  "venue": "Information Sciences",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Haoyu Jiang",
+   "Xiaoliang Chen",
+   "Duoqian Miao",
+   "Hongyun Zhang",
+   "Xiaolin Qin",
+   "Shangyi Du"
+  ],
+  "citations": 25,
+  "source": "semanticscholar",
+  "source_id": "9c065b3bfb2a95ae39c0907e3cc1a6c86504a750",
+  "paper_id": "dblp:journals/isci/JiangC0ZQD026",
+  "doi": "10.1016/j.ins.2025.122704",
+  "arxiv_id": "",
+  "dblp_key": "journals/isci/JiangC0ZQD026",
+  "paper_url": "https://www.semanticscholar.org/paper/9c065b3bfb2a95ae39c0907e3cc1a6c86504a750",
+  "published_iso": "2025-09-01"
+ },
+ {
+  "title": "Cost Sensitive based Support Vector Machine for Energy Efficient Clustering and Routing",
+  "title_norm": "cost sensitive based support vector machine for energy efficient clustering and ",
+  "abstract": "Wireless Sensor Networks (WSNs) are ideal for applications requiring rapid deployment, as they operate without the need for a pre-existing network infrastructure. WSNs have constrained capacity to manage large volumes of data, and processing, transmitting as well as receiving this data consumes substantial energy. On account of their constrained power usage and bandwidth, sensors are unable to transmit each gathered information to a Base Station (BS) or sink for analysis. Thus, this research proposes the Cost Sensitive based Support Vector Machine (CS-SVM) approach for the energy efficient clustering and routing. The proposed approach minimizes an energy consumption at data transmission and clustering, extending network lifetime through effectively selects CHs according to energy levels as well as node distribution. The CH selection considers the three important fitness functions such as distance from sink to CH, distance from CH to sensor nodes and residual energy. Then, the routing considers the two important fitness functions. The various performance indices are considered to validate the effectiveness of proposed method. The simulation outcomes proven that the proposed CS-SVM approach attains the better energy consumption of 8.32J as compared to the previous approach named Distributed Energy-efficient two-hop-based Clustering and Routing (DECR).",
+  "tldr": "",
+  "year": 2025,
+  "venue": "2025 4th International Conference on Distributed Computing and Electrical Circuits and Electronics (ICDCECE)",
+  "publication_types": [
+   "Conference"
+  ],
+  "authors": [
+   "Vijaya Bhaskar Reddy Muvva",
+   "M. Habelalmateen",
+   "V. Shridhar",
+   "P. V",
+   "M. M"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "01977c4148e7c04bc9e4bc1f44f45db57a2aa49a",
+  "paper_id": "doi:10.1109/ICDCECE65353.2025.11035114",
+  "doi": "10.1109/ICDCECE65353.2025.11035114",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/01977c4148e7c04bc9e4bc1f44f45db57a2aa49a",
+  "published_iso": "2025-04-25"
+ },
+ {
+  "title": "Minimax Least-Square Policy Iteration for Cost-Aware Defense of Traffic Routing Against Unknown Threats",
+  "title_norm": "minimax least square policy iteration for cost aware defense of traffic routing ",
+  "abstract": "Dynamic routing is a key control scheme in transportation, manufacturing, and data networks. In the modern context of connectivity and autonomy, routing decisions can be exploited by malicious attacks. In this paper, we consider the dynamic routing problem over parallel traffic links in the face of such threats. An attacker is capable of increasing traffic queues by strategic manipulating the nominally optimal routing decisions. A defender is capable of securing the correct routing decision. Attacking and defensive actions induce technological costs. The defender has no prior information about the attacker's strategy. We apply the least-square policy iteration algorithm for Markov game and develop its error bound for evaluation step. The policy evaluation step computes a weight vector minimizing sampled temporal-difference error. We derive a concrete theoretical upper bound on the evaluation error based on the theory of value function approximation. The policy improvement step solves a minimax problem and thus iteratively computes the Markov perfect equilibrium of the security game. We also implement a simulation experiment to validate the effectiveness of the algorithm in terms of convergence and cost-awareness.",
+  "tldr": "This paper applies the least-square policy iteration algorithm for Markov game and develops its error bound for evaluation step, derive a concrete theoretical upper bound on the evaluation error based on the theory of value function approximation, and implements a simulation experiment to validate the effectiveness of the algorithm in terms of convergence and cost-awareness.",
+  "year": 2024,
+  "venue": "Cybersecurity and Cyberforensics Conference",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Yuzhen Zhan",
+   "Li Jin"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "356af8cfe70f526e2329d73158c1adab4920b8ba",
+  "paper_id": "dblp:journals/corr/abs-2404-05008",
+  "doi": "10.23919/CCC64809.2025.11179085",
+  "arxiv_id": "2404.05008",
+  "dblp_key": "journals/corr/abs-2404-05008",
+  "paper_url": "https://www.semanticscholar.org/paper/356af8cfe70f526e2329d73158c1adab4920b8ba",
+  "published_iso": "2024-04-07"
+ },
+ {
+  "title": "Did You Check the Right Pocket? Cost-Sensitive Store Routing for Memory-Augmented Agents",
+  "title_norm": "did you check the right pocket cost sensitive store routing for memory augmented",
+  "abstract": "Memory-augmented agents maintain multiple specialized stores, yet most systems retrieve from all stores for every query, increasing cost and introducing irrelevant context. We formulate memory retrieval as a store-routing problem and evaluate it using coverage, exact match, and token efficiency metrics. On downstream question answering, an oracle router achieves higher accuracy while using substantially fewer context tokens compared to uniform retrieval, demonstrating that selective retrieval improves both efficiency and performance. Our results show that routing decisions are a first-class component of memory-augmented agent design and motivate learned routing mechanisms for scalable multi-store systems. We additionally formalize store selection as a cost-sensitive decision problem that trades answer accuracy against retrieval cost, providing a principled interpretation of routing policies.",
+  "tldr": "The results show that routing decisions are a first-class component of memory-augmented agent design and motivate learned routing mechanisms for scalable multi-store systems and formalize store selection as a cost-sensitive decision problem that trades answer accuracy against retrieval cost, providing a principled interpretation of routing policies.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Madhava Gaikwad"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "210e999e9dd6dc9301fd40eabfa3ee7404090681",
+  "paper_id": "dblp:journals/corr/abs-2603-15658",
+  "doi": "10.48550/arXiv.2603.15658",
+  "arxiv_id": "2603.15658",
+  "dblp_key": "journals/corr/abs-2603-15658",
+  "paper_url": "https://www.semanticscholar.org/paper/210e999e9dd6dc9301fd40eabfa3ee7404090681",
+  "published_iso": "2026-03-08"
+ },
+ {
+  "title": "Cost-Sensitive Neighborhood Aggregation for Heterophilous Graphs: When Does Per-Edge Routing Help?",
+  "title_norm": "cost sensitive neighborhood aggregation for heterophilous graphs when does per e",
+  "abstract": "Recent work distinguishes two heterophily regimes: adversarial, where cross-class edges dilute class signal and harm classification, and informative, where the heterophilous structure itself carries useful signal. We ask: when does per-edge message routing help, and when is a uniform spectral channel sufficient? To operationalize this question we introduce Cost-Sensitive Neighborhood Aggregation (CSNA), a GNN layer that computes pairwise distance in a learned projection and uses it to soft-route each message through concordant and discordant channels with independent transformations. Under a contextual stochastic block model we show that mean aggregation can reverse the label-aligned signal direction under heterophily, and that cost-sensitive weighting with $w_+/w_->q/p$ preserves the correct sign. On six benchmarks with uniform tuning, CSNA is competitive with state-of-the-art methods on adversarial-heterophily datasets (Texas, Wisconsin, Cornell, Actor) but underperforms on informative-heterophily datasets (Chameleon, Squirrel) -- precisely the regime where per-edge routing has no useful decomposition to exploit. The pattern is itself the finding: the cost function's ability to separate edge types serves as a diagnostic for the heterophily regime, revealing when fine-grained routing adds value over uniform channels and when it does not. Code is available at https://github.com/eyal-weiss/CSNA-public .",
+  "tldr": "The pattern is itself the finding: the cost function's ability to separate edge types serves as a diagnostic for the heterophily regime, revealing when fine-grained routing adds value over uniform channels and when it does not.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Eyal Weiss"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "4a9cb93975f6129ccf4fdb2b7451d66d8e531f36",
+  "paper_id": "dblp:journals/corr/abs-2603-24291",
+  "doi": "10.48550/arXiv.2603.24291",
+  "arxiv_id": "2603.24291",
+  "dblp_key": "journals/corr/abs-2603-24291",
+  "paper_url": "https://www.semanticscholar.org/paper/4a9cb93975f6129ccf4fdb2b7451d66d8e531f36",
+  "published_iso": "2026-03-25"
+ },
+ {
+  "title": "Cost-Aware Contrastive Routing for LLMs",
+  "title_norm": "cost aware contrastive routing for llms",
+  "abstract": "We study cost-aware routing for large language models across diverse and dynamic pools of models. Existing approaches often overlook prompt-specific context, rely on expensive model profiling, assume a fixed set of experts, or use inefficient trial-and-error strategies. We introduce Cost-Spectrum Contrastive Routing (CSCR), a lightweight framework that maps both prompts and models into a shared embedding space to enable fast, cost-sensitive selection. CSCR uses compact, fast-to-compute logit footprints for open-source models and perplexity fingerprints for black-box APIs. A contrastive encoder is trained to favor the cheapest accurate expert within adaptive cost bands. At inference time, routing reduces to a single k-NN lookup via a FAISS index, requiring no retraining when the expert pool changes and enabling microsecond latency. Across multiple benchmarks, CSCR consistently outperforms baselines, improving the accuracy-cost tradeoff by up to 25%, while generalizing robustly to unseen LLMs and out-of-distribution prompts.",
+  "tldr": "Cost-Spectrum Contrastive Routing (CSCR), a lightweight framework that maps both prompts and models into a shared embedding space to enable fast, cost-sensitive selection, is introduced.",
+  "year": 2025,
+  "venue": "Neural Information Processing Systems",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Reza Shirkavand",
+   "Shangqian Gao",
+   "Peiran Yu",
+   "Heng Huang"
+  ],
+  "citations": 17,
+  "source": "semanticscholar",
+  "source_id": "fd491170a8e29b59b9fedbb609aba8b616ca9cd3",
+  "paper_id": "dblp:journals/corr/abs-2508-12491",
+  "doi": "10.48550/arXiv.2508.12491",
+  "arxiv_id": "2508.12491",
+  "dblp_key": "journals/corr/abs-2508-12491",
+  "paper_url": "https://www.semanticscholar.org/paper/fd491170a8e29b59b9fedbb609aba8b616ca9cd3",
+  "published_iso": "2025-08-17"
+ },
+ {
+  "title": "Multiagent Deep Reinforcement Learning for Cost- and Delay-Sensitive Virtual Network Function Placement and Routing",
+  "title_norm": "multiagent deep reinforcement learning for cost and delay sensitive virtual netw",
+  "abstract": "This paper proposes an effective and novel multi-agent deep reinforcement learning (MADRL)-based method for solving the joint virtual network function (VNF) placement and routing (P&R), where multiple service requests with differentiated demands are delivered at the same time. The differentiated demands of the service requests are reflected by their delay- and cost-sensitive factors. We first construct a VNF P&R problem to jointly minimize a weighted sum of service delay and resource consumption cost, which is NP-complete. Then, the joint VNF P&R problem is decoupled into two iterative subtasks: placement subtask and routing subtask. Each subtask consists of multiple concurrent parallel sequential decision processes. By invoking the deep deterministic policy gradient method and multi-agent technique, an MADRL-P&R framework is designed to perform the two subtasks. The new joint reward and internal rewards mechanism is proposed to match the goals and constraints of the placement and routing subtasks. We also propose the parameter migration-based model-retraining method to deal with changing network topologies. Corroborated by experiments, the proposed MADRL-P&R framework is superior to its alternatives in terms of service cost and delay, and offers higher flexibility for personalized service demands. The parameter migration-based model-retraining method can efficiently accelerate convergence under moderate network topology changes.",
+  "tldr": "The proposed MADRL-P&R framework is superior to its alternatives in terms of service cost and delay, and offers higher flexibility for personalized service demands, and the parameter migration-based model-retraining method can efficiently accelerate convergence under moderate network topology changes.",
+  "year": 2022,
+  "venue": "IEEE Transactions on Communications",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Shaoyang Wang",
+   "C. Yuen",
+   "Wei Ni",
+   "Y. Guan",
+   "Tiejun Lv"
+  ],
+  "citations": 42,
+  "source": "semanticscholar",
+  "source_id": "234ea5dc2b147b2ee6e000cf9e0f346596d1bbad",
+  "paper_id": "dblp:journals/tcom/WangYNGL22",
+  "doi": "10.48550/arXiv.2206.12146",
+  "arxiv_id": "2206.12146",
+  "dblp_key": "journals/tcom/WangYNGL22",
+  "paper_url": "https://arxiv.org/pdf/2206.12146",
+  "published_iso": "2022-06-24"
+ },
+ {
+  "title": "Adaptive Model Routing Architectures for Cost-Aware, Reliable, and Context-Sensitive Generative Intelligence",
+  "title_norm": "adaptive model routing architectures for cost aware reliable and context sensiti",
+  "abstract": "",
+  "tldr": "",
+  "year": 2026,
+  "venue": "Journal of Computational Analysis And Applications",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "ae24a93b602c871576ad1265715a24e1e2a5d4e9",
+  "paper_id": "doi:10.48047/jocaaa.2026.33.02.05",
+  "doi": "10.48047/jocaaa.2026.33.02.05",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://eudoxuspress.com/index.php/pub/article/download/4862/3644",
+  "published_iso": "2026-02-01"
+ },
+ {
+  "title": "TS-JRST: TaS-oriented joint routing and scheduling technique for industrial time-sensitive networks",
+  "title_norm": "ts jrst tas oriented joint routing and scheduling technique for industrial time ",
+  "abstract": "",
+  "tldr": "The experimental results indicate that the TS-JRST achieves a highly comprehensive capability and can generate routes and scheduling schemes with high schedulability within an acceptable time cost.",
+  "year": 2025,
+  "venue": "Telecommunications Systems",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Chang Liu",
+   "Jin Wang",
+   "Chang Liu",
+   "Liang Zhou",
+   "Jiangpei Xu",
+   "Bing Chen"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "e30b8ce66c1554174341cd6f9013c4e43d303f28",
+  "paper_id": "dblp:journals/telsys/LiuWSZXC25",
+  "doi": "10.1007/s11235-025-01368-x",
+  "arxiv_id": "",
+  "dblp_key": "journals/telsys/LiuWSZXC25",
+  "paper_url": "https://www.semanticscholar.org/paper/e30b8ce66c1554174341cd6f9013c4e43d303f28",
+  "published_iso": "2025-11-04"
+ },
+ {
+  "title": "Game-Theoretic Cost-Sensitive Adversarial Training for Robust Cloud Intrusion Detection Against GAN-Based Evasion Attacks",
+  "title_norm": "game theoretic cost sensitive adversarial training for robust cloud intrusion de",
+  "abstract": "Cloud-based intrusion detection systems (IDSs) increasingly rely on deep learning classifiers to identify malicious traffic; however, this reliance exposes them to adversarial evasion attacks in which adversaries craft near-imperceptible perturbations to bypass detection. Existing defenses based on conventional adversarial training often recover robustness against known perturbation patterns at the cost of degraded detection accuracy on canonical attack categories—a robustness–accuracy trade-off that remains an open challenge in the field. In this paper, we propose GT-CSAT (Game-Theoretic Cost-Sensitive Adversarial Training), a novel defense framework tailored for cloud security environments. GT-CSAT couples an improved Wasserstein GAN with Gradient Penalty (WGAN-GP) threat generator—conditioned on attack semantics to simulate functionally consistent and highly covert traffic variants—with a minimax adversarial training loop governed by a game-theoretic cost-sensitive loss function. The proposed loss function assigns asymmetric misclassification penalties derived from a two-player zero-sum payoff matrix, enabling the detector to maintain vigilance over both novel adversarial variants and well-characterized conventional threats simultaneously. Specifically, misclassifying an adversarially perturbed attack as benign incurs a strictly higher penalty than the symmetric cross-entropy baseline, while the cost weights are dynamically adapted via a Nash equilibrium-inspired update rule during training. We conduct comprehensive experiments on the Cloud Vulnerabilities Dataset (CVD), CICIDS-2017, and UNSW-NB15, which encompass diverse cloud-specific attack scenarios including denial-of-service, port scanning, brute-force, and SQL injection traffic. Under six representative evasion strategies—FGSM, PGD, C&W, BIM, DeepFool, and IDSGAN-style black-box perturbations—GT-CSAT achieves an average robust accuracy of 94.3%, surpassing standard adversarial training by 6.8 percentage points and the undefended baseline by 21.4 percentage points, while preserving clean-traffic detection at 97.1%. These results confirm that the game-theoretic cost structure effectively decouples robustness from accuracy, yielding a Pareto-superior detection profile relative to competing baselines across all evaluated threat models. The source code and experimental configurations have been publicly released to facilitate reproducibility.",
+  "tldr": "This paper proposes GT-CSAT (Game-Theoretic Cost-Sensitive Adversarial Training), a novel defense framework tailored for cloud security environments that achieves an average robust accuracy of 94.3%, surpassing standard adversarial training by 6.8 percentage points and the undefended baseline by 21.4 percentage points, while preserving clean-traffic detection.",
+  "year": 2026,
+  "venue": "Applied Sciences",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Jianbo Ding",
+   "Zijian Shen",
+   "Wenhe Liu"
+  ],
+  "citations": 23,
+  "source": "semanticscholar",
+  "source_id": "c880103801ee529670501f937616946448d11f68",
+  "paper_id": "doi:10.3390/app16083944",
+  "doi": "10.3390/app16083944",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.mdpi.com/2076-3417/16/8/3944/pdf?version=1776505153",
+  "published_iso": "2026-04-18"
+ },
+ {
+  "title": "CONTEXTUAL-ADVANCED ROUTING OF LLM QUERY IN HYBRID CLUSTERS WITH COST CONTROL",
+  "title_norm": "contextual advanced routing of llm query in hybrid clusters with cost control",
+  "abstract": "This article considers the problem of context-sensitive query routing to large language models in hybrid clusters as a multi-criteria computational resource management problem under budgetary and service constraints. A formal framework is proposed in which the semantic load of a query, its computational complexity, and latency requirements are integrated into a quality function, while the time, money, and energy costs are described by a single cost function defining the space of feasible strategies for choosing a “model-computational domain” pair. It is shown that threshold heuristics, statistically learning routers, and conditional evaluation architectures, including expert-mixture structures, can be reduced to a common variational pattern of context-sensitive computational allocation.",
+  "tldr": "A formal framework is proposed in which the semantic load of a query, its computational complexity and latency requirements are integrated into a quality function, while the time, money, and energy costs are described by a single cost function defining the space of feasible strategies for choosing a “model-computational domain” pair.",
+  "year": 2025,
+  "venue": "SOFT MEASUREMENTS AND COMPUTING",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Ekaterina Mikhailovna Besfamilnaya",
+   "A. V. Smirnov",
+   "Osman M. Minaev"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "54c7a590249363f67b890c4ee34e0a7550cbd877",
+  "paper_id": "doi:10.36871/2618-9976.2025.12-2.011",
+  "doi": "10.36871/2618-9976.2025.12-2.011",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/54c7a590249363f67b890c4ee34e0a7550cbd877",
+  "published_iso": null
+ },
+ {
+  "title": "Smart Mobility and Coverage in Ghats: Terrain-Aware Routing and Cost-Optimized MCDS Deployment",
+  "title_norm": "smart mobility and coverage in ghats terrain aware routing and cost optimized mc",
+  "abstract": "Transport efficiency and reliable communication in ghat regions are hindered by steep gradients, complex terrain, and limited infrastructure. To address these challenges, this study presents a dual-strategy system combining slope-aware 3D path planning with terrain-sensitive network optimization. The mobility component utilizes real-time terrain data with slope-weighted A* and energy-efficient Dijkstra's algorithms to generate optimal vehicular routes that account for elevation and gradient-induced energy consumption. Simultaneously, the connectivity module employs a Multi-hop Connected Dominating Set (MCDS) approach to design cost-effective communication networks. It integrates line-of-sight verification and height-based edge weighting to ensure robust multi-hop signal propagation with minimal infrastructure. Tested on simulated terrain models, the system demonstrates up to 37% energy savings in mobility and a 28% reduction in network deployment cost. Designed for modular scalability and integration with real-time terrain inputs, the architecture offers a practical solution for enhancing mobility and connectivity in hilly environments.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "2025 9th International Conference on Computational System and Information Technology for Sustainable Solutions (CSITSS)",
+  "publication_types": [
+   "Conference"
+  ],
+  "authors": [
+   "Pranav V Jambur",
+   "S. B",
+   "M. Choudhari",
+   "Prajwal Roodagi"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "bd67db754fd5fcf9af4a1e346075c31355ed9881",
+  "paper_id": "doi:10.1109/CSITSS67709.2025.11294762",
+  "doi": "10.1109/CSITSS67709.2025.11294762",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/bd67db754fd5fcf9af4a1e346075c31355ed9881",
+  "published_iso": "2025-11-20"
+ },
+ {
+  "title": "Waiting Strategy for the Dynamic Meal Delivery Routing Problem with Time-Sensitive Customers Using a Hybrid Adaptive Genetic Algorithm and Adaptive Large Neighborhood Search Algorithm",
+  "title_norm": "waiting strategy for the dynamic meal delivery routing problem with time sensiti",
+  "abstract": "In this paper, we study the dynamic meal delivery routing problem (MDRP) with time-sensitive customers. The multi-objective MDRP optimization model is developed to maximize customer satisfaction and minimize delay penalty cost and riding cost. To solve the dynamic MDRP, a novel waiting strategy is proposed to divide the dynamic problem into a series of static subproblems. This waiting strategy utilizes the decision threshold to determine rerouting points based on the number of dynamic meal orders. Meanwhile, time-sensitive priority is introduced to accelerate assignment and routing decisions for orders from customers with high time sensitivity. For each static subproblem, a hybrid AGA–ALNS algorithm that incorporates the adaptive genetic algorithm and adaptive large neighborhood search is developed to improve both the global and local search capabilities of the genetic algorithm. We validate the performance of the proposed waiting strategy and the AGA–ALNS algorithm through numerical instances. In addition, managerial insights are obtained from sensitivity analysis experiments.",
+  "tldr": "The multi-objective MDRP optimization model is developed to maximize customer satisfaction and minimize delay penalty cost and riding cost and a novel waiting strategy is proposed to divide the dynamic problem into a series of static subproblems.",
+  "year": 2024,
+  "venue": "Syst.",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Wenjie Wang",
+   "Shen Gao"
+  ],
+  "citations": 7,
+  "source": "semanticscholar",
+  "source_id": "5560c93a15eb8208aaada0039fba8d5f6fe62777",
+  "paper_id": "dblp:journals/systems/WangG24",
+  "doi": "10.3390/systems12050170",
+  "arxiv_id": "",
+  "dblp_key": "journals/systems/WangG24",
+  "paper_url": "https://www.mdpi.com/2079-8954/12/5/170/pdf?version=1715339354",
+  "published_iso": "2024-05-10"
+ },
+ {
+  "title": "Minimax-Based Task-Aware Routing for Robust Multi-LLM Document Intelligence",
+  "title_norm": "minimax based task aware routing for robust multi llm document intelligence",
+  "abstract": "Selecting the right language model for document processing tasks presents a fundamental challenge: how can we balance cost, speed, accuracy, and reliability when multiple models are available? Current approaches rely on static rules or simple rotation schemes, which often lead to unpredictable failures and wasted resources. This paper addresses a critical gap in multi-model systems: the absence of worst-case risk minimization in dynamic routing decisions. We present a novel MiniMax-based framework that chooses the most robust model for each task by predicting and minimizing maximum risk across four dimensions cost, latency, hallucination rate, and context capacity. Our approach introduces three key innovations: a multi-dimensional risk predictor with theoretical guarantees, an adaptive MiniMax optimizer that provably minimizes worst-case outcomes, and a continuous learning mechanism that improves over time. We evaluated the framework on three benchmark datasets (SQuAD-Long, LegalDocs, and ScientificPapers).Results show 36.2% cost reduction and $\\mathbf{5 1. 6 \\%}$ fewer worst-case failures compared to static routing, while maintaining quality scores within $\\mathbf{1 - 2 \\%}$ of the best-case baseline. The framework achieved 0.88 F1-score for model selection accuracy and 0.91 NDCG@ 10 for ranking quality, with all improvements statistically significant (p; 0.001). Our modular design integrates seamlessly with existing multi-model systems and supports gradual deployment through feature flags.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "2026 International Conference on Computational Robotics, Testing and Engineering Evaluation (ICCRTEE)",
+  "publication_types": [
+   "Conference"
+  ],
+  "authors": [
+   "N. R. Rajalakshmi",
+   "V. Jeevanantham",
+   "Prudhvi Rohith",
+   "Sandhu Sai",
+   "Sri Sushanth"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "4578226549a0e84813dae2afd8048abff89ab2e6",
+  "paper_id": "doi:10.1109/ICCRTEE68719.2026.11566108",
+  "doi": "10.1109/ICCRTEE68719.2026.11566108",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/4578226549a0e84813dae2afd8048abff89ab2e6",
+  "published_iso": "2026-05-14"
+ },
+ {
+  "title": "Cost-Effective Topology Design for Network Planning in Industrial Time-Sensitive Networking",
+  "title_norm": "cost effective topology design for network planning in industrial time sensitive",
+  "abstract": "Time Sensitive Networking (TSN) has been widely considered as a promising networking technology in industrial fields as its capibility of deterministic transmission. One of the main challenges in TSN application is the complexity of network planning, including topology design, flow routing and scheduling schemes. In these three tasks, topology design plays a vital role in reducing costs and supporting the feasibility of routing and scheduling schemes. While recent researchers make some progress in routing and scheduling algorithms, most studies lack effective approaches for optimizing network topology, limiting the practical applicability of TSN. This paper addresses this problem by presenting a joint design method (JDM) for low-cost TSN topology design while also ensuring the feasibility of flow routing and scheduling. A unified mathematical model is developed to integrate TSN topology, routing and scheduling into a joint optimization problem, minimizing the overall network cost. On this basis, a one-hot vectorization technique is applied to linearize scheduling constraints to enhance the computational efficiency. Simulation results show that compared with other methods, the proposed JDM generates TSN topology at the lowest cost, ensuring flows deterministic transmission within minutes.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "International Conference on Industrial Informatics",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Yuchao Chen",
+   "Yingxiu Chen",
+   "Yue Tang",
+   "Xin Li",
+   "Lei Xu",
+   "Shihui Duan"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "435e6141e89cd3a6db21005bc107e3fb3a6d6d98",
+  "paper_id": "dblp:conf/indin/ChenCTLXDXC25",
+  "doi": "10.1109/INDIN64977.2025.11279444",
+  "arxiv_id": "",
+  "dblp_key": "conf/indin/ChenCTLXDXC25",
+  "paper_url": "https://www.semanticscholar.org/paper/435e6141e89cd3a6db21005bc107e3fb3a6d6d98",
+  "published_iso": "2025-07-12"
+ },
+ {
+  "title": "WebRouter: Query-specific Router via Variational Information Bottleneck for Cost-sensitive Web Agent",
+  "title_norm": "webrouter query specific router via variational information bottleneck for cost ",
+  "abstract": "LLM-brained web agents offer powerful capabilities for web automation but face a critical cost-performance trade-off. The challenge is amplified by web agents'inherently complex prompts that include goals, action histories, and environmental states, leading to degraded LLM ensemble performance. To address this, we introduce WebRouter, a novel query-specific router trained from an information-theoretic perspective. Our core contribution is a cost-aware Variational Information Bottleneck (ca-VIB) objective, which learns a compressed representation of the input prompt while explicitly penalizing the expected operational cost. Experiments on five real-world websites from the WebVoyager benchmark show that WebRouter reduces operational costs by a striking 87.8\\% compared to a GPT-4o baseline, while incurring only a 3.8\\% accuracy drop.",
+  "tldr": "This work introduces WebRouter, a novel query-specific router trained from an information-theoretic perspective, which learns a compressed representation of the input prompt while explicitly penalizing the expected operational cost.",
+  "year": 2025,
+  "venue": "IEEE International Conference on Acoustics, Speech, and Signal Processing",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Tao Li",
+   "Jinlong Hu",
+   "Yang Wang",
+   "Junfeng Liu",
+   "Xuejun Liu"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "ea1d6abfe9b1edec3e67e8cd42d2d9a71173a64e",
+  "paper_id": "dblp:journals/corr/abs-2510-11221",
+  "doi": "10.48550/arXiv.2510.11221",
+  "arxiv_id": "2510.11221",
+  "dblp_key": "journals/corr/abs-2510-11221",
+  "paper_url": "https://www.semanticscholar.org/paper/ea1d6abfe9b1edec3e67e8cd42d2d9a71173a64e",
+  "published_iso": "2025-10-13"
+ },
+ {
+  "title": "A Constrained RL Approach for Cost-Efficient Delivery of Latency-Sensitive Applications",
+  "title_norm": "a constrained rl approach for cost efficient delivery of latency sensitive appli",
+  "abstract": "Next-generation networks aim to provide performance guarantees to real-time interactive services that require timely and cost-efficient packet delivery. In this context, the goal is to reliably deliver packets with strict deadlines imposed by the application while minimizing overall resource allocation cost. A large body of work has leveraged stochastic optimization techniques to design efficient dynamic routing and scheduling solutions under average delay constraints; however, these methods fall short when faced with strict per-packet delay requirements. We formulate the minimum-cost delay-constrained network control problem as a constrained Markov decision process and utilize constrained deep reinforcement learning (CDRL) techniques to effectively minimize total resource allocation cost while maintaining timely throughput above a target reliability level. Results indicate that the proposed CDRL-based solution can ensure timely packet delivery even when existing baselines fall short, and it achieves lower cost compared to other throughput-maximizing methods.",
+  "tldr": "Results indicate that the proposed CDRL-based solution can ensure timely packet delivery even when existing baselines fall short, and it achieves lower cost compared to other throughput-maximizing methods.",
+  "year": 2025,
+  "venue": "Asilomar Conference on Signals, Systems and Computers",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "O. Aygün",
+   "Vincenzo Norman Vitale",
+   "A. Tulino",
+   "Hao Feng",
+   "E. Erkip",
+   "Jaime Llorca"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "93588675f423616b1b621be7f3736ee625c801c3",
+  "paper_id": "dblp:conf/acssc/AygunVTFEL25",
+  "doi": "10.1109/IEEECONF67917.2025.11443757",
+  "arxiv_id": "2603.04353",
+  "dblp_key": "conf/acssc/AygunVTFEL25",
+  "paper_url": "https://www.semanticscholar.org/paper/93588675f423616b1b621be7f3736ee625c801c3",
+  "published_iso": "2025-10-26"
+ },
+ {
+  "title": "Minimax routing problem with a system of priority tasks",
+  "title_norm": "minimax routing problem with a system of priority tasks",
+  "abstract": "For a minimax routing problem with precedence conditions and cost functions that allow dependence on the list of tasks, we study the statement for which some of the tasks are allocated as first-priority ones. Other tasks can be started only after the fulfillment of priority tasks. The tasks themselves are connected with visiting megacities and, in particular, individual cities (terms corresponding to works in the field of solving the traveling salesman problem). One needs to find the extremum of arising two-stage problem with a minimax criterion, as well as the optimal compositional solution. In the paper, the optimal algorithm implemented on a PC is substantiated and built; a computational experiment is carried out. Possible applications may be related to some problems of aviation logistics in which it is required to ensure the visit of one vehicle (airplane or helicopter) to a system of aerodromes under a limited fuel reserve at each stage of the flight task; refueling is expected at points of visit (it is also assumed that a set of priority tasks is allocated).",
+  "tldr": null,
+  "year": 2023,
+  "venue": "Izvestiya Instituta Matematiki i Informatiki Udmurtskogo Gosudarstvennogo Universiteta",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "A. G. Chentsov",
+   "A. Chentsov"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "48a5bde37518c60e50edf59964e22f431baa1bef",
+  "paper_id": "doi:10.35634/2226-3594-2023-62-08",
+  "doi": "10.35634/2226-3594-2023-62-08",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.mathnet.ru/php/getFT.phtml?jrnid=iimi&paperid=456&what=fullt&option_lang=eng",
+  "published_iso": "2023-11-01"
+ },
+ {
+  "title": "Multi‐Criteria Decision Making Based Routing Optimization for IEEE 802.1 Time‐Sensitive Networking",
+  "title_norm": "multi criteria decision making based routing optimization for ieee 802 1 time se",
+  "abstract": "The effective management of physical processes in cyber physical systems such as in‐vehicle platforms and industrial automation necessitates a deterministic real‐time communication. Although traditional time‐sensitive networks provide low‐delay data transmissions, there is a need for the real‐time variants of IEEE 802.3 Ethernet to satisfy the low‐cost and high‐bandwidth requirements. IEEE 802.1 Time‐Sensitive Networking (TSN) task group is the leading organization that aims to standardize Ethernet‐based deterministic communication technologies. In this paper, route planning for Audio–Video Bridging (AVB) streams is modeled as a multi‐criteria decision making problem for TSN with mixed criticality support and a K‐shortest paths based heuristic approach is proposed to solve this problem. Our heuristic is integrated into metaheuristic approaches relying on Greedy Randomized Adaptive Search Procedure to construct initial solutions, as generating good‐quality initial solutions can improve the performance of a metaheuristic by increasing the convergence speed and accuracy of the solution. Experimental results relying on realistic automotive and Industry 4.0 use cases show that our approach significantly improves the schedulability of AVB streams in presence of time‐triggered traffic and features a better computational efficiency compared with the other approaches in the literature.",
+  "tldr": "This paper modeled route planning for Audio–Video Bridging (AVB) streams is modeled as a multi‐criteria decision making problem for TSN with mixed criticality support and a K‐shortest paths based heuristic approach is proposed to solve this problem.",
+  "year": 2026,
+  "venue": "International Journal of Communication Systems",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "S. Cevher",
+   "Ömer Kağan Demir"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "e6f85304f6d12e224dd31f95695770689e241508",
+  "paper_id": "doi:10.1002/dac.70562",
+  "doi": "10.1002/dac.70562",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/e6f85304f6d12e224dd31f95695770689e241508",
+  "published_iso": "2026-07-08"
+ },
+ {
+  "title": "Cost-Efficient and Latency-Sensitive SFC Multi-Path Parallel Deployment in NFV/SDN-Enabled Networks",
+  "title_norm": "cost efficient and latency sensitive sfc multi path parallel deployment in nfv s",
+  "abstract": "Addressing the stringent latency, bandwidth, and availability requirements of Service Function Chain (SFC) requests in dynamic network environments, this paper introduces a cost-efficient, latency-sensitive SFC multi-path parallel deployment scheme. The scheme incorporates traffic splitting, with each sub-flow replicating a sub-SFC across various servers along multiple paths. We propose a CL-MPSFCD algorithm, which integrates Deep Q-Network (DQN) for adaptive determination of sub-flow numbers and server node grouping, and Particle Swarm Optimization (PSO) for routing path selection. The interaction between these layers optimizes deployment decisions. Experimental results confirm that CL-MPSFCD enhances node and link resource utilization and service acceptance rates, reduces end-to-end latency, and maintains a balance between performance improvement and computational cost.",
+  "tldr": "A CL-MPSFCD algorithm is proposed, which integrates Deep Q-Network (DQN) for adaptive determination of sub-flow numbers and server node grouping, and Particle Swarm Optimization (PSO) for routing path selection, and maintains a balance between performance improvement and computational cost.",
+  "year": 2024,
+  "venue": "International Conference on Critical Infrastructure Protection",
+  "publication_types": [
+   "JournalArticle",
+   "Book"
+  ],
+  "authors": [
+   "Lirong Ma",
+   "Xin Li",
+   "Haijing Hou",
+   "ZhiChuan Zuo",
+   "Hui Zhou",
+   "Shanguo Huang"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "a1f04679dd1a30601e2058e74bc0aafb4ac92d21",
+  "paper_id": "dblp:conf/iccip/MaLHZZH24",
+  "doi": "10.1145/3708657.3708662",
+  "arxiv_id": "",
+  "dblp_key": "conf/iccip/MaLHZZH24",
+  "paper_url": "https://dl.acm.org/doi/pdf/10.1145/3708657.3708662",
+  "published_iso": "2024-11-21"
+ },
+ {
+  "title": "Multi-Level Routing Mechanism for Energy Sensitive and Controllable Software Defined Networks",
+  "title_norm": "multi level routing mechanism for energy sensitive and controllable software def",
+  "abstract": "The objective of Software Defined Networking architectures is to prevent the excessive usage of energy required for routing and enabling devices across the network. The predominant measure of energy optimization technique is facilitated by proper planning of the routing mechanisms, where the algorithms determine the approach involved in sharing the messages around the devices at different locations. The proposed research article summarizes the techniques included in planning and mapping strategies for a green policy adhering to critical approaches and establishment of Data Centers. There are two significant planes that define, monitor and regulate the traffic of messages between the various devices of the network. The proposed strategy follows multiple-level planning and addresses the mapping problem which is persistent in existing approaches. The controlling plane is responsible for the effective placement of data center’s and switches for energy-saving traffic routing. The controllers are placed in predefined locations that are marked to be optimal locations by the mapping algorithm. The proposed algorithm follows the NP-hardness algorithm to define the various routes between different devices such as controllers and switches. The defined paths and immediate routes taken in situations of peak hours and other failures are clearly identified by the proposed algorithm well in advance for effective energy conservation. Effective mapping is also ensured by proper reallocation of routes which are defined as cost effective and fail-proof route to ensure completion of traffic. The defined algorithm enabled the Software Defined Networks to conserve energy up to 72% when compared to existing state of art techniques.",
+  "tldr": "The proposed research article summarizes the techniques included in planning and mapping strategies for a green policy adhering to critical approaches and establishment of Data Centers and follows multiple-level planning and addresses the mapping problem which is persistent in existing approaches.",
+  "year": 2025,
+  "venue": "International Research Journal on Advanced Science Hub",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "E. Sivarajan",
+   "Dr. V. Jeyalakshmi"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "2ef4937d4c88cb9b07dd681e5f69f0efbe5795c5",
+  "paper_id": "doi:10.47392/irjash.2025.048",
+  "doi": "10.47392/irjash.2025.048",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://rspsciencehub.com/index.php/journal/article/download/930/779",
+  "published_iso": "2025-05-08"
+ },
+ {
+  "title": "Delay-Sensitive Coflow Routing for Time-Varying Topology in LEO Computing-Aware Networks",
+  "title_norm": "delay sensitive coflow routing for time varying topology in leo computing aware ",
+  "abstract": "Low earth orbit (LEO) computing-aware networks (LCANs) are proposed as an intelligent information infrastructure providing a solution for delay-sensitive computing tasks worldwide. The utilization of distributed computing architecture in an LCAN is emerging as a prospective resolution to cope with the limited computational resources of single satellite. Distributed computing depends on the exchange of information between worker nodes, as a type of concurrent and interrelated data flows called coflow. However, huge delay of coflow transmission is caused by the time-varying network topology and dynamic ISL conditions in an LCAN. To solve this problem, we establish an LCAN topology model, elaborating the orbit movement and ISL connectivity. Then we propose a novel time-varying graph to depict coflow transmission, which can improve the adaptability of coflow routing. Based on the proposed time-varying graph, we formulate coflow routing problem as a path combinatorial optimization and present an iterative heuristic algorithm named dynamic priority coflow routing (DPCoR). The DPCoR can dynamically adjust the priorities of coflow according to their increments to CCT, and thereby ensure that flows with high priorities for better routing paths. Furthermore, we compare DP-CoR with traditional flow routing schemes, i.e., equal-cost multi-path routing (ECMP) and software defined routing algorithm (SDRA) in various LCAN scenarios with different numbers of worker nodes, workloads and link conditions. The simulation results demonstrated that DPCoR algorithm can reduce the coflow completion time (CCT) effectively.",
+  "tldr": "",
+  "year": 2024,
+  "venue": "IEEE Vehicular Technology Conference",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Shuang Yu",
+   "Shushi Gu",
+   "Zhikai Zhang",
+   "Qinyu Zhang",
+   "Zihe Gao",
+   "Yulin Shi"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "e5984fc718e427b30eec03da76d0866c15cbd7cc",
+  "paper_id": "dblp:conf/vtc/YuGZZGSX24",
+  "doi": "10.1109/VTC2024-Spring62846.2024.10683089",
+  "arxiv_id": "",
+  "dblp_key": "conf/vtc/YuGZZGSX24",
+  "paper_url": "https://www.semanticscholar.org/paper/e5984fc718e427b30eec03da76d0866c15cbd7cc",
+  "published_iso": "2024-06-24"
+ },
+ {
+  "title": "Provably Efficient Algorithms for Traffic-sensitive SFC Placement and Flow Routing",
+  "title_norm": "provably efficient algorithms for traffic sensitive sfc placement and flow routi",
+  "abstract": "Network Function Virtualization (NFV) has the potential of cost-efficiency, manage-convenience, and flexibility but meanwhile poses challenges for the service function chain (SFC) deployment problem, which is NP-hard. It is so complicated that existing work conspicuously neglects the flow changes along the chains and only gives heuristic algorithms without a performance guarantee. In this paper, we fill this gap by formulating a traffic-sensitive online joint SFC placement and flow routing (TO-JPR) model and proposing a novel two-stage scheme to solve it. Moreover, we design a dynamic segmental packing (DSP) algorithm for the first stage, which not only maintains the minimal traffic burden for the network but also achieves an approximation ratio of 2 on the resource cost. Such a two-stage scheme and DSP can pave the way for efficiently solving TO-JPR. For example, simply applying the nearest neighbor (NN) algorithm for the second stage can guarantee a global approximation ratio of O(log(M)) on the network latency, where M is the number of servers. More future work can be done based on our scheme to get better performance on the network latency. Finally, we perform extensive simulations to demonstrate the outstanding performance of DSP+NN compared with the optimal solutions and benchmarks.",
+  "tldr": "",
+  "year": 2022,
+  "venue": "IEEE Conference on Computer Communications",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Yingling Mao",
+   "Xiaojun Shang",
+   "Yuanyuan Yang"
+  ],
+  "citations": 13,
+  "source": "semanticscholar",
+  "source_id": "311316bb3bd16df50f700a8bba969dd1ea0f001f",
+  "paper_id": "dblp:conf/infocom/MaoSY22a",
+  "doi": "10.1109/INFOCOM48880.2022.9796690",
+  "arxiv_id": "",
+  "dblp_key": "conf/infocom/MaoSY22a",
+  "paper_url": "https://www.semanticscholar.org/paper/311316bb3bd16df50f700a8bba969dd1ea0f001f",
+  "published_iso": "2022-05-02"
+ },
+ {
+  "title": "Unreliable Multi-hop Networks Routing Protocol For Age of Information-Sensitive Communication",
+  "title_norm": "unreliable multi hop networks routing protocol for age of information sensitive ",
+  "abstract": "It is an important problem to study multi-hop communication networks with unreliable links and various nodes forwarding costs, where the freshness of the messages is significant. On unreliable networks, existing time-sensitive utility-based routing protocols provide efficient routing based on a simple utility model that is linear with time. In this work, we introduce an Age of Information (AoI)-sensitive utility model for unreliable networks, in which each periodically generated message has an attached time-sensitive total utility that decays over time following the AoI model. This model provides a good balance between cost and delay. We propose an optimal routing algorithm that guarantees the total expected utility of the messages would be maximized. Our algorithm maximizes expected utilities by forwarding the messages via nodes along the optimal path whenever the beneficial reward will cover the expected total decrease in utility, and dropping them whenever it would not. Finally, we conduct a simulation to evaluate the effectiveness of our algorithm.",
+  "tldr": "",
+  "year": 2022,
+  "venue": "Conference on Computer Communications Workshops",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Abdalaziz Sawwan",
+   "Jie Wu"
+  ],
+  "citations": 8,
+  "source": "semanticscholar",
+  "source_id": "043c43e7067fd9c466a84db3d4dc32dbb950ce61",
+  "paper_id": "dblp:conf/infocom/SawwanW22",
+  "doi": "10.1109/infocomwkshps54753.2022.9798347",
+  "arxiv_id": "",
+  "dblp_key": "conf/infocom/SawwanW22",
+  "paper_url": "https://www.semanticscholar.org/paper/043c43e7067fd9c466a84db3d4dc32dbb950ce61",
+  "published_iso": "2022-05-02"
+ },
+ {
+  "title": "Hop-On Hop-Off Routing: A Fast Tour across the Optical Data Center Network for Latency-Sensitive Flows",
+  "title_norm": "hop on hop off routing a fast tour across the optical data center network for la",
+  "abstract": "Optical data center networks show promise to serve as the next-generation cloud infrastructure especially with their cost and power benefits. The need to set up dedicated optical circuits between endpoints before they can exchange data, however, delays latency-sensitive (“mice”) flows. We find the state-of-the-art solution to reducing flow latency produces sub-optimal paths. To address this issue, we leverage programmable switches to realize Hop-On Hop-Off (HOHO) routing, where mice flows are forwarded along the minimal-latency paths. We prove the optimality and robustness of our algorithm and sketch an implementation on programmable switches. In our packet-level simulations, HOHO routing reduces the flow-completion times for mice flows by up to 35% and the average path length by 15% compared to the state-of-the-art solution.",
+  "tldr": "This work leverages programmable switches to realize Hop-On Hop-Off (HOHO) routing, where mice flows are forwarded along the minimal-latency paths, which reduces the flow-completion times for mice flows by up to 35% and the average path length by 15%.",
+  "year": 2022,
+  "venue": "Asia-Pacific Workshop on Networking",
+  "publication_types": [
+   "Book",
+   "JournalArticle"
+  ],
+  "authors": [
+   "Jialong Li",
+   "Yiming Lei",
+   "Federico De Marchi",
+   "R. Joshi",
+   "Balakrishnan Chandrasekaran",
+   "Yiting Xia"
+  ],
+  "citations": 6,
+  "source": "semanticscholar",
+  "source_id": "9c06161d2d7483af01987accc7c6062681042a98",
+  "paper_id": "dblp:conf/apnet/LiLMJCX22",
+  "doi": "10.1145/3542637.3542647",
+  "arxiv_id": "",
+  "dblp_key": "conf/apnet/LiLMJCX22",
+  "paper_url": "https://dl.acm.org/doi/pdf/10.1145/3542637.3542647",
+  "published_iso": "2022-07-01"
+ },
+ {
+  "title": "CARROT: A Cost Aware Rate Optimal Router",
+  "title_norm": "carrot a cost aware rate optimal router",
+  "abstract": "With the rapid growth in the number of Large Language Models (LLMs), there has been a recent interest in LLM routing, or directing queries to the cheapest LLM that can deliver a suitable response. We conduct a minimax analysis of the routing problem, providing a lower bound and finding that a simple router that predicts both cost and accuracy for each question can be minimax optimal. Inspired by this, we introduce CARROT, a Cost AwaRe Rate Optimal rouTer that selects a model based on estimates of the models' cost and performance. Alongside CARROT, we also introduce the Smart Price-aware ROUTing (SPROUT) dataset to facilitate routing on a wide spectrum of queries with the latest state-of-the-art LLMs. Using SPROUT and prior benchmarks such as Routerbench and open-LLM-leaderboard-v2 we empirically validate CARROT's performance against several alternative routers.",
+  "tldr": "A minimax analysis of the routing problem is conducted, providing a lower bound and finding that a simple router that predicts both cost and accuracy for each question can be minimax optimal.",
+  "year": 2025,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Seamus Somerstep",
+   "Felipe Maia Polo",
+   "Allysson Flavio Melo de Oliveira",
+   "Prattyush Mangal",
+   "M'irian Silva",
+   "Onkar Bhardwaj"
+  ],
+  "citations": 25,
+  "source": "semanticscholar",
+  "source_id": "dae7f1bad9352667ac3d92b0e4ff3e5bb50198ea",
+  "paper_id": "dblp:journals/corr/abs-2502-03261",
+  "doi": "10.48550/arXiv.2502.03261",
+  "arxiv_id": "2502.03261",
+  "dblp_key": "journals/corr/abs-2502-03261",
+  "paper_url": "https://www.semanticscholar.org/paper/dae7f1bad9352667ac3d92b0e4ff3e5bb50198ea",
+  "published_iso": "2025-02-05"
+ },
+ {
+  "title": "Towards Efficient Multi-LLM Inference: Characterization and Analysis of LLM Routing and Hierarchical Techniques",
+  "title_norm": "towards efficient multi llm inference characterization and analysis of llm routi",
+  "abstract": "Recent progress in Language Models (LMs) has dramatically advanced the field of natural language processing (NLP), excelling at tasks like text generation, summarization, and question answering. However, their inference remains computationally expensive and energy intensive, especially in settings with limited hardware, power, or bandwidth. This makes it difficult to deploy LMs in mobile, edge, or cost sensitive environments. To address these challenges, recent approaches have introduced multi LLM intelligent model selection strategies that dynamically allocate computational resources based on query complexity -- using lightweight models for simpler queries and escalating to larger models only when necessary. This survey explores two complementary strategies for efficient LLM inference: (i) routing, which selects the most suitable model based on the query, and (ii) cascading or hierarchical inference (HI), which escalates queries through a sequence of models until a confident response is found. Both approaches aim to reduce computation by using lightweight models for simpler tasks while offloading only when needed. We provide a comparative analysis of these techniques across key performance metrics, discuss benchmarking efforts, and outline open challenges. Finally, we outline future research directions to enable faster response times, adaptive model selection based on task complexity, and scalable deployment across heterogeneous environments, making LLM based systems more efficient and accessible for real world applications.",
+  "tldr": "This survey explores two complementary strategies for efficient LLM inference: routing, which selects the most suitable model based on the query, and cascading or hierarchical inference (HI), which escalates queries through a sequence of models until a confident response is found.",
+  "year": 2025,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle",
+   "Review"
+  ],
+  "authors": [
+   "Adarsh Prasad Behera",
+   "J. Champati",
+   "Roberto Morabito",
+   "Sasu Tarkoma",
+   "J. Gross"
+  ],
+  "citations": 10,
+  "source": "semanticscholar",
+  "source_id": "3bbafaace2b2343695c90d38903b9fbdd7fadf17",
+  "paper_id": "dblp:journals/corr/abs-2506-06579",
+  "doi": "10.48550/arXiv.2506.06579",
+  "arxiv_id": "2506.06579",
+  "dblp_key": "journals/corr/abs-2506-06579",
+  "paper_url": "https://www.semanticscholar.org/paper/3bbafaace2b2343695c90d38903b9fbdd7fadf17",
+  "published_iso": "2025-06-06"
+ },
+ {
+  "title": "Securet3d: An Adaptive, Secure, and Fault-Tolerant Aware Routing Algorithm for Vertically–Partially Connected 3D-NoC",
+  "title_norm": "securet3d an adaptive secure and fault tolerant aware routing algorithm for vert",
+  "abstract": "Multiprocessor systems-on-chip (MPSoCs) based on 3-D networks-on-chip (3D-NoCs) are crucial architectures for robust parallel computing, efficiently sharing resources across complex applications. To ensure the secure operation of these systems, it is essential to implement adaptive, fault-tolerant mechanisms capable of protecting sensitive data. This work proposes the Securet3d routing algorithm, which establishes secure data paths in fault-tolerant 3D-NoCs. Our approach enhances the Reflect3d algorithm by introducing a detailed scheme for mapping secure paths and improving the system’s ability to withstand faults. To validate its effectiveness, we compare Securet3d with three other fault-tolerant routing algorithms for vertically-partially connected 3D-NoCs. All algorithms were implemented in SystemVerilog and evaluated through simulation using ModelSim and hardware synthesis with Cadence’s Genus tool. Experimental results show that Securet3d reduces latency and enhances cost-effectiveness compared with other approaches. When implemented with a 28-nm technology library, Securet3d demonstrates minimal area and energy overhead, indicating scalability and efficiency. Under denial-of-service (DoS) attacks, Securet3d maintains basically unaltered average packet latencies on 70, 90, and 29 clock cycles for uniform random, bit-complement, and shuffle traffic, significantly lower than those of other algorithms without including security mechanisms (5763, 4632, and 3712 clock cycles in average, respectively). These results highlight the superior security, scalability, and adaptability of Securet3d for complex communication systems.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "IEEE Transactions on Very Large Scale Integration (vlsi) Systems",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Alexandre Almeida da Silva",
+   "Lucas Nogueira",
+   "Alexandre Coelho",
+   "Jarbas Silveira",
+   "César Marcon"
+  ],
+  "citations": 11,
+  "source": "semanticscholar",
+  "source_id": "b877b33aa494edc7547c65adb275b5a0365e0ce1",
+  "paper_id": "dblp:journals/tvlsi/SilvaNCSM25",
+  "doi": "10.1109/TVLSI.2024.3500575",
+  "arxiv_id": "",
+  "dblp_key": "journals/tvlsi/SilvaNCSM25",
+  "paper_url": "https://www.semanticscholar.org/paper/b877b33aa494edc7547c65adb275b5a0365e0ce1",
+  "published_iso": "2025-01-01"
+ },
+ {
+  "title": "Improving Quality of Service using Multipath Routing Protocol for Delay Sensitive Applications of Internet of Things in Wireless Sensor Networks",
+  "title_norm": "improving quality of service using multipath routing protocol for delay sensitiv",
+  "abstract": "Objectives: To increase the data transmission between the nodes and decrease the latency in data transmission between the nodes than the traditional routing methods. Methods: A novel methodology is being proposed to increase the success rate of real-time transmission by competitively utilizing high-quality links included in diﬀerent paths in real-time multi-path routing. That is, if a packet that arrives ﬁrst in one path is copied and delivered to another path immediately, each path competitively delivers the packet in real-time, which has the eﬀect of delivering the packet through a virtual real-time optimal path composed only of high-quality links can be obtained through this, the proposed method can provide a higher success rate for real-time transmission than the existing methods in an environment where link quality is variable. To achieve this goal, the proposed method consists of 1) multi-path conﬁguration method, 2) bridge node selection method, and 3) contention real-time transmission method. Findings : Performance evaluation is performed by comparing and analyzing the experimental results of Equal-Cost Multi-Path Routing (ECMP) and PMMR (Partitioning Multi-constrained Multipath Routing) among the existing multi-path methods and various conditions of the proposed method. The proposed method obtains three results according to the latency (0, 0.05, and 0.1) of the bridge node, and independent multi-path transmission allows each path to follow a single-path routing method. Novelty : The performance of data transmission between nodes is increased and reduced the latency time by the Proposed Contention Transmission Routing Algorithm (PCTRA) when compared to ECMP and PMMR.",
+  "tldr": "The performance of data transmission between nodes is increased and reduced the latency time by the Proposed Contention Transmission Routing Algorithm (PCTRA) when compared to ECMP and PMMR.",
+  "year": 2023,
+  "venue": "Indian Journal of Science and Technology",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "K Devipriya",
+   "R. Hemalatha"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "ff55bcaedc1a2a8a45b79868629f73e930b2f0f4",
+  "paper_id": "doi:10.17485/ijst/v16i21.441",
+  "doi": "10.17485/ijst/v16i21.441",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://sciresol.s3.us-east-2.amazonaws.com/IJST/Articles/2023/Issue-21/IJST-2023-441.pdf",
+  "published_iso": "2023-06-03"
+ },
+ {
+  "title": "A Joint Routing and Time-Slot Scheduling Load Balancing Algorithm for In-Vehicle TSN",
+  "title_norm": "a joint routing and time slot scheduling load balancing algorithm for in vehicle",
+  "abstract": "To address the real-time transmission challenges of multiple types of data frames in Advanced Driver Assistance Systems, this paper proposes an in-vehicle Ethernet transmission technology based on Time-Sensitive Networking. In the ADAS environment, existing shortest-path-based routing algorithms often lead to load imbalance, and time-slot scheduling based on fixed routes fails to ensure the reliable transmission of diverse data streams in vehicular networks. To overcome these issues, we propose a joint routing and time-slot scheduling algorithm that effectively expands the feasible space for route planning, better balances network load, and improves time-slot allocation. This enhances the reliability and stability of network transmissions. Firstly, we construct various network topologies and load scenarios based on the complexity of ADAS systems. Secondly, we design a routing algorithm based on the K Shortest Path algorithm, where the path length and load are used to form a cost function to evaluate candidate transmission paths, selecting the optimal one. Finally, we develop an integer linear programming model based on constraint space and use a genetic algorithm to solve the time-slot allocation problem, ensuring deterministic data stream transmission. Experimental results show that compared to the shortest-path-based time-slot scheduling schemes, the proposed joint routing and time-slot scheduling algorithm can effectively achieve network link load balancing and end-to-end delay optimization for Time-Sensitive Networking in various network topologies and load scenarios. The proposed algorithm ensures the deterministic delivery of diverse data streams in TSN for in-vehicle scenarios, and through integration with 5G, it provides precise timing control and highly reliable data transmission for future vehicle connectivity and autonomous driving technologies. An open-source project is available on GitHub. You can view it by clicking here: https://github.com/mrxu190/TSN.git.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "IEEE transactions on consumer electronics",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Bo Xu",
+   "Xinrui Chang",
+   "Dongyan Xu",
+   "Shuo Wang",
+   "Uzair Aslam Bhatti",
+   "Hao Tang"
+  ],
+  "citations": 9,
+  "source": "semanticscholar",
+  "source_id": "eaaf6e6dbdb2adb4e41e7fa520cc33a06226d20a",
+  "paper_id": "dblp:journals/tce/XuCXWBT25",
+  "doi": "10.1109/TCE.2025.3540890",
+  "arxiv_id": "",
+  "dblp_key": "journals/tce/XuCXWBT25",
+  "paper_url": "https://www.semanticscholar.org/paper/eaaf6e6dbdb2adb4e41e7fa520cc33a06226d20a",
+  "published_iso": "2025-05-01"
+ },
+ {
+  "title": "Hybrid Cloud Architecture for Efficient and Cost-Effective Large Language Model Deployment",
+  "title_norm": "hybrid cloud architecture for efficient and cost effective large language model ",
+  "abstract": "Large Language Models (LLMs) have achieved remarkable success across natural language tasks, but their enormous computational requirements pose challenges for practical deployment. This paper proposes a hybrid cloud–edge architecture to deploy LLMs in a cost-effective and efficient manner. The proposed system employs a lightweight on-premise LLM to handle the bulk of user requests, and dynamically offloads complex queries to a powerful cloud-hosted LLM only when necessary. We implement a confidence-based routing mechanism to decide when to invoke the cloud model. Experiments on a question-answering use case demonstrate that our hybrid approach can match the accuracy of a state-of-the-art LLM while reducing cloud API usage by over 60%, resulting in significant cost savings and a ~40% reduction in average latency. We also discuss how the hybrid strategy enhances data privacy by keeping sensitive queries on-premise. These results highlight a promising direction for organizations to leverage advanced LLM capabilities without prohibitive expense or risk, by intelligently combining local and cloud resources.",
+  "tldr": "This paper proposes a hybrid cloud–edge architecture to deploy LLMs in a cost-effective and efficient manner, and employs a lightweight on-premise LLM to handle the bulk of user requests, and dynamically offloads complex queries to a powerful cloud-hosted LLM only when necessary.",
+  "year": 2025,
+  "venue": "Journal of Information Systems and Informatics",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Q. Xin"
+  ],
+  "citations": 14,
+  "source": "semanticscholar",
+  "source_id": "ba83972e934513074dc8f4971326b6ccd30a0258",
+  "paper_id": "doi:10.51519/journalisi.v7i3.1170",
+  "doi": "10.51519/journalisi.v7i3.1170",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://journal-isi.org/index.php/isi/article/download/1170/595",
+  "published_iso": "2025-09-22"
+ },
+ {
+  "title": "Optimizing urban last mile delivery efficiency through dynamic vehicle routing heuristics and traffic flow analysis",
+  "title_norm": "optimizing urban last mile delivery efficiency through dynamic vehicle routing h",
+  "abstract": "Urban last-mile delivery systems operate under volatile traffic conditions, narrow delivery windows, and frequent real-time disruptions that limit the effectiveness of static and single-strategy vehicle routing approaches. Existing dynamic and traffic-aware VRP models address these challenges only partially, lacking unified mechanisms for adaptive search, congestion-sensitive cost evaluation, and proactive disruption management. This research introduces a Tabu-guided Adaptive Large Neighborhood Search with Rollout-based Real-Time Dispatch (T-ALNS-RRD), a traffic-aware optimization framework that integrates three previously uncombines components: (a) an ALNS core enhanced with dynamic congestion-penalized cost functions, (b) a multi-layered Tabu memory system with move-based, solution-based, and frequency-based diversification for non-cycling exploration, and (c) a rollout-based dispatch mechanism that conducts bounded-horizon simulations to pre-emptively select disruption responses. Experimental evaluation on a realistic urban delivery scenario involving 47 customers and 4 vehicles demonstrates significant performance advances over static and traffic-aware baselines. T-ALNS-RRD achieves a 24.3% reduction in total operational cost, increases on-time delivery rates from 68.1% to 92.8%, and reduces congestion exposure by 54.4%. Under extreme traffic variability, the method limits degradation to 15.1%, compared to 26.2% in static systems. Real-time adaptation enables the successful handling of 27.4 disruptive events per scenario with a 94.2% resolution rate and an average response time of 143.7 ms. Statistical comparison against state-of-the-art (SOTA) metaheuristics confirms a performance improvement of 6.6% (p < 0.001) under the tested conditions. These findings establish the approach as a validated mid-scale framework for dynamic urban delivery optimization and provide a scalable methodological basis for future large-instance deployments.",
+  "tldr": "The T-ALNS-RRD approach is established as a validated mid-scale framework for dynamic urban delivery optimization and provide a scalable methodological basis for future large-instance deployments.",
+  "year": 2025,
+  "venue": "Scientific Reports",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Lu Liu",
+   "Tianxi Wang"
+  ],
+  "citations": 4,
+  "source": "semanticscholar",
+  "source_id": "5610739a5661429472ae045acee1a205dba80545",
+  "paper_id": "doi:10.1038/s41598-025-29861-y",
+  "doi": "10.1038/s41598-025-29861-y",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/5610739a5661429472ae045acee1a205dba80545",
+  "published_iso": "2025-12-04"
+ },
+ {
+  "title": "Joint Optimization of Dynamic Service Selection and Request Routing in Cloud-Edge Collaborative Environments",
+  "title_norm": "joint optimization of dynamic service selection and request routing in cloud edg",
+  "abstract": "Optimizing multiinstance service composition and dynamic request routing has become a critical challenge in cloud-edge collaborative systems. Existing solutions struggle with effectively balancing performance, cost, and bandwidth constraints in dynamic and resource-constrained environments. In this work, we address these challenges by proposing the removed minimum cost flow (RMCF) algorithm, aiming to minimize average response time while considering constraints, such as budget and bandwidth, making it well-suited for time-sensitive services in a cloud-edge collaborative service provision system. Simulations were conducted using real-world data from China Telecom’s base stations in Shanghai, and experiments in various scenarios were considered, including time-sensitive services and general application services, with key performance indicators, such as time utility, cost-utility, request completion rate, and timeout rate. The experimental results demonstrate that RMCF achieves lower response times, superior performance, and improved cost-effectiveness compared to other baseline algorithms.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "IEEE Internet of Things Journal",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Bing Tang",
+   "Wei Xu",
+   "Li Zhang",
+   "Buqing Cao",
+   "Qing Yang",
+   "Kuan Ching Li"
+  ],
+  "citations": 4,
+  "source": "semanticscholar",
+  "source_id": "197dbf5ed050bc5b2616001497463a01455cb424",
+  "paper_id": "dblp:journals/iotj/TangXZCYL25",
+  "doi": "10.1109/JIOT.2025.3565469",
+  "arxiv_id": "",
+  "dblp_key": "journals/iotj/TangXZCYL25",
+  "paper_url": "https://www.semanticscholar.org/paper/197dbf5ed050bc5b2616001497463a01455cb424",
+  "published_iso": "2025-07-15"
+ },
+ {
+  "title": "Adaptive routing protocols for determining optimal paths in AI multi-agent systems: a priority- and learning-enhanced approach",
+  "title_norm": "adaptive routing protocols for determining optimal paths in ai multi agent syste",
+  "abstract": "As distributed artificial intelligence (AI) and multi-agent architectures grow increasingly complex, the need for adaptive, context-aware routing becomes paramount. This paper introduces an enhanced, adaptive routing algorithm tailored for AI multi-agent networks, integrating priority-based cost functions and dynamic learning mechanisms. Building on an extended Dijkstra-based framework, we incorporate multi-faceted parameters such as task complexity, user request priority, agent capabilities, bandwidth, latency, load, model sophistication, and reliability. We further propose dynamically adaptive weighting factors, tuned via reinforcement learning (RL), to continuously evolve routing policies based on observed network performance. Additionally, heuristic filtering and hierarchical routing structures improve scalability and responsiveness. Our approach yields context-sensitive, load-aware, and priority-focused routing decisions that not only reduce latency for critical tasks but also optimize overall resource utilization, ultimately enhancing the robustness, flexibility, and efficiency of multi-agent systems.",
+  "tldr": "This paper introduces an enhanced, adaptive routing algorithm tailored for AI multi-agent networks, integrating priority-based cost functions and dynamic learning mechanisms, and proposes dynamically adaptive weighting factors, tuned via reinforcement learning (RL), to continuously evolve routing policies based on observed network performance.",
+  "year": 2025,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Theodor Panayotov",
+   "I. Emanuilov"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "2a284b07cf27b68fd8f90141ebc168b46fc9902c",
+  "paper_id": "dblp:journals/corr/abs-2503-07686",
+  "doi": "10.48550/arXiv.2503.07686",
+  "arxiv_id": "2503.07686",
+  "dblp_key": "journals/corr/abs-2503-07686",
+  "paper_url": "https://www.semanticscholar.org/paper/2a284b07cf27b68fd8f90141ebc168b46fc9902c",
+  "published_iso": "2025-03-10"
+ },
+ {
+  "title": "Avoiding Malicious Nodes of a 3-D NoC with Security-Aware Priority-Based Routing",
+  "title_norm": "avoiding malicious nodes of a 3 d noc with security aware priority based routing",
+  "abstract": "In heterogeneous three-dimensional Network-on-Chip (3-D NoC) systems, security threats arise from malicious nodes in untrusted dies that disrupt data flow and leak proprietary information. To mitigate such risks, a security-aware priority-based packet routing algorithm is proposed. The developed routing methodology prioritizes routing security sensitive data packets through trusted dies. The algorithm dynamically computes a cost metric that accounts for router utilization, distance between the source and destination nodes, directions of traversal, and packet priority, and determines whether data is routed via a slower but secure path or a faster yet compromised path. High-priority packets are reliably delivered, while low-priority packets that tolerate delay traverse untrusted dies. When high-priority packets are sparse and the untrusted die is placed as the middle plane of a three-tier 3-D IC stack, the algorithm reduces high-priority packet hops in the untrusted die by approximately \\( 95\\% \\), averaged across flit sizes and packet generation rates, while the increase in average packet latency and dynamic power consumption is \\( 4.53\\% \\) and \\( 4.46\\% \\), respectively. Running t-tests to compare ZXYZ routing and the proposed routing algorithm yield p-values of 0.3347 and 0.6322 for average packet latency and dynamic power consumption, respectively, which indicates no significant difference in performance and power consumption.",
+  "tldr": "Running t-tests to compare ZXYZ routing and the proposed routing algorithm yield p-values of 0.3347 and 0.6322 for average packet latency and dynamic power consumption, respectively, which indicates no significant difference in performance and power consumption.",
+  "year": 2025,
+  "venue": "ACM Great Lakes Symposium on VLSI",
+  "publication_types": [
+   "Book",
+   "JournalArticle"
+  ],
+  "authors": [
+   "Alec Aversa",
+   "H. Reefat",
+   "Naghmeh Karimi",
+   "Ioannis Savidis"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "76ef0f02901e5a7e6dca046b8a0983c671aec823",
+  "paper_id": "dblp:conf/glvlsi/AversaRKS25",
+  "doi": "10.1145/3716368.3735242",
+  "arxiv_id": "",
+  "dblp_key": "conf/glvlsi/AversaRKS25",
+  "paper_url": "https://doi.org/10.1145/3716368.3735242",
+  "published_iso": "2025-06-29"
+ },
+ {
+  "title": "Development of an optimization model for dynamic multi-depot vehicle routing with capacity limits and time-dependent demands",
+  "title_norm": "development of an optimization model for dynamic multi depot vehicle routing wit",
+  "abstract": "The object of the study is the vehicle routing.\nThe problem to be solved is the static plans often overload particular depots and spread delays across routes. A mixed-integer nonlinear programming model is proposed to simultaneously decide depot assignment, route construction, and departure times, with capacity monitored across periods. The model captures non-linear, load sensitive travel costs and uses adaptive tightening of feasible service intervals to reduce tardiness. The model is solved via outer approximation warm started by a pool of high-quality routes. Across realistic multi period benchmarks, the method reduces total distribution cost and late delivery penalties relative to single depot and static multiple depot baselines. Gains are largest when demand spikes are localized at a few depots, because cross depot reassignment and retimed departures redistribute workload without adding vehicles. Two mechanisms explain the results: capacity accounting that prevents over commitment at congested depots, and coordinated departure time control that limits mid-day delay propagation. Compared with formulations that pre generate trips or treat variability only implicitly, the proposed approach maintains depot feasibility as demand evolves within the horizon. Key features include joint depot assignment with departure time decisions, period wise capacity tracking, and non-linear cost modeling within an exact outer approximation framework compatible with warm started metaheuristics. Practically, the approach supports planning in e commerce, pharmaceutical, and grocery distribution where delivery windows are tight and peaks are frequent. Numerical results show that the model reduces total operating costs by 18%, lowers late-delivery penalties by 27%, improves vehicle utilization by 12%, and decreases average waiting time by 37.5% compared to static baselines",
+  "tldr": "",
+  "year": 2025,
+  "venue": "Eastern-European Journal of Enterprise Technologies",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Zainal Azis",
+   "Tua Halomoan Harahap",
+   "Muliawan Firdaus",
+   "H. Mawengkang"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "b67ed0d6d2627f77078a33e183b26b6c4d21504d",
+  "paper_id": "doi:10.15587/1729-4061.2025.336781",
+  "doi": "10.15587/1729-4061.2025.336781",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://journals.uran.ua/eejet/article/download/336781/326682",
+  "published_iso": "2025-08-30"
+ },
+ {
+  "title": "Compartment Ratio–Integrated Routing Optimization in Small-Fleet Multi-Compartment Distribution of Perishable Food",
+  "title_norm": "compartment ratio integrated routing optimization in small fleet multi compartme",
+  "abstract": "The distribution of perishable food products faces challenges related to distance efficiency, cost efficiency, and vehicle capacity utilization, particularly when small fleets must serve multi-product demand while maintaining product quality sensitive to travel time. Vehicle capacity constraints strengthen the relationship between customer visit sequencing and internal vehicle load allocation. This study proposed a Multi-Compartment Vehicle Routing Problem (MCVRP) optimization approach that integrates compartment ratio design and route formation for the distribution of two packaged mozzarella cheese products to 18 customers in a single-depot system. The objective was to minimize total travel distance and evaluate the financial impact through fuel and labor cost components. A deterministic model with two vehicles of 100 kg capacity was formulated and solved using the Ant Colony Optimization algorithm, followed by a separate evaluation of operational costs for direct managerial interpretation. The results show that a 65:140 compartment ratio provides the best configuration, reducing total distance from 119.50 km to 106.20 km, decreasing routes from six to five, and lowering distribution costs by 15.87% per cycle. Capacity utilization improved without adding vehicles, enhancing both operational and financial efficiency. Industrial implications point to scale-up opportunities and enhanced sustainability through energy efficiency in small-scale food distribution.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "Industria: Jurnal Teknologi dan Manajemen Agroindustri",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Usman Effendi",
+   "Rinaldi Dwi Angriawan",
+   "A. R. Mulyarto"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "bb43a9edd8f02407532cb44b6d4727125a6c6d0e",
+  "paper_id": "doi:10.21776/ub.industria.2025.014.02.3",
+  "doi": "10.21776/ub.industria.2025.014.02.3",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://industria.ub.ac.id/index.php/industri/article/download/5826/878",
+  "published_iso": "2025-12-31"
+ },
+ {
+  "title": "Scalable and Privacy-Preserving Inter-AS Routing Through Machine-Learning-Based Graph Pruning",
+  "title_norm": "scalable and privacy preserving inter as routing through machine learning based ",
+  "abstract": "The decentralized nature of traditional inter-domain routing protocols may lead to several issues, including convergence issues and proneness to misconfiguration. In response to these problems, alternative approaches that leverage the Software Defined Networking (SDN) paradigm to increase the control over routing operations have been recently proposed. In this context, Autonomous Systems (ASs) form a multi-domain network where routing tasks are delegated to an SDN controller. To perform inter-domain routing, each controller must learn how to reach any other node outside its domain. Thus, severe privacy concerns emerge, as the controllers need to access sensitive, business-critical information (e.g., links costs) of all the domains. Recently, protocols for computing the shortest path between a source and a destination (i.e., a common policy in routing tasks) in a privacy-preserving manner have been proposed. These protocols are based on Multi-Party Computation (MPC) schemes, which guarantee privacy at the cost of high computational and communication complexity, thus limiting scalability. In this paper, we exploit machine learning (ML) techniques to prune the network graph by removing the nodes with a low likelihood of being traversed by the shortest path. Privacy-preserving shortest path algorithms are then executed on the pruned graph, at a much lower complexity. Extensive experiments performed in multiple scenarios (varying topologies and number of nodes) indicate a major reduction of computational complexity (up to 75%) and communication complexity (up to 85%), at the expense of an acceptable increase in the average path cost (at most by 16%).",
+  "tldr": "This paper exploits machine learning (ML) techniques to prune the network graph by removing the nodes with a low likelihood of being traversed by the shortest path, at a much lower complexity, which indicates a major reduction of computational complexity and communication complexity.",
+  "year": 2025,
+  "venue": "IEEE Access",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Davide Andreoletti",
+   "Cristina Rottondi",
+   "Silvia Giordano",
+   "Andrea Bianco"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "17fdfa7e12622e9e7a420f02ccfdb88cb8879818",
+  "paper_id": "dblp:journals/access/AndreolettiRGB25",
+  "doi": "10.1109/ACCESS.2025.3536545",
+  "arxiv_id": "",
+  "dblp_key": "journals/access/AndreolettiRGB25",
+  "paper_url": "https://doi.org/10.1109/access.2025.3536545",
+  "published_iso": null
+ },
+ {
+  "title": "Optimized Planning of DU/CU Placement and Flow Routing in 5G Packet Xhaul Networks",
+  "title_norm": "optimized planning of du cu placement and flow routing in 5g packet xhaul networ",
+  "abstract": "Packet-switched Xhaul networks (PXNs) have been proposed as a cost-effective and scalable solution for provisioning of connectivity between densely located radio antenna (remote) units (RU) and distributed (DU) / central (CU) processing units in 5G Radio Access Networks (RANs). A PXN enables statistical multiplexing of different data flows, such as fronthaul, midhaul, and backhaul flows, and their routing over a commonly shared packet transport network, thus increasing network flexibility and decreasing bandwidth requirements. The decisions concerning the placement of virtualized DU and CU entities at selected processing nodes and the selection of paths for routing of data flows between these nodes have a direct impact on flow latencies. In addition, buffering of packets in switches introduces dynamic, flow-dependent latencies, which as well have to be accounted for in latency-sensitive 5G RANs. In this work, we address a network planning problem that concerns the joint latency-aware placement of DUs/CUs and routing of data flows (LADCPR) for a set of RUs in a 5G RAN connected using a PXN. We model the LADCPR problem as a Mixed-Integer Linear Programming (MILP) optimization problem and propose two reformulations of the model that facilitate its solving. Since the MILPs have limited scalability, we develop two heuristic algorithms, based on problem decomposition and an iterative search approach. Numerical experiments performed in different network scenarios show that the algorithms are capable of generating good-quality solutions to the LADCPR problem. Also, they can optimize larger network instances – consisting of tens of switches, a number of routing paths, and comprising some hundreds of demands – within relatively low algorithm run times.",
+  "tldr": "",
+  "year": 2024,
+  "venue": "IEEE Transactions on Network and Service Management",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "M. Klinkowski"
+  ],
+  "citations": 19,
+  "source": "semanticscholar",
+  "source_id": "adc3785e63959286ffc6e6bbfb4568fb7ad8f64f",
+  "paper_id": "dblp:journals/tnsm/Klinkowski24",
+  "doi": "10.1109/TNSM.2023.3291668",
+  "arxiv_id": "",
+  "dblp_key": "journals/tnsm/Klinkowski24",
+  "paper_url": "https://www.semanticscholar.org/paper/adc3785e63959286ffc6e6bbfb4568fb7ad8f64f",
+  "published_iso": "2024-02-01"
+ },
+ {
+  "title": "Provable Approximation Algorithms for Online Traffic-Sensitive SFC Deployment",
+  "title_norm": "provable approximation algorithms for online traffic sensitive sfc deployment",
+  "abstract": "Network Function Virtualization (NFV) has the potential for cost-efficiency, manage-convenience, and flexibility services but meanwhile poses challenges for the service function chain (SFC) deployment problem, which is NP-hard. It is so complicated that existing work conspicuously neglects the flow changes along the chains and only gives heuristic algorithms without a performance guarantee. In this paper, we fill this gap by formulating a traffic-sensitive online joint SFC placement and flow routing (TO-JPR) model, with the objective of jointly optimize the resource cost and network latency, and proposing a novel two-stage scheme to solve it. We design a dynamic segmental packing (DSP) algorithm for the first stage, which not only maintains the minimal traffic burden for the network but also achieves an approximation ratio of a small constant on the resource cost. Besides, we propose the greedy mapping (GM) algorithm for the second stage, which can guarantee a global approximation ratio of O(d) on the network latency. Here d is the diameter of the network graph and is typically smaller than O(log(M)), where M is the number of servers in the network. Finally, we perform extensive simulations to demonstrate the outstanding performance of our algorithms compared with the optimal solutions and benchmarks.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "IEEE Transactions on Networking",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Yingling Mao",
+   "Xiaojun Shang",
+   "Yuanyuan Yang"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "f9dbc528f5fa3a215616d0f8db418eb686095fb1",
+  "paper_id": "dblp:journals/ton/MaoSY25",
+  "doi": "10.1109/TON.2025.3566728",
+  "arxiv_id": "",
+  "dblp_key": "journals/ton/MaoSY25",
+  "paper_url": "https://www.semanticscholar.org/paper/f9dbc528f5fa3a215616d0f8db418eb686095fb1",
+  "published_iso": "2025-10-01"
+ },
+ {
+  "title": "Integrating Culturally Sensitive Communication into Ambient Assisted Living Technologies for Elderly Care in Africa: A Case Study of Nigeria.",
+  "title_norm": "integrating culturally sensitive communication into ambient assisted living tech",
+  "abstract": "Abstract Ageing populations and under-resourced health systems in Nigeria expose critical gaps in continuous, affordable elder care, exacerbated by language and cultural barriers in imported digital health tools. This paper presents a case study and proof of concept Ambient Assisted Living (AAL) platform that embeds culturally sensitive, indigenous language communication within a low-cost, locally manufacturable IoT architecture. The system combines wearable and ambient sensors (vital signs, motion, CO₂, temperature, security) with edge analytics for real-time fusion, anomaly detection, and context-aware decision support. A multilingual action layer delivers alerts, reminders, and care coordination messages to older adults, families, and clinicians in Yoruba, Igbo, or Hausa via voice, SMS, and app notifications, with role-based routing and privacy-preserving data management. Built on open source hardware/software and designed for intermittent power and connectivity, the solution prioritises data sovereignty, maintainability, and cost control. A day in the life smart home scenario demonstrates feasibility: synchronous sensor fusion identifies health and environmental events, triggers appropriate responses (e.g., ventilation, secondary checks), and issues intelligible, language-adapted guidance that supports timely action and user engagement. Contributions include: (1) a Nigeria-centric AAL reference architecture integrating indigenous language TTS/IVR; (2) edge-first analytics that reduce latency, bandwidth, and privacy risk; and (3) a pathway for local fabrication and scale aligned with national digital economy goals. Findings indicate that culturally adapted communication is pivotal to the acceptance, safety, and effectiveness of elder care technologies in multilingual African settings.\n\nKeywords: Ambient Assisted Living, IoT, elderly care, indigenous languages, culturally sensitive \ncommunication, edge computing, Nigeria, data sovereignty, low cost design, human centred AI.\n\nJournal Reference Format:\nAlagbe Oluwatobi O, (2025): Integrating Culturally Sensitive Communication into Ambient Assisted Living Technologies for Elderly Care in Africa: A Case Study of Nigeria.. Journal of Behavioural Informatics, Digital Humanities and Development Res. Vol. 11 No. 3. \nPp 1-22.. https://www.isteams.net/behavioralinformaticsjournal. dx.doi.org/10.22624/AIMS/BHI/V11N3P1",
+  "tldr": "Findings indicate that culturally adapted communication is pivotal to the acceptance, safety, and effectiveness of elder care technologies in multilingual African settings.",
+  "year": 2025,
+  "venue": "Advances in Multidisciplinary &amp; Scientific Research Journal Publication",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "O. O. Alagbe"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "3fbc0fa949498ee107de92be6bcaa596dd4eb63d",
+  "paper_id": "doi:10.22624/aims/bhi/v11n3p1",
+  "doi": "10.22624/aims/bhi/v11n3p1",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/3fbc0fa949498ee107de92be6bcaa596dd4eb63d",
+  "published_iso": "2025-09-30"
+ },
+ {
+  "title": "Evaluating routing stability and coordination in swarm-based multi-agent task-oriented dialogue systems",
+  "title_norm": "evaluating routing stability and coordination in swarm based multi agent task or",
+  "abstract": "Conversational systems are becoming a primary interface for services and enterprise automation, and rapid market growth is pushing deployments into safety- and cost-sensitive settings. Reliability remains a bottleneck when interactions span multiple domains: an orchestrator must choose the next specialist, maintain shared dialogue state, and recover from mistakes before they cascade across handoffs. Despite rising interest in swarm-like multi-agent designs, orchestration is rarely evaluated with coordination-centric metrics, making it hard to compare routing policies beyond surface fluency. We present an evaluation-first pipeline for multi-domain task-oriented dialogue on MultiWOZ 2.2 that decouples routing from generation and exposes measurable failure modes. A DeBERTa-based router selects domain specialists, while a FLAN-T5 generator produces structured actions and belief-state updates under a shared memory interface. The protocol tracks delegation correctness, slot-progress coverage, switching and bouncing instability, loop behavior, and recovery after misroutes, and it links early-turn errors to downstream collapse using cascading-error attribution. We further introduce stress tests that simulate reformulation, long-horizon corrections, and tool-latency delays to probe robustness beyond static annotations. Across routing variants, confidence-aware gating yields the strongest stability improvement, achieving routing accuracy of 0.77 while substantially reducing handoff churn, with switching 0.11 and bounce 0.01, relative to a learned baseline with 0.65 accuracy, switching 0.44, and bounce 0.09. At the same time, confidence gating can trade progress for precision when it suppresses belief updates, highlighting an accuracy-progress tension that is important for deployment tuning. Diagnostic summaries identify misrouting and empty-state updates as dominant contributors, while looping is comparatively rare. Finally, applying the same evaluation to SGD shows that coordination challenges persist under schema shift. Overall, the proposed metrics and implementation blueprint provide a reproducible basis for diagnosing coordination failures and selecting orchestration policies for deployment.",
+  "tldr": "This work presents an evaluation-first pipeline for multi-domain task-oriented dialogue on MultiWOZ 2.2 that decouples routing from generation and exposes measurable failure modes, and proposes metrics and implementation blueprint that provide a reproducible basis for diagnosing coordination failures and selecting orchestration policies for deployment.",
+  "year": 2026,
+  "venue": "Scientific Reports",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Abuzar Khan",
+   "Fahad Masood",
+   "Abid Iqbal",
+   "Ahmad Junaid",
+   "Saad Arif",
+   "Mohammed Al-Naeem"
+  ],
+  "citations": 5,
+  "source": "semanticscholar",
+  "source_id": "328aa8ff60ee992cc39d20a5a99ffa2cfd6686be",
+  "paper_id": "doi:10.1038/s41598-026-42158-y",
+  "doi": "10.1038/s41598-026-42158-y",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/328aa8ff60ee992cc39d20a5a99ffa2cfd6686be",
+  "published_iso": "2026-03-03"
+ },
+ {
+  "title": "Online Scheduling of Federated Learning with In-Network Aggregation and Flow Routing",
+  "title_norm": "online scheduling of federated learning with in network aggregation and flow rou",
+  "abstract": "Continuously orchestrating in-network model aggregations for federated learning faces fundamental challenges such as the combinatorial nature of traffic reduction, the dynamic trade-offs between system overhead and model convergence, and the unpredictable inputs from uncertain system environments. In this work, we model a nonlinear mixed-integer program to optimize the long-term total cost of federated learning computation overhead, traffic reduction, network delay, and programmable switch reconfigurations over time. To attack the lexicographic minimax, submodular, and online nature of this problem, we propose a polynomial-time algorithmic framework to judiciously designate the timing of reconfigurations, while designing and invoking a linearized transformation for selecting routing paths, a greedy sub-algorithm for selecting aggregation locations, and an online learning sub-algorithm for controlling federated learning convergence. We demonstrate our rigorous mathematical insights behind our algorithms, and prove the competitive ratio as the performance guarantee. Using trace-driven evaluations, we have validated our approach's superiority over existing methods.",
+  "tldr": "",
+  "year": 2024,
+  "venue": "Annual IEEE Communications Society Conference on Sensor, Mesh and Ad Hoc Communications and Networks",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Min Ji",
+   "Lei Jiao",
+   "Yitao Fan",
+   "YangQuan Chen",
+   "Zhuzhong Qian",
+   "Ji Qi"
+  ],
+  "citations": 5,
+  "source": "semanticscholar",
+  "source_id": "8963c5a30fffc51094dbc795754002172a228b7f",
+  "paper_id": "dblp:conf/secon/Ji0FCQQLY24",
+  "doi": "10.1109/SECON64284.2024.10934850",
+  "arxiv_id": "",
+  "dblp_key": "conf/secon/Ji0FCQQLY24",
+  "paper_url": "https://www.semanticscholar.org/paper/8963c5a30fffc51094dbc795754002172a228b7f",
+  "published_iso": "2024-12-02"
+ },
+ {
+  "title": "Optimizing relay node placement and routing in WBANs using free search krill herd and harmony search algorithm",
+  "title_norm": "optimizing relay node placement and routing in wbans using free search krill her",
+  "abstract": "",
+  "tldr": "A mathematical model for optimization of relay node placement in WBAN using Free Search Krill Herd (FSKH) algorithm because of its diversified phases of searching has been proposed and a routing protocol for energy efficient and reliable for data transmission over WBAN by using Harmony Search (HS) algorithm has been designed.",
+  "year": 2024,
+  "venue": "Multimedia tools and applications",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Sushree Chinmayee Patra",
+   "T. Samal",
+   "M. R. Kabat",
+   "M. R. Mishra",
+   "Ram Chandra Barik"
+  ],
+  "citations": 6,
+  "source": "semanticscholar",
+  "source_id": "93ca59438720f7d891caffa7fc8a02391ce314da",
+  "paper_id": "dblp:journals/mta/PatraSKMB25",
+  "doi": "10.1007/s11042-024-19085-z",
+  "arxiv_id": "",
+  "dblp_key": "journals/mta/PatraSKMB25",
+  "paper_url": "https://www.semanticscholar.org/paper/93ca59438720f7d891caffa7fc8a02391ce314da",
+  "published_iso": "2024-04-24"
+ },
+ {
+  "title": "Privacy Guard & Token Parsimony by Prompt and Context Handling and LLM Routing",
+  "title_norm": "privacy guard token parsimony by prompt and context handling and llm routing",
+  "abstract": "The large-scale adoption of Large Language Models (LLMs) forces a trade-off between operational cost (OpEx) and data privacy. Current routing frameworks reduce costs but ignore prompt sensitivity, exposing users and institutions to leakage risks towards third-party cloud providers. We formalise the\"Inseparability Paradigm\": advanced context management intrinsically coincides with privacy management. We propose a local\"Privacy Guard\"-- a holistic contextual observer powered by an on-premise Small Language Model (SLM) -- that performs abstractive summarisation and Automatic Prompt Optimisation (APO) to decompose prompts into focused sub-tasks, re-routing high-risk queries to Zero-Trust or NDA-covered models. This dual mechanism simultaneously eliminates sensitive inference vectors (Zero Leakage) and reduces cloud token payloads (OpEx Reduction). A LIFO-based context compacting mechanism further bounds working memory, limiting the emergent leakage surface. We validate the framework through a 2x2 benchmark (Lazy vs. Expert users; Personal vs. Institutional secrets) on a 1,000-sample dataset, achieving a 45% blended OpEx reduction, 100% redaction success on personal secrets, and -- via LLM-as-a-Judge evaluation -- an 85% preference rate for APO-compressed responses over raw baselines. Our results demonstrate that Token Parsimony and Zero Leakage are mathematically dual projections of the same contextual compression operator.",
+  "tldr": "A local \"Privacy Guard\" is proposed-- a holistic contextual observer powered by an on-premise Small Language Model (SLM) -- that performs abstractive summarisation and Automatic Prompt Optimisation to decompose prompts into focused sub-tasks, re-routing high-risk queries to Zero-Trust or NDA-covered models.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "A. Langiu"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "dac9db447552974bc019cc54cd76562acb92d274",
+  "paper_id": "dblp:journals/corr/abs-2603-28972",
+  "doi": "10.48550/arXiv.2603.28972",
+  "arxiv_id": "2603.28972",
+  "dblp_key": "journals/corr/abs-2603-28972",
+  "paper_url": "https://www.semanticscholar.org/paper/dac9db447552974bc019cc54cd76562acb92d274",
+  "published_iso": "2026-03-30"
+ },
+ {
+  "title": "Hybrid Boustrophedon and Direction-Biased Region Transitions for Mobile Robot Coverage Path Planning: A Region-Based Multi-Cost Framework",
+  "title_norm": "hybrid boustrophedon and direction biased region transitions for mobile robot co",
+  "abstract": "Achieving efficient Coverage Path Planning (CPP) in indoor and semi-structured settings necessitates both organized area segmentation and dependable transitions between coverage zones. This research introduces an improved region-guided CPP framework that incorporates rectangular region expansion, Boustrophedon-based coverage within regions, and an obstacle-aware planner for transitioning between regions. In contrast to conventional methods that depend solely on A*-based routing, the suggested transition module utilizes a multi-weighted cost model that integrates Euclidean distance, obstacle density, and heading changes to create smoother, more context-sensitive links between regions. The approach is assessed on five representative grid maps inspired by the layouts of building corridors and greenhouse-like strip structures. Performance indicators—including intra-region coverage distance, inter-region transition cost, overall path distance, coverage ratio, and computation duration—illustrate the method’s efficiency. Experimental findings indicate consistent coverage rates ranging from 96% to 99%, with total computation times between 312 and 844 ms. When compared to traditional global Boustrophedon and spiral scanning methods, the proposed system attains noticeably shorter transition paths and enhanced navigation efficiency, particularly in narrow corridors and cluttered environments. In summary, the framework provides a modular, computationally efficient, and obstacle-aware solution that is well-suited for autonomous mobile robot coverage path planning tasks.",
+  "tldr": "An improved region-guided CPP framework that incorporates rectangular region expansion, Boustrophedon-based coverage within regions, and an obstacle-aware planner for transitioning between regions is introduced that is well-suited for autonomous mobile robot coverage path planning tasks.",
+  "year": 2025,
+  "venue": "Applied Sciences",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "S. Karakaya",
+   "Mehmet Zeki Konyar"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "05216b56bd1cdfab4e3a0b4a20f9f343afd8066b",
+  "paper_id": "doi:10.3390/app152312666",
+  "doi": "10.3390/app152312666",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.mdpi.com/2076-3417/15/23/12666/pdf?version=1764405955",
+  "published_iso": "2025-11-29"
+ },
+ {
+  "title": "COPA: Cost and Performance Aware Traffic Engineering Framework in Multicloud SD-WAN",
+  "title_norm": "copa cost and performance aware traffic engineering framework in multicloud sd w",
+  "abstract": "Businesses are increasingly using hybrid multi-cloud architectures, which divide workloads among public clouds (e.g., AWS, Azure, OCI, GCP) and branch offices. Despite being the industry standard for connectivity management, Software-Defined Wide Area Networking (SD-WAN) primarily optimizes for metrics like jitter and latency through its traffic engineering methods. This method ignores a significant and erratic operational expense: cloud data egress fees, which can account for 10 - 15% of the overall cloud bill and increase nonlinearly as user adoption and new features increase [1]. We introduce COPA (Cost-Optimized Path Aware), a novel SD-WAN framework that integrates both performance metrics and actual cloud egress costs into its routing decisions. COPA uses an adjustable multi-objective utility function to balance path latency and egress cost. COPA's application-aware policy engine is its key component. Through the use of specific Performance-Cost weights ($\\alpha, \\beta$) and traffic classification (e.g., latency-sensitive VoIP vs. cost-sensitive bulk data transfer), the architecture ensures that network path selection aligns with both application-level Service-Level Objectives (SLOs) and overall financial constraints. In our simulation, we show that COPA can lower egress costs by over 66 % compared to a performance-only routing scheme while maintaining a high weighted average SLO compliance of 93.7 %. Our findings provide a useful tool for businesses to control multi-cloud networking expenses without sacrificing user experience by quantifying the trade-off area between cost savings and performance.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "International Symposium on Embedded Multicore/Many-core Systems-on-Chip",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Venkateshwaran Dorai"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "ad511ae51b6dc387a96e62a010a3670c779d589d",
+  "paper_id": "dblp:conf/mcsoc/Dorai25a",
+  "doi": "10.1109/MCSoC67473.2025.00123",
+  "arxiv_id": "",
+  "dblp_key": "conf/mcsoc/Dorai25a",
+  "paper_url": "https://www.semanticscholar.org/paper/ad511ae51b6dc387a96e62a010a3670c779d589d",
+  "published_iso": "2025-12-15"
+ },
+ {
+  "title": "Embedded Cost-Effective VLSI Structures with Low-Power Scheduling and Spiking Convolutional Neural Network Inference",
+  "title_norm": "embedded cost effective vlsi structures with low power scheduling and spiking co",
+  "abstract": "The Cost-Effective VLSI Structures with Low-Power Scheduling and Spiking Convolutional Neural Network Inference (CVLPSC) process features a high-performance architecture that integrates advanced fingerprint sensing with robust cryptographic security and energy-efficient engineering for real-time applications. It includes a highly sensitive sensor structure designed to detect minute capacitive changes from fingerprints, optimized with shielding and buffering to improve performance while reducing noise. The pipelined charge integration technique facilitates rapid image capture, alongside security measures such as Kerckhoff's principle and SUCs, which enhance encryption key generation to defend against attacks. The SCNN modules provide strong processing capabilities, able to perform 100-million-pixel computations per second. The following metrics: energy consumption analysis, system energy comparison, throughput calculation, delay calculation, and routing overhead, several existing models such as EFMIL, CHVST, and ESDSB.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "2025 2nd International Conference on Artificial Intelligence and Knowledge Discovery in Concurrent Engineering (ICECONF)",
+  "publication_types": [
+   "Conference"
+  ],
+  "authors": [
+   "A. Rao",
+   "A. Abdelhafiz",
+   "Ali Samhan",
+   "Pradeep S. Kumar",
+   "S. Kiran",
+   "K. Dharmarajan"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "e62c3527123f6e08ddb5c01742cfc693ac543077",
+  "paper_id": "doi:10.1109/ICECONF65644.2025.11379689",
+  "doi": "10.1109/ICECONF65644.2025.11379689",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/e62c3527123f6e08ddb5c01742cfc693ac543077",
+  "published_iso": "2025-10-09"
+ },
+ {
+  "title": "Routing of cargo unmanned aerial vehicles in remote areas. Part 1",
+  "title_norm": "routing of cargo unmanned aerial vehicles in remote areas part 1",
+  "abstract": "A serious problem in the Russian Arctic, which can be solved through the use of unmanned aerial vehicles (UAVs) given the lack of year-round road access, remains the delivery of goods and the patrolling of forests to identify and monitor the development of wild fires. This article is devoted to the development of methods for optimal forest area patrol route plotting based on solving a generalized traveling salesman problem (GTSP) with precedence constraints. The implementation of route optimization methods is based on dynamic programming combined with a special decomposition-based framework for two variants of cost aggregation: additive and a variant corresponding to a minimax formulation; the mentioned approach allows for finding a compositional extremum in a fully acceptable time for a “two-cluster” (in terms of decomposition) problem. The first part of this article explores the possibilities of its application in model tasks focused on the problems in general aviation, as the first step in building methods and algorithms for solving practical UAV route optimization problems, which are of interest for organizing air transport operations in the Arctic Zone and for radical improvement wild fire monitoring. The research results showed that using dynamic programming to solve a problem with an additive criterion, complicated by a precedence constraint, requires significant time costs—in the model variant, the computation time was 29 hours, 24 minutes, and 49 seconds. Therefore, the second part of the article will consider a variant for solving the additive problem by setting the initial and final tasks, where the object of study will be a compositional mathematical programming (MP) model.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "Civil Aviation High Technologies",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "A. G. Chentsov",
+   "I. Poleshkina",
+   "A. Chentsov",
+   "P. Chentsov"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "236f2bb0233b828892b8c5fb6f27f4281de7bcdf",
+  "paper_id": "doi:10.26467/2079-0619-2026-29-1-53-83",
+  "doi": "10.26467/2079-0619-2026-29-1-53-83",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://avia.mstuca.ru/jour/article/download/2702/1470",
+  "published_iso": "2026-03-05"
+ },
+ {
+  "title": "A Cross‐Layer Spatial–Spectral Optimization Framework for Hybrid Routing and Load‐Balanced Channel Allocation in Intelligent Networks",
+  "title_norm": "a cross layer spatial spectral optimization framework for hybrid routing and loa",
+  "abstract": "Intelligent cross‐layer resource management mechanisms are required by the rapid development of 5G and new 6G networks, as they are heterogeneous in traffic requirements, ultra‐dense in deployment, and dynamic spectrum conditions. Traditional routing and fixed channel allocation schemes are independent and are usually associated with congestion hotspots, resource allocation imbalance, poor latency, and low reliability in multi‐hop wireless networks. A single cross‐layer framework is proposed in this paper that combines a Topology‐Optimized Hybrid Routing Protocol (TOHRP) and a Load‐Balanced Channel Allocation (LBCA) system in intelligent cellular networks that utilize the Dynamic Spectrum Access (DSA). The suggested method is a collaborative effort to optimize the spatial traffic and spectral resource allocation with the inclusion of congestion‐sensitive routing metrics, topology awareness, interference sensitivity, and adaptive channel selection. Multi‐metric routing cost function and load‐sensitive channel utility model are designed to optimize the throughput and fairness as well as stability in queues to meet the heterogeneous service needs of eMBB, URLLC, and mMTC traffic. Large‐scale NS‐3 simulations of the proposed framework show that the framework can achieve at most 30.5% throughput improvement, 53.6% lower latency, 15.8% increased packet delivery ratio, 74.8% reduced channel load fluctuation, and 38.5% increased energy efficiency in dense network conditions. The findings confirm the fact that spatial‐spectral optimization through coordination is a highly effective approach that can improve Quality of Service (QoS), scalability, and resilience, and therefore, the proposed framework can be used in the next generation of intelligent cellular, Internet of Things, and mission‐critical communication systems.",
+  "tldr": "The findings confirm the fact that spatial‐spectral optimization through coordination is a highly effective approach that can improve Quality of Service (QoS), scalability, and resilience, and therefore, the proposed framework can be used in the next generation of intelligent cellular, Internet of Things, and mission‐critical communication systems.",
+  "year": 2026,
+  "venue": "",
+  "publication_types": [],
+  "authors": [
+   "Emmanuel Ahatsi",
+   "O. Olanrewaju"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "4330b2f2e4688944a674026aad02fae920a63f89",
+  "paper_id": "doi:10.1002/eng2.70813",
+  "doi": "10.1002/eng2.70813",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1002/eng2.70813",
+  "published_iso": "2026-05-01"
+ }
+]

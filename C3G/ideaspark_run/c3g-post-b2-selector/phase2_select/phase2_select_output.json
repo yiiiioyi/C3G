@@ -1,0 +1,45 @@
+{
+  "selected_gaps": [
+    {
+      "gap": "No retrieved frontier method establishes whether a recovery candidate has positive rescue value relative to its own Base when task identity and rollout seed can reverse candidate rankings and prior outcome labels are unavailable for selection — stakes: robot-learning practitioners can deploy interventions that are merely different rather than better, while pooled benchmark conclusions fail to transfer across parent failures.",
+      "chosen_pattern_id": "reframe_as_solvable_object",
+      "anchor_alternates": [],
+      "companion_pattern": null,
+      "companion_rationale": "",
+      "selection_rationale": "This method-shaped gap remains load-bearing because a selector cannot establish Base-relative value from either static kinematics or terminal labels for every candidate branch. Reframe_as_solvable_object must therefore produce a faithful, compressed causal-attribution and uncertainty object from mandatory short env.step contact probes, with selection remaining downstream of that certified measurement rather than being the contribution by itself."
+    },
+    {
+      "gap": "No retrieved frontier method shows that a decision rule learned or calibrated on one labeled cohort remains informative when evaluated prospectively on a disjoint cohort whose parent mixture and candidate action realizations change — stakes: practitioners risk leakage-driven selector gains, and the intellectual claim of general recovery selection becomes indistinguishable from memorizing cohort-specific outcomes.",
+      "chosen_pattern_id": "structural_prior_encoding",
+      "anchor_alternates": [],
+      "companion_pattern": null,
+      "companion_rationale": "",
+      "selection_rationale": "This sibling shares the anchor's causal response sketch and passes the removal test because, without a role-canonical invariance construction, the sketch is parent-ID-specific and the anchor's claim loses verifiability on held-out parents. Structural_prior_encoding makes the sketch invariant to object-instance relabeling and global task-frame changes, so the same fixed-dimensional attribution object can be evaluated prospectively without learned cohort lookup."
+    }
+  ],
+  "coherence_thread_type": "shared_object",
+  "deliverable_coverage": "method — the anchor's reframe_as_solvable_object pattern yields a runnable short-contact causal attribution/uncertainty estimator and abstaining Base-relative selector; the sibling's structural_prior_encoding makes its fixed-dimensional object reusable across held-out parents.",
+  "composition_note": "",
+  "pattern_saturation": {
+    "reframe_as_solvable_object": {
+      "share": 0.27,
+      "saturation_band": "mid_frequency",
+      "selection_note": ""
+    },
+    "structural_prior_encoding": {
+      "share": 0.13,
+      "saturation_band": "mid_frequency",
+      "selection_note": ""
+    }
+  },
+  "deferred_gaps": [
+    {
+      "gap": "No retrieved frontier method determines when the evidence supports recovery, harmless non-intervention, or abstention while treating physical harm as a coequal outcome rather than a secondary safety screen — stakes: forced selection can turn recoverable failures into damaging actions, and the field lacks a falsifiable account of the rescue-safety tradeoff for frozen stochastic policies.",
+      "reason": "fails removal test — coequal harm intervals and abstention are required outputs of the anchor's causal uncertainty object, but this gap needs no separate mechanism leg"
+    },
+    {
+      "gap": "No retrieved frontier paper tests whether absolute per-action acceptability is an adequate basis for choosing among recovery candidates whose meaning is defined by improvement over a parent-specific Base — stakes: systems calibrated globally can reverse their choices across tasks, and published aggregate gains may rest on an unexamined comparison assumption.",
+      "reason": "fails removal test — the anchor's candidate-to-own-Base intervention basis already makes absolute scoring an ablation, so a separate diagnostic leg would be confirmatory"
+    }
+  ]
+}

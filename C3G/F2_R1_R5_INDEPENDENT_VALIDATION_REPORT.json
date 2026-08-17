@@ -1,0 +1,44 @@
+{
+  "authorization": "R1_T6_FULL_SCREEN_RESTART_AUTHORIZED",
+  "case_repeat_counts": {
+    "known_success": 3,
+    "recovered_time_limit": 3
+  },
+  "created_at_utc": "2026-07-15T11:53:42.502368+00:00",
+  "episodes_completed": 6,
+  "full_screen_episode_count": 0,
+  "infrastructure_failure_count": 0,
+  "only_authority_path_corrected": true,
+  "policy_action_rejection_count": 0,
+  "post_terminal_step_attempts": 0,
+  "provider_requests_after_terminal": 0,
+  "r1_t6_started": false,
+  "repeat_bundles_completed": 6,
+  "schema_version": "c3g_f2_r1_r5_independent_validation_v1",
+  "scientific_protocol_changed": false,
+  "service_health": {
+    "pid": 656874,
+    "policy_loaded": true,
+    "policy_protocol_version": "c3g_frozen_policy_v3",
+    "service_started_by_c3g": false,
+    "status": "healthy"
+  },
+  "service_identity_drift": false,
+  "service_identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+  "source_scientific_status": "F2_R1_DETERMINISTIC_EPISODE_REVALIDATION_PASS",
+  "status": "F2_R1_T5_DETERMINISTIC_REVALIDATION_PASS",
+  "termination_semantics_changed": false,
+  "termination_steps": {
+    "known_success": [
+      99,
+      99,
+      99
+    ],
+    "recovered_time_limit": [
+      400,
+      400,
+      400
+    ]
+  },
+  "value_error_observed": false
+}

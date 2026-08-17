@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/home/yixiuhong/.conda/envs/c3g_libero_pro/bin/python",
+    "/home/__compress_data/yixiuhong/C3G/scripts/run_libero_pro_restore_audit.py",
+    "--config",
+    "/home/__compress_data/yixiuhong/C3G/configs/libero_pro_restore_gate.json",
+    "--tasks",
+    "1",
+    "--parents",
+    "2",
+    "--actions",
+    "2",
+    "--repeats",
+    "3",
+    "--output-dir",
+    "/home/__compress_data/yixiuhong/C3G/outputs/f1_r1_libero_pro_restore_gate_20260715"
+  ],
+  "config_sha256": "5f358323c135bea0e8b3d982fac771c80a9f6385425e162cdc0bb9d426f670f7",
+  "returncode": 2,
+  "stderr": "Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\nPlease upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\nSee the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\n",
+  "stdout": "[info] Using default task order for benchmark 'libero_spatial_swap' (10 tasks).\n[Warning]: datasets path /home/yixiuhong/c3g_benchmarks/LIBERO-PRO-DATA/datasets does not exist!\n[Warning]: datasets path /home/yixiuhong/c3g_benchmarks/LIBERO-PRO-DATA/datasets does not exist!\n{\"all_comparisons_exact\": false, \"base_screen_authorized\": false, \"benchmark_identity_sha256\": \"0559fc9294068ba34cb0f7635b15ca021e9a34c790e4bbf3dbf40ff06f103727\", \"candidate_generated\": false, \"collector_git_commit\": \"3d1c10d4746f0aac6fc8e494ff8d798914f46ff1\", \"comparison_count\": 0, \"comparisons\": [], \"config_sha256\": \"5f358323c135bea0e8b3d982fac771c80a9f6385425e162cdc0bb9d426f670f7\", \"environment_identities\": [{\"adapter_input_action_stage\": \"environment_action_chunk\", \"benchmark\": \"LIBERO-PRO\", \"benchmark_identity_sha256\": \"0559fc9294068ba34cb0f7635b15ca021e9a34c790e4bbf3dbf40ff06f103727\", \"environment_action_transform_id\": \"libero_osc_pose_clip_panda_gripper_sign_v2\", \"environment_seed\": 20260715, \"episode_index\": 0, \"libero_version\": \"MISSING\", \"libgl_always_software\": \"1\", \"mujoco_gl\": \"glx\", \"mujoco_version\": \"3.2.3\", \"official_code_commit\": \"eafdb809426b13153aa1e4c42d6601844217dfec\", \"official_dataset_revision\": \"3a33dc4cfbea7ff5eac6764e9c557500972b6259\", \"perturbation\": \"Position\", \"pyopengl_platform\": \"glx\", \"renderer_offsamples\": 0, \"robosuite_version\": \"1.4.0\", \"snapshot_schema\": \"c3g_libero_replay_snapshot_v1\", \"suite\": \"libero_spatial_swap\", \"task_id\": 0, \"task_identity\": {\"benchmark\": \"LIBERO-PRO\", \"code_commit\": \"eafdb809426b13153aa1e4c42d6601844217dfec\", \"dataset_revision\": \"3a33dc4cfbea7ff5eac6764e9c557500972b6259\", \"environment_seed\": 20260715, \"episode_index\": 0, \"perturbation\": \"Position\", \"schema_version\": \"c3g_libero_pro_state_identity_v1\", \"suite\": \"libero_spatial_swap\", \"task_id\": 0}, \"task_identity_sha256\": \"b724e1dd8080e6bdc4c79def6a46e1697044c09509d787db8aa81b2b64251f01\"}], \"external_policy_called\": false, \"local_policy_loaded\": false, \"reason\": \"LiberoStateError: restored state closure hash differs from captured snapshot\", \"registered_bounds\": {\"actions\": 2, \"parents\": 2, \"repeats\": 3, \"tasks\": 1}, \"selector_or_critic_trained\": false, \"snapshot_inventories\": [{\"initial_observation_hash\": \"5760c19530ce6dd331ae3c513ab1ac6b39520239702db28c2c5379bc090014bc\", \"initial_state_hash\": \"33a989ef714e900f0ab1f04b4e83942e791133ab86be8a379d683c6ba378d7ff\", \"parent_index\": 0, \"section_counts\": {\"controller\": 40, \"model\": 2, \"observable\": 124, \"renderer\": 1, \"rng\": 2, \"robot\": 19, \"sim\": 8, \"task\": 4, \"wrapper\": 3}, \"state_field_count\": 203, \"task_identity\": {\"benchmark\": \"LIBERO-PRO\", \"code_commit\": \"eafdb809426b13153aa1e4c42d6601844217dfec\", \"dataset_revision\": \"3a33dc4cfbea7ff5eac6764e9c557500972b6259\", \"environment_seed\": 20260715, \"episode_index\": 0, \"perturbation\": \"Position\", \"schema_version\": \"c3g_libero_pro_state_identity_v1\", \"suite\": \"libero_spatial_swap\", \"task_id\": 0}, \"task_identity_sha256\": \"b724e1dd8080e6bdc4c79def6a46e1697044c09509d787db8aa81b2b64251f01\"}], \"status\": \"LIBERO_PRO_REAL_RESTORE_FAIL\"}\n",
+  "worker_python": "/home/yixiuhong/.conda/envs/c3g_libero_pro/bin/python"
+}

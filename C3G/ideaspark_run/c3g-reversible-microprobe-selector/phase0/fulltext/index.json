@@ -1,0 +1,128 @@
+{
+  "user_ref:title:ASID: Active Exploration for System Identification in Robotic Manipulation": {
+    "file": "fulltext/user_ref_title_ASID__Active_Exploration_for_System_Identification_in_Robotic_Manipulation.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:title:ActSafe: Active Exploration with Safety Constraints for Reinforcement Learning": {
+    "file": "fulltext/user_ref_title_ActSafe__Active_Exploration_with_Safety_Constraints_for_Reinforcement_Learning.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:title:AcTExplore: Active Tactile Exploration of Unknown Objects": {
+    "file": "fulltext/user_ref_title_AcTExplore__Active_Tactile_Exploration_of_Unknown_Objects.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:title:Robust Contact-rich Manipulation through Implicit Motor Adaptation": {
+    "file": "fulltext/user_ref_title_Robust_Contact-rich_Manipulation_through_Implicit_Motor_Adaptation.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:title:Active Exploration for Robotic Manipulation": {
+    "file": "fulltext/user_ref_title_Active_Exploration_for_Robotic_Manipulation.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:title:Safe Active Dynamics Learning and Control: A Sequential Exploration-Exploitation Framework": {
+    "file": "fulltext/user_ref_title_Safe_Active_Dynamics_Learning_and_Control__A_Sequential_Exploration-Exploitation_Framework.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:title:Imagine2touch: Predictive Tactile Sensing for Robotic Manipulation": {
+    "file": "fulltext/user_ref_title_Imagine2touch__Predictive_Tactile_Sensing_for_Robotic_Manipulation.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:arxiv_id:2404.12308": {
+    "file": "fulltext/user_ref_arxiv_id_2404.12308.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:arxiv_id:2008.11700": {
+    "file": "fulltext/user_ref_arxiv_id_2008.11700.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:arxiv_id:2405.01192": {
+    "file": "fulltext/user_ref_arxiv_id_2405.01192.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:arxiv_id:2410.09486": {
+    "file": "fulltext/user_ref_arxiv_id_2410.09486.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:arxiv_id:2210.12806": {
+    "file": "fulltext/user_ref_arxiv_id_2210.12806.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:arxiv_id:2412.11829": {
+    "file": "fulltext/user_ref_arxiv_id_2412.11829.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:arxiv_id:2310.08745": {
+    "file": "fulltext/user_ref_arxiv_id_2310.08745.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  }
+}

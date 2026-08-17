@@ -1,0 +1,644 @@
+{
+  "authority_lock": {
+    "episode_bundle_count": 72,
+    "episode_bundles": [
+      {
+        "episode_index": 0,
+        "manifest_sha256": "faf1b0b21348f3439071395d49742491ca556085e5337d9755257e4e12d46b81",
+        "path": "episodes/suite-00-libero_spatial_swap-task-00-episode-00/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 0
+      },
+      {
+        "episode_index": 1,
+        "manifest_sha256": "77dd640b6484427617d35dd1bee0af8e710772c0e9874cbb1fb5a3089f4636d6",
+        "path": "episodes/suite-00-libero_spatial_swap-task-00-episode-01/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 0
+      },
+      {
+        "episode_index": 2,
+        "manifest_sha256": "799ed80ed06388b12ce320b2fca56f53d0e43e870dacbd6660985c202856c35a",
+        "path": "episodes/suite-00-libero_spatial_swap-task-00-episode-02/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 0
+      },
+      {
+        "episode_index": 3,
+        "manifest_sha256": "e9afb6dd27c208a37ad8a1da314c2a8770fdf4c310f051550588f3b6a0bd1681",
+        "path": "episodes/suite-00-libero_spatial_swap-task-00-episode-03/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 0
+      },
+      {
+        "episode_index": 4,
+        "manifest_sha256": "a70e8861d73420f70fb2724f33589dd95d2cffdccdbbd6080be989d9b558f06a",
+        "path": "episodes/suite-00-libero_spatial_swap-task-00-episode-04/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 0
+      },
+      {
+        "episode_index": 5,
+        "manifest_sha256": "32af9f1416fc21a6c54dd958e0df212df4eed4fbc0336f90d4a3d06c55244c88",
+        "path": "episodes/suite-00-libero_spatial_swap-task-00-episode-05/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 0
+      },
+      {
+        "episode_index": 0,
+        "manifest_sha256": "1c841c6619c05682f709628385775f6d91ce3d778c00b012a9e34a08a49ef4fd",
+        "path": "episodes/suite-00-libero_spatial_swap-task-01-episode-00/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 1
+      },
+      {
+        "episode_index": 1,
+        "manifest_sha256": "6ffe56813fa71260599527d717d569a7fc18f49532fc7afc0e57ae7cef7273f6",
+        "path": "episodes/suite-00-libero_spatial_swap-task-01-episode-01/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 1
+      },
+      {
+        "episode_index": 2,
+        "manifest_sha256": "bb0ab702da3cc51e5e6c2c414799f9ec567575f3eb7d37aa55fb6ce43c1a3d71",
+        "path": "episodes/suite-00-libero_spatial_swap-task-01-episode-02/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 1
+      },
+      {
+        "episode_index": 3,
+        "manifest_sha256": "61c150df2754ab75f44a81141ced4f6fb3b0998895d7a1d293df83dfe7d0c394",
+        "path": "episodes/suite-00-libero_spatial_swap-task-01-episode-03/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 1
+      },
+      {
+        "episode_index": 4,
+        "manifest_sha256": "cd5e9e0dcb1ff3fbbd7ae9da9e00b315982133657be76a7439268d7c090aba34",
+        "path": "episodes/suite-00-libero_spatial_swap-task-01-episode-04/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 1
+      },
+      {
+        "episode_index": 5,
+        "manifest_sha256": "1e9097f80d07c3a1b0f11e68dafe81993e0501d9e21aea0f62a9597f624b00f9",
+        "path": "episodes/suite-00-libero_spatial_swap-task-01-episode-05/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 1
+      },
+      {
+        "episode_index": 0,
+        "manifest_sha256": "404904ee8d6b9c3db4e1f4d3f05e29ba565b5188be68eeed8fa3eccd276a550f",
+        "path": "episodes/suite-00-libero_spatial_swap-task-02-episode-00/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 2
+      },
+      {
+        "episode_index": 1,
+        "manifest_sha256": "cbfb4321b7a85ebb463772156dfd71cb0e9f115f88a4ae41e535dcce2da480ff",
+        "path": "episodes/suite-00-libero_spatial_swap-task-02-episode-01/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 2
+      },
+      {
+        "episode_index": 2,
+        "manifest_sha256": "b53b5e5b581ad2b8d875966237b134c4f59ad41963c1a289694e31c014fac5f9",
+        "path": "episodes/suite-00-libero_spatial_swap-task-02-episode-02/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 2
+      },
+      {
+        "episode_index": 3,
+        "manifest_sha256": "afc36f30020220f4620620fc8354cfad83bef100efc10282eedbd56023605823",
+        "path": "episodes/suite-00-libero_spatial_swap-task-02-episode-03/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 2
+      },
+      {
+        "episode_index": 4,
+        "manifest_sha256": "fed3f433f110a0c8415471f221fb676b99fb88806063e030d3a85004307ab708",
+        "path": "episodes/suite-00-libero_spatial_swap-task-02-episode-04/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 2
+      },
+      {
+        "episode_index": 5,
+        "manifest_sha256": "27be4e5c01ebf9075d0893e1687e1e14d5ac3dfd5fe91a6e7371151352b6643d",
+        "path": "episodes/suite-00-libero_spatial_swap-task-02-episode-05/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 2
+      },
+      {
+        "episode_index": 0,
+        "manifest_sha256": "bcca6a5ee9a3940a164f4ed9610b4a56c92aec2a9ea054e1ed3a2f97d1cc6c80",
+        "path": "episodes/suite-00-libero_spatial_swap-task-03-episode-00/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 3
+      },
+      {
+        "episode_index": 1,
+        "manifest_sha256": "9ea0ec92e6c1465f4d76b3a7e33d2327faa160ed3c4a081b488f45599881ccdb",
+        "path": "episodes/suite-00-libero_spatial_swap-task-03-episode-01/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 3
+      },
+      {
+        "episode_index": 2,
+        "manifest_sha256": "adc39a4e30056cddfc1bb7d1f0d82acdad00ebfeacdb75e539d086472af4a5aa",
+        "path": "episodes/suite-00-libero_spatial_swap-task-03-episode-02/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 3
+      },
+      {
+        "episode_index": 3,
+        "manifest_sha256": "1db6f5040504496eb185cd51fdadede397f8135fe84d1d06d7462b31aa6d59d7",
+        "path": "episodes/suite-00-libero_spatial_swap-task-03-episode-03/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 3
+      },
+      {
+        "episode_index": 4,
+        "manifest_sha256": "cb5d20063fcd640861ca86307d2993fea35d9689bebe8d54b5c09e9d4148032e",
+        "path": "episodes/suite-00-libero_spatial_swap-task-03-episode-04/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 3
+      },
+      {
+        "episode_index": 5,
+        "manifest_sha256": "ac34ed1f4f5d8e96912820d99595cbdfd8aeef9c08b44caf82b34dd7cbdab861",
+        "path": "episodes/suite-00-libero_spatial_swap-task-03-episode-05/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 3
+      },
+      {
+        "episode_index": 0,
+        "manifest_sha256": "fdd8d68ccc744f10262458b49e96ef29a3655058029486d6391f8bd855f3cb26",
+        "path": "episodes/suite-00-libero_spatial_swap-task-04-episode-00/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 4
+      },
+      {
+        "episode_index": 1,
+        "manifest_sha256": "239374ab376c83171ae5552631129e92afd76bca2fcd89a1baae54d1484373dd",
+        "path": "episodes/suite-00-libero_spatial_swap-task-04-episode-01/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 4
+      },
+      {
+        "episode_index": 2,
+        "manifest_sha256": "04cea599e6f6fa5a6ccd8916798bd9175cbc209138fdf9f818e2e65a224a1905",
+        "path": "episodes/suite-00-libero_spatial_swap-task-04-episode-02/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 4
+      },
+      {
+        "episode_index": 3,
+        "manifest_sha256": "9291fb1ba20396d6673925e5cd1ac26a4977a591256ae846d5ff6423947fee2b",
+        "path": "episodes/suite-00-libero_spatial_swap-task-04-episode-03/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 4
+      },
+      {
+        "episode_index": 4,
+        "manifest_sha256": "9f6279dac6640090821b9707335b9dcd4fb700f487fd2657bb00be13dfabfe43",
+        "path": "episodes/suite-00-libero_spatial_swap-task-04-episode-04/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 4
+      },
+      {
+        "episode_index": 5,
+        "manifest_sha256": "54d584c16d9bb52bdbf5ed135265b281ce46ce9a8fc3a9a888f649a06c08a16c",
+        "path": "episodes/suite-00-libero_spatial_swap-task-04-episode-05/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 4
+      },
+      {
+        "episode_index": 0,
+        "manifest_sha256": "c1c9ebd689f2aeaa3d4a614619700dee932476b08d78d277c74730d2f95d752b",
+        "path": "episodes/suite-00-libero_spatial_swap-task-05-episode-00/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 5
+      },
+      {
+        "episode_index": 1,
+        "manifest_sha256": "a62a4f4b68de2bdbfefd435a5ab13ce231dc1abafc3c81fe6f2fee1f27473797",
+        "path": "episodes/suite-00-libero_spatial_swap-task-05-episode-01/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 5
+      },
+      {
+        "episode_index": 2,
+        "manifest_sha256": "50f06662507e560a8fd8d76aa2362a7f578fbc5767f6bdff3e7269b146d69ac2",
+        "path": "episodes/suite-00-libero_spatial_swap-task-05-episode-02/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 5
+      },
+      {
+        "episode_index": 3,
+        "manifest_sha256": "4eac76a2d8a1d821d044e02f2e2c93dff09872296646600a22c6348830132591",
+        "path": "episodes/suite-00-libero_spatial_swap-task-05-episode-03/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 5
+      },
+      {
+        "episode_index": 4,
+        "manifest_sha256": "bfc355b5558322eff6f1d92085eb1b6231e73829e56de8a4a517d628feda231f",
+        "path": "episodes/suite-00-libero_spatial_swap-task-05-episode-04/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 5
+      },
+      {
+        "episode_index": 5,
+        "manifest_sha256": "d7b9fbec42d091725ad04f53c98f1f3de10ae738951bb99de102b551a47dd932",
+        "path": "episodes/suite-00-libero_spatial_swap-task-05-episode-05/EPISODE_MANIFEST.json",
+        "suite": "libero_spatial_swap",
+        "task_id": 5
+      },
+      {
+        "episode_index": 0,
+        "manifest_sha256": "68b6c66c576c6e60e4d71e41dd3339db1b4e080b8920d3502ee5ac24e778e85b",
+        "path": "episodes/suite-01-libero_goal_swap-task-00-episode-00/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 0
+      },
+      {
+        "episode_index": 1,
+        "manifest_sha256": "ca85f059735597b8467a9a2b410b0626c13cb12f484dd92ea02c33117f7887f9",
+        "path": "episodes/suite-01-libero_goal_swap-task-00-episode-01/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 0
+      },
+      {
+        "episode_index": 2,
+        "manifest_sha256": "6cb053b87ed54f652ea93c2ec7191caa4f186259265fdd4ab51ff02de5f9202b",
+        "path": "episodes/suite-01-libero_goal_swap-task-00-episode-02/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 0
+      },
+      {
+        "episode_index": 3,
+        "manifest_sha256": "62928ced84a959e6523226681e58bad07425b32ffb5ea24be63f49cd62a68a00",
+        "path": "episodes/suite-01-libero_goal_swap-task-00-episode-03/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 0
+      },
+      {
+        "episode_index": 4,
+        "manifest_sha256": "a1e4494e206b893a6e53d6e1e5d065ec983aacc75d02caf6a89f93e933e89d67",
+        "path": "episodes/suite-01-libero_goal_swap-task-00-episode-04/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 0
+      },
+      {
+        "episode_index": 5,
+        "manifest_sha256": "7d71cfe8a02dd7736ca0c9b4cf105aed354185f3f63a495a667da21981f87974",
+        "path": "episodes/suite-01-libero_goal_swap-task-00-episode-05/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 0
+      },
+      {
+        "episode_index": 0,
+        "manifest_sha256": "0ca4b7f989958839afc852dfbc7bf5b69dcfe06526b7c857743aa6bbabbad9a9",
+        "path": "episodes/suite-01-libero_goal_swap-task-01-episode-00/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 1
+      },
+      {
+        "episode_index": 1,
+        "manifest_sha256": "38b71458a6c1a35b20f4c0e8254f7895f88fe39266daf40bd5827cc24b5bb9f1",
+        "path": "episodes/suite-01-libero_goal_swap-task-01-episode-01/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 1
+      },
+      {
+        "episode_index": 2,
+        "manifest_sha256": "3aac32be2054da54eed7a369c603ef9392b97e200f1cc00d05ab1f165bfe4b6b",
+        "path": "episodes/suite-01-libero_goal_swap-task-01-episode-02/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 1
+      },
+      {
+        "episode_index": 3,
+        "manifest_sha256": "9cc018957916edda62a24c9f7a6bf40277c42e5c000626310ae123d9cc24f1af",
+        "path": "episodes/suite-01-libero_goal_swap-task-01-episode-03/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 1
+      },
+      {
+        "episode_index": 4,
+        "manifest_sha256": "b94bd9e826a96dbb2a59fa1efd46fa40fe5d544e5b8aec16347e285dbad2c978",
+        "path": "episodes/suite-01-libero_goal_swap-task-01-episode-04/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 1
+      },
+      {
+        "episode_index": 5,
+        "manifest_sha256": "6a10bbb36fefd34da73841d8bb6f404e87d6ed99d5c537f00b294a8d1e20fd7b",
+        "path": "episodes/suite-01-libero_goal_swap-task-01-episode-05/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 1
+      },
+      {
+        "episode_index": 0,
+        "manifest_sha256": "b21c715ccba658cced5d4a81ab853b7bfa7f6c01ab4d6dd8b51d1c520cad5870",
+        "path": "episodes/suite-01-libero_goal_swap-task-02-episode-00/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 2
+      },
+      {
+        "episode_index": 1,
+        "manifest_sha256": "5149987b9acc88d443eb8ab84f851cc4959f4561989c605d26924885d23c0d0a",
+        "path": "episodes/suite-01-libero_goal_swap-task-02-episode-01/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 2
+      },
+      {
+        "episode_index": 2,
+        "manifest_sha256": "7c196742bf14eb1dfad6c95c5219c2d13930551e4911e7ed1c3ed69bdbe4b62d",
+        "path": "episodes/suite-01-libero_goal_swap-task-02-episode-02/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 2
+      },
+      {
+        "episode_index": 3,
+        "manifest_sha256": "730d482e9793b11c62fa05b175ab392ad6fe6e757e4a466ac61f5d15aac80e61",
+        "path": "episodes/suite-01-libero_goal_swap-task-02-episode-03/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 2
+      },
+      {
+        "episode_index": 4,
+        "manifest_sha256": "a5b62bffd94f6f0390983e2be4d0fceaf7337c65b313169c963217ef0c2aeb06",
+        "path": "episodes/suite-01-libero_goal_swap-task-02-episode-04/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 2
+      },
+      {
+        "episode_index": 5,
+        "manifest_sha256": "bc96ee9091cdedbb1414592e8f81ecc3d534f1f88922c4d39b8da1e57333eabc",
+        "path": "episodes/suite-01-libero_goal_swap-task-02-episode-05/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 2
+      },
+      {
+        "episode_index": 0,
+        "manifest_sha256": "750ef5fda816125313901c6293c3fdfb82774e09d6f32314e225f0d7c1092f13",
+        "path": "episodes/suite-01-libero_goal_swap-task-03-episode-00/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 3
+      },
+      {
+        "episode_index": 1,
+        "manifest_sha256": "4761f0cdb8cf09b95e292469b195c538027d4d4968c52ed423d6bdac7fbec6cf",
+        "path": "episodes/suite-01-libero_goal_swap-task-03-episode-01/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 3
+      },
+      {
+        "episode_index": 2,
+        "manifest_sha256": "9bcf7be6e894d55394a10277cffaab99bccdf8184b04007292fb05b5280ac4f5",
+        "path": "episodes/suite-01-libero_goal_swap-task-03-episode-02/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 3
+      },
+      {
+        "episode_index": 3,
+        "manifest_sha256": "65482ab8cdd1cb46d6de0cc213c14112ebfd0987813e4721a98096cef9437561",
+        "path": "episodes/suite-01-libero_goal_swap-task-03-episode-03/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 3
+      },
+      {
+        "episode_index": 4,
+        "manifest_sha256": "f56724cfcf12321f0309c6e71ad0b5cf634c1d4cec30224ef49749327b30531a",
+        "path": "episodes/suite-01-libero_goal_swap-task-03-episode-04/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 3
+      },
+      {
+        "episode_index": 5,
+        "manifest_sha256": "ad8e883ccc74819c2c0947bf8b4b1375af0b2c2abe2851f19ab429721e1b35e9",
+        "path": "episodes/suite-01-libero_goal_swap-task-03-episode-05/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 3
+      },
+      {
+        "episode_index": 0,
+        "manifest_sha256": "992e8a09819c947e76fd71737d504370c54a89c04c1641d6b590f0c990cdbba8",
+        "path": "episodes/suite-01-libero_goal_swap-task-04-episode-00/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 4
+      },
+      {
+        "episode_index": 1,
+        "manifest_sha256": "ce93fcf51f8dbf349daa61f32bf3af6dd923cbe69ea14f51b3da479a7d31d16e",
+        "path": "episodes/suite-01-libero_goal_swap-task-04-episode-01/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 4
+      },
+      {
+        "episode_index": 2,
+        "manifest_sha256": "7d1becf5c1a12b0f5296af221f4d9b66046d6bda17b70787072db242fb887511",
+        "path": "episodes/suite-01-libero_goal_swap-task-04-episode-02/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 4
+      },
+      {
+        "episode_index": 3,
+        "manifest_sha256": "486a9769c6e3a3656064af27babc56e12c3b036d8626d278d01c32e121c3f1e8",
+        "path": "episodes/suite-01-libero_goal_swap-task-04-episode-03/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 4
+      },
+      {
+        "episode_index": 4,
+        "manifest_sha256": "ad7e7b7f2106f514364fbb62ad82e4ab2e028e9b2d70f1d3311308513b54cefc",
+        "path": "episodes/suite-01-libero_goal_swap-task-04-episode-04/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 4
+      },
+      {
+        "episode_index": 5,
+        "manifest_sha256": "4b329b4d4082fb81265c6fcb8a579632952d36bca54d817187120765907509bc",
+        "path": "episodes/suite-01-libero_goal_swap-task-04-episode-05/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 4
+      },
+      {
+        "episode_index": 0,
+        "manifest_sha256": "2b217ceec03d23e68689631fc64ab6fd20a70012d850dd4b34e94daf56f8fff8",
+        "path": "episodes/suite-01-libero_goal_swap-task-05-episode-00/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 5
+      },
+      {
+        "episode_index": 1,
+        "manifest_sha256": "970f469242f5b6116d6393b33a3d325efcd69897339ee4cf9c80996c8b8db98c",
+        "path": "episodes/suite-01-libero_goal_swap-task-05-episode-01/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 5
+      },
+      {
+        "episode_index": 2,
+        "manifest_sha256": "363dcaad227924301152801f6d35e2ccd062b3fea29bf61c8712af297f42416d",
+        "path": "episodes/suite-01-libero_goal_swap-task-05-episode-02/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 5
+      },
+      {
+        "episode_index": 3,
+        "manifest_sha256": "7fd1e7d8877026fdf2ca7fe5269f53255cc61afa8b8989507542caa1d0d7b8a3",
+        "path": "episodes/suite-01-libero_goal_swap-task-05-episode-03/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 5
+      },
+      {
+        "episode_index": 4,
+        "manifest_sha256": "bd98dcde74c8dcb27fc0c2fce5f9b4800e93d5df4bd02a380a253f7ae4e6dae7",
+        "path": "episodes/suite-01-libero_goal_swap-task-05-episode-04/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 5
+      },
+      {
+        "episode_index": 5,
+        "manifest_sha256": "852218d25d47cb2bc65b7157b29160563bf8249f75199544d9efb4949f77781d",
+        "path": "episodes/suite-01-libero_goal_swap-task-05-episode-05/EPISODE_MANIFEST.json",
+        "suite": "libero_goal_swap",
+        "task_id": 5
+      }
+    ],
+    "formal_manifest_canonical_sha256": "2a4ba0958e838a5ae7b357d7eddab4063bf22a700219a63bc41ffdee068b4ec7",
+    "formal_manifest_file_sha256": "25cd66fd6a5497ad9587d58795b612c816ed564a61abb5da441e50edd0f0a2d9",
+    "formal_report_sha256": "9dd3276447ac88a44b16b7e67d227332378eb3c98427515cde9a972fae800702",
+    "live_service": {
+      "health": {
+        "pid": 656874,
+        "policy_loaded": true,
+        "policy_protocol_version": "c3g_frozen_policy_v3",
+        "service_started_by_c3g": false,
+        "status": "healthy"
+      },
+      "identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64"
+    },
+    "selected_task_route_sha256": "bea1f3d8124b85289e2d78edea8740cf1bc9edafcf26182884cf1ddd204ee5a7",
+    "termination_patch_commit": "d5778ba5e36fa70318dcfed2f58862907cdd4e77"
+  },
+  "continue_gate": {
+    "f2_t6_authorized": false,
+    "minimum_action_recoverable_failures": 3,
+    "minimum_action_recoverable_proportion": 0.6,
+    "passed": false,
+    "required_evidence_complete_failure_count": 4,
+    "required_infrastructure_failure_count": 0
+  },
+  "created_at_utc": "2026-07-15T15:00:29.924729+00:00",
+  "data_use": [
+    "task_selection_development_evidence",
+    "failure_taxonomy_development_evidence"
+  ],
+  "evidence_audit": {
+    "episode_count": 6,
+    "evidence_complete_failure_count": 0,
+    "failure_count": 4,
+    "failure_stage_distribution": {
+      "UNDETERMINED": 4
+    },
+    "failure_type_distribution": {
+      "UNCLASSIFIED_INSUFFICIENT_EVIDENCE": 4
+    },
+    "recoverability_assessed_failure_count": 0,
+    "recoverable_count": null,
+    "recoverable_proportion": null,
+    "saved_evidence_limitation": "cryptographic hashes are noninvertible and aggregate contact flags are neither object-attributed nor trajectory-complete",
+    "selected_development_parents": [],
+    "success_reference_count": 2,
+    "universally_missing_fields": [
+      "eef_to_black_bowl_distance",
+      "gripper_to_bowl_contact",
+      "bowl_grasp_state",
+      "bowl_height_relative_to_ramekin",
+      "bowl_displacement_from_initial_pose",
+      "bowl_to_plate_distance",
+      "bowl_height_above_plate",
+      "bowl_stable_on_plate_evidence",
+      "drop_slip_event",
+      "collision_contact_signals",
+      "bowl_pose",
+      "eef_pose"
+    ]
+  },
+  "execution_boundaries": {
+    "candidate_generation_used": false,
+    "candidate_truth_audit_run": false,
+    "environment_rerun_count": 0,
+    "opportunity_or_oracle_run": false,
+    "policy_modified": false,
+    "policy_provider_request_count": 0,
+    "selector_or_critic_trained": false,
+    "task_reselected": false
+  },
+  "frozen_task_stages": [
+    "APPROACH_BLACK_BOWL",
+    "CONTACT_BLACK_BOWL",
+    "GRASP_BLACK_BOWL",
+    "LIFT_FROM_RAMEKIN",
+    "TRANSPORT_TO_PLATE",
+    "PLACE_ON_PLATE",
+    "RELEASE",
+    "SUCCESS"
+  ],
+  "material_passport": {
+    "origin_date": "2026-07-15T15:00:29.924729+00:00",
+    "origin_mode": "validate",
+    "origin_skill": "experiment-agent",
+    "verification_status": "ANALYZED",
+    "version_label": "f2_t5_failure_recoverability_v1"
+  },
+  "protocol_sha256": "69c7265d2d201f4b7db7de60a8ee36baa1c2b9de014c997976b0ad68841cd9c6",
+  "route": {
+    "basis": "ALL_FOUR_FAILURES_LACK_REQUIRED_OBJECT_LEVEL_NUMERIC_OR_EVENT_EVIDENCE",
+    "f2_t6_candidate_truth_audit_authorized": false,
+    "status": "PIPELINE_BLOCKED_INSUFFICIENT_FAILURE_EVIDENCE"
+  },
+  "schema_version": "c3g_f2_t5_failure_recoverability_report_v1",
+  "selected_task": {
+    "episode_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "expected_failure_indices": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "expected_failure_terminal_reason": "TIME_LIMIT",
+    "expected_success_indices": [
+      0,
+      4
+    ],
+    "failure_count": 4,
+    "failure_terminal_reasons": {
+      "TIME_LIMIT": 4
+    },
+    "init_row_identity_sha256": {
+      "0": "d9b6961b3114b6ad4c139164a27bac25e25dc61104579a7c709e089c18ce1584",
+      "1": "417043b56659ff0542f549bf1974f6094f146244701db8d413282c326c7b99c8",
+      "2": "3cd2156211def1e20d44ebbf7b59f34288aade8f36c438890fb49496d8510c81",
+      "3": "e3a1bcf4e7e056b0c2aa806bbe935c6dc3badf26992460576b848e1e94b43ef9",
+      "4": "1cae7d1701451152a3dc0925584501b96501960905550cb3b4bf528a98f95a54",
+      "5": "8b7e4374de8975f347a818e2753f75de9d54d599d13f93557bc6cb1cd40e030b"
+    },
+    "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+    "success_count": 2,
+    "success_rate": 0.3333333333333333,
+    "suite": "libero_spatial_swap",
+    "task_definition_identity_sha256": "0c63b5ce16374ff83d2b46f9a06e4406cfb1386927e6288f514e878d80c23dd0",
+    "task_id": 5
+  },
+  "status": "PIPELINE_BLOCKED_INSUFFICIENT_FAILURE_EVIDENCE"
+}

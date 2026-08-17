@@ -1,0 +1,406 @@
+{
+  "trace_report": {
+    "formalized_procedure": [
+      {
+        "step": "S1",
+        "consumes": [
+          "D={j=1..54: p_j in R^q, claimed z_j,C1 and z_j,C6 in one common but unspecified tensor space, group key g_j, sealed terminal labels y_j,C1,y_j,C6}"
+        ],
+        "produces": [
+          "54 paired parent records and grouped train/validation partitions"
+        ],
+        "verbatim_step_quote": "1. Load the existing 54-parent C3G paired record and its existing parent-group keys; for each parent retain the pre-handoff observation features, the full one-query C1 action-output tensor, the full one-query C6 action-output tensor, and the sealed paired terminal outcomes used only as labels.",
+        "note": "The JSON supplies no query signature, tensor axes, horizon, coordinate count, schema-equality check, group names, or per-group allocation. Reading A: each candidate API returns a fixed-shape open-loop chunk in one call. Reading B: each is the stated frozen state-conditioned policy/controller, so one call returns only its current action/output and a full future chunk requires new states from env.step. S1 is executable only under A, which is asserted as P2 but not established."
+      },
+      {
+        "step": "S2",
+        "consumes": [
+          "training-fold z tensors and group partition from S1"
+        ],
+        "produces": [
+          "standardization statistics and two purportedly anonymous same-schema standardized records per parent"
+        ],
+        "verbatim_step_quote": "2. Standardize tensor coordinates using training groups only, replace missing coordinates by zero with a shared mask folded into both records, and delete all candidate names, one-hot IDs, risk labels, checkpoint labels, terminal flags, and the excluded 212 engineered fluctuation features; output two anonymous same-schema records per parent.",
+        "note": "'shared mask folded into both records' has two defensible readings: a mask is appended as channels, or missingness is represented only by zero. These yield different encoder inputs and erasure semantics. Explicit metadata is deleted, but canonical slot order still identifies C1 versus C6."
+      },
+      {
+        "step": "S3",
+        "consumes": [
+          "two standardized records z_1,z_2 from S2"
+        ],
+        "produces": [
+          "r_1=e_theta(z_1), r_2=e_theta(z_2), each in R^d"
+        ],
+        "verbatim_step_quote": "3. Implement one shared bias-free homogeneous record encoder e_theta and compute r_1=e_theta(z_1), r_2=e_theta(z_2); unit-test e_theta(0)=0 and identical parameters for both calls.",
+        "note": "Bias-free alone establishes e(0)=0 only if every activation, normalization, skip path, and preprocessing map sends zero to zero. The architecture and the degree meant by homogeneous are not defined; the unit test is a finite implementation check, not a universal proof."
+      },
+      {
+        "step": "S4",
+        "consumes": [
+          "p in R^q and r_1,r_2 in R^d"
+        ],
+        "produces": [
+          "U(p),V(p) in R^(d by k), K=UV^T-VU^T in R^(d by d), scalar m=r_2^T K r_1, dispatch d=1{m>0}"
+        ],
+        "verbatim_step_quote": "4. Encode the parent observation p with h_eta, produce rank-k U_eta(p),V_eta(p), form K=UV^T-VU^T, and compute the sole margin m=r_2^T K r_1; the downstream decision path executes C6 when m>0 and otherwise executes C1.",
+        "note": "Dimensionally valid once d and k exist. The dispatch consumes the external fact that the second canonical slot is C6, so the procedure is not identity-free in the operational sense."
+      },
+      {
+        "step": "S5",
+        "consumes": [
+          "implemented S3-S4 maps and minibatches"
+        ],
+        "produces": [
+          "pass/fail results for swap, zero-record, and duplicate-record identities"
+        ],
+        "verbatim_step_quote": "5. Unit-test the operative identities on every minibatch: swapping the two anonymous records negates m, replacing either record by zero makes m zero, and duplicating either record into both inputs makes m zero; fail the build if any tolerance exceeds 1e-7.",
+        "note": "The identities follow algebraically in exact arithmetic from K^T=-K and e(0)=0; the executed instance returned 1,-1,0,0,0."
+      },
+      {
+        "step": "S6",
+        "consumes": [
+          "training-fold p,z pairs, group keys, discordant labels, ranks {2,4,8}"
+        ],
+        "produces": [
+          "purported fitted theta,eta and selected rank"
+        ],
+        "verbatim_step_quote": "6. Fit k in the preregistered set {2,4,8} by grouped leave-one-parent-group-out evaluation, optimizing worst-group 3H-R with the zero operator included and selecting ties by fewer switches, smaller rank, then lower norm.",
+        "note": "For fixed decisions, H_g and R_g define a finite discrete objective. No optimizer, feasible parameter search, surrogate, gradient estimator, initialization/restart rule, or nesting of training versus held-out selection is given. Because d=1{m>0}, the objective is piecewise constant in continuous network parameters. Group names and allocations are also absent."
+      },
+      {
+        "step": "S7",
+        "consumes": [
+          "fitted operator from S6, identical folds/labels, unspecified parameter budget"
+        ],
+        "produces": [
+          "fixed-order MLP and other baseline decisions; disagreement, R,H,R-3H"
+        ],
+        "verbatim_step_quote": "7. Train the parameter-matched canonical fixed-order MLP, always-C1, always-C6, and existing grouped out-of-fold static-geometry baselines under identical folds and labels; report canonical decision disagreement and R, H, R-3H separately.",
+        "note": "The exact MLP architecture, parameter-matching rule, and optimizer are not defined, so the empirical baseline is not executable from the inputs. Class non-equivalence can still be witnessed conditionally: with both records zero the alternating margin is 0, while an affine fixed-order MLP permitted to use p can output 1."
+      },
+      {
+        "step": "S8",
+        "consumes": [
+          "frozen fitted models, target parents and donor records"
+        ],
+        "produces": [
+          "erasure/transplant decisions and target-parent R-3H"
+        ],
+        "verbatim_step_quote": "8. Run three shortcut interventions without refitting: erase both candidate records, transplant C1 records across blind parents while holding p and C6 fixed, and independently transplant C6 records while holding p and C1 fixed; recompute actual downstream switch decisions and paired-outcome R-3H.",
+        "note": "'across blind parents' and donor matching are undefined. Zero erasure also depends on which S2 mask reading is intended."
+      },
+      {
+        "step": "S9",
+        "consumes": [
+          "frozen code/rank/statistics and 120 new parent situations"
+        ],
+        "produces": [
+          "120 pre-outcome decisions and 240 separately revealed candidate outcomes"
+        ],
+        "verbatim_step_quote": "9. Freeze code, rank, standardization, and zero decision margin, then collect the modest self-built C3G-ProspectivePairs artifact of 120 unseen grouped parent situations; log the selector decision before running either candidate to termination, then execute both candidates separately only to reveal evaluation outcomes.",
+        "note": "The evaluation ordering is coherent if S1's one-query records exist. It does not repair their missing producer."
+      },
+      {
+        "step": "S10",
+        "consumes": [
+          "S7-S9 decisions and paired terminal labels"
+        ],
+        "produces": [
+          "prospective R,H,R-H,R-3H, disagreement, transplant change rates, worst-group regret and robot dispatch"
+        ],
+        "verbatim_step_quote": "10. Report prospective R, H, R-H, R-3H, canonical disagreement from the fixed-order MLP, each record-transplant decision-change rate, and worst-group regret; the operator modifies the actual C1-versus-C6 dispatch in the robot control path, not an auxiliary bookkeeping score.",
+        "note": "Metrics are computable from decisions and paired outcomes, but worst-group regret additionally needs the missing prospective group definition."
+      }
+    ],
+    "dry_run": {
+      "instance": "Four parents with p=(1,1,-1,-1); identity encoder e:R^2->R^2; U=(1,0)^T, V=(0,1)^T so K=[[0,1],[-1,0]]. P1 is a rescue with z_C1=(1,0), z_C6=(0,-1); P2 is a harm with z_C1=(1,0), z_C6=(0,1); P3/P4 are concordant with identical records. The independent naive fixed-order affine rule uses score=p. Separately, all 2^10 decision masks are enumerated for the stated totals of 3 rescues and 7 harms under three admissible group allocations.",
+      "execution": {
+        "mode": "executed",
+        "script": "from itertools import product\n\ndef dot(a,b): return sum(x*y for x,y in zip(a,b))\ndef matvec(A,x): return [sum(A[i][j]*x[j] for j in range(len(x))) for i in range(len(A))]\ndef margin(z1,z6):\n    K=[[0.0,1.0],[-1.0,0.0]]\n    return dot(z6,matvec(K,z1))\nparents=[('P1',1.0,[1.,0.],[0.,-1.],'R'),('P2',1.0,[1.,0.],[0.,1.],'H'),('P3',-1.0,[1.,0.],[1.,0.],'N'),('P4',-1.0,[-1.,0.],[-1.,0.],'N')]\ncd=[]; nd=[]\nfor name,p,z1,z6,label in parents:\n    m=margin(z1,z6); cd.append(int(m>0)); nd.append(int(p>0))\n    print(name,m,cd[-1],p,nd[-1],label)\ndef rh(ds):\n    R=sum(d for d,row in zip(ds,parents) if row[4]=='R'); H=sum(d for d,row in zip(ds,parents) if row[4]=='H'); return R,H,3*H-R\nprint('candidate',rh(cd)); print('naive',rh(nd))\nz=[0.,0.]; a=[1.,0.]; b=[0.,-1.]\nprint('identities',margin(a,b),margin(b,a),margin(z,b),margin(a,z),margin(a,a))\nprint('class witness',margin(z,z),1.0)\ndef opt(groups,labels):\n    names=sorted(set(groups)); best=None; bm=None\n    for mask in product((0,1),repeat=len(labels)):\n        losses=[]\n        for g in names:\n            R=sum(mask[i] for i,y in enumerate(labels) if groups[i]==g and y=='R'); H=sum(mask[i] for i,y in enumerate(labels) if groups[i]==g and y=='H'); losses.append(3*H-R)\n        key=(max(losses),sum(mask))\n        if best is None or key<best: best,bm=key,mask\n    return best,''.join(map(str,bm))\nlabels=['R']*3+['H']*7\nfor groups in [['A']*10,['A','B','C','A','B','C','A','B','C','A'],['A','B','C','D','D','D','A','B','C','D']]: print(opt(groups,labels))\nfor t in [-1.,-.1,-1e-9,0.,1e-9,.1,1.]:\n    ds=[int(t>0),int(-t>0)]; print(t,ds,3*ds[1]-ds[0])\npi=[.2,.3,.5]; rg=[.4,.5,0.]; hg=[.1,.1,0.]; R=sum(w*r for w,r in zip(pi,rg)); H=sum(w*h for w,h in zip(pi,hg)); print([3*h-r for h,r in zip(hg,rg)],R,H,3*H-R,H<=R/3)",
+        "output": "P1 m=1.0 candidate_switch=1 naive_score=1.0 naive_switch=1 label=R\nP2 m=-1.0 candidate_switch=0 naive_score=1.0 naive_switch=1 label=H\nP3 m=0.0 candidate_switch=0 naive_score=-1.0 naive_switch=0 label=N\nP4 m=0.0 candidate_switch=0 naive_score=-1.0 naive_switch=0 label=N\ncandidate_R_H_3HminusR=(1,0,-1)\nnaive_R_H_3HminusR=(1,1,2)\nidentities original swapped zero_left zero_right duplicate=1.0 -1.0 0.0 0.0 0.0\nclass_witness_zero_records_parent_positive: candidate_margin=0.0 affine_MLP_parent_only_score=1.0\none_group best(max_loss,switches)=(-3,3) mask=1110000000\nthree_groups_each_has_rescue best(max_loss,switches)=(-1,3) mask=1110000000\nfour_groups_one_has_no_rescue best(max_loss,switches)=(0,0) mask=0000000000\nhard_loss_parameter_sweep: theta=-1,-0.1,-1e-9 -> 3; theta=0 -> 0; theta=1e-9,0.1,1 -> -1\nrate_theorem q_g=[-0.1,-0.2,0.0] mixture_R=0.23 mixture_H=0.05 3HminusR=-0.08 H_le_R_over_3=True"
+      },
+      "computed_quantities": [
+        {
+          "quantity": "alternating and record-zero identities",
+          "value": "m=1, swapped=-1, either-zero=0, duplicate=0",
+          "arithmetic": "K=[[0,1],[-1,0]]; (0,-1)^T K (1,0)=1; K^T=-K; x^T K x=0"
+        },
+        {
+          "quantity": "T2 candidate versus naive",
+          "value": "candidate (R,H,3H-R)=(1,0,-1); naive=(1,1,2); one of four decisions differs",
+          "arithmetic": "Candidate switches only P1; parent-only naive switches P1 and P2."
+        },
+        {
+          "quantity": "hypothesis-class witness",
+          "value": "with z_C1=z_C6=0 and p=1, alternating margin=0 while affine fixed-order score=1",
+          "arithmetic": "e(0)^T K(p)e(0)=0; affine MLP may select score=p."
+        },
+        {
+          "quantity": "discrete worst-group objective under actual aggregate totals",
+          "value": "G=1 optimum=(-3,3 switches); G=3 with one rescue per group=(-1,3); G=4 with a rescue-free group=(0,0)",
+          "arithmetic": "Exhaustive enumeration of 2^10=1024 switch masks for 3 R and 7 H. A rescue-free group has L_g=3H_g>=0; zero switch attains 0 and wins the fewer-switch tie."
+        },
+        {
+          "quantity": "conditional rate-mixture implication",
+          "value": "q_g=(-0.1,-0.2,0), mixture R=0.23, H=0.05, 3H-R=-0.08",
+          "arithmetic": "For weights (0.2,0.3,0.5), sum_g pi_g(3h_g-r_g)=3H-R=-0.08, hence H<=R/3."
+        }
+      ],
+      "anomalies": [
+        "The script had to inject both records as literal 2-vectors: the candidate defines zero callable producers, zero tensor axes, and zero dimensions for its asserted one-query C1/C6 tensors.",
+        "The hard decision objective is constant for theta in each of (-infinity,0), {0}, and (0,infinity) in the executed sweep, so ordinary backpropagation is not a runnable interpretation of 'fit'.",
+        "The same stated 3-rescue/7-harm totals yield either a nonzero selector or the zero operator solely from an unspecified group allocation. Four named groups with one rescue-free group force the stated tie-break to always-C1.",
+        "Explicit IDs are absent, but canonical order remains an exact identity channel: swapping the records changed m from 1 to -1, and S4 must know which slot is C6 to dispatch it."
+      ]
+    },
+    "degenerate_probes": [
+      {
+        "probe": "empty training set or empty named-group set",
+        "behavior": "standardization statistics, max_g, and grouped validation are undefined",
+        "finding": "No empty-set behavior is specified."
+      },
+      {
+        "probe": "k=0",
+        "behavior": "U,V have zero columns, K=0, m=0 and the selector halts at always-C1",
+        "finding": null
+      },
+      {
+        "probe": "all-identical records or duplicate either record into both slots",
+        "behavior": "m=r^T K r=0 for every parent; always-C1",
+        "finding": "Meaningful but degenerate; this is expected from the declared identity."
+      },
+      {
+        "probe": "m=0 at every threshold tie",
+        "behavior": "strict m>0 deterministically keeps C1",
+        "finding": null
+      },
+      {
+        "probe": "single parent and one group",
+        "behavior": "leave-one-group-out leaves an empty training fold; constant coordinates also have zero standard deviation unless separately handled",
+        "finding": "S2/S6 do not define either case."
+      },
+      {
+        "probe": "one named group contains no rescue discordance",
+        "behavior": "that group's L_g=3H_g>=0; the zero operator reaches max loss 0 and the fewer-switch tie-break selects zero unless a negative max is possible, which it is not with this group",
+        "finding": "The program deterministically collapses to always-C1."
+      },
+      {
+        "probe": "maximum stated development sample: 54 parents, only 10 discordances",
+        "behavior": "44 concordant parents contribute exactly zero to H_g and R_g for every decision; the fitting objective's effective labeled support is 10",
+        "finding": "No group names or 10-point group allocation are supplied, so nondegeneracy cannot be checked."
+      },
+      {
+        "probe": "maximum stated prospective sample: 120 parents",
+        "behavior": "metric computation halts if decisions, paired outcomes, and groups exist; no tensor memory/shape bound can be checked because tensor dimensions are unspecified",
+        "finding": "The maximum record container is undefined."
+      }
+    ],
+    "claim_step_map": [
+      {
+        "claim": "Each C1/C6 candidate yields a complete commensurate pre-terminal action-output tensor from exactly one query without env.step.",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "Both actual candidate APIs return a fixed-shape open-loop tensor in one inference call.",
+          "The two tensor schemas, axes, horizons and masks are identical or a stated adapter exists.",
+          "No tensor coordinate depends on a future observation produced by env.step."
+        ],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "Candidate identifiers are absent and the records are anonymous/identity-free.",
+        "established_by": "S2 deletes explicit metadata, but S4 preserves canonical C1/C6 slot identity",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "Swap changed m from 1 to -1; dispatch requires slot 2=C6."
+      },
+      {
+        "claim": "e_theta(0)=0.",
+        "established_by": "S3 unit test",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "Every encoder operation, including activation, normalization, masking and residual path, maps zero to zero.",
+          "The finite unit tests cover the implemented zero representation."
+        ],
+        "arbitration": "proof-obligations",
+        "measured": null
+      },
+      {
+        "claim": "K is skew-symmetric and the margin is alternating under record exchange.",
+        "established_by": "S4-S5",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "m=1 and swapped m=-1."
+      },
+      {
+        "claim": "m(p,z,z)=m(p,0,z)=m(p,z,0)=0 and every nonzero score is record-essential.",
+        "established_by": "S3-S5",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "e(0)=0 holds universally, not only on tested minibatches.",
+          "Finite-precision tolerance is treated as an implementation approximation to the exact identity."
+        ],
+        "arbitration": "proof-obligations",
+        "measured": "duplicate=0; either-zero=0 on the executed instance."
+      },
+      {
+        "claim": "A parent-only or outputs-unused submodel cannot switch.",
+        "established_by": "S4-S5",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "With both records zero and p=1, candidate margin remained 0."
+      },
+      {
+        "claim": "An identity-only or slot-identity shortcut cannot produce a switch.",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "The score sign changed from 1 to -1 under record exchange, and the dispatch maps the canonical second slot to C6."
+      },
+      {
+        "claim": "The alternating-bilinear class is not hypothesis-class-equivalent to an unconstrained fixed-order MLP.",
+        "established_by": "S4 plus the independently constructed affine witness",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "The fixed-order MLP actually includes an affine parent-only or single-record path.",
+          "'Parameter-matched' does not remove that path or impose the same alternating constraint.",
+          "Equivalence means equality of function classes, not equality of decisions on the finite observed sample."
+        ],
+        "arbitration": "proof-obligations",
+        "measured": "At p=1,z_C1=z_C6=0, alternating=0 and affine MLP=1."
+      },
+      {
+        "claim": "Zero held-out decision disagreement falsifies a practical distinction from the MLP.",
+        "established_by": "S7 prospective/held-out comparison",
+        "strength_grade": "empirical",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "The rank-k neural operator is fit by minimizing discrete worst-group 3H-R.",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "Hard-loss sweep was piecewise constant; the JSON gives no optimizer."
+      },
+      {
+        "claim": "Feasibility of the zero operator implies the minimax optimum has max_g(3H_g-R_g)<=0.",
+        "established_by": "S6 if an exact/global minimizer of the stated objective is returned",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "S6 reaches a global objective value no worse than the feasible zero operator.",
+          "Every named group is nonempty and its loss is defined."
+        ],
+        "arbitration": "proof-obligations",
+        "measured": "All enumerated scenarios had optimum <=0 because the zero mask was feasible."
+      },
+      {
+        "claim": "Every deployment mixture of named group conditionals satisfies H<=R/3.",
+        "established_by": "S6 plus the asserted transfer assumption, after converting counts to per-group conditional rates",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "Define empirical conditional loss as (3H_g-R_g)/n_g; raw counts cannot directly upper-bound probabilities.",
+          "The upper bounds hold simultaneously after adaptive fitting/selection.",
+          "Deployment is exhausted by the same named groups with nonnegative weights summing to one.",
+          "H and R in the conclusion are mixture rates, not raw counts from unequal group sample sizes."
+        ],
+        "arbitration": "proof-obligations",
+        "measured": "For q_g=(-0.1,-0.2,0), pi=(0.2,0.3,0.5), executed mixture gave R=0.23,H=0.05,3H-R=-0.08."
+      },
+      {
+        "claim": "The first gap is closed by a runnable harm-aware selector rather than an always-C1 solution.",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "With four groups and one rescue-free group, exhaustive optimization plus stated tie-break selected 0000000000."
+      },
+      {
+        "claim": "The identity-assumption gap is closed by physically deleting identity and relocating evidence to record interaction.",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "Canonical slot order remains necessary and exactly determines which named controller is dispatched."
+      },
+      {
+        "claim": "Record-erasure and record-transplant interventions validate the new evidence locus.",
+        "established_by": "S8-S10 only after data collection",
+        "strength_grade": "empirical",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      }
+    ],
+    "naive_comparison": {
+      "declared_branch": "(i) false-premise",
+      "naive_version": "The independently constructed obvious baseline is an affine fixed-order concatenation score b+w_p p+w_1^T z_C1+w_6^T z_C6; its permitted parent-only specialization uses score=p and switches when p>0.",
+      "instance_behavior": {
+        "naive": "Switches P1 rescue and P2 harm: R=1,H=1,3H-R=2.",
+        "mechanism": "Switches only P1: R=1,H=0,3H-R=-1.",
+        "divergence": "1 of 4 decisions; harm count falls by 1 and 3H-R improves by 3."
+      },
+      "verdict": "confronts_obstacle",
+      "reasoning": "On the executed instance the alternating product structurally removes the parent-only switch that harms P2, so it confronts that declared shortcut. This is only a structural witness: the undefined training procedures prevent an empirical trained-baseline comparison, and canonical record ordering leaves the separate slot-identity obstacle unresolved."
+    }
+  },
+  "verdict": "pass",
+  "unrepaired": [
+    {
+      "finding": "The procedure has no demonstrated producer for the load-bearing same-schema C1/C6 tensors. The inputs call C1/C6 frozen state-conditioned policies, but do not define a query API, tensor axes/horizon/dimensions, or show that one inference call returns a complete pre-terminal chunk. Under the procedural-controller reading, producing the claimed chunk requires future observations from env.step and violates the terminal-free interface; under the open-loop-chunk reading, executability is merely assumed. This is the central evidence interface, so restricting the method to hypothetical chunk-returning candidates would sidestep rather than solve the declared C1/C6 obstacle.",
+      "severity": "blocking",
+      "why_not_repaired": "A lawful repair requires external interface evidence or a redesigned record producer; neither can be invented from the two inputs, and an eligibility/abstention patch would be an avoidance-style obstacle repair.",
+      "verbatim_step_quote": "1. Load the existing 54-parent C3G paired record and its existing parent-group keys; for each parent retain the pre-handoff observation features, the full one-query C1 action-output tensor, the full one-query C6 action-output tensor, and the sealed paired terminal outcomes used only as labels.",
+      "executed_evidence": "The dry-run script could execute margin(z_C1,z_C6) only after manually injecting z_C1=[1,0] and z_C6=[0,-1]. Across both allowed inputs there are 0 declared tensor axes, 0 declared tensor dimensions, and 0 callable mappings query(C1,p)->z or query(C6,p)->z. Thus the numeric mechanism starts strictly downstream of an absent producer; no execution can establish the no-env.step claim.",
+      "reading_dependence": "reading_robust as a missing producer/schema contract; the direct env.step contradiction is reading_dependent on the defensible state-dependent procedural-controller reading, while the open-loop-chunk reading remains an unverified premise"
+    },
+    {
+      "finding": "'Optimizing worst-group 3H-R' is an objective over hard switch decisions, not a runnable fitting algorithm for the continuous encoders. The candidate gives no discrete search, differentiable surrogate, gradient estimator, optimizer, initialization/restart rule, or mapping from grouped leave-one-out folds to final parameters. Therefore S6 cannot produce theta,eta,k as written.",
+      "severity": "blocking",
+      "why_not_repaired": "Choosing a surrogate or combinatorial/black-box optimizer changes the learning mechanism and its guarantees; that is a redesign, not a wording patch.",
+      "verbatim_step_quote": "6. Fit k in the preregistered set {2,4,8} by grouped leave-one-parent-group-out evaluation, optimizing worst-group 3H-R with the zero operator included and selecting ties by fewer switches, smaller rank, then lower norm.",
+      "executed_evidence": "The script swept a scalar hard-margin parameter: theta=-1,-0.1,-1e-9 all produced decisions [0,1] and loss 3; theta=0 produced [0,0] and loss 0; theta=1e-9,0.1,1 all produced [1,0] and loss -1. The loss is piecewise constant with a jump at zero. Exhaustive enumeration was possible only after replacing the neural feasibility problem with all 2^10=1024 arbitrary decision masks, a search the candidate never defines and whose masks need not be realizable by its rank-k model.",
+      "reading_dependence": "reading_robust"
+    },
+    {
+      "finding": "The mechanism deletes explicit ID fields but does not remove candidate identity: canonical input position is a perfect C1/C6 identifier, the score is deliberately order-sensitive, and the dispatch must know that slot 2 is C6. Consequently the claim that identity-only/slot-identity switching is structurally forbidden, and the associated assumption-audit gap closure, are false as written.",
+      "severity": "blocking",
+      "why_not_repaired": "Removing positional identity would leave the antisymmetric score unable to map its sign to the named C6 dispatch without an additional equivariant set-to-candidate decision construction. That changes what the mechanism is and coincides with its declared obstacle.",
+      "verbatim_step_quote": "4. Encode the parent observation p with h_eta, produce rank-k U_eta(p),V_eta(p), form K=UV^T-VU^T, and compute the sole margin m=r_2^T K r_1; the downstream decision path executes C6 when m>0 and otherwise executes C1.",
+      "executed_evidence": "With K=[[0,1],[-1,0]], z_C1=[1,0], z_C6=[0,-1], the executed score was m=1 and dispatched C6. Merely swapping the anonymous records changed m to -1 and therefore dispatched C1. The 2-unit sign change is caused solely by ordering; to execute the named controller, the runtime must retain the mapping slot 1=C1, slot 2=C6.",
+      "reading_dependence": "reading_robust"
+    },
+    {
+      "finding": "The claimed 54-parent/10-discordance optimization cannot be shown nondegenerate because neither input names the groups nor allocates the 3 rescues and 7 harms to them. Moreover, under the stated raw-count minimax objective, any named group with no rescue pins max_g L_g at at least zero; the feasible zero operator attains zero and the fewer-switch tie-break then selects always-C1. Thus the actual optimization may be deterministically vacuous.",
+      "severity": "blocking",
+      "why_not_repaired": "The missing group table is data, not wording. Changing group definitions, dropping rescue-free groups, or changing the tie-break/objective would sidestep the declared worst-group obstacle and redesign the program.",
+      "verbatim_step_quote": "6. Fit k in the preregistered set {2,4,8} by grouped leave-one-parent-group-out evaluation, optimizing worst-group 3H-R with the zero operator included and selecting ties by fewer switches, smaller rank, then lower norm.",
+      "executed_evidence": "The script exhaustively enumerated all 2^10=1024 switch masks using exactly 3 rescues and 7 harms. With one group the optimum was max loss -3 with 3 switches; with three groups and one rescue in each it was -1 with 3 switches; with four groups where D had no rescue it was 0 with 0 switches (mask 0000000000). Identical aggregate counts therefore admit both nondegenerate and vacuous outcomes, and the absent actual group allocation is load-bearing.",
+      "reading_dependence": "reading_robust"
+    },
+    {
+      "finding": "The baseline-relative mixture statement is algebraically valid only after interpreting each group loss as a conditional rate and assuming simultaneous transfer bounds over an exhaustive named-group mixture. The program itself defines L_g with raw counts, so the claimed theorem is at best conditional until the count-to-rate estimand and bound construction are stated.",
+      "severity": "note",
+      "why_not_repaired": "The intended denominator, deployment group population, and simultaneous upper-bound construction are not available in the inputs; selecting them would add unsupported facts.",
+      "verbatim_step_quote": "Fit the rank-k operator on the existing 54 labeled C3G parents by minimizing the worst named-group baseline regret L_g=3 H_g-R_g, where R_g counts C6 switches on C1-fail/C6-success parents and H_g counts C6 switches on C1-success/C6-fail parents, with the zero operator representing always-C1 and lexicographic tie-breaking toward fewer switches.",
+      "executed_evidence": "Under the defensible rate reading, q_g=3h_g-r_g=(-0.1,-0.2,0) and mixture weights (0.2,0.3,0.5) yielded R=0.23,H=0.05,3H-R=-0.08 and H<=R/3=True. This verifies the algebra but also shows that the executable theorem used rates; raw counts from unequal groups are not deployment conditional probabilities.",
+      "reading_dependence": "reading_dependent: valid under normalized conditional-rate reading; dimensionally undefined under literal raw-count-to-deployment-probability reading"
+    },
+    {
+      "finding": "The preprocessing phrase 'shared mask folded into both records' and the intervention phrase 'across blind parents' do not uniquely define tensor construction or donor selection.",
+      "severity": "note",
+      "why_not_repaired": "The intended mask encoding and transplant matching rule are not inferable from the two inputs; these are downstream implementability holes after the blocking input and fitting defects.",
+      "verbatim_step_quote": "2. Standardize tensor coordinates using training groups only, replace missing coordinates by zero with a shared mask folded into both records, and delete all candidate names, one-hot IDs, risk labels, checkpoint labels, terminal flags, and the excluded 212 engineered fluctuation features; output two anonymous same-schema records per parent.",
+      "executed_evidence": "Two defensible readings exist: append a binary mask channel, changing the input schema and zero-erasure vector, or encode missingness only as standardized zero. The dry run used no mask because the candidate provides 0 mask dimensions and no folding rule; S8 therefore has no unique erasure execution.",
+      "reading_dependence": "reading_dependent: appended-mask versus zero-only encoding"
+    }
+  ],
+  "applied_revisions": []
+}

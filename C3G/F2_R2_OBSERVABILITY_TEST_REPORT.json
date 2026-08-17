@@ -1,0 +1,88 @@
+{
+  "material_passport": {
+    "origin_skill": "academic-research-suite/experiment-agent",
+    "origin_mode": "validate",
+    "origin_date": "2026-07-16T07:19:13+00:00",
+    "verification_status": "VERIFIED",
+    "version_label": "f2_r2_observability_test_report_v1"
+  },
+  "schema_version": "c3g_f2_r2_observability_test_report_v1",
+  "status": "F2_R2_OBSERVABILITY_MODULE_PASS",
+  "task_id": "F2-R2-T1",
+  "protocol_sha256": "5f40abb5c99f1f84962ec7f81a81124d2cc2ceb9bdc6780b9ceb72671a8939fe",
+  "protocol_markdown_sha256": "ba33ccf2b80069852ccc25e113e526e5c11c87191cbc317e46ca8e3f8d935d23",
+  "schema_sha256": "2dac6cbdae8bd35695cb8d527c813cc27490145be25346ce37413b873fa2d91f",
+  "source_sha256": {
+    "c3g/experiments/f2_r2_observability.py": "3f52ef01a8e9f3e1d52ac052fd4fde5eb1c38df97a8e8c2077bc61ff2c55c4ba",
+    "c3g/experiments/f2_r2_instrumented_replay.py": "e4c26069250d06c27d6427955410a0df1bbc018cbb433824b702aa03214f47b5",
+    "scripts/lock_f2_r2_evidence.py": "5b047d75fab5214184b7833aa600040ff694155556c831fcc10468ed582537c4",
+    "scripts/run_f2_r2_instrumented_base_replay.py": "ee61c5a284c292c69615a4bfdfeb575e0b1dc9371a0cbcc3c8689c538e5861b3",
+    "tests/test_f2_r2_observability.py": "2d6bbea1bd3cb53c04147930d37a88e2d18838d345b3d2325683236104b4b078"
+  },
+  "required_acceptance_checks": {
+    "required_object_absence_fails_closed": "PASS",
+    "nonfinite_pose_rejected": "PASS",
+    "contact_requires_object_attribution": "PASS",
+    "grasp_boundary": "PASS",
+    "lift_boundary": "PASS",
+    "place_boundary": "PASS",
+    "release_boundary": "PASS",
+    "privileged_fields_excluded_from_provider_request": "PASS",
+    "privileged_fields_excluded_from_future_critic_schema": "PASS",
+    "terminal_logging_causes_no_extra_env_step": "PASS",
+    "atomic_write": "PASS",
+    "hash_tamper_detection": "PASS"
+  },
+  "test_runs": [
+    {
+      "kind": "preserved_initial_targeted_attempt",
+      "status": "FAILED_FIXTURE_BOUNDARY_ASSUMPTION",
+      "passed": 7,
+      "failed": 1,
+      "detail": "The fixture placed bowl-to-plate distance at the strict 0.12 m threshold; floating-point representation was slightly above the threshold. The test fixture was changed to 0.11 m. Production threshold and comparison semantics were not changed."
+    },
+    {
+      "kind": "corrected_observability_targeted",
+      "status": "PASS",
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "kind": "current_cross_module_targeted",
+      "status": "PASS",
+      "passed": 37,
+      "failed": 0,
+      "command": "C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 /home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f2_r2_observability.py tests/test_f2_r1_termination_semantics.py tests/test_f2_r1_termination_recovery.py tests/test_f2_r1_t6_position_screen_restart.py tests/test_f2_t4_position_base_screen.py"
+    },
+    {
+      "kind": "full_repository",
+      "status": "PASS",
+      "passed": 265,
+      "failed": 0,
+      "warnings": 3,
+      "warning_class": "pre_existing_robosuite_deprecation_warning",
+      "command": "C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 /home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q"
+    }
+  ],
+  "cpu_guard": {
+    "status": "PASS",
+    "selected_device": "cpu",
+    "cuda_visible_devices": "",
+    "torch_cuda_available": false,
+    "scanned_python_files": 5
+  },
+  "syntax_and_schema_validation": {
+    "py_compile": "PASS",
+    "protocol_json_parse": "PASS",
+    "schema_json_parse": "PASS"
+  },
+  "execution_counts": {
+    "simulation_rollouts": 0,
+    "policy_inference_requests": 0,
+    "candidate_generations": 0,
+    "critic_training_runs": 0
+  },
+  "scientific_result": "The object-level observability and atomic evidence module satisfies the frozen T1 acceptance contract without executing a formal episode.",
+  "infrastructure_result": "PASS",
+  "next_authorized_task": "F2-R2-T2"
+}

@@ -1,0 +1,32 @@
+{
+  "created_at_utc": "2026-07-15T11:35:09.188960+00:00",
+  "episodes_started": 0,
+  "execution_git_head": "dc5ca525de9acea39797628bb0a53d914c7ba957",
+  "failed_work_file_count": 3,
+  "failed_work_tree_sha256": "2ac1bc67e3b029eff19390ee1a97e4cf5b6509045b2a73003ddd1bb80f6413f1",
+  "failure_commit": "790426b3df69f9e58d6b66fb92ace7004bdee943",
+  "failure_log_sha256": "091c17b7d734049e618f488806e12980fef553988b877104a9326c4f10cf0563",
+  "failure_report_sha256": "deb0a0719cdbd1350f00210ba98c22f26380af3a61a3d894ff25f313450c437b",
+  "initial_git_head": "790426b3df69f9e58d6b66fb92ace7004bdee943",
+  "initial_git_status_clean": true,
+  "labels": [
+    "FAILED_PRE_EXECUTION_ARCHIVE",
+    "NOT_FOR_TASK_SELECTION",
+    "NOT_FOR_PAPER_RESULT"
+  ],
+  "paper_result_authorized": false,
+  "provider_requests": 0,
+  "schema_version": "c3g_f2_r1_r5_failure_evidence_lock_v1",
+  "service_health": {
+    "pid": 656874,
+    "policy_loaded": true,
+    "policy_protocol_version": "c3g_frozen_policy_v3",
+    "service_started_by_c3g": false,
+    "status": "healthy"
+  },
+  "service_identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+  "service_started_or_restarted_by_collector": false,
+  "status": "F2_R1_R5_FAILURE_EVIDENCE_LOCK_PASS",
+  "task_selection_authorized": false,
+  "termination_patch_commit": "d5778ba5e36fa70318dcfed2f58862907cdd4e77"
+}

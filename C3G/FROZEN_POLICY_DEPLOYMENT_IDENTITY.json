@@ -1,0 +1,84 @@
+{
+  "action_dimension": 7,
+  "checkpoint_artifacts": {
+    "config.json": "ed85256aba86b2fb7d7bf5b790364e9d250f09a91403fc79a9118990ff61a917",
+    "model.safetensors": "279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c",
+    "train_config.json": "57c3b961f305f791e093b6d507ba5e9691a2274668ce349d741083b34ef8e784"
+  },
+  "checkpoint_id": "/home/yixiuhong/outputs_old_backup/pi05_libero_finetune/checkpoints/050000/pretrained_model",
+  "contract_identity": {
+    "action_space": "eef_delta",
+    "chunk_size": 50,
+    "normalization_id": "lerobot-quantiles-sha256:e2007a17900c64a3992f8a3af45169815466131f6fcace8281e15db30cc22b37",
+    "policy_checkpoint_hash": "279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c",
+    "policy_checkpoint_revision": "model.safetensors@sha256:279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c",
+    "policy_protocol_version": "c3g_frozen_policy_v1",
+    "postprocessor_hash": "7a52cdcfbc09b2cd62f44988216c04da56b85ffccaea5534ac34c778c6c75a43",
+    "preprocessor_hash": "f686c160c2004c981c09ef38e85cd2eb84fe9d1f7270d7931b7c85576595dd6f",
+    "server_code_commit": "c931b7908bbf11f4e70ea1c518d7a4ea80e4aa55",
+    "server_config_hash": "bd8da6de58db23483939334dc9e06104e05f5a088cad4a317ea4a9bc5cf4f6b7"
+  },
+  "deterministic_inference": {
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "deterministic_algorithms": true,
+    "request_serialization": true,
+    "same_input_instruction_seed_cache": true,
+    "seed_sources": ["python", "numpy", "torch", "torch_cuda"]
+  },
+  "environment": {
+    "interpreter": "/home/yixiuhong/.conda/envs/lerobotpi0/bin/python",
+    "lerobot": "0.4.4",
+    "lerobot_source_commit": "b18cef2e260a80db6cbe2327140950964c797b46",
+    "numpy": "2.2.6",
+    "python": "3.10.19",
+    "safetensors": "0.7.0",
+    "torch": "2.7.1",
+    "transformers": "4.53.3"
+  },
+  "evidence_classification": {
+    "action_dimension": "PROVEN",
+    "action_space": "PROVEN",
+    "action_chunk_size": "PROVEN",
+    "checkpoint_id": "PROVEN",
+    "checkpoint_revision_or_sha256": "PROVEN",
+    "deterministic_inference_settings": "PROVEN",
+    "environment_versions": "PROVEN",
+    "normalization_identity_and_sha256": "PROVEN",
+    "observation_schema_version": "PROVEN",
+    "policy_architecture_version": "PROVEN",
+    "postprocessor_identity_and_sha256": "PROVEN",
+    "preprocessor_identity_and_sha256": "PROVEN",
+    "response_schema_version": "PROVEN",
+    "service_code_commit": "PROVEN"
+  },
+  "normalization_artifacts": {
+    "bundle_sha256": "e2007a17900c64a3992f8a3af45169815466131f6fcace8281e15db30cc22b37",
+    "mapping": {"ACTION": "QUANTILES", "STATE": "QUANTILES", "VISUAL": "IDENTITY"},
+    "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9",
+    "policy_preprocessor_step_2_normalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9"
+  },
+  "observation_schema_version": "c3g_stable_raw_libero_observation_v1",
+  "policy_architecture": {
+    "action_expert_variant": "gemma_300m",
+    "dtype": "bfloat16",
+    "empty_cameras": 1,
+    "image_resolution": [224, 224],
+    "num_inference_steps": 10,
+    "paligemma_variant": "gemma_2b",
+    "type": "pi05"
+  },
+  "postprocessor_artifacts": {
+    "bundle_sha256": "7a52cdcfbc09b2cd62f44988216c04da56b85ffccaea5534ac34c778c6c75a43",
+    "policy_postprocessor.json": "1d709301e3d4143383f7b26a1e424ac0d15b6ccd3446ccc02ca9ab8ad786e2a5",
+    "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9"
+  },
+  "preprocessor_artifacts": {
+    "bundle_sha256": "f686c160c2004c981c09ef38e85cd2eb84fe9d1f7270d7931b7c85576595dd6f",
+    "policy_preprocessor.json": "13c7798d5288073eb5aa71998f887ffd2cada7cdc21eee4997ac206b83b5454c",
+    "policy_preprocessor_step_2_normalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9"
+  },
+  "response_schema_version": "c3g_frozen_policy_response_v1",
+  "status": "IMMUTABLE_POLICY_IDENTITY_PROVEN"
+}
+

@@ -1,0 +1,154 @@
+{
+  "conflicts_and_decisions": [
+    {
+      "decision": "exclude from simulator worker",
+      "official_evidence": "README requests CUDA torch 1.11.0+cu113 stack",
+      "reason": "C3G CPU-only boundary and simulator adapter does not load local policy"
+    },
+    {
+      "decision": "exclude editable install",
+      "official_evidence": "README requests pip install -e .",
+      "reason": "prior exact-source audit found zero packages; use explicit source-root bootstrap"
+    },
+    {
+      "decision": "do not invent a MuJoCo version; record the isolated resolver result",
+      "official_evidence": "no environment.yml or Dockerfile and no direct MuJoCo pin",
+      "reason": "official requirements pin robosuite but leave its backend transitive"
+    }
+  ],
+  "critical_simulation_lock": {
+    "bddl": {
+      "constraint": "==1.0.1",
+      "evidence": "requirements.txt"
+    },
+    "gym": {
+      "constraint": "==0.25.2",
+      "evidence": "requirements.txt"
+    },
+    "imageio": {
+      "constraint": null,
+      "evidence": "not named by official repository recipe"
+    },
+    "mujoco": {
+      "constraint": null,
+      "evidence": "no direct official repository pin; resolve only as robosuite dependency and record result"
+    },
+    "mujoco-py": {
+      "constraint": null,
+      "evidence": "not named by official repository recipe"
+    },
+    "numpy": {
+      "constraint": "==1.22.4",
+      "evidence": "requirements.txt"
+    },
+    "opencv-python": {
+      "constraint": "==4.6.0.66",
+      "evidence": "requirements.txt"
+    },
+    "python": {
+      "constraint": "==3.8.13",
+      "evidence": "README.md"
+    },
+    "robosuite": {
+      "constraint": "==1.4.0",
+      "evidence": "requirements.txt"
+    }
+  },
+  "official_recipe": {
+    "editable_install_command_present": true,
+    "gpu_torch_command_present": true,
+    "python": "3.8.13",
+    "requirements": [
+      {
+        "name": "hydra-core",
+        "version": "1.2.0"
+      },
+      {
+        "name": "numpy",
+        "version": "1.22.4"
+      },
+      {
+        "name": "wandb",
+        "version": "0.13.1"
+      },
+      {
+        "name": "easydict",
+        "version": "1.9"
+      },
+      {
+        "name": "transformers",
+        "version": "4.21.1"
+      },
+      {
+        "name": "opencv-python",
+        "version": "4.6.0.66"
+      },
+      {
+        "name": "robomimic",
+        "version": "0.2.0"
+      },
+      {
+        "name": "einops",
+        "version": "0.4.1"
+      },
+      {
+        "name": "thop",
+        "version": "0.1.1-2209072238"
+      },
+      {
+        "name": "robosuite",
+        "version": "1.4.0"
+      },
+      {
+        "name": "bddl",
+        "version": "1.0.1"
+      },
+      {
+        "name": "future",
+        "version": "0.18.2"
+      },
+      {
+        "name": "matplotlib",
+        "version": "3.5.3"
+      },
+      {
+        "name": "cloudpickle",
+        "version": "2.1.0"
+      },
+      {
+        "name": "gym",
+        "version": "0.25.2"
+      }
+    ],
+    "setup_install_requires": [],
+    "setup_python_requires": ">=3"
+  },
+  "official_source": {
+    "absent_recipe_files": [
+      "environment.yml",
+      "environment.yaml",
+      "Dockerfile",
+      "dockerfile"
+    ],
+    "commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+    "files": {
+      "README.md": "a69ba0aeb9daabf22e1f2aee17ad8c518ff247aac0ffe058fd9958ca78e7cd96",
+      "requirements.txt": "b7d3093bb5e2f424c54396a2731bf26ea185bd3fbff79b561571a92400958130",
+      "setup.py": "848de286575e813c0c77cba86aad48de85945d7fce1b163cc13eaa45737c476e"
+    },
+    "root": "/home/__compress_data/yixiuhong/c3g_benchmarks/LIBERO-PRO",
+    "tree": "afa43e29238aab2e4bca08af028602291012494f"
+  },
+  "schema_version": "c3g_libero_pro_runtime_lock_v1",
+  "status": "OFFICIAL_RUNTIME_LOCK_PASS",
+  "worker_install_plan": {
+    "bootstrap": "isolated_subprocess_explicit_source_root",
+    "editable_install_official_source": false,
+    "install_gpu_torch": false,
+    "install_local_policy": false,
+    "install_official_requirements": true,
+    "prefix": "/home/yixiuhong/.conda/envs/c3g_libero_pro",
+    "python": "3.8.13",
+    "repair_limit": 3
+  }
+}

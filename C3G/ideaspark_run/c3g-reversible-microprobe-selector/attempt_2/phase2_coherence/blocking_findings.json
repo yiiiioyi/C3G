@@ -1,0 +1,42 @@
+[
+  {
+    "finding": "The analytic zero-energy LTI null is false for the written 2 s, 20 Hz Hann-window procedure: N=40 gives 0.5 Hz DFT spacing, the injected 1.25/3.75 Hz tones are not bins, and deterministic window leakage yields nonzero reserved energy and R=0.00039754932794576237 even for a purely linear trace. Because the candidate defines nonzero R as its nonlinear-mixing witness, repairing this requires redesigning the excitation/estimator or replacing the null, not a wording edit.",
+    "severity": "blocking",
+    "why_not_repaired": "This is the load-bearing measurement object and analytic null; changing frequencies, duration, windowing, or residualization changes what the mechanism is.",
+    "verbatim_step_quote": "6. Compute the Hann DFT and R exactly at 1.25, 2.5, 3.75, 5.0, and 7.5 Hz; also compute the pre-registered injected-band energy baseline and the linear-band reconstruction control.",
+    "executed_evidence": "dry_run.py set FS=20, N=40 and used the exact linear command u[n]=sin(2*pi*1.25*n/20)+sin(2*pi*3.75*n/20) with the symmetric Hann window. It measured E(1.25)=95.0306199642, E(2.5)=0.00890321160, E(3.75)=95.2176147346, E(5)=0.06667496309, E(7.5)=0.00005488317. Thus reserved energy=0.07563305785, injected energy=190.2482346988, and R=0.07563305785/(1e-8+190.2482346988)=0.000397549327946, not zero. The arithmetic is reading-robust: 20*2=40 samples, so bin spacing is 20/40=0.5 Hz and neither 1.25 nor 3.75 Hz is a bin.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "No produced causal dependency connects geometric parent variation governing downstream recovery to the target-local contact dynamics consumed by R. A goal-support translation can leave the complete probed target-local force trace identical while flipping Delta; on that valid instance the full mechanism is equivalent to the independently constructed naive peak-force poke and does not confront its declared obstacle.",
+    "severity": "blocking",
+    "why_not_repaired": "Adding a probe path or observable coupled to goal-support/recovery geometry would redesign the producer and directly addresses the obstacle the mechanism claims to solve; avoidance, abstention, or clamping is forbidden.",
+    "verbatim_step_quote": "5. From verified contact, execute the 2 s two-tone 1 mm displacement while recording command timestamps, qpos/qvel, body pose/velocity, contact pairs, and mj_contactForce at every 20 Hz step; output one synchronized trace.",
+    "executed_evidence": "dry_run.py constructed parents A and B with the identical 40-sample target-local nonlinear trace command[n]+0.1*sin(2*pi*2.5*n/20), hence identical R=0.004432269066990322 and identical peak force=1.5142135623730961. Only goal_support_translation changed from 0.0 to 0.1; downstream Delta was +1 for A and -1 for B. Measured R_A-R_B=0 and peak_A-peak_B=0. The written S3-S6 producer reads only the target-first ray/contact trace and contains no operation that forces the translated support to affect that trace, so this counterexample is admitted under every reading of the steps.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "The protocol simultaneously requires exactly 48*3=144 executed physical branches and permits acquisition or restoration failures that prevent one or more branches, so branch accounting is internally inconsistent and the locked falsification/compute budget cannot be executed exactly on allowed control-flow paths.",
+    "severity": "blocking",
+    "why_not_repaired": "The exact 144-branch statement also appears in locked falsification_prediction and compute_budget fields, which Phase 2.3 is forbidden to edit; resolving whether failed parents are replaced or outcomes still run changes sampling and budget semantics.",
+    "verbatim_step_quote": "9. Repeat Steps 2-8 for 48 parents: one probe branch plus one C1 and one C6 branch per parent gives exactly 48×3=144 physical branches, with no extra wiggle or hidden validation branch.",
+    "executed_evidence": "The branch counter in dry_run.py gives 144 only under all-success. If four parents have the explicitly allowed no-valid-ray acquisition failure but their two outcomes still run, executed branches are 44*3+4*2=140. If one post-probe restore failure invalidates the parent and skips both outcomes as Step 7 requires, executed branches are 47*3+1=142. Both are legal paths under the written steps and neither equals 144.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "Fieldwise byte equality and SHA256 equality of the registered snapshot do not establish exact restoration of the full dynamical parent unless completeness of the registered inventory is independently proven; an omitted transition-relevant state can change both outcome branches while every checked byte still matches.",
+    "severity": "blocking",
+    "why_not_repaired": "The candidate's claimed exact parent identity and causal comparison depend on a completeness theorem/test not produced by any step. Adding all hidden state or validating transition equivalence is mechanism-level work, not a narrative patch.",
+    "verbatim_step_quote": "7. Restore the full canonical parent snapshot, reserialize it, and require fieldwise byte equality and SHA256 equality; any mismatch invalidates that parent before candidate outcomes and contributes only to restoration-feasibility reporting.",
+    "executed_evidence": "dry_run.py serialized identical registered dictionaries before/after and obtained registered_bytes_equal=true and registered_sha256_equal=true. It held an omitted transition state at 0 before and 1 after; the next transition computed as qpos+hidden_state was therefore 0 versus 1, with next_transitions_equal=false. Hashing detects byte changes but cannot detect an omitted state variable, so the certificate is conditional on inventory completeness.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "The target-first mj_ray test does not produce the claimed collision-checked robot approach: a nearest point-ray intersection does not certify clearance of the finite robot/link swept volume, and the written call omits the geom-group/body-exclusion and finite-path semantics needed even for the point ray.",
+    "severity": "blocking",
+    "why_not_repaired": "Replacing the point-ray screen with swept-volume collision checking or motion planning changes the acquisition mechanism; this is the declared target-first feasibility obstacle and cannot be patched by skipping obstructed cases.",
+    "verbatim_step_quote": "3. Query MuJoCo mj_ray along all 26 frozen directions from the end effector; reject rays whose first hit is not a registered target geom and output the first valid target-first path or a probe-acquisition-failure record.",
+    "executed_evidence": "API/dataflow trace: mj_ray consumes a point origin and direction and returns the nearest intersected geom/distance under geomgroup and bodyexclude. Its output contains no finite-radius link geometry and no swept trajectory. S4 consumes that scalar ray/path as if it certifies the robot approach. Therefore a thin obstacle offset from the ray centerline can be missed by S3 yet struck by the finite link in S4; this counterexample requires no numerical convention and holds for every choice of the 26 directions.",
+    "reading_dependence": "reading_robust"
+  }
+]

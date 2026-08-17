@@ -1,0 +1,71 @@
+{
+  "schema_version": "c3g_f4_a1c_sparse_skill_bank_completion_v1",
+  "task_id": "F4-A1c sparse object-centric skill-bank build",
+  "status": "F4_A1C_SPARSE_OBJECT_CENTRIC_SKILL_BANK_PASS",
+  "formal_builds_executed": 1,
+  "automatic_retry": false,
+  "t0_git_commit": "54cc8b951e2f0dc7649991bc1dd4c9a2c3f3ca9a",
+  "t0_execution_protocol_sha256": "1d01de760cf4a67d2aaa8fa8802b325e3a2aeecd8905e5cd1c43a50dd372f07f",
+  "source_rows": [0, 4],
+  "canonical_repeat": 0,
+  "template_count": 2,
+  "valid_templates": "2/2",
+  "geometry_nodes_per_template": 6,
+  "geometry_nodes_exact": [
+    "pregrasp",
+    "alignment",
+    "contact",
+    "stable_grasp",
+    "initial_lift",
+    "handoff"
+  ],
+  "gripper_nodes_per_template": 4,
+  "gripper_nodes_exact": [
+    "close_onset",
+    "closing",
+    "hold",
+    "release"
+  ],
+  "total_sparse_nodes": 20,
+  "object_frame": "bowl",
+  "valid_object_frame_se3_targets": 12,
+  "invalid_object_frame_se3_targets": 0,
+  "source_modes": {
+    "row0": "OPEN_CONTACT_THEN_CLOSE",
+    "row4": "PRECLOSE_THEN_CONTACT"
+  },
+  "combined_graphs_acyclic": true,
+  "templates_distinguishable": true,
+  "template_parameter_fingerprints": {
+    "row0": "0ad2a58138d1ceedd3f084db3c70a94bb05515b54e0f62f0e80e08cec8766232",
+    "row4": "7a42bd360dac0642457eef10b9b5ac0ddc14c5b44cc1a723e6e786e8a573abce"
+  },
+  "bank_fingerprint": "5a32c74634e5f436b312236798844f82531c872be0c52636afba68b99eda2701",
+  "dense_action_storage": false,
+  "dense_pose_trajectory_storage": false,
+  "stored_numeric_action_count": 0,
+  "stored_source_step_count": 0,
+  "independent_validation_status": "F4_A1C_INDEPENDENT_VALIDATION_PASS",
+  "independent_checks_passed": 20,
+  "independent_checks_total": 20,
+  "external_audit_checks_passed": 17,
+  "external_audit_checks_total": 17,
+  "related_regression_tests_passed": 12,
+  "related_regression_tests_total": 12,
+  "runtime_zero_counters_passed": 11,
+  "runtime_zero_counters_total": 11,
+  "generator_runs": 0,
+  "candidate_branches": 0,
+  "critic_runs": 0,
+  "artifacts": {
+    "report_sha256": "272026dde85f69d932b5d0164ba559c02a20b1b57713c869ac1e544fdd23bf49",
+    "independent_validation_sha256": "0ad3c84dcbfe2ee7927ff77f0b0d931fdf9d8a0374873d2c582feba124a559d6",
+    "manifest_file_sha256": "148b0e14afcbcadc4c0a2afaf8a5eab786fff0b4756b904d3acfc5f0679d262a",
+    "manifest_canonical_sha256": "8a85e4fcd2279ca25e5023f9958a5212ef870b864c11c084d1a4df62d12cd22a",
+    "graph_schema_sha256": "46927ce73cb430f4404799c085549591f58cf61abbe2462ad604a923845d75bd",
+    "skill_bank_index_sha256": "1ba41a4bcbfb9a67a281c4861970698ef338217e7cb45a1289d465f9ae31233b",
+    "source_graph_row0_sha256": "ea066ee221d398d93bfc364ce9b29767dfc1b2641a8984dc412f53a361bedaab",
+    "source_graph_row4_sha256": "983b5f9d5bf4a5c5964d90560a0dd80afda9c74e9521ab8098e18b5cffb1bb1a"
+  },
+  "next_status": "TASK5_GENERATOR_GO_NO_GO_AWAITING_AUTHORIZATION"
+}

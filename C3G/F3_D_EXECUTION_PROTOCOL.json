@@ -1,0 +1,97 @@
+{
+  "schema_version": "c3g_f3_d_execution_protocol_v1",
+  "status": "F3_D_EXECUTION_PROTOCOL_FROZEN_AUTHORIZED_NOT_RUN",
+  "authorization_scope": "one complete 96-branch F3-D Candidate Truth Pilot followed by one independent validation; no automatic retry",
+  "pilot_claim_scope": "development Go/No-Go only; not a formal held-out claim",
+  "source_lock_commit": "64a644d0b15d699da858c4e726a5aee98f974213",
+  "scientific_protocol_path": "protocols/F3_D_MIXED_K8_CANDIDATE_TRUTH_PROTOCOL.json",
+  "scientific_protocol_sha256": "18499173338e545165403fa1d8c55425f8524845f6b5a38d964371c43fe761de",
+  "source_sha256": {
+    "c3g/experiments/f3_d_candidate_truth.py": "d5231b028404be1d97fa099fd9bf8a9b7453696264bdc00788e74fd8759167a2",
+    "c3g/experiments/f3_d_validation.py": "ccd025b900eaac45fa5c483f116c8900e159a1116cb9d2bc9de0218c80d39cac",
+    "scripts/run_f3_d_candidate_truth_pilot.py": "3f2281affb804d528f3ac96709dd9fd2e58f5788d37c3df93bbafc25330201f2",
+    "scripts/validate_f3_d_candidate_truth_pilot.py": "80e40cae7f26a92d27efc71ceca9a4368344fb716b4bbb86c486c71e8f9b798c",
+    "tests/test_f3_d_candidate_truth.py": "46e8a053acaf208b4155b5d9a15b13c66eb9467663c9a73d08c9d65cbade21e8"
+  },
+  "input_authority_sha256": {
+    "F3_A_ATTEMPT_2_RECOVERY_PROTOCOL.json": "af83e0b08d60a2b982a531b9293b0421cd0e12bc7ca5680d5ee897a965d56523",
+    "F3_B_MULTI_PARENT_RECOVERABILITY_PROTOCOL.json": "88845164d1ed3b7621f6f2f3867f2612611016448f8fb8aebc30d4a980555a2c",
+    "outputs/f3_b_multi_parent_recoverability/F3_B_MANIFEST.json": "4878ece1edebcff8435e356e048340e51a0f3152f95e8cd0b293d1c317bc66fe",
+    "outputs/f3_c_stage_conditioned_k8/F3_C_REPORT.json": "4792eed23ca2cec5b47044668f3e9dc975ef9a3fc0ca35b7108902167b3ac170",
+    "outputs/f3_c_stage_conditioned_k8/candidate_set_rows.jsonl": "14cb2977b2839e0499557862b687fae22cf7f909dc314d2d348404b51f287fb0"
+  },
+  "f3_c_manifest_file_sha256": "a7a49f40851768eb2f115951562428bfa19aba927e090fe3f4812a0bb787c854",
+  "f3_c_manifest_canonical_sha256": "9c494ac0ed8882c46984ffd9e7cd8ed174e43f3ff607b0f6a65531755ff14ad3",
+  "canonical_parents": [
+    {"parent_row": 1, "failure_type": "NO_CONTACT", "decision": 2, "environment_timestep": 30, "snapshot_hash": "5d33b700500a15afad63c30aabbe2aac3c6eee13d19eb757649b9678074266ba", "observation_hash": "e6018c638dd5eb52ff70c6f44e35a535bd8499360ecc31a1af3b14872a706486"},
+    {"parent_row": 2, "failure_type": "FAILED_GRASP", "decision": 3, "environment_timestep": 40, "snapshot_hash": "595cc4b0aff23702df5652ae2b4569afc01de63b753bd7064360376818445c62", "observation_hash": "0130c1226b0ba41aaf3b70f5653e26cbf2be267b17f657d974a868e79388a672"},
+    {"parent_row": 3, "failure_type": "NO_CONTACT", "decision": 2, "environment_timestep": 30, "snapshot_hash": "8e17ffc93509b4db8db00d5549193b77b5adcfdb1a8122e7f7a2e96538438bcd", "observation_hash": "3456eaeebe6c8abe5188b4fee44e1e9ab0ede686b3708e79fc1b8c5608268be1"},
+    {"parent_row": 5, "failure_type": "NO_CONTACT", "decision": 29, "environment_timestep": 300, "snapshot_hash": "149c744c25926f8b7a414177dbe32f1e8cd39b06585499b44e5c905cd1c23c47", "observation_hash": "aafb9f6ad29af919d395f7696464ebf9be49ff714aa1bc26fa78c10822f28ccf"}
+  ],
+  "workload": {
+    "canonical_parent_count": 4,
+    "candidate_budget_per_parent": 8,
+    "repeats_per_candidate": 3,
+    "maximum_branches": 96
+  },
+  "execution_order": {
+    "parent_rows": [1, 2, 3, 5],
+    "candidate_indices": [0, 1, 2, 3, 4, 5, 6, 7],
+    "repeat_indices": [0, 1, 2]
+  },
+  "runtime": {
+    "candidate_execution_prefix": 10,
+    "continuation_execution_prefix": 10,
+    "policy_seed": 0,
+    "max_environment_timestep": 400
+  },
+  "stable_success_definition": "3/3 terminal success and all registered exact fields identical",
+  "stable_exact_fields": [
+    "initial_closure_hash",
+    "initial_observation_tree_hash",
+    "initial_observation_bytes_hash",
+    "candidate_prefix_hash",
+    "terminal_success",
+    "termination_reason",
+    "environment_step_count",
+    "decision_count",
+    "provider_request_count",
+    "action_sequence_hash",
+    "final_closure_hash",
+    "final_observation_hash",
+    "maximum_reached_stage",
+    "failure_type"
+  ],
+  "metric_names_exact": [
+    "Base continuation success",
+    "Oracle@8",
+    "conditional Opportunity@8",
+    "Oracle@8 - Base",
+    "successful candidate count",
+    "mean effective K",
+    "duplicate ratio",
+    "safety rejection rate",
+    "family-wise success",
+    "structured unique rescue",
+    "blind unique rescue",
+    "harm",
+    "infrastructure failures"
+  ],
+  "go_thresholds": {
+    "minimum_opportunity_at_8": 0.2,
+    "minimum_oracle_minus_base_percentage_points": 8.0,
+    "minimum_mean_effective_k": 5.0
+  },
+  "output_dir": "outputs/f3_d_candidate_truth_pilot",
+  "work_dir": "work/f3_d_candidate_truth_pilot",
+  "forbidden_critic_checkpoint_globs": [
+    "**/*critic*.pt",
+    "**/*critic*.pth",
+    "**/*critic*.ckpt"
+  ],
+  "automatic_retry": false,
+  "critic_training_authorized": false,
+  "formal_held_out_authorized": false,
+  "exact_collection_command": "C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MUJOCO_GL=glx PYOPENGL_PLATFORM=glx LIBGL_ALWAYS_SOFTWARE=1 MESA_LOADER_DRIVER_OVERRIDE=llvmpipe xvfb-run -a /home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f3_d_candidate_truth_pilot.py",
+  "exact_validation_command": "C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 /home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/validate_f3_d_candidate_truth_pilot.py"
+}

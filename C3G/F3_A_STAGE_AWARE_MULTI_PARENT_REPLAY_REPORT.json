@@ -1,0 +1,99 @@
+{
+  "schema_version": "c3g_f3_a_final_report_v1",
+  "status": "F3_A_STAGE_AWARE_MULTI_PARENT_REPLAY_COMPLETE",
+  "material_passport": {
+    "origin_skill": "academic-research-suite/experiment-agent",
+    "origin_mode": "run_and_validate",
+    "origin_date": "2026-07-16T17:17:33Z",
+    "verification_status": "VERIFIED",
+    "version_label": "f3_a_stage_aware_multi_parent_replay_v1"
+  },
+  "scope": {
+    "suite": "libero_spatial_swap",
+    "task_id": 5,
+    "failure_init_rows": [1, 2, 3, 5],
+    "repeats_per_row": 2,
+    "formal_base_rollouts": 8,
+    "policy_decisions_per_rollout": 39,
+    "environment_steps_per_rollout": 390,
+    "execution_prefix": 10,
+    "parents_per_rollout": 39,
+    "total_parents": 312
+  },
+  "collection": {
+    "status": "F3_A_STAGE_AWARE_MULTI_PARENT_REPLAY_PASS",
+    "collector_git_commit": "b7effe209f98d7be0ad405f496a31a4994956b14",
+    "rollout_count": 8,
+    "provider_request_count": 312,
+    "parent_snapshot_count": 312,
+    "repeat_pairs_exact": 4,
+    "post_terminal_step_attempts": 0,
+    "provider_calls_after_terminal": 0,
+    "service_identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+    "service_identity_drift": false,
+    "report_sha256": "10a181e86b62a834bbb6cfcd3b117325b7e4a4241707c858dfb32f88d5363008",
+    "manifest_sha256": "530e2cbd0b05626fc660034542a9598cc4c7cf8ce985f8f52f9933cd0d102901",
+    "console_sha256": "950fcd84a9b279f6e4ae7d0babeee35daeeb9b9d6c9ddf60f73917059bcc6cc0"
+  },
+  "independent_validation": {
+    "status": "F3_A_INDEPENDENT_VALIDATION_PASS",
+    "validator_source": "c3g/experiments/f3_a_multi_parent_validation.py",
+    "rollouts_deterministic": "8/8",
+    "all_39_parent_contents_exact_per_repeat_pair": true,
+    "snapshot_count": 312,
+    "snapshot_field_count": 203,
+    "exact_restore_count": 312,
+    "canonical_snapshot_key_set_exact": true,
+    "no_post_terminal_step": true,
+    "no_provider_call_after_terminal": true,
+    "privileged_fields_absent_from_actual_provider_contexts": true,
+    "privileged_fields_absent_from_provider_schema": true,
+    "privileged_fields_absent_from_future_critic_schema": true,
+    "restore_environment_resets": 4,
+    "restore_env_steps": 0,
+    "restore_policy_requests": 0,
+    "report_sha256": "6b134032e2dc4a66e588a723f4035bc55e74e59a9913dd1c6dc12af96e395900",
+    "manifest_sha256": "79b34dd9d2c50cc79e0a80f3eaf4aeb235444eea930704a74006899e7c558cd5",
+    "console_sha256": "bfa61f69eda13f4c737be386a1c3c068c8dea57b082d2e5c92f0edcf6a18b06f"
+  },
+  "parent_timeseries": {
+    "raw_rows": 312,
+    "validated_rows": 312,
+    "parents_per_failure_all_repeats": 78,
+    "parents_per_failure_per_repeat": 39,
+    "decision_indices_per_repeat": "0..38",
+    "environment_timesteps_per_repeat": "10,20,...,390",
+    "remaining_horizon_per_repeat": "390,380,...,10",
+    "all_pre_terminal": true,
+    "all_exact_restore": true,
+    "validated_rows_sha256": "864cb20a940d425dae0c8a6cd1a2b643576d980f3eb6bea34507bf9a2ebaae07",
+    "original_by_failure_summary_sha256": "2962c801bdd9f58abcb9f0e9935baaeefb32726487375c25976e43b24fe5fd77",
+    "original_by_failure_summary_has_reporting_offset": true,
+    "erratum": "F3_A_VALIDATION_TIMESERIES_ERRATUM.json",
+    "erratum_sha256": "557c3bd6abc0a590796b99e224c3cf779cc067dc2055fd44e9d6af2b4b947004"
+  },
+  "failure_outcomes": {
+    "1": {"maximum_stage": "S0_APPROACH_BLACK_BOWL", "failure_type": "NO_CONTACT"},
+    "2": {"maximum_stage": "S1_CONTACT_BLACK_BOWL", "failure_type": "FAILED_GRASP"},
+    "3": {"maximum_stage": "S0_APPROACH_BLACK_BOWL", "failure_type": "NO_CONTACT"},
+    "5": {"maximum_stage": "S0_APPROACH_BLACK_BOWL", "failure_type": "NO_CONTACT"}
+  },
+  "forbidden_work": {
+    "candidate_generated": false,
+    "opportunity_run": false,
+    "critic_trained": false,
+    "candidate_pilot_run": false,
+    "frozen_policy_modified": false,
+    "task_modified": false,
+    "success_definition_modified": false,
+    "execution_prefix_modified": false,
+    "horizon_modified": false
+  },
+  "attempt_1_preserved": {
+    "status": "FAILED_PRE_IMPORT_PRE_EXECUTION",
+    "formal_rollouts": 0,
+    "policy_requests": 0,
+    "must_not_count": true
+  },
+  "output_dir": "outputs/f3_a_stage_aware_multi_parent_replay_attempt_2"
+}

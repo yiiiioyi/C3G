@@ -1,0 +1,23 @@
+{
+  "selected_gaps": [
+    {
+      "gap": "No retrieved frontier method establishes whether a frozen candidate's short state transition preserves the task-relevant contact relation while making monotone progress toward the language-specified goal before any outcome is observed — stakes: without this evidence, rare-parent ranking overfits and deployed interventions can trade silent harm for apparent diversity.",
+      "chosen_pattern_id": "reframe_as_solvable_object",
+      "anchor_alternates": [],
+      "companion_pattern": "decompose_and_delegate",
+      "companion_rationale": "The reframe produces a finite robust-feasibility program over each candidate's calibrated contract tube; decomposition delegates goal progress, contact preservation, and collision admissibility to separate deterministic checks whose conjunction yields the decision.",
+      "selection_rationale": "This is the load-bearing method gap because it directly replaces the failed outcome-supervised ranking target with a pre-outcome decision artifact. Reframing selection as robust set dominance makes abstention and candidate comparison explicit, while delegated physical checks keep each assumption independently falsifiable."
+    }
+  ],
+  "coherence_thread_type": "n_a",
+  "deliverable_coverage": "method — the anchor's reframe_as_solvable_object defines the runnable robust selector and companion decompose_and_delegate supplies its executable physical checks",
+  "composition_note": "",
+  "pattern_saturation": {
+    "reframe_as_solvable_object": {"share":0.14,"saturation_band":"untested","selection_note":"untested lane — differentiation_from_lit must substantively defend the choice"},
+    "decompose_and_delegate": {"share":0.14,"saturation_band":"untested","selection_note":"untested lane — differentiation_from_lit must substantively defend the choice"}
+  },
+  "deferred_gaps": [
+    {"gap":"No retrieved frontier method separates the claim 'this intervention is physically admissible' from the stronger claim 'this intervention has positive recoverable value relative to doing nothing' for a frozen downstream policy — stakes: conflating these claims can invalidate selector conclusions and spend thousands of simulator branches on candidates that are safe but scientifically useless.","reason":"fails removal test — the anchor's fresh-cohort rescue/harm test already falsifies utility without a second mechanism"},
+    {"gap":"The retrieved recovery and monitoring leaves inherit the assumption that candidate utility must be estimated from labeled rollouts or a learned dynamics/risk model; none tests whether that supervision is necessary for a restricted finite intervention contract — stakes: if unnecessary, current conclusions overstate data requirements; if necessary, the C3G selector line should be closed rather than repeatedly mined.","reason":"future theory/diagnostic — the anchor's empirical result can motivate but cannot by itself establish necessity"}
+  ]
+}

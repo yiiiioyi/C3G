@@ -1,0 +1,41 @@
+{
+  "checks": {
+    "base_screen_not_authorized": true,
+    "core_restore_hash_failure": true,
+    "formal_status_is_restore_fail": true,
+    "manifest_status_exact": true,
+    "no_action_comparison_executed": true,
+    "old_manifest_preserved": true,
+    "old_report_preserved": true,
+    "snapshot_captured": true,
+    "snapshot_field_count_203": true,
+    "worker_returncode_exact": true
+  },
+  "disposition_sha256": "0c7e968d184235e1bcf86995c88a129274d283719baf8985ecf3cb6482ba2a7d",
+  "downstream": {
+    "R1-T5_policy_contract_smoke": "NOT_RUN_RESTORE_GATE_FAILED",
+    "R1-T6_base_screen": "NOT_RUN_RESTORE_GATE_FAILED",
+    "R1-T7_failure_recoverability": "NOT_RUN_RESTORE_GATE_FAILED",
+    "R1-T8_candidate_truth_audit": "NOT_RUN_RESTORE_GATE_FAILED",
+    "R1-T9_opportunity_pilot": "NOT_RUN_RESTORE_GATE_FAILED",
+    "critic_training": "NOT_AUTHORIZED",
+    "selector_training": "NOT_AUTHORIZED"
+  },
+  "preserved_original_f1_t3": {
+    "manifest_file_sha256": "cb665e519c3f3b8a285035797979033e06330a817d29f6e8eae3600a948fe127",
+    "report_file_sha256": "626bbf7bddfa59c08b9c139d139e5c440e5939ce66f27c357690a3feb7da9785"
+  },
+  "reason": "official isolated runtime instantiated, but exact state closure was not restored before any action comparison",
+  "route": "BENCHMARK_INCOMPATIBLE_CONFIRMED",
+  "schema_version": "c3g_f1_r1_restore_disposition_v1",
+  "source": {
+    "manifest_canonical_sha256": "b1a4ec6a955e085bfa7b211ac8c57a7f848ffcfb9381664c0c52b9e1a324ae8e",
+    "manifest_file_sha256": "038716d7229ae86fae5ccb8728f939f6c00c6c9a2a81bd9fcf87012439467308",
+    "manifest_path": "outputs/f1_r1_libero_pro_restore_gate_20260715/LIBERO_PRO_RESTORE_MANIFEST.json",
+    "raw_file_sha256": "f5e32c6197909febde6857ab1bc51596bebee46f0c72a4439d8dd13f5f593f4b",
+    "raw_path": "F1_R1_T4_RESTORE_RAW.json",
+    "report_canonical_sha256": "90a12295a78a40fccb6de65df7060e2a34431878b834a3df201d1a80b44aecdd",
+    "report_file_sha256": "2aeba835cbdf8e6ecc6089020cd5cffe9a10c91b237e3147ed5b818865f76d7f",
+    "report_path": "outputs/f1_r1_libero_pro_restore_gate_20260715/LIBERO_PRO_RESTORE_REPORT.json"
+  }
+}

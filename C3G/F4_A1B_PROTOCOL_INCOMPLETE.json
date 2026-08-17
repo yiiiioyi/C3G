@@ -1,0 +1,33 @@
+{
+  "schema_version": "c3g_f4_a1b_protocol_completeness_audit_v1",
+  "task_id": "F4-A1b",
+  "status": "F4_A1B_BLOCKED_PROTOCOL_INCOMPLETE",
+  "protocol_sha256": "2744d7b053b9af3e7a1ccba8bc3d1f900fef92b2e625f37212aeadefcad9102e",
+  "frozen_constants_present": true,
+  "se3_convention_complete": true,
+  "incomplete_definition_count": 16,
+  "incomplete_definitions": [
+    {"required_output": "handoff-eligible decision boundary", "issue": "no event rule or decision-boundary mapping is defined"},
+    {"required_output": "alignment_vertical_threshold", "issue": "no vertical-error definition, quantile source, or final formula exists"},
+    {"required_output": "approach_axis_threshold", "issue": "no approach-axis vector, error definition, or final formula exists"},
+    {"required_output": "relative translation jitter", "issue": "jitter reference is unspecified: previous step, interval anchor, center, or another authority"},
+    {"required_output": "relative rotation jitter", "issue": "geodesic reference within a stable interval is unspecified"},
+    {"required_output": "stable grasp interval selection", "issue": "multiple provisional intervals have no deterministic selection or pooling rule"},
+    {"required_output": "stable initial-lift interval", "issue": "persistence onset is defined but the interval end is not"},
+    {"required_output": "minimum_lift_velocity_or_progress", "issue": "no velocity/progress statistic, quantile, margin, or formula exists"},
+    {"required_output": "handoff_lift_clearance", "issue": "no source statistic, margin, or formula exists"},
+    {"required_output": "workspace_min_xyz/workspace_max_xyz", "issue": "intersection priority is stated but robot reachability and BDDL/table regions have no deterministic numeric extraction mapping"},
+    {"required_output": "maximum connector velocity", "issue": "no definition or formula exists"},
+    {"required_output": "S0-through-S5 stage boundaries", "issue": "skill-budget formula references stages without mapping the A1b landmarks to stage start/end timesteps"},
+    {"required_output": "maximum per-stage duration", "issue": "cannot be resolved without the missing stage-boundary mapping"},
+    {"required_output": "maximum corrective skill duration", "issue": "formula references accepted source templates, but template construction is an A1c operation after A1b"},
+    {"required_output": "maximum segment duration", "issue": "per-segment timeout margin is given but segment identity and interval endpoints are not frozen"},
+    {"required_output": "calibration self-contradiction evaluation", "issue": "drop/slip tolerance baseline and stable-interval end are insufficiently specified for deterministic replay"}
+  ],
+  "explicit_nulls": [
+    {"json_path": "calibration_algorithms.contact.distance_threshold", "value": null, "interpretation": "contact uses attributed MuJoCo pairs; this null is explicit and is not itself treated as missing"}
+  ],
+  "guessing_or_adaptive_completion_forbidden": true,
+  "calibration_data_rows_read": 0,
+  "thresholds_resolved": 0
+}

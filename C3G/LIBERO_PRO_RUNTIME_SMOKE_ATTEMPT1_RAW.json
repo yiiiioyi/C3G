@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/home/yixiuhong/.conda/envs/c3g_libero_pro/bin/python",
+    "/home/__compress_data/yixiuhong/C3G/scripts/run_libero_pro_runtime_smoke.py",
+    "--worker",
+    "--config",
+    "/home/__compress_data/yixiuhong/C3G/configs/f1_r1_runtime_smoke.json"
+  ],
+  "config_sha256": "eee768916b11b6ce8fd2931b43357fbf97ce5efa998ee21c4f470647d1fcb8ff",
+  "returncode": 1,
+  "stderr": "Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.\nPlease upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.\nSee the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.\nTraceback (most recent call last):\n  File \"/home/__compress_data/yixiuhong/C3G/scripts/run_libero_pro_runtime_smoke.py\", line 183, in <module>\n    raise SystemExit(main())\n  File \"/home/__compress_data/yixiuhong/C3G/scripts/run_libero_pro_runtime_smoke.py\", line 176, in main\n    return _worker(args.config, root)\n  File \"/home/__compress_data/yixiuhong/C3G/scripts/run_libero_pro_runtime_smoke.py\", line 83, in _worker\n    observation = adapter.reset()\n  File \"/home/__compress_data/yixiuhong/C3G/c3g/sim/libero_pro.py\", line 165, in reset\n    value = super().reset()\n  File \"/home/__compress_data/yixiuhong/C3G/c3g/sim/libero.py\", line 142, in reset\n    from libero.libero.envs import OffScreenRenderEnv\n  File \"/home/__compress_data/yixiuhong/c3g_benchmarks/LIBERO-PRO/libero/libero/envs/__init__.py\", line 6, in <module>\n    from .env_wrapper import OffScreenRenderEnv, SegmentationRenderEnv\n  File \"/home/__compress_data/yixiuhong/c3g_benchmarks/LIBERO-PRO/libero/libero/envs/env_wrapper.py\", line 4, in <module>\n    import matplotlib.cm as cm\nModuleNotFoundError: No module named 'matplotlib'\n",
+  "stdout": "[info] Using default task order for benchmark 'libero_spatial_swap' (10 tasks).\n[info] Using default task order for benchmark 'libero_goal_swap' (10 tasks).\n[info] Using default task order for benchmark 'libero_spatial_swap' (10 tasks).\n[Warning]: datasets path /home/yixiuhong/c3g_benchmarks/LIBERO-PRO-DATA/datasets does not exist!\n[Warning]: datasets path /home/yixiuhong/c3g_benchmarks/LIBERO-PRO-DATA/datasets does not exist!\n"
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": "c3g_f4_ocs_c3g_method_protocol_v1",
+  "method_name": "Object-Centric Closed-loop Skill C3G",
+  "abbreviation": "OCS-C3G",
+  "status": "FROZEN_NOT_EXECUTED",
+  "historical_result_preserved": {
+    "f3_d_oracle_at_8": 0.0,
+    "f3_d_conditional_opportunity_at_8": 0.0,
+    "f3_d_route": "STOP_CANDIDATE_ROUTE_LOW_OPPORTUNITY",
+    "interpretation": "new method protocol; not a correction or overwrite of F3-D"
+  },
+  "source_skill_bank": {
+    "task": "libero_spatial_swap/task5",
+    "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+    "allowed_sources": [
+      "new instrumented Base-success rollouts from init rows 0 and 4",
+      "explicitly frozen task5 demonstrations with equivalent identity closure"
+    ],
+    "source_rows": [0, 4],
+    "collection_authorized_by_this_protocol": false,
+    "candidate_outcomes_may_select_source": false
+  },
+  "skill_segmentation": [
+    "MOVE_TO_PREGRASP",
+    "ALIGN_WITH_BOWL",
+    "DESCEND_TO_CONTACT",
+    "CLOSE_AND_HOLD",
+    "VERIFY_GRASP",
+    "INITIAL_LIFT",
+    "HANDOFF_TO_PI05"
+  ],
+  "segment_contracts": {
+    "MOVE_TO_PREGRASP": {"success_condition": "object-frame pregrasp SE(3) error within frozen tolerance", "timeout": "source observed maximum segment length plus 5 actions", "safety_condition": "workspace, action and collision bounds"},
+    "ALIGN_WITH_BOWL": {"success_condition": "lateral and wrist object-frame error within frozen tolerance", "timeout": "source observed maximum segment length plus 5 actions", "safety_condition": "no unsafe bowl/support collision"},
+    "DESCEND_TO_CONTACT": {"success_condition": "attributed finger-to-bowl contact or frozen contact keypoint threshold", "timeout": "source observed maximum segment length plus 5 actions", "safety_condition": "contact depth and force-proxy bounds"},
+    "CLOSE_AND_HOLD": {"success_condition": "close command completed and hold duration reached", "timeout": "source observed maximum segment length plus 5 actions", "safety_condition": "gripper and object displacement bounds"},
+    "VERIFY_GRASP": {"success_condition": "stable bilateral grasp evidence for frozen consecutive steps", "timeout": "source observed maximum segment length plus 5 actions", "safety_condition": "abort on slip, loss or irrecoverable geometry"},
+    "INITIAL_LIFT": {"success_condition": "stable initial lift above frozen displacement threshold while grasp persists", "timeout": "source observed maximum segment length plus 5 actions", "safety_condition": "lift height, workspace and slip bounds"},
+    "HANDOFF_TO_PI05": {"success_condition": "stable initial lift verified", "timeout": "one transition", "safety_condition": "handoff forbidden before stable initial lift"}
+  },
+  "object_frame_representation": {
+    "pose": "T_bowl^-1 * T_eef",
+    "saved_fields": ["relative_SE3", "gripper_event", "contact_event", "grasp_event", "lift_event", "segment_duration"],
+    "quaternion_and_transform_conventions_must_be_manifested": true
+  },
+  "retargeting": {
+    "equation": "T_target_eef = T_world_bowl_target * T_bowl^-1_eef_source",
+    "initial_transition": "bounded SE(3) interpolation from current EEF to first target pose",
+    "direct_pose_jump_forbidden": true,
+    "interpolation_limits_frozen_before_candidate_outcomes": true
+  },
+  "closed_loop_execution": {
+    "fixed_10_step_handoff_forbidden": true,
+    "recompute_error_every_actions": 5,
+    "recomputed_quantities": ["SE3_error", "keypoint_error", "contact_state", "grasp_state", "lift_state"],
+    "each_stage_requires": ["success_condition", "timeout", "safety_condition"],
+    "handoff_condition": "stable initial lift only",
+    "handoff_policy": "frozen pi0.5"
+  },
+  "joint_pose_gripper_generation": {
+    "required_for_failed_grasp": true,
+    "jointly_varied_fields": ["pregrasp_pose", "contact_depth", "wrist_orientation", "close_timing", "close_hold", "initial_lift"],
+    "gripper_timing_only_candidate_forbidden": true
+  },
+  "k8_semantics": [
+    {"index": 0, "semantic": "Base continuation"},
+    {"index": 1, "semantic": "source row0 nominal object-frame skill"},
+    {"index": 2, "semantic": "source row4 nominal object-frame skill"},
+    {"index": 3, "semantic": "row0 lower/deeper-contact variant"},
+    {"index": 4, "semantic": "row4 lower/deeper-contact variant"},
+    {"index": 5, "semantic": "nominal skill with positive wrist-yaw variant"},
+    {"index": 6, "semantic": "nominal skill with negative wrist-yaw variant"},
+    {"index": 7, "semantic": "robust close-hold-initial-lift variant"}
+  ],
+  "candidate_diversity_dimensions": [
+    "source_template", "pregrasp_target", "contact_target", "wrist_target",
+    "gripper_event_timing", "hold_duration", "lift_target"
+  ],
+  "action_hash_only_diversity_forbidden": true,
+  "privileged_teacher": {
+    "allowed_uses": ["DEVELOPMENT_ORACLE_GENERATOR", "LABEL", "AUDIT", "OUTCOME_VERIFICATION"],
+    "deployable_generator_input": false
+  },
+  "corrective_skill_budget": {
+    "formula": "maximum actual total corrective segment length across frozen successful sources plus 20 action safety margin",
+    "outcome_adaptive": false,
+    "pi05_continuation_reserve_actions": 100,
+    "required_remaining_horizon_formula": "corrective_skill_budget + pi05_continuation_reserve_actions"
+  },
+  "critic_training_authorized": false,
+  "formal_held_out_authorized": false
+}

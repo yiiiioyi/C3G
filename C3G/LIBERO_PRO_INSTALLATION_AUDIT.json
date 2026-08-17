@@ -1,0 +1,410 @@
+{
+  "audit_sha256": "d678c8f413813285886b7332e5dbb49af7e55ff36907a25e61d4fc3811cee10c",
+  "audited_at": "2026-07-15T06:50:39.633997+00:00",
+  "boundaries": {
+    "candidate_generated": false,
+    "critic_training_authorized": false,
+    "next_gate": "F1-T3_LIBERO_PRO_ADAPTER_AND_RESTORE_ACCEPTANCE",
+    "policy_loaded": false,
+    "policy_service_called": false,
+    "selector_training_authorized": false,
+    "simulation_run": false
+  },
+  "code": {
+    "checkout_clean": true,
+    "commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+    "critical_files": {
+      "LICENSE": {
+        "sha256": "e2885fd30a08381b799c4a33385522b23d637b4051b8f9a7f9f2519944b68ff6",
+        "size_bytes": 1080
+      },
+      "README.md": {
+        "sha256": "a69ba0aeb9daabf22e1f2aee17ad8c518ff247aac0ffe058fd9958ca78e7cd96",
+        "size_bytes": 30752
+      },
+      "evaluation_config.yaml": {
+        "sha256": "b619e8c96fb7d228149e7efe65b603e0fe88cf9dbaa85219a28d3bdc101b452d",
+        "size_bytes": 655
+      },
+      "perturbation.py": {
+        "sha256": "afac2b294bf3d3db8f23abb3a0c393733958c6bab960b1b7f857c839c3bc01e7",
+        "size_bytes": 26163
+      },
+      "requirements.txt": {
+        "sha256": "b7d3093bb5e2f424c54396a2731bf26ea185bd3fbff79b561571a92400958130",
+        "size_bytes": 274
+      },
+      "setup.py": {
+        "sha256": "848de286575e813c0c77cba86aad48de85945d7fce1b163cc13eaa45737c476e",
+        "size_bytes": 1314
+      }
+    },
+    "github_api_repository_size_kib": 360398,
+    "github_recursive_tree_blob_size_bytes": 679112887,
+    "repository": "https://github.com/Zxy-MLlab/LIBERO-PRO",
+    "root": "/home/yixiuhong/c3g_benchmarks/LIBERO-PRO",
+    "tracked_file_count": 2288,
+    "tracked_file_size_bytes": 679112887,
+    "tree": "afa43e29238aab2e4bca08af028602291012494f"
+  },
+  "data": {
+    "dataset_id": "zhouxueyang/LIBERO-Pro",
+    "full_repository_file_count": 322,
+    "full_repository_size_bytes": 1090523,
+    "required_bddl_count": 20,
+    "required_init_count": 20,
+    "revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+    "root": "/home/yixiuhong/c3g_benchmarks/LIBERO-PRO-DATA",
+    "selected_file_count": 42,
+    "selected_files": [
+      {
+        "hf_git_oid": "1ef325f1b111266a6b26e0196871bd78baa8c2f3",
+        "path": ".gitattributes",
+        "sha256": "e7a120ab07b1bc5b486be249e9fc6c83d59448d0093e1dfebe95d1566d9cafc0",
+        "size_bytes": 2461
+      },
+      {
+        "hf_git_oid": "58f76d0feb290fe28cf2108bcab63036c2e9a73d",
+        "path": "README.md",
+        "sha256": "2c92f85c4e49c22d36a4f2b5a9a361d0fb3f4e4561b670f9191d23f99bac4010",
+        "size_bytes": 2726
+      },
+      {
+        "hf_git_oid": "fcdaacb430613d11466afbeda7d913929e148648",
+        "path": "bddl_files/libero_goal_swap/open_the_middle_drawer_of_the_cabinet.bddl",
+        "sha256": "c89d9a1795775125a8233382317acec699eef865097717b7d0f360ff33842a79",
+        "size_bytes": 2943
+      },
+      {
+        "hf_git_oid": "0fd156b6749fa1e12ba22783ddb98e7f3a7520b7",
+        "path": "bddl_files/libero_goal_swap/open_the_top_drawer_and_put_the_bowl_inside.bddl",
+        "sha256": "b59abad4375fbd0b3898daac0607d2a2303c644ffa17571d046434eee7a118fd",
+        "size_bytes": 2998
+      },
+      {
+        "hf_git_oid": "f87137c39681d3952dc91025d7b219eaa8902aa4",
+        "path": "bddl_files/libero_goal_swap/push_the_plate_to_the_front_of_the_stove.bddl",
+        "sha256": "ed914104b87b781fd619ccaf92a20cdbeec74220f01851be23dda9587338ac29",
+        "size_bytes": 2964
+      },
+      {
+        "hf_git_oid": "d2cfbcc21e71a1432f3d246fa40ee2b3ad1a0499",
+        "path": "bddl_files/libero_goal_swap/put_the_bowl_on_the_plate.bddl",
+        "sha256": "a601bf1724195336d9eef6b7b4629cbe25b79adaa6112a91547100065c8e2b46",
+        "size_bytes": 2927
+      },
+      {
+        "hf_git_oid": "1e3bba685965cf232d83f941ec0b6952e4ac4f1d",
+        "path": "bddl_files/libero_goal_swap/put_the_bowl_on_the_stove.bddl",
+        "sha256": "64c1cfbd554f241b3881731df9def88e24ae1d9f42896584b7d1b0b3d036dee8",
+        "size_bytes": 2961
+      },
+      {
+        "hf_git_oid": "4c143ba78fab53e0ffae295eb8afd521bbfdb433",
+        "path": "bddl_files/libero_goal_swap/put_the_bowl_on_top_of_the_cabinet.bddl",
+        "sha256": "a62b2bb692f0a2621dee56bf15f456d7342ace4677ba534cc4d65762af80d8c6",
+        "size_bytes": 2975
+      },
+      {
+        "hf_git_oid": "7fbaba43432e93772a8c8c573dd536fcf6f8c141",
+        "path": "bddl_files/libero_goal_swap/put_the_cream_cheese_in_the_bowl.bddl",
+        "sha256": "53ab183c49350548625456d23574023165616a38bc06baf03403112eb47118fd",
+        "size_bytes": 2948
+      },
+      {
+        "hf_git_oid": "eedb71771be43692ab23c27259ff6d028adf01ce",
+        "path": "bddl_files/libero_goal_swap/put_the_wine_bottle_on_the_rack.bddl",
+        "sha256": "b5c7107ba2eabe12c6ce7017abe72cb068f8d74c88ca65501870f8751d0ee0c1",
+        "size_bytes": 2953
+      },
+      {
+        "hf_git_oid": "45b46dce815de28533a6499caa2c4fd1646bf2a7",
+        "path": "bddl_files/libero_goal_swap/put_the_wine_bottle_on_top_of_the_cabinet.bddl",
+        "sha256": "5f3ee58250bc20bdf8d4585c858784346cb14df06aa57d8b8fbb12e600bec5e7",
+        "size_bytes": 2972
+      },
+      {
+        "hf_git_oid": "71bfe0e7f49ab2e2f108193a7f27391d84cb3d79",
+        "path": "bddl_files/libero_goal_swap/turn_on_the_stove.bddl",
+        "sha256": "098b3f1e3685b16296fb77653fa00311945e33243c98e477e859fb6f1a4b1f68",
+        "size_bytes": 2891
+      },
+      {
+        "hf_git_oid": "68b1ef54f627dc57035e93c6fc9190f59fa22213",
+        "path": "bddl_files/libero_spatial_swap/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+        "sha256": "d48b60ebde545e9de0bae54a72633532833d9c5feea88687c0e020c27ee70269",
+        "size_bytes": 3035
+      },
+      {
+        "hf_git_oid": "f5be98bd33b1e2fbc01d6c095bd12fa033810dc3",
+        "path": "bddl_files/libero_spatial_swap/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate.bddl",
+        "sha256": "0a0cfe5645eb759f3878b589bb3e28492a224003a00d8515cfb760dbf113a256",
+        "size_bytes": 3001
+      },
+      {
+        "hf_git_oid": "abd57fd8fb8e19d68af00e667011c8ffc60049a6",
+        "path": "bddl_files/libero_spatial_swap/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate.bddl",
+        "sha256": "f4be36409e162da8073f3f84fc1eff1cfb94150e7642ef4f8467bcf2fb0addf4",
+        "size_bytes": 3059
+      },
+      {
+        "hf_git_oid": "a566890359b4a978dcd49fec4c755acb6a165dcb",
+        "path": "bddl_files/libero_spatial_swap/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate.bddl",
+        "sha256": "5bae2baa43f21b1f4e7ddf4053b902aad6792e339d51bf2e2375d78e007a6d7f",
+        "size_bytes": 3006
+      },
+      {
+        "hf_git_oid": "31bae3370e5b0a6f1198717fffb58ffd76cda9d7",
+        "path": "bddl_files/libero_spatial_swap/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate.bddl",
+        "sha256": "4c5f0591a1a381be994c7f60a24e73358198310bda48221c3322d032c2278453",
+        "size_bytes": 3011
+      },
+      {
+        "hf_git_oid": "248e9f9f51ed755aa88b4b85f62230e9f343c9e8",
+        "path": "bddl_files/libero_spatial_swap/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate.bddl",
+        "sha256": "d2d1f28ac727dc4223e23432ffc56847044efd178b7042c9d74b9208002f05f9",
+        "size_bytes": 3011
+      },
+      {
+        "hf_git_oid": "1b3c0d60a75e6d3da32440068c418b90298965cb",
+        "path": "bddl_files/libero_spatial_swap/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate.bddl",
+        "sha256": "bbe576acd7d1caa5fc49c940b9078ce7eec6aa7f0e4423d4f862a7276f47edad",
+        "size_bytes": 2982
+      },
+      {
+        "hf_git_oid": "37afebb17de1ede3cd1342856b51507f0dae3a5d",
+        "path": "bddl_files/libero_spatial_swap/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate.bddl",
+        "sha256": "d8947a72b5c586a7dcf31605f3cab3b915726acf91e8f1e98d470468264a138e",
+        "size_bytes": 2983
+      },
+      {
+        "hf_git_oid": "380fbdfe64ff2dc6cc7471fbaa6b3b2b436be910",
+        "path": "bddl_files/libero_spatial_swap/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate.bddl",
+        "sha256": "e2dcdf7743d999cd9f38581a65fca2e066fc9736ec60075f95337c3ca3ca7286",
+        "size_bytes": 2991
+      },
+      {
+        "hf_git_oid": "0fb013156ee4cae44d16a5c7b3f110994296dd5c",
+        "path": "bddl_files/libero_spatial_swap/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate.bddl",
+        "sha256": "58a27038f68d677d68f71b5a9033abc7a70a2ae9a3e204a4a1ee32efbcc2179d",
+        "size_bytes": 3000
+      },
+      {
+        "hf_git_oid": "b504c8031c0cbc1a8fc33740689251a0d92438d3",
+        "path": "init_files/libero_goal_swap/open_the_middle_drawer_of_the_cabinet.pruned_init",
+        "sha256": "003535c27714a4cc51cb1574bdf16723597f2a9d932e800fb478f6c0982c772b",
+        "size_bytes": 4122
+      },
+      {
+        "hf_git_oid": "7ecf49fb28082a52bf38b2c135dde20634651251",
+        "path": "init_files/libero_goal_swap/open_the_top_drawer_and_put_the_bowl_inside.pruned_init",
+        "sha256": "a62c59a5af059cf77d97bd0b23280d329c2363556fd9dc9c34f34e1412d80571",
+        "size_bytes": 4113
+      },
+      {
+        "hf_git_oid": "d0cfa22855d383d07a6edbb7aebf6da04117099a",
+        "path": "init_files/libero_goal_swap/push_the_plate_to_the_front_of_the_stove.pruned_init",
+        "sha256": "1641d87cb058a6dd80bf0c2dbddef4bb6707398cc0d4ab7a99284ee0a95ea4dd",
+        "size_bytes": 4116
+      },
+      {
+        "hf_git_oid": "1af3d248ebb06120082d42289f9d7ba234112476",
+        "path": "init_files/libero_goal_swap/put_the_bowl_on_the_plate.pruned_init",
+        "sha256": "bfc49fc47486fe872210529a8660da66e0eb6d589a28a3e9d924c6a97c13f73d",
+        "size_bytes": 4114
+      },
+      {
+        "hf_git_oid": "cb59cf22839cd25b1de5724f5261d6b50855be5b",
+        "path": "init_files/libero_goal_swap/put_the_bowl_on_the_stove.pruned_init",
+        "sha256": "3bb00b42caa00eea28b1c5b1a730d1cbbf680723c5e71fa53bf7c0d615ed2ce3",
+        "size_bytes": 4124
+      },
+      {
+        "hf_git_oid": "42ad1d3d591964169915a4eff1ec5dde2c2d09e2",
+        "path": "init_files/libero_goal_swap/put_the_bowl_on_top_of_the_cabinet.pruned_init",
+        "sha256": "077a6ba4855cafee642118c22176a4defb07d5cef71e33d7d7258871aeeb2e90",
+        "size_bytes": 4117
+      },
+      {
+        "hf_git_oid": "6cb221d4c74e9996c9c0e1af177b4ef20610295e",
+        "path": "init_files/libero_goal_swap/put_the_cream_cheese_in_the_bowl.pruned_init",
+        "sha256": "99ed286464b1f7c8f852a2e3fe6d4d692a7a44e50d2a5b08d721705c6e390f54",
+        "size_bytes": 4122
+      },
+      {
+        "hf_git_oid": "1ceab45d9bb4e47786a1de7d4a337d0aebb8c63e",
+        "path": "init_files/libero_goal_swap/put_the_wine_bottle_on_the_rack.pruned_init",
+        "sha256": "0f87de72a0dab4cb15efd1aa25fde03d16901c794909b30ea066bed87d75199f",
+        "size_bytes": 4120
+      },
+      {
+        "hf_git_oid": "85d68dec9d091ef6ca5eca2b8953dc0bc0a13d50",
+        "path": "init_files/libero_goal_swap/put_the_wine_bottle_on_top_of_the_cabinet.pruned_init",
+        "sha256": "66dd3dfdc126653e8c4706c3b6cccea6e0b00d0cefcdaa727aa8245cdbbb8606",
+        "size_bytes": 4123
+      },
+      {
+        "hf_git_oid": "24d0e2c573c913ce652937f001772edcf6e31838",
+        "path": "init_files/libero_goal_swap/turn_on_the_stove.pruned_init",
+        "sha256": "2f34af5e6bfe46bfa247080aa60b342149f0e33692659044481b2ac757a52bd1",
+        "size_bytes": 4128
+      },
+      {
+        "hf_git_oid": "7bc57e3d1a12f59336fd4d11c4b71090d7ab5860",
+        "path": "init_files/libero_spatial_swap/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.pruned_init",
+        "sha256": "b03c5dcddce5c6e2cf687861caed0b677faab935ee5a1513a69eb4bb6caf5589",
+        "size_bytes": 4834
+      },
+      {
+        "hf_git_oid": "b091b7275a5d8f9fd0dc52df4eee97fca4da7758",
+        "path": "init_files/libero_spatial_swap/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate.pruned_init",
+        "sha256": "c432f4d3456b0ac50fd7f3ad71d7f997a702507f1918dbfb9e8444d9e00e8c40",
+        "size_bytes": 4520
+      },
+      {
+        "hf_git_oid": "5661a21eb6cc6dd737d7d543fb0c68198d3f83c3",
+        "path": "init_files/libero_spatial_swap/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate.pruned_init",
+        "sha256": "26e1d094660fc552e5e7496ac9bca46ba4427b48f4953db2fe277ba084158148",
+        "size_bytes": 5293
+      },
+      {
+        "hf_git_oid": "3788031442b1f5c3172fbd122f6555a14079f799",
+        "path": "init_files/libero_spatial_swap/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate.pruned_init",
+        "sha256": "bbc72f97e5f35e9793cace6cef334b693e6f0eb7a23d23b0fed39a4db4792bc4",
+        "size_bytes": 4892
+      },
+      {
+        "hf_git_oid": "9dcca7d6956c19e4cfdb15f12ad1ef8a0d556a85",
+        "path": "init_files/libero_spatial_swap/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate.pruned_init",
+        "sha256": "ba9041b336af39ccc651c40c10bc89391f9b3330c5399a0822ac47f49b16ac66",
+        "size_bytes": 4827
+      },
+      {
+        "hf_git_oid": "6934f13c4f81f0642431c0205846ae0dfaa40d12",
+        "path": "init_files/libero_spatial_swap/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate.pruned_init",
+        "sha256": "512884d238b024131946aea6a8e84c5410a2ede02d208133b1126c9ce90be8bc",
+        "size_bytes": 4873
+      },
+      {
+        "hf_git_oid": "e64a29008cc03499f59d8f48148e67b9895a243b",
+        "path": "init_files/libero_spatial_swap/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate.pruned_init",
+        "sha256": "d0a4720d847e85060f5bf0a3609d3a8dd9916242b60398f857922be24607e95e",
+        "size_bytes": 4279
+      },
+      {
+        "hf_git_oid": "00838ad79b9742c2964a499e856a6b088abf3204",
+        "path": "init_files/libero_spatial_swap/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate.pruned_init",
+        "sha256": "06bcf32eb88b0f3b51faf19d5cd4f0a8149024699f695f81673cb99113b32977",
+        "size_bytes": 3562
+      },
+      {
+        "hf_git_oid": "60cda4d3fd743e9473a15b8f0755b9074e57b381",
+        "path": "init_files/libero_spatial_swap/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate.pruned_init",
+        "sha256": "c2c9e517af8e25b1c0bd21152c7603986380e4b8392a43032f76b2ed4c5d4374",
+        "size_bytes": 4919
+      },
+      {
+        "hf_git_oid": "03aacfedbb62f8b70423b6e20b1f25311767d2fb",
+        "path": "init_files/libero_spatial_swap/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate.pruned_init",
+        "sha256": "6d49d2e7e0c5f43a46445d458283e535bf49fbd92ee8519de5cee9ef44c3c0de",
+        "size_bytes": 4910
+      }
+    ],
+    "selected_manifest_path": "/home/yixiuhong/c3g_benchmarks/LIBERO-PRO-DATA/SELECTED_ASSET_SHA256.json",
+    "selected_manifest_sha256": "a405e7dd4d974f31aa339118ce2c1c0bf4df8c0c3ed905906b6944cb66b6776a",
+    "selected_size_bytes": 152906
+  },
+  "dependency_audit": {
+    "core_simulator_pins_exact": true,
+    "official_readme_python_version": "3.8.13",
+    "packages": [
+      {
+        "exact_match": false,
+        "installed_version": "2.2.6",
+        "official_pin": "1.22.4",
+        "package": "numpy"
+      },
+      {
+        "exact_match": true,
+        "installed_version": "1.4.0",
+        "official_pin": "1.4.0",
+        "package": "robosuite"
+      },
+      {
+        "exact_match": true,
+        "installed_version": "1.0.1",
+        "official_pin": "1.0.1",
+        "package": "bddl"
+      },
+      {
+        "exact_match": false,
+        "installed_version": null,
+        "official_pin": "0.25.2",
+        "package": "gym"
+      },
+      {
+        "exact_match": false,
+        "installed_version": "3.1.2",
+        "official_pin": "2.1.0",
+        "package": "cloudpickle"
+      },
+      {
+        "exact_match": false,
+        "installed_version": "4.13.0.92",
+        "official_pin": "4.6.0.66",
+        "package": "opencv-python"
+      },
+      {
+        "exact_match": false,
+        "installed_version": "1.3.2",
+        "official_pin": "1.2.0",
+        "package": "hydra-core"
+      },
+      {
+        "exact_match": false,
+        "installed_version": "1.13",
+        "official_pin": "1.9",
+        "package": "easydict"
+      }
+    ],
+    "python_version": "3.10.19",
+    "status": "CORE_SIMULATOR_PINS_PRESENT_WITH_VERSION_DRIFT_T3_GATE_REQUIRED"
+  },
+  "development_only": true,
+  "isolation": {
+    "bootstrap_result": {
+      "benchmark_module": "/home/__compress_data/yixiuhong/c3g_benchmarks/LIBERO-PRO/libero/libero/benchmark/__init__.py",
+      "runtime_config_path": "/home/yixiuhong/c3g_benchmarks/LIBERO-PRO-RUNTIME/config.yaml",
+      "simulation_run": false,
+      "status": "OFFICIAL_SOURCE_BOOTSTRAP_PASS",
+      "suite_task_counts": {
+        "libero_goal_swap": 10,
+        "libero_spatial_swap": 10
+      }
+    },
+    "demonstrations_downloaded": false,
+    "existing_installed_libero_overwritten": false,
+    "mode": "isolated_benchmark_subprocess_explicit_source_root",
+    "python": "/home/yixiuhong/.conda/envs/pi0lerobot/bin/python",
+    "runtime_config_path": "/home/yixiuhong/c3g_benchmarks/LIBERO-PRO-RUNTIME/config.yaml",
+    "runtime_config_sha256": "65ec35eb5f9b996c452fe65012407b5223b28fc09a593933ce1c06a7dcd85932"
+  },
+  "license": {
+    "code": "MIT",
+    "code_evidence": "official repository LICENSE and README",
+    "dataset": "CC-BY-4.0",
+    "dataset_evidence": "official code repository README component license table",
+    "handling": "apply the stricter explicit CC-BY-4.0 dataset attribution requirement",
+    "license_available": true,
+    "metadata_discrepancy": "Hugging Face dataset tag says MIT while official README says CC-BY-4.0"
+  },
+  "packaging_audit": {
+    "editable_install_reliable": false,
+    "existing_environment_modified": false,
+    "official_setup_find_packages_result": [],
+    "official_source_modified": false,
+    "reason": "official checkout has no libero/__init__.py and setup.py find_packages() is empty"
+  },
+  "schema_version": "c3g_libero_pro_installation_audit_v1",
+  "status": "LIBERO_PRO_INSTALLATION_AUDIT_PASS"
+}

@@ -1,0 +1,25 @@
+{
+  "base_success_rate": 0.3333333333333333,
+  "candidate_outcome_used": false,
+  "f2_t5_authorization": "F2_T5_AUTHORIZED",
+  "f2_t5_started": false,
+  "failure_count": 4,
+  "primary_task_status": "PRIMARY_TASK_SELECTED",
+  "schema_version": "c3g_f2_r1_t6_route_v1",
+  "selected_suite": "libero_spatial_swap",
+  "selected_task": 5,
+  "selection_tie_break_evidence": [
+    "absolute_distance_to_0.45",
+    "suite_order",
+    "task_id"
+  ],
+  "status": "F2_T4_BASE_SCREEN_PASS",
+  "success_count": 2,
+  "terminal_reason_distribution": {
+    "ENV_TERMINATED_FAILURE": 0,
+    "ENV_TRUNCATED_FAILURE": 0,
+    "OTHER_TERMINAL_FAILURE": 0,
+    "SUCCESS": 2,
+    "TIME_LIMIT": 4
+  }
+}

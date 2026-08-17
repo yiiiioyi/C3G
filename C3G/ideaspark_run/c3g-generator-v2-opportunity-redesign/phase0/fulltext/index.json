@@ -1,0 +1,92 @@
+{
+  "user_ref:title:D(R, O) Grasp: A Unified Representation of Robot and Object Interaction for Cross-Embodiment Dexterous Grasping": {
+    "file": "fulltext/user_ref_title_D_R__O__Grasp__A_Unified_Representation_of_Robot_and_Object_Interaction_for_Cross-Embodiment_Dexterous_Grasping.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:title:Unsupervised Skill Discovery for Robotic Manipulation through Automatic Task Generation": {
+    "file": "fulltext/user_ref_title_Unsupervised_Skill_Discovery_for_Robotic_Manipulation_through_Automatic_Task_Generation.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:title:DemoGrasp: Universal Dexterous Grasping from a Single Demonstration": {
+    "file": "fulltext/user_ref_title_DemoGrasp__Universal_Dexterous_Grasping_from_a_Single_Demonstration.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:title:Quality Diversity for Robot Learning: Limitations and Future Directions": {
+    "file": "fulltext/user_ref_title_Quality_Diversity_for_Robot_Learning__Limitations_and_Future_Directions.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:title:Contact-conditioned learning of locomotion policies": {
+    "file": "fulltext/user_ref_title_Contact-conditioned_learning_of_locomotion_policies.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:arxiv_id:2407.17515": {
+    "file": "fulltext/user_ref_arxiv_id_2407.17515.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:arxiv_id:2410.01702": {
+    "file": "fulltext/user_ref_arxiv_id_2410.01702.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:arxiv_id:2410.04855": {
+    "file": "fulltext/user_ref_arxiv_id_2410.04855.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:arxiv_id:2408.00776": {
+    "file": "fulltext/user_ref_arxiv_id_2408.00776.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:arxiv_id:2509.22149": {
+    "file": "fulltext/user_ref_arxiv_id_2509.22149.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  }
+}

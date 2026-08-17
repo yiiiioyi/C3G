@@ -1,0 +1,20 @@
+请先完整阅读仓库根目录中的以下文件：
+
+1. C3G_CODEX_MASTER_TASK.md
+2. C3G_SMALL_PAPER_METHOD.md
+3. C3G_PROGRESS.md
+
+然后严格从 P0-T1 开始，按任务编号逐项执行。
+
+硬性约束：
+- 只使用服务器 CPU，设置 CUDA_VISIBLE_DEVICES="" 和 C3G_DEVICE=cpu。
+- 不启动、不加载、不训练本地 π0.5；只允许 cached、用户已管理的外部 HTTP 服务或 mock provider。
+- 不创建智能体、子智能体、多智能体、后台代理或长期后台任务。
+- 不加入真机、世界模型、数字孪生、在线强化学习、π0.5 微调或 learned Set Transformer。
+- 每次只完成一个小任务，运行对应 CPU 测试，检查改动，再更新 C3G_PROGRESS.md。
+- 没有真实缓存数据或环境依赖时，完成接口、fixture、单元测试和配置，将正式实验标记为 BLOCKED；不得伪造数值。
+- mock、synthetic 和 privileged sim-state 结果不得进入最终论文表格。
+- 所有方法固定候选预算；基础动作必须永久保留。
+- 发现状态恢复不一致、数据泄漏、动作空间不明确或 Oracle gap 不足时，按进度文件中的停止条件处理，不得擅自扩大模型。
+
+现在执行 P0-T1：仓库审计。先只读取和记录，不进行功能性修改。完成后把审计结果写入 C3G_PROGRESS.md。

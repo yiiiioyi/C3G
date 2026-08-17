@@ -1,0 +1,5 @@
+assets: /home/yixiuhong/c3g_benchmarks/LIBERO-PRO/libero/libero/assets
+bddl_files: /home/yixiuhong/c3g_benchmarks/LIBERO-PRO-DATA/bddl_files
+benchmark_root: /home/yixiuhong/c3g_benchmarks/LIBERO-PRO/libero/libero
+datasets: /home/yixiuhong/c3g_benchmarks/LIBERO-PRO-DATA/datasets
+init_states: /home/yixiuhong/c3g_benchmarks/LIBERO-PRO-DATA/init_files

@@ -1,0 +1,30 @@
+{
+  "schema_version": "c3g_libero_pro_runtime_smoke_v1",
+  "worker_python": "/home/yixiuhong/.conda/envs/c3g_libero_pro/bin/python",
+  "code_root": "/home/yixiuhong/c3g_benchmarks/LIBERO-PRO",
+  "data_root": "/home/yixiuhong/c3g_benchmarks/LIBERO-PRO-DATA",
+  "runtime_config_path": "/home/yixiuhong/c3g_benchmarks/LIBERO-PRO-RUNTIME/config.yaml",
+  "benchmark_identity_path": "LIBERO_PRO_BENCHMARK_IDENTITY.json",
+  "suite": "libero_spatial_swap",
+  "task_id": 0,
+  "episode_index": 0,
+  "seed": 20260715,
+  "observation_size": 64,
+  "settle_steps": 10,
+  "renderer_offsamples": 0,
+  "control_mode": "relative",
+  "expected_suite_counts": {
+    "libero_spatial_swap": 10,
+    "libero_goal_swap": 10
+  },
+  "cpu_environment": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "C3G_DEVICE": "cpu",
+    "OMP_NUM_THREADS": "4",
+    "MKL_NUM_THREADS": "4",
+    "MUJOCO_GL": "glx",
+    "PYOPENGL_PLATFORM": "glx",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "MESA_LOADER_DRIVER_OVERRIDE": "llvmpipe"
+  }
+}

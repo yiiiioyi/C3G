@@ -1,0 +1,75 @@
+{
+  "schema_version": "c3g_f4_a1a_execution_protocol_v1",
+  "task_id": "F4-A1a",
+  "status": "F4_A1A_RAW_SUCCESS_COLLECTION_PASS",
+  "authorization_sha256": "a5298c89bcffac1ba264a3eeca447fb777c09d916fc5cd3c8130dec990d9d7e8",
+  "automatic_retry": false,
+  "formal_commands": [
+    "python scripts/run_f4_a1a_raw_success_collection.py",
+    "python scripts/validate_f4_a1a_raw_success_collection.py"
+  ],
+  "execution_order": [[0, 0], [0, 1], [0, 2], [4, 0], [4, 1], [4, 2]],
+  "r0_final_commit": "f60f5f733ad5ae38105d634581354efc9bfdf2e3",
+  "source_sha256": {
+    "protocols/F4_A1A_RAW_SUCCESS_COLLECTION_PROTOCOL.json": "d113a2b749162a5bb97030ffe04360eb80d89a394da21c9127e79366e47dbc57",
+    "protocols/F4_A1_R0_PROTOCOL_REPAIR.json": "b715c679792622a9ff2878005ce97cb03e6bc257aaf296dd06385fe1eb13c129",
+    "outputs/f4_a1_r0_protocol_repair/F4_A1_R0_REPORT.json": "2b6a3d77aadf6a78f98abee65d260c2619ea4a87b0a8314440a7dc8a347b2d9c",
+    "outputs/f4_a1_r0_protocol_repair/F4_A1_R0_INDEPENDENT_VALIDATION.json": "1a99ebc12637305341700cb385cda02ef67d6e1d94892fc8227869cdc751f077",
+    "outputs/f4_a1_r0_protocol_repair/F4_A1_R0_MANIFEST.json": "78da93a88afa83f18930c99fc82ac53d0f84dbc6aed22189baafc4629952891b",
+    "configs/external_policy_identity.json": "9c50f2d5c785cd207ff507dfe979866224fe022b883afa9c9a3879843c41bd0a",
+    "F2_R1_R5_INDEPENDENT_VALIDATION_REPORT.json": "62cdddf6731d75755df3629006694bf4c3749c57901e9e35c4be0d79b65c71ba",
+    "F2_R1_R5_ROUTE.json": "a96b612d878a94ae008d54766a786aa1d265c62d690cd8e7fbead81ed0b2475b",
+    "c3g/experiments/f4_a1a_raw_success.py": "7ea65a236a0eebfa48efd495c105a82346a1986608128d2e7cc198ccd8f9c9f6",
+    "c3g/experiments/f4_a1a_validation.py": "c1accf2ccae2b7228048f5e5554f1544fcd7518b7baac6e14a7f112dd0122bef",
+    "scripts/run_f4_a1a_raw_success_collection.py": "6cfcaa944e13a0cfbf341d1acfab0149bd6b06c13901b39a4b1ee8aaf3016985",
+    "scripts/validate_f4_a1a_raw_success_collection.py": "6578392fd90e9f71a066e97bfccff02894d291bd074ae1abf141ee1377f80243"
+  },
+  "frozen_boundaries": {
+    "failure_rows": 0,
+    "candidate_branches": 0,
+    "f4_a2_branches": 0,
+    "critic_training_runs": 0,
+    "local_policy_loads": 0,
+    "policy_service_lifecycle_changes": 0
+  },
+  "attempt_1": {
+    "status": "F4_A1A_PIPELINE_BLOCKED",
+    "formal_rollouts": 0,
+    "provider_inference_requests": 0,
+    "automatic_retry_performed": false,
+    "launcher_repaired": true,
+    "recovery_authorized": false,
+    "recovery_attempt_index": 2,
+    "authorization_text": "授权执行 F4-A1a recovery attempt-2。"
+  },
+  "attempt_2": {
+    "status": "F4_A1A_PIPELINE_BLOCKED",
+    "failure_type": "NON_CANONICAL_PYTHON_MISSING_LIBERO",
+    "formal_rollouts": 0,
+    "provider_inference_requests": 0,
+    "automatic_retry_performed": false,
+    "canonical_interpreter_verified_available": true,
+    "recovery_authorized": true,
+    "validation_recovery_attempt_index": 4,
+    "validation_recovery_authorization_text": "授权执行 F4-A1a independent validation recovery attempt-4。",
+    "validation_recovery_status": "F4_A1A_INDEPENDENT_VALIDATION_PASS",
+    "validation_checks_passed": 101,
+    "validation_checks_total": 101,
+    "final_route": "F4_A1A_RAW_SUCCESS_COLLECTION_PASS",
+    "next_status": "F4_A1B_THRESHOLD_CALIBRATION_AUTHORIZED_NOT_RUN"
+  },
+  "attempt_3": {
+    "status": "F4_A1A_PIPELINE_BLOCKED",
+    "authorization_attachment_sha256": "6cab6d79917e41fba9fe2e053c5f801be1ed2c1819375f14a1cd7f353feade23",
+    "automatic_retry": false,
+    "prior_rollouts_reused": 0,
+    "canonical_interpreter": "/home/yixiuhong/.conda/envs/pi0lerobot/bin/python",
+    "xvfb_wrapper": "xvfb-run -a",
+    "collector_status": "F4_A1A_RAW_SUCCESS_COLLECTION_PASS",
+    "completed_rollouts": 6,
+    "terminal_successes": 6,
+    "independent_validation_status": "F4_A1A_INDEPENDENT_VALIDATION_FAIL",
+    "formal_validator_retry_performed": false,
+    "recovery_authorized": false
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "title": "Observation-Equivalent Physical Twins Expose Recovery Selector Limits",
+  "method_name": "Observation-Equivalent Twin Audit (OETA)",
+  "abstract_draft": "Frozen-policy recovery systems often choose among a small intervention library using a single pre-action observation, yet repeated classifier failures are usually attributed to model capacity or limited labels. Failure Prevention Skills (user_ref:arxiv_id:2305.02807), RecoveryChaining (user_ref:arxiv_id:2410.13979), and model-based runtime monitoring (user_ref:arxiv_id:2310.17552) learn risk, recovery, or counterfactual dynamics, but do not first establish whether their legal observation can identify the useful intervention. We introduce the Observation-Equivalent Twin Audit (OETA): pairs of MuJoCo states with byte-identical policy observations, controller state, instructions, and frozen candidate contracts, but different hidden object friction. Enumerating the same K8 library on both twins yields an exact ceiling for every deterministic or stochastic selector measurable from the legal observation, and a nonnegative aliasing gap to a hidden-state oracle. The proposal is falsified if 18 preregistered low/high-friction pairs yield a bootstrap interval containing zero, fewer than four positive-gap pairs across two tasks, repeat instability, or any positive gap in canonical/canonical controls. A positive result would not supply a new selector; it would establish that additional information is necessary and prevent further capacity-only selector searches under the same interface.",
+  "core_claim": "Byte-identical physical twins with different K8 optima impose an exact, model-capacity-independent regret floor on every selector restricted to the frozen pre-action observation.",
+  "sub_claims": [
+    {
+      "id": "c1",
+      "statement": "Exact equality of legal observations forces deterministic selectors to choose the same arm and stochastic selectors to use the same arm distribution on both twin sides.",
+      "supports_which_aspect": "observation-level indistinguishability"
+    },
+    {
+      "id": "c2",
+      "statement": "The difference between the hidden-state oracle value and the best same-arm paired value is an exact lower bound on observation-only selector regret.",
+      "supports_which_aspect": "capacity-independent selector ceiling"
+    },
+    {
+      "id": "c3",
+      "statement": "Canonical/canonical twins isolate duplicated-run noise, so a positive gap is attributed only when hidden-physics pairs exceed this control and repeats remain stable.",
+      "supports_which_aspect": "causal validity of the diagnostic"
+    },
+    {
+      "id": "c4",
+      "statement": "The conclusion is local to the registered observation, friction range, K8 library, tasks, and simulator rather than a universal impossibility theorem.",
+      "supports_which_aspect": "claim scope and external validity"
+    }
+  ],
+  "key_equations": [
+    {
+      "id": "e1",
+      "linked_step_id": "S3",
+      "latex": "O(s_j^-)=O(s_j^+)",
+      "description": "The twin identity gate requires exact equality of every selector-visible input.",
+      "description_zh": "双生体身份门要求所有 Selector 可见输入逐字节一致。"
+    },
+    {
+      "id": "e2",
+      "linked_step_id": "S6",
+      "latex": "V_{\\mathrm{obs},j}=\\max_{k\\in\\{0,\\ldots,7\\}}\\frac{Y_j^{-,k}+Y_j^{+,k}}{2}",
+      "description": "Best paired success attainable when the same arm must be used on both indistinguishable states.",
+      "description_zh": "当两个不可区分状态必须使用同一候选时，可达到的最佳成对成功率。"
+    },
+    {
+      "id": "e3",
+      "linked_step_id": "S6",
+      "latex": "V_{\\mathrm{full},j}=\\frac{\\max_k Y_j^{-,k}+\\max_k Y_j^{+,k}}{2},\\qquad A_j=V_{\\mathrm{full},j}-V_{\\mathrm{obs},j}\\ge 0",
+      "description": "Hidden-state oracle value and the exact aliasing gap.",
+      "description_zh": "完整隐藏状态 Oracle 的价值，以及精确的混叠差距 A_j。"
+    },
+    {
+      "id": "e4",
+      "linked_step_id": "S6",
+      "latex": "V(q\\mid O_j)\\le V_{\\mathrm{obs},j}\\;\\Longrightarrow\\;V_{\\mathrm{full},j}-V(q\\mid O_j)\\ge A_j",
+      "description": "Every stochastic observation-only selector incurs at least the aliasing gap relative to the hidden-state oracle.",
+      "description_zh": "任意仅依赖 observation 的随机 Selector，相对隐藏状态 Oracle 的损失至少为 A_j。"
+    }
+  ],
+  "method_flow": {
+    "high_level_pipeline": "OETA first freezes the selector-visible observation schema and an outcome-blind set of fresh parent coordinates. Each parent becomes a low/high-friction twin pair that differs in exactly one hidden MuJoCo field while retaining identical state and observation bytes, followed by exact identity and passive-stability gates. The frozen K8 library is then executed on both sides, yielding a paired utility table from which the observation-only ceiling and hidden-state oracle gap are computed exactly. Canonical/canonical twins and an independent validator distinguish real hidden-physics aliasing from repeat or infrastructure noise.",
+    "steps": [
+      {
+        "step_id": "S1",
+        "title": "Freeze the observable contract",
+        "what_changes": "Register O's byte schema, fresh pair coordinates, target geom IDs, friction multipliers, controls, and all hashes before outcomes.",
+        "why_this_step": "Prevents outcome-guided twin selection and makes the bounded policy class explicit.",
+        "linked_component": "engineering",
+        "linked_falsification": "metric_specification",
+        "input": "task registry, episode seeds, frozen K8 contracts",
+        "output": "hashed twin protocol and inventory"
+      },
+      {
+        "step_id": "S2",
+        "title": "Materialize one-field twins",
+        "what_changes": "Restore one snapshot twice and modify only geom_friction[target_geom,0] to 0.5 mu or 1.5 mu before observable refresh.",
+        "why_this_step": "Creates the hidden-physics intervention while holding kinematic state and policy inputs fixed.",
+        "linked_component": "engineering",
+        "linked_falsification": "mechanism_distinguisher",
+        "input": "base snapshot, target geom ID, canonical mu",
+        "output": "low/high twin artifacts and field-diff inventory"
+      },
+      {
+        "step_id": "S3",
+        "title": "Prove input indistinguishability",
+        "what_changes": "Independently compare qpos, qvel, controller closure, instruction, candidate contracts, and O bytes and reject every extra difference.",
+        "why_this_step": "Exact O equality is the premise that converts classifier failure into an information bound.",
+        "linked_component": "theory",
+        "linked_falsification": "mechanism_distinguisher",
+        "input": "both twin artifacts",
+        "output": "pair identity pass/fail"
+      },
+      {
+        "step_id": "S4",
+        "title": "Gate passive physical validity",
+        "what_changes": "Run three fixed-action 60-step passive repeats per side and admit only pairs whose two sides satisfy the frozen stability/contact criteria.",
+        "why_this_step": "Prevents unstable parent construction from masquerading as selector aliasing.",
+        "linked_component": "engineering",
+        "linked_falsification": "metric_specification",
+        "input": "identity-passing twins",
+        "output": "stable admitted pair inventory"
+      },
+      {
+        "step_id": "S5",
+        "title": "Enumerate frozen K8",
+        "what_changes": "Execute both sides under all eight arms and three matched repeats with atomic publication and infrastructure hard stops.",
+        "why_this_step": "Produces the complete counterfactual table without training or candidate mutation.",
+        "linked_component": "engineering",
+        "linked_falsification": "metric_specification",
+        "input": "admitted twins and frozen execution order",
+        "output": "complete paired K8 branches"
+      },
+      {
+        "step_id": "S6",
+        "title": "Compute the aliasing ceiling",
+        "what_changes": "Collapse stable repeats and calculate V_obs, V_full, A, best-arm intersections, and task-stratified aggregates.",
+        "why_this_step": "Turns byte-level indistinguishability into the exact capacity-independent selector bound.",
+        "linked_component": "theory",
+        "linked_falsification": "both",
+        "input": "paired binary parent-arm table",
+        "output": "alias-gap table and bootstrap interval"
+      },
+      {
+        "step_id": "S7",
+        "title": "Run identical-physics controls",
+        "what_changes": "Apply the same computation to canonical/canonical twins using matched repeat seeds and invalidate the instrument if any stable control has positive A.",
+        "why_this_step": "Separates the hidden-friction effect from duplicate execution noise or nondeterminism.",
+        "linked_component": "engineering",
+        "linked_falsification": "mechanism_distinguisher",
+        "input": "control-pair branches",
+        "output": "negative-control validity report"
+      },
+      {
+        "step_id": "S8",
+        "title": "Independently reproduce the route",
+        "what_changes": "Recompute one-field diffs, identity, gates, coordinates, equations, intervals, and the final route without importing the builder.",
+        "why_this_step": "Makes the scientific claim auditable and fail-closed.",
+        "linked_component": "engineering",
+        "linked_falsification": "both",
+        "input": "all canonical evidence",
+        "output": "independent validation and unique route"
+      }
+    ],
+    "design_reasoning_echo": "The design refuses to solve an unidentifiable prediction problem with a larger model. It isolates the observation-sufficiency premise, constructs twins that are identical exactly at that locus, and uses the complete frozen K8 table to obtain a finite inequality rather than a learned forward estimate. The paired control and scope restriction are essential: they prevent simulator nondeterminism from appearing as aliasing and prevent a textbook POMDP fact from being inflated into a universal selector-impossibility claim."
+  },
+  "plain_method_steps_en": [
+    {
+      "step_id": "S1",
+      "what_to_do": "Freeze the exact visible-input schema O, 18 fresh pair coordinates, three control coordinates, target geometry identifiers, friction multipliers, and all hashes before reading outcomes.",
+      "why_this_makes_sense": "This defines what the Selector may use and prevents the experiment from choosing twins after seeing which candidates work."
+    },
+    {
+      "step_id": "S2",
+      "what_to_do": "Restore each base snapshot twice and change only geom_friction[target_geom,0] to 0.5 μ or 1.5 μ before refreshing observables.",
+      "why_this_makes_sense": "The two states then differ in one hidden contact parameter while their kinematic state and intended policy input remain fixed."
+    },
+    {
+      "step_id": "S3",
+      "what_to_do": "Compare qpos, qvel, controller closure, instruction, candidate contracts, and O bytes exactly; reject the pair if any additional field differs.",
+      "why_this_makes_sense": "The Selector bound is valid only when the two inputs are genuinely indistinguishable."
+    },
+    {
+      "step_id": "S4",
+      "what_to_do": "Run three 60-step passive repeats on both sides and admit only pairs that pass the same frozen stability and contact gates.",
+      "why_this_makes_sense": "This prevents an invalid or drifting parent from being counted as evidence about Selector information."
+    },
+    {
+      "step_id": "S5",
+      "what_to_do": "Execute both twin sides with all eight frozen arms and three matched repeats, using atomic branch publication and infrastructure hard stops.",
+      "why_this_makes_sense": "The complete paired K8 table supplies every counterfactual value needed by the bound without training a new model."
+    },
+    {
+      "step_id": "S6",
+      "what_to_do": "Collapse stable repeats and compute V_obs, V_full, A, best-arm-set overlap, and task-stratified summaries for every pair.",
+      "why_this_makes_sense": "V_obs is the best value available when both twins must receive the same decision; the difference from V_full is the exact information-loss floor."
+    },
+    {
+      "step_id": "S7",
+      "what_to_do": "Repeat the calculation on canonical/canonical twins with identical physics and matched seeds; invalidate the instrument if any stable control has A > 0.",
+      "why_this_makes_sense": "The control checks that nondeterminism or duplicate execution is not creating a false aliasing gap."
+    },
+    {
+      "step_id": "S8",
+      "what_to_do": "Independently recompute the one-field differences, identity gates, branch coordinates, bounds, intervals, and final route without importing the builder.",
+      "why_this_makes_sense": "Independent reconstruction makes the negative or positive scientific conclusion auditable and fail-closed."
+    }
+  ],
+  "plain_method_steps_zh": [
+    {
+      "step_id": "S1",
+      "what_to_do": "在读取 outcome 之前，冻结可见输入 O 的精确 schema、18 个新实验 pair、3 个 control pair、target geometry 标识、摩擦倍数和全部 hash。",
+      "why_this_makes_sense": "这一步明确 Selector 可以使用哪些信息，并阻止根据 Candidate 结果挑选双生体。"
+    },
+    {
+      "step_id": "S2",
+      "what_to_do": "将每个 base snapshot 分别恢复两次，只把 geom_friction[target_geom,0] 改成 0.5 μ 或 1.5 μ，然后刷新 observable。",
+      "why_this_makes_sense": "两个状态只在一个隐藏接触参数上不同，而运动学状态和预期 policy 输入保持不变。"
+    },
+    {
+      "step_id": "S3",
+      "what_to_do": "精确比较 qpos、qvel、controller closure、instruction、Candidate contracts 和 O bytes；任何额外字段不同都拒绝该 pair。",
+      "why_this_makes_sense": "只有两个输入确实不可区分时，Selector 的数学上界才成立。"
+    },
+    {
+      "step_id": "S4",
+      "what_to_do": "在双生体两侧各执行 3 次、每次 60 steps 的 passive 检查，仅接纳同时通过冻结稳定性和接触 gate 的 pair。",
+      "why_this_makes_sense": "这样可以避免把无效或漂移的 parent 错当成 Selector 信息不足的证据。"
+    },
+    {
+      "step_id": "S5",
+      "what_to_do": "对双生体两侧执行全部 8 个冻结 arms 和 3 个匹配 repeats，并使用原子 branch 发布及基础设施 hard stop。",
+      "why_this_makes_sense": "完整的成对 K8 表提供计算上界所需的全部反事实价值，不需要训练新模型。"
+    },
+    {
+      "step_id": "S6",
+      "what_to_do": "合并稳定 repeats，逐 pair 计算 V_obs、V_full、A、最佳 arm 集合重叠和 task 分层汇总。",
+      "why_this_makes_sense": "V_obs 是两个 twin 必须采用同一决策时的最佳价值；它与 V_full 的差就是精确的信息损失下界。"
+    },
+    {
+      "step_id": "S7",
+      "what_to_do": "用物理完全相同且 seed 匹配的 canonical/canonical twins 重复计算；若任何稳定 control 出现 A > 0，则判定工具无效。",
+      "why_this_makes_sense": "该 control 用来排除 simulator 非确定性或重复执行噪声造成的假混叠差距。"
+    },
+    {
+      "step_id": "S8",
+      "what_to_do": "独立重算单字段差异、identity gates、branch 坐标、数学上界、区间和最终 route，且不导入 builder。",
+      "why_this_makes_sense": "独立复算使正负科学结论都可审计，并保持 fail-closed。"
+    }
+  ]
+}

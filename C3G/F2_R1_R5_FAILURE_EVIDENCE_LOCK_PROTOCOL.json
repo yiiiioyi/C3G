@@ -1,0 +1,21 @@
+{
+  "schema_version": "c3g_f2_r1_r5_failure_evidence_lock_protocol_v1",
+  "status": "F2_R1_R5_T0_PROTOCOL_LOCKED_NOT_EXECUTED",
+  "config_path": "configs/f2_r1_r5_failure_evidence_lock.json",
+  "config_sha256": "bc19ed65f4f787ef4ed7e702be1038b6e0fe154fc4ece6f908bf3a49bbfdb8bf",
+  "source_sha256": {
+    "c3g/experiments/r5_locked_input_recovery.py": "3d1e230364407d79b0b2843a20796dc49395c47fb9b6f873b17fe656b2f54f4f",
+    "scripts/lock_f2_r1_r5_failure_evidence.py": "a6d318fd00099fa48624e33f8e32d6ae78b0785ea68c446562ded0c332c6b061",
+    "tests/test_f2_r1_r5_locked_input_recovery.py": "89c930704ed131b0dfa3e6afa299e7bb8ee75b24a2d3565bead88e70ceec8015"
+  },
+  "locked_failure_sha256": {
+    "F2_R1_T5_DETERMINISTIC_REVALIDATION_FAILURE.json": "deb0a0719cdbd1350f00210ba98c22f26380af3a61a3d894ff25f313450c437b",
+    "F2_R1_T5_DETERMINISTIC_REVALIDATION.log": "091c17b7d734049e618f488806e12980fef553988b877104a9326c4f10cf0563"
+  },
+  "failed_work_tree_sha256": "2ac1bc67e3b029eff19390ee1a97e4cf5b6509045b2a73003ddd1bb80f6413f1",
+  "failure_commit": "790426b3df69f9e58d6b66fb92ace7004bdee943",
+  "termination_patch_commit": "d5778ba5e36fa70318dcfed2f58862907cdd4e77",
+  "old_failed_files_may_be_modified": false,
+  "task_selection_authorized": false,
+  "paper_result_authorized": false
+}

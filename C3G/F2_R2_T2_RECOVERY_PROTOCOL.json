@@ -1,0 +1,97 @@
+{
+  "material_passport": {
+    "origin_skill": "academic-research-suite/experiment-agent",
+    "origin_mode": "plan",
+    "origin_date": "2026-07-16T07:29:28+00:00",
+    "verification_status": "UNVERIFIED",
+    "version_label": "f2_r2_t2_recovery_protocol_v1"
+  },
+  "schema_version": "c3g_f2_r2_t2_recovery_protocol_v1",
+  "status": "F2_R2_T2_RECOVERY_PROTOCOL_LOCKED_NOT_EXECUTED",
+  "execution_authorization": "AWAITING_EXPLICIT_USER_AUTHORIZATION",
+  "base_protocol_sha256": "5f40abb5c99f1f84962ec7f81a81124d2cc2ceb9bdc6780b9ceb72671a8939fe",
+  "base_schema_sha256": "2dac6cbdae8bd35695cb8d527c813cc27490145be25346ce37413b873fa2d91f",
+  "base_output_dir": "outputs/f2_r2_observability_candidate_truth_v1",
+  "selected_task": {
+    "suite": "libero_spatial_swap",
+    "task_id": 5,
+    "failure_init_rows": [
+      1,
+      2,
+      3,
+      5
+    ]
+  },
+  "preserved_attempt_1": {
+    "status": "F2_R2_T2_ATTEMPT_1_FAILED_PRE_INFERENCE_INIT_IDENTITY_CHECK",
+    "collector_git_commit": "729822c087c64b3a753d7b09b020fe122a7b4e8c",
+    "environment_resets": 1,
+    "completed_base_rollouts": 0,
+    "provider_inference_requests": 0,
+    "candidate_generations": 0,
+    "critic_training_runs": 0,
+    "must_not_delete_overwrite_resume_or_count": true
+  },
+  "preserved_attempt_1_files_sha256": {
+    "F2_R2_INSTRUMENTED_BASE_REPLAY.log": "877c575b61a311f0a6ce46eb2a4c1b7c8d6c2814b69e1fbd6d4dd83dc7a2d837",
+    "outputs/f2_r2_observability_candidate_truth_v1/instrumented_base_replay/F2_R2_T2_ATTEMPT_1_FAILURE_REPORT.json": "078f2873f167e04d4860eb5dbb9441f9f59c5a02e68dab227e2caef83bf9934e",
+    "outputs/f2_r2_observability_candidate_truth_v1/instrumented_base_replay/F2_R2_T2_ATTEMPT_1_MANIFEST.json": "2b3df861cacde6c2dc09b204df475b3101596857c5e7a58972fa4f71bd45c016"
+  },
+  "unique_root_cause": {
+    "classification": "INSTRUMENTATION_HASH_IMPLEMENTATION_MISMATCH",
+    "locked_inputs_drifted": false,
+    "base_policy_or_task_semantics_affected": false,
+    "attempt_1_scientific_outcome_observed": false,
+    "incorrect_helper": "local float64 shape+bytes helper without dtype tag",
+    "required_resolution": "reuse canonical Position init-state identity helper without reimplementation"
+  },
+  "canonical_init_identity_helper": "c3g.experiments.position_restore_gate.array_identity_hash",
+  "attempt_2": {
+    "attempt_index": 2,
+    "output_subdir": "instrumented_base_replay_attempt_2",
+    "start_from_zero": true,
+    "resume_attempt_1": false,
+    "failure_init_rows": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "repeats_per_row": 2,
+    "total_base_rollouts": 8,
+    "maximum_total_base_rollouts": 8,
+    "policy_seed": 0,
+    "execution_prefix": 10,
+    "max_steps": 400,
+    "candidate_generation": false,
+    "critic_training": false,
+    "automatic_retry": false,
+    "hard_stop_conditions_unchanged": true
+  },
+  "frozen_implementation_sha256": {
+    "c3g/experiments/f2_r2_instrumented_replay.py": "fd8eb9ad05d010d1389587275fb0ee1df07f8056138bfdd0893e1110623b89f6",
+    "scripts/run_f2_r2_instrumented_base_replay_attempt_2.py": "10d598f0522b1ad7707e35c292db878ffdabe1474e44e53f9b8d73fd1ec36551",
+    "tests/test_f2_r2_observability.py": "5ff7634c18c1950073cdb0e085b24cf4ef15ea1d66fa0232e6d48dac90379ed2"
+  },
+  "required_pre_execution_checks": {
+    "preserved_attempt_1_hashes_exact": true,
+    "base_protocol_hash_exact": true,
+    "canonical_init_hashes_exact_for_all_four_rows": true,
+    "offline_all_four_init_identity_preflight_pass": true,
+    "attempt_2_output_path_fresh": true,
+    "targeted_tests_pass": true,
+    "full_tests_pass": true,
+    "cpu_guard_pass": true,
+    "git_worktree_clean": true,
+    "frozen_v3_service_identity_exact": true
+  },
+  "exact_command_after_authorization": "C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MUJOCO_GL=glx PYOPENGL_PLATFORM=glx LIBGL_ALWAYS_SOFTWARE=1 MESA_LOADER_DRIVER_OVERRIDE=llvmpipe xvfb-run -a /home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f2_r2_instrumented_base_replay_attempt_2.py 2>&1 | tee F2_R2_INSTRUMENTED_BASE_REPLAY_ATTEMPT_2.log",
+  "preparation_execution_counts": {
+    "simulation_rollouts": 0,
+    "environment_resets": 0,
+    "provider_inference_requests": 0,
+    "candidate_generations": 0,
+    "critic_training_runs": 0
+  },
+  "next_action": "WAIT_FOR_EXPLICIT_USER_AUTHORIZATION_BEFORE_ATTEMPT_2"
+}

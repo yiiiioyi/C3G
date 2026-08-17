@@ -1,0 +1,42 @@
+{
+  "schema_version": "c3g_f4_a1b_attempt_4_execution_protocol_v1",
+  "task_id": "F4-A1b-R2 Support-Consistency Recovery Attempt-4",
+  "status": "F4_A1B_R2_ATTEMPT_4_AUTHORIZED_NOT_RUN",
+  "authorization_recorded_at": "2026-07-18T17:33:25+08:00",
+  "authorization_text": "授权执行 F4-A1b-R2 support-consistency recovery：仅将成功 jitter calibration support 与 final replay support 统一为 first stable grasp → handoff，保持 0.99 quantile 和全部 margins 不变，并运行一次 Attempt-4；若仍失败，立即停止该本地 skill-graph 路线。",
+  "authority_commit_before_t0": "b2c20ea908c906c9a3daa52b133f247edf488055",
+  "locked_input_sha256": {
+    "F4_A1A_COMPLETION.json": "307dbedfd282ea8ff5e39bdde3ea941dff99134ca77f4b2397342f1583c9f1ee",
+    "outputs/f4_a1a_raw_success_collection/F4_A1A_MANIFEST.json": "9e074663e2aa7a9ad31353c96a7fa1930984e7a8aa703b2466facdcbe1dacbc0",
+    "outputs/f4_a1b_r1_event_factorized_protocol/F4_A1B_R1_REPORT.json": "1d868735fafc27aeb4bceb4ba38b8650c205a33618a5f44464dbc11c78c1ed7e",
+    "outputs/f4_a1b_r1_event_factorized_protocol/F4_A1B_R1_INDEPENDENT_VALIDATION.json": "3ee804bd0a9b76d11b195285031e0836d78a228bd1007b8d0d3ab0121007b759",
+    "outputs/f4_a1b_r1_event_factorized_protocol/F4_A1B_R1_MANIFEST.json": "afd8a5cf77c87b2546cc354ca7bf1b984e7b8cc18833a1f8da80b304b353053b",
+    "outputs/f4_a1b_threshold_calibration_attempt_3/F4_A1B_ATTEMPT_3_REPORT.json": "ca65e2c3d281cfdf5f7ee7492fc341c352652c4a54d4f47164fa23824a6ceb1b",
+    "outputs/f4_a1b_threshold_calibration_attempt_3/F4_A1B_ATTEMPT_3_INDEPENDENT_VALIDATION.json": "946c259feffb4fd83e21e4feda46efa832f53d68a5edbbdf424c2452a54ef8d2",
+    "outputs/f4_a1b_threshold_calibration_attempt_3/F4_A1B_ATTEMPT_3_MANIFEST.json": "b3d59842b4d38420e7ed78dabb7f3ff146c82d1fcef1c1c2a60a5d05d7875f2b",
+    "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL_V2.json": "4f90c69e24bfa2e672b08eed6cd38e511c771eb266fbe6b73ec11bfc7306ef79",
+    "protocols/F4_A1B_R1_EVENT_FACTORIZED_PROTOCOL.json": "2d82a7d1b5709d770bb4bb062370ef0dbe1d0323772f032ff51e4f24056f3927",
+    "protocols/F4_A1B_R2_SUPPORT_CONSISTENCY_RECOVERY.json": "bb0a5f7e65c37ebce8f28aa2dedf73813b8968dd3d3bd5ed8e8e78e18999ffc0"
+  },
+  "locked_source_sha256": {
+    "c3g/experiments/f4_a1b_attempt_3.py": "21d7e5b0408d55601d06c68c5e4cf75f7132c1fa6d6702e05a9ac1ccc0c9ae86",
+    "c3g/experiments/f4_a1b_attempt_4.py": "ce87dbbacec5c82daf5da4acdc9cfb76d11b36246b335e78c882bd87a044bddf",
+    "scripts/run_f4_a1b_attempt_4_independent_validation.py": "87c37ef7228197dba9164c633415631ff731762af8c01e25734db554410c490d",
+    "tests/test_f4_a1b_attempt_4.py": "e0c9762708d32faf99a81adf2e1ee7c77d032ec674bf779a661ddd37e782914f"
+  },
+  "numeric_decode_allowlist": [
+    "outputs/f4_a1a_raw_success_collection/rollouts/row-00/repeat-0/step_object_rows.jsonl",
+    "outputs/f4_a1a_raw_success_collection/rollouts/row-04/repeat-0/step_object_rows.jsonl"
+  ],
+  "formal_commands": [
+    "/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f4_a1b_attempt_4.py",
+    "/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m c3g.experiments.f4_a1b_attempt_4",
+    "/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f4_a1b_attempt_4_independent_validation.py"
+  ],
+  "support_change_only": true,
+  "quantile_and_all_margins_unchanged": true,
+  "automatic_retry": false,
+  "formal_attempts_authorized": 1,
+  "A1c_not_executed_under_this_authorization": true,
+  "failure_route": "STOP_C3G_LOCAL_SKILL_GRAPH_ROUTE"
+}

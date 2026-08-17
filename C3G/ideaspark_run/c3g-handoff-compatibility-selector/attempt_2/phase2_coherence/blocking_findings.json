@@ -1,0 +1,34 @@
+[
+  {
+    "finding": "The procedure has no demonstrated producer for the load-bearing same-schema C1/C6 tensors. The inputs call C1/C6 frozen state-conditioned policies, but do not define a query API, tensor axes/horizon/dimensions, or show that one inference call returns a complete pre-terminal chunk. Under the procedural-controller reading, producing the claimed chunk requires future observations from env.step and violates the terminal-free interface; under the open-loop-chunk reading, executability is merely assumed. This is the central evidence interface, so restricting the method to hypothetical chunk-returning candidates would sidestep rather than solve the declared C1/C6 obstacle.",
+    "severity": "blocking",
+    "why_not_repaired": "A lawful repair requires external interface evidence or a redesigned record producer; neither can be invented from the two inputs, and an eligibility/abstention patch would be an avoidance-style obstacle repair.",
+    "verbatim_step_quote": "1. Load the existing 54-parent C3G paired record and its existing parent-group keys; for each parent retain the pre-handoff observation features, the full one-query C1 action-output tensor, the full one-query C6 action-output tensor, and the sealed paired terminal outcomes used only as labels.",
+    "executed_evidence": "The dry-run script could execute margin(z_C1,z_C6) only after manually injecting z_C1=[1,0] and z_C6=[0,-1]. Across both allowed inputs there are 0 declared tensor axes, 0 declared tensor dimensions, and 0 callable mappings query(C1,p)->z or query(C6,p)->z. Thus the numeric mechanism starts strictly downstream of an absent producer; no execution can establish the no-env.step claim.",
+    "reading_dependence": "reading_robust as a missing producer/schema contract; the direct env.step contradiction is reading_dependent on the defensible state-dependent procedural-controller reading, while the open-loop-chunk reading remains an unverified premise"
+  },
+  {
+    "finding": "'Optimizing worst-group 3H-R' is an objective over hard switch decisions, not a runnable fitting algorithm for the continuous encoders. The candidate gives no discrete search, differentiable surrogate, gradient estimator, optimizer, initialization/restart rule, or mapping from grouped leave-one-out folds to final parameters. Therefore S6 cannot produce theta,eta,k as written.",
+    "severity": "blocking",
+    "why_not_repaired": "Choosing a surrogate or combinatorial/black-box optimizer changes the learning mechanism and its guarantees; that is a redesign, not a wording patch.",
+    "verbatim_step_quote": "6. Fit k in the preregistered set {2,4,8} by grouped leave-one-parent-group-out evaluation, optimizing worst-group 3H-R with the zero operator included and selecting ties by fewer switches, smaller rank, then lower norm.",
+    "executed_evidence": "The script swept a scalar hard-margin parameter: theta=-1,-0.1,-1e-9 all produced decisions [0,1] and loss 3; theta=0 produced [0,0] and loss 0; theta=1e-9,0.1,1 all produced [1,0] and loss -1. The loss is piecewise constant with a jump at zero. Exhaustive enumeration was possible only after replacing the neural feasibility problem with all 2^10=1024 arbitrary decision masks, a search the candidate never defines and whose masks need not be realizable by its rank-k model.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "The mechanism deletes explicit ID fields but does not remove candidate identity: canonical input position is a perfect C1/C6 identifier, the score is deliberately order-sensitive, and the dispatch must know that slot 2 is C6. Consequently the claim that identity-only/slot-identity switching is structurally forbidden, and the associated assumption-audit gap closure, are false as written.",
+    "severity": "blocking",
+    "why_not_repaired": "Removing positional identity would leave the antisymmetric score unable to map its sign to the named C6 dispatch without an additional equivariant set-to-candidate decision construction. That changes what the mechanism is and coincides with its declared obstacle.",
+    "verbatim_step_quote": "4. Encode the parent observation p with h_eta, produce rank-k U_eta(p),V_eta(p), form K=UV^T-VU^T, and compute the sole margin m=r_2^T K r_1; the downstream decision path executes C6 when m>0 and otherwise executes C1.",
+    "executed_evidence": "With K=[[0,1],[-1,0]], z_C1=[1,0], z_C6=[0,-1], the executed score was m=1 and dispatched C6. Merely swapping the anonymous records changed m to -1 and therefore dispatched C1. The 2-unit sign change is caused solely by ordering; to execute the named controller, the runtime must retain the mapping slot 1=C1, slot 2=C6.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "The claimed 54-parent/10-discordance optimization cannot be shown nondegenerate because neither input names the groups nor allocates the 3 rescues and 7 harms to them. Moreover, under the stated raw-count minimax objective, any named group with no rescue pins max_g L_g at at least zero; the feasible zero operator attains zero and the fewer-switch tie-break then selects always-C1. Thus the actual optimization may be deterministically vacuous.",
+    "severity": "blocking",
+    "why_not_repaired": "The missing group table is data, not wording. Changing group definitions, dropping rescue-free groups, or changing the tie-break/objective would sidestep the declared worst-group obstacle and redesign the program.",
+    "verbatim_step_quote": "6. Fit k in the preregistered set {2,4,8} by grouped leave-one-parent-group-out evaluation, optimizing worst-group 3H-R with the zero operator included and selecting ties by fewer switches, smaller rank, then lower norm.",
+    "executed_evidence": "The script exhaustively enumerated all 2^10=1024 switch masks using exactly 3 rescues and 7 harms. With one group the optimum was max loss -3 with 3 switches; with three groups and one rescue in each it was -1 with 3 switches; with four groups where D had no rescue it was 0 with 0 switches (mask 0000000000). Identical aggregate counts therefore admit both nondegenerate and vacuous outcomes, and the absent actual group allocation is load-bearing.",
+    "reading_dependence": "reading_robust"
+  }
+]

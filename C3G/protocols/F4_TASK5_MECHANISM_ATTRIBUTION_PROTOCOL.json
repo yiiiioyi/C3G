@@ -1,0 +1,77 @@
+{
+  "schema_version": "c3g_f4_task5_mechanism_attribution_protocol_v1",
+  "task_id": "F4-Task5 Mechanism Attribution and Matched-Control Experiment",
+  "status": "AUTHORIZED_M0_NOT_RUN",
+  "claim_scope": "task5 development-only mechanism attribution; no held-out, multitask, Critic, Selector, or deployable claim",
+  "frozen_history": {
+    "completion": "F4_TASK5_COMPLETION.json",
+    "completion_sha256": "cf0ccbf38e03563da40a6d32735d90d6d07b225c77948e97586247274b1573d1",
+    "report": "outputs/f4_task5_generator_go_no_go/F4_TASK5_REPORT.json",
+    "report_sha256": "8fa7c0508ea37fef5c94d4043b391d46c3cc4e523d3a0084ba33fb1002944b58",
+    "independent_validation": "outputs/f4_task5_generator_go_no_go/F4_TASK5_INDEPENDENT_VALIDATION.json",
+    "independent_validation_sha256": "52bfc464004582a37fcb0ce637a787ac92d4a940d7ff0607291769d1b69cd702",
+    "manifest": "outputs/f4_task5_generator_go_no_go/F4_TASK5_MANIFEST.json",
+    "manifest_sha256": "0e068b96b2f105f54817cd97fbf4c428c0c1430f690db5544d91ab1a6276d8cd",
+    "manifest_embedded_sha256": "6160571e49e9fbcfde0ec274b9b1854db5b888e3cc4d34a00297fb2e76cab5f8",
+    "attempt_1_validation_sha256": "ae225f7945abfb9c7f789bf4b8f65dca08786099d9dc6b6113fe58418957489a",
+    "formal_branch_count": 96,
+    "stable_pair_count": 32,
+    "terminal_success_branch_count": 15,
+    "skill_completed_branch_count": 0
+  },
+  "m0": {
+    "simulator_resets": 0,
+    "provider_requests": 0,
+    "classification_order": [
+      "PHYSICAL_HANDOFF_REACHED_BUT_DETECTOR_FALSE_NEGATIVE",
+      "PARTIAL_GRAPH_STATE_STEERING",
+      "NO_MEANINGFUL_GRAPH_PROGRESS",
+      "UNRESOLVED"
+    ],
+    "physical_handoff_required_conditions": [
+      "stable_grasp",
+      "bowl_ramekin_separation",
+      "minimum_lift_progress",
+      "handoff_clearance",
+      "no_drop_slip"
+    ],
+    "partial_progress_metrics": [
+      "eef_to_bowl_distance",
+      "alignment_translation_error",
+      "alignment_rotation_error",
+      "contact_state",
+      "gripper_phase",
+      "grasp_evidence",
+      "lift_progress"
+    ],
+    "missing_frozen_fields_policy": "record NOT_RECORDED_IN_FROZEN_TASK5_ARTIFACT; never simulate, impute, or lower thresholds during M0"
+  },
+  "m1": {
+    "controls": [
+      "CONTROL_TIME_MATCHED_HOLD",
+      "CONTROL_MAGNITUDE_MATCHED_BLIND",
+      "CONTROL_WORLD_FRAME_REPLAY",
+      "CONTROL_GEOMETRY_ONLY"
+    ],
+    "repeats": 3,
+    "expected_workload_formula": "M0 stable successful candidate pairs x 4 x 3",
+    "full_graph_branch_rerun": false,
+    "failed_candidate_pair_controls": false,
+    "automatic_retry": false,
+    "blind_seed_base": 20260718,
+    "blind_direction_generator": "numpy.PCG64; one pair/control fixed seed shared across all three repeats; unit directions frozen before control outcomes",
+    "hold_rule": "zero translation and rotation; open gripper command -1 for exact matched duration",
+    "blind_rule": "exact per-step translation/rotation norm and gripper command copied from frozen full-graph intervention; directions replaced by preregistered blind unit vectors; no object pose or graph node read",
+    "world_frame_rule": "closed-loop bounded SE(3) to canonical source pregrasp T_world_eef at source event timestep 36; no failure-parent object pose read",
+    "geometry_only_rule": "same object-centric pregrasp target and controller; unified OPEN_UNTIL_OBJECT_CONTACT_THEN_CLOSE rule independent of source mode",
+    "continuation": "same frozen pi0.5 service, seed 0, execution prefix 10, horizon 400, terminal definition unchanged"
+  },
+  "boundaries": {
+    "new_task_count": 0,
+    "critic_training_runs": 0,
+    "selector_training_runs": 0,
+    "generator_parameter_tuning": 0,
+    "new_candidate_family_creation": 0,
+    "automatic_retry": false
+  }
+}

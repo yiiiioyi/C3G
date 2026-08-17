@@ -1,0 +1,72 @@
+{
+  "candidate_generation_used": false,
+  "checked_files": {
+    "execution_log": {
+      "path": "F2_T4_EXECUTION.log",
+      "sha256": "fad696a7f3b8734aaa2fe8943a73084eaebda0aa1984d54f254b5d4b424e61ff",
+      "size_bytes": 1035
+    },
+    "f2_t4_config": {
+      "path": "configs/f2_t4_position_base_screen.json",
+      "sha256": "0531f16b6416f25a46920180275af816ecd46bab88106f52d9e6be963b99acf4",
+      "size_bytes": 2269
+    },
+    "f2_t4_protocol": {
+      "path": "F2_T4_POSITION_BASE_SCREEN_PROTOCOL.json",
+      "sha256": "9039a21502772548809eeab0546b2c5c7806ae09d55a997058ec08b938a367b2",
+      "size_bytes": 2155
+    },
+    "failure_report": {
+      "path": "POSITION_BASE_DIFFICULTY_SCREEN_FAILURE.json",
+      "sha256": "9af49780e63a3136177bea0489b42be91b377a7ad0f0397f91a2ff48cdce4f22",
+      "size_bytes": 561
+    }
+  },
+  "collector_git_commit": "62988fd9d3307d5b6f848f281dc9d3517829bb7b",
+  "completed_episode_bundle_count": 6,
+  "completed_episode_manifests_exact": 6,
+  "completed_provider_requests": 84,
+  "completed_steps": 811,
+  "completed_successes": 6,
+  "created_at_utc": "2026-07-15T10:49:33.605149+00:00",
+  "episode_inventory_sha256": "405bc6b37c0f797919e834336c6ad8f4b716793bfae60801407babcfbd10cc14",
+  "failed_run_dir": "outputs/.f2_t4_position_base_screen.work",
+  "formal_screen_restart": "NOT_RUN",
+  "labels": [
+    "FAILED_RUN_ARCHIVE",
+    "SCREEN_INCOMPLETE",
+    "NOT_FOR_TASK_SELECTION",
+    "NOT_FOR_PAPER_RESULT"
+  ],
+  "paper_result_authorized": false,
+  "schema_version": "c3g_f2_r1_termination_recovery_v1",
+  "selector_or_critic_trained": false,
+  "service_health": {
+    "pid": 656874,
+    "policy_loaded": true,
+    "policy_protocol_version": "c3g_frozen_policy_v3",
+    "service_started_by_c3g": false,
+    "status": "healthy"
+  },
+  "service_health_raw_sha256": "1335df4be37d3392baccd063c680b47c78a0dabcbe118fef4fa6d75285f97064",
+  "service_identity": {
+    "action_space": "eef_delta",
+    "chunk_size": 50,
+    "environment_action_transform_hash": "0a10b74702f67f8c88664493df820bd78786c763cfe4964a1e624b3350efa883",
+    "environment_action_transform_id": "libero_osc_pose_clip_panda_gripper_sign_v2",
+    "normalization_id": "lerobot-quantiles-sha256:e2007a17900c64a3992f8a3af45169815466131f6fcace8281e15db30cc22b37",
+    "policy_checkpoint_hash": "279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c",
+    "policy_checkpoint_revision": "model.safetensors@sha256:279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c",
+    "policy_protocol_version": "c3g_frozen_policy_v3",
+    "postprocessor_hash": "7a52cdcfbc09b2cd62f44988216c04da56b85ffccaea5534ac34c778c6c75a43",
+    "preprocessor_hash": "f686c160c2004c981c09ef38e85cd2eb84fe9d1f7270d7931b7c85576595dd6f",
+    "response_schema_version": "c3g_frozen_policy_response_v3",
+    "server_code_commit": "88cd89391e001f01e907714f196de9764b0fd28a",
+    "server_config_hash": "7f1cda2d4ee163798e5404d63c3d693a78bb058b9d911326e7ef9fe74302b7a3"
+  },
+  "service_identity_raw_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+  "service_started_or_restarted_by_collector": false,
+  "status": "F2_R1_FAILURE_EVIDENCE_LOCK_PASS",
+  "task_selection_authorized": false,
+  "termination_root_cause": "PENDING"
+}

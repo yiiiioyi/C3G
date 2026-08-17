@@ -1,0 +1,112 @@
+{
+  "gap_closure_reject_check": {
+    "entries": [
+      {
+        "gap": "The retrieved leaves do not jointly account for interface executability, behavioral non-equivalence, and limited-sample complementarity as properties of the same candidate portfolio, so satisfying one can silently destroy another under a fixed branch budget — stakes: researchers can report diverse but unusable portfolios or executable but redundant ones, wasting scarce fresh rollouts and obscuring which failure prevents deployment.",
+        "main_pattern": "generative_process_redesign",
+        "sub_pattern": "C15 (Liberate a Fixed Generative Component)",
+        "tactical_failure_mode_quoted": "The reject papers do execute the representation swap, but fall short on proving necessity. The most common shape: the new representation is adopted to handle a harder input regime (sparse or unevenly sampled data, environment-specific signals, higher resolution) but the paper never exhibits a controlled setting where the prior representation provably fails and theirs does not — so reviewers read the swap as an incremental extension of an existing representation rather than the liberation of a false constraint.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "Swapping a representation to survive a harder input regime, without exhibiting a controlled setting where the old representation provably fails, reads as an extension rather than a liberation.",
+            "candidate_match": "borderline",
+            "reasoning": "The candidate proposes a controlled EQCG-versus-EQCRG comparison, but its own executable evidence does not yet define a valid EQCG arm, so it cannot presently exhibit the claimed scalar-alphabet failure against a working replacement."
+          },
+          {
+            "lesson_quoted": "Sound theoretical correctness of a new representation does not survive review when empirical gains over strong baselines are marginal and not shown to fix a real downstream failure mode of competitors.",
+            "candidate_match": "no",
+            "reasoning": "The preregistered effective-class comparison is explicitly aimed at the downstream realized-duplicate failure and does not presuppose marginal gains, although execution feasibility fails elsewhere."
+          },
+          {
+            "lesson_quoted": "A representation borrowed from a neighboring subfield and ported into a new domain is judged incremental unless the paper states exactly what the port resolves that prior representations could not.",
+            "candidate_match": "no",
+            "reasoning": "The candidate states that the event/contact/homotopy representation is intended to resolve controller-facing collapse among scalar recovery arms under a four-branch budget."
+          },
+          {
+            "lesson_quoted": "Stacking auxiliary encoders, conditioning tokens, and loss terms around the core substitution without justifying each component's necessity dissolves the contribution into engineering integration with thin novelty.",
+            "candidate_match": "yes",
+            "reasoning": "The alleged substrate swap accretes a new event grammar, protected-predicate extractor, witness system, event compiler, homotopy labeling, bisimulation quotient, and separate trace quotient, while the candidate neither supplies several of these components nor isolates why each is necessary."
+          },
+          {
+            "lesson_quoted": "Claiming a structural property the chosen representation should confer — cross-view consistency, validity under symmetry, generalization — without demonstrating it leaves reviewers unconvinced the representation actually delivers the advertised benefit.",
+            "candidate_match": "yes",
+            "reasoning": "The candidate claims executable, distinct canonical classes from tau(G), but the executed evidence leaves every runtime call rejected and the required tau labels undefined, so the advertised executability and non-equivalence properties are not delivered."
+          }
+        ],
+        "verdict": "triggered"
+      }
+    ],
+    "verdict": "triggered",
+    "reasoning": "The sole gap_closure entry, combining generative_process_redesign with structural_prior_encoding, triggers the lessons on unjustified auxiliary machinery and undemonstrated structural properties. The event compiler and tau-label producers are absent, so these are concrete mechanism failures rather than merely missing prose."
+  },
+  "recipe_application_check": {
+    "entries": [
+      {
+        "gap": "The retrieved leaves do not jointly account for interface executability, behavioral non-equivalence, and limited-sample complementarity as properties of the same candidate portfolio, so satisfying one can silently destroy another under a fixed branch budget — stakes: researchers can report diverse but unusable portfolios or executable but redundant ones, wasting scarce fresh rollouts and obscuring which failure prevents deployment.",
+        "sub_pattern": "C15 (Liberate a Fixed Generative Component)",
+        "tactical_pattern_quoted": "These papers re-choose the geometric/structural representation that a 3D synthesis or reconstruction procedure operates over, treating the conventionally-inherited parameterization as a tractability convenience rather than an actual requirement. The free variable being liberated is the spatial substrate the engine reads and writes, not the engine.",
+        "instantiation_in_core_mechanism": "The core mechanism does replace scalar pose-offset arms with event/contact/homotopy graphs, but it does not keep the consumer engine standard: steps 3–6 require a new grammar, event semantics, compiler, guarded policy inputs, geometric witnesses, and quotient machinery. It therefore enacts a broad generator redesign, not C15's distinctive representation-only substitution routed through otherwise unchanged machinery.",
+        "verdict": "bypassed"
+      }
+    ],
+    "verdict": "bypassed",
+    "reasoning": "The sole entry bypasses C15's signature move because the proposed event graph is inseparable from several new processing and runtime components rather than a spatial-substrate swap consumed by an unchanged engine."
+  },
+  "anti_pattern_check": {
+    "composition_set": [
+      "generative_process_redesign",
+      "structural_prior_encoding"
+    ],
+    "matched_pattern_id": null,
+    "required_mitigation_quoted": null,
+    "mitigation_substantively_delivered": "n/a",
+    "reasoning": "The composition contains no heterogeneous_decomposition component, so none of the three documented reject-favored pairs matches."
+  },
+  "paper_pointed_threat": {
+    "threat_paper_id": "no_threat_found",
+    "threat_source": "n/a",
+    "threat_channel": null,
+    "subsumption_argument": null,
+    "addressable_via": null,
+    "parametric_family_concern": "Task-and-motion planning with symbolic action schemas and bisimulation-reduced option or skill libraries; scoop-check vocabulary: 'symbolic task and motion planning action schemas' and 'bisimulation option library'."
+  },
+  "falsification_structure_check": {
+    "minimal_experiment_named": "yes",
+    "outcome_metric_named": "yes",
+    "load_bearing_variable": "tau(G), the canonical event/contact/homotopy signature",
+    "negative_control_target": "outcome_metric",
+    "verdict": "sound",
+    "reasoning": "The paragraph names matched EQCG/EQCRG executions, predicts higher effective-class fraction, identifies tau(G), and predicts that collapsing topology reduces effective-class fraction and recovery-success union. Its branch-allocation contradiction is separately upheld as executed blocking evidence."
+  },
+  "blocking_findings_disposition": [
+    {
+      "finding_ref": "The actual EQCRG consumer accepts a Cartesian scripted prefix followed by the frozen policy; it exposes",
+      "status": "upheld",
+      "basis": "Both literal and offline-compiler readings fail: the quoted step requires unsupported symbolic policy inputs, and the candidate defines no event-to-Cartesian compiler, so restoring executability changes the mechanism."
+    },
+    {
+      "finding_ref": "The event tokens unload, release, free-space transit, reacquire, and reassert-contract have no produced preconditions",
+      "status": "upheld",
+      "basis": "The candidate states no token preconditions, effects, checkpoint-validity rule, or accepted lowering, and the instantiated checkpoint violates no stated premise; supplying these semantics is a new planning model."
+    },
+    {
+      "finding_ref": "Step 1 assumes protected predicates can be parsed from an existing LIBERO BDDL task, but no",
+      "status": "upheld",
+      "basis": "The minimal BDDL instance has initial and goal facts but no protected field, exactly as the candidate's unspecified parser permits, so edge preservation lacks a producer and requires a new invariant-selection rule."
+    },
+    {
+      "finding_ref": "The 3D corridor homotopy word and the labeled-transition/bisimulation semantics are underdefined. Collision-free sampled corridors do",
+      "status": "upheld",
+      "basis": "Collision-free samples do not arithmetically or semantically produce homotopy words, and all four required tau label fields remain undefined; constructing them is a load-bearing algorithmic redesign."
+    },
+    {
+      "finding_ref": "The negative control requires recompiled collapsed-topology EQCG candidates but the 18*(4 EQCG+4 EQCRG)=144 main branches",
+      "status": "upheld",
+      "basis": "The arithmetic is correct: four additional controls at 18 checkpoints raise 144 branches to 216, while replacement removes all main EQCG observations; no stated premise makes the control cost-free."
+    }
+  ],
+  "verdict": "abandon",
+  "verdict_layer": "hard_floor",
+  "verdict_rationale": "The hard floor fires at gap_closure_reject_check.entries[0].reject_lessons_evaluated[3] and [4]: the candidate stacks multiple unjustified auxiliary components and claims executability and canonical distinctness although their producers are absent. recipe_application_check.entries[0].verdict is bypassed, and all five executed blockers are upheld; repairing the runtime interface, event semantics, protected invariants, tau construction, and branch allocation changes what the mechanism is rather than a field-level revision.",
+  "revision_targets": []
+}

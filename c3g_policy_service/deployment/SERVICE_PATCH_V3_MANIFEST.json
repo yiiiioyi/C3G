@@ -1,0 +1,23 @@
+{
+  "c3g_experiments_run": false,
+  "checkpoint_modified": false,
+  "checkpoint_sha256_recomputed": "279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c",
+  "environment_action_transform_id": "libero_osc_pose_clip_panda_gripper_sign_v2",
+  "environment_action_transform_sha256": "0a10b74702f67f8c88664493df820bd78786c763cfe4964a1e624b3350efa883",
+  "identity_file": "deployment/FROZEN_POLICY_DEPLOYMENT_IDENTITY_V3.json",
+  "identity_file_sha256": "d9940a95a40020d59d95653b4076eba6cb639f42a1894057d738eee674816dc1",
+  "live_endpoint": "http://127.0.0.1:8765",
+  "live_service_pid": 3302281,
+  "live_service_protocol_at_patch_completion": "c3g_frozen_policy_v2",
+  "live_service_restarted": false,
+  "new_policy_protocol_version": "c3g_frozen_policy_v3",
+  "old_evidence_deleted_or_overwritten": false,
+  "policy_parameters_modified": false,
+  "preprocessing_modified": false,
+  "request_schema_version": "c3g_frozen_policy_request_v3",
+  "response_schema_version": "c3g_frozen_policy_response_v3",
+  "service_code_commit": "88cd89391e001f01e907714f196de9764b0fd28a",
+  "service_config_file": "deployment/runtime_service_config_v3.json",
+  "service_config_sha256": "7f1cda2d4ee163798e5404d63c3d693a78bb058b9d911326e7ef9fe74302b7a3",
+  "status": "SERVICE_PATCH_READY_RESTART_REQUIRED"
+}

@@ -1,0 +1,179 @@
+{
+  "gap_closure_reject_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier method establishes whether a recovery candidate has positive rescue value relative to its own Base when task identity and rollout seed can reverse candidate rankings and prior outcome labels are unavailable for selection — stakes: robot-learning practitioners can deploy interventions that are merely different rather than better, while pooled benchmark conclusions fail to transfer across parent failures.",
+        "main_pattern": "controlled_diagnostic_design",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_failure_mode_quoted": "Papers attempting this tactic fail most often when the constructed instrument isolates the confound only inside an artificial regime and never demonstrates that the isolated signal transfers to real deployment conditions — the synthetic-to-real gap is asserted rather than shown. A second recurring shape is circularity: the diagnostic is validated against the same definition, assumption, or system population it was built to interrogate, so it cannot independently confirm what it claims.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "A diagnostic that only re-confirms a shortcut already known in advance, surfacing no previously unmeasurable failure, is read as confirmatory rather than as a contribution.",
+            "candidate_match": "borderline",
+            "reasoning": "The paired branches can measure the previously unreported parent/seed reversal rate, but the selector's main contact-rollout advantage over command integration is already a standard simulation-planning fact."
+          },
+          {
+            "lesson_quoted": "Validating a synthetic-ground-truth instrument only on synthetic data, without demonstrating that the controlled finding transfers to real-world instances, leaves ecological validity unestablished and undermines the central claim.",
+            "candidate_match": "no",
+            "reasoning": "The candidate expressly limits the claim to LIBERO-Pro and tests the diagnostic against held-out contact-realized executions rather than making a real-robot transfer claim."
+          },
+          {
+            "lesson_quoted": "Building the instrument around one contested definition of the target property means it cannot independently confirm that the definition is correct, and reviewers flag the resulting circularity.",
+            "candidate_match": "no",
+            "reasoning": "Official task success and preregistered simulator harm are declared scoped operational endpoints, not evidence that a contested universal definition of rescue or harm is correct."
+          },
+          {
+            "lesson_quoted": "Resting an unsupervised evaluation on the unverified premise that the systems under test can reliably judge one another stakes the entire method on an assumption that collapses under scrutiny.",
+            "candidate_match": "no",
+            "reasoning": "Branches are scored by environment predicates and contact measurements, not by judgments from the evaluated policies."
+          },
+          {
+            "lesson_quoted": "Pairing a single-task or small-sample instrument with broad capability claims triggers a scope-mismatch rejection, and assembling retrieval or engineering blocks without an isolating scientific insight reads as application rather than research.",
+            "candidate_match": "borderline",
+            "reasoning": "The claim is benchmark-scoped, but the full-state restoration and exhaustive branch assembly risk reading as engineering around the familiar rollout-versus-proxy distinction."
+          }
+        ],
+        "verdict": "borderline"
+      },
+      {
+        "gap": "No retrieved frontier method determines when the evidence supports recovery, harmless non-intervention, or abstention while treating physical harm as a coequal outcome rather than a secondary safety screen — stakes: forced selection can turn recoverable failures into damaging actions, and the field lacks a falsifiable account of the rescue-safety tradeoff for frozen stochastic policies.",
+        "main_pattern": "reframe_as_solvable_object",
+        "sub_pattern": "C00 (Reframe as a Solvable Object)",
+        "tactical_failure_mode_quoted": "The signature failure is treating the reframing as a mechanical wrapper: taking an established attribution, decomposition, or estimation tool and pointing it at a new input granularity, a new architecture, or a new domain without re-deriving why the resulting scores are faithful to the model. A second variant under-specifies the object itself, leaving the central claim unverifiable.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "Pointing an off-the-shelf decomposition at a coarser input granularity without showing the coarser units preserve the signal reads as a wrapper, not a contribution.",
+            "candidate_match": "no",
+            "reasoning": "The candidate does not use an attribution decomposition or change attribution granularity."
+          },
+          {
+            "lesson_quoted": "Porting a known attribution technique to a new architecture or domain while ignoring that technique's documented failure modes — and omitting comparisons to alternatives — leaves reviewers unable to see any unique benefit.",
+            "candidate_match": "no",
+            "reasoning": "No attribution technique is proposed, although the separate recipe check finds that this makes C00 the wrong cited tactic."
+          },
+          {
+            "lesson_quoted": "Proposing a new attribution definition without an axiomatic or causal argument for why it should count as ground-truth collapses the moment a reviewer asks why this is the real importance.",
+            "candidate_match": "no",
+            "reasoning": "The rescue/harm vector is an operational decision outcome, not a claimed attribution ground truth."
+          },
+          {
+            "lesson_quoted": "Conflating a methodological artifact — a computation-granularity difference, a degenerate zero baseline — with genuine signal undermines the entire premise once the confound is identified.",
+            "candidate_match": "borderline",
+            "reasoning": "Base is a realized parent-specific policy comparator rather than a zero baseline, but the candidate may conflate access to full terminal rollouts with a distinctive selector signal."
+          },
+          {
+            "lesson_quoted": "Building a suppression or privacy method without formalizing the threat model leaves the central guarantee unverifiable regardless of strong empirical numbers.",
+            "candidate_match": "no",
+            "reasoning": "The candidate is neither a suppression nor privacy method."
+          },
+          {
+            "lesson_quoted": "Surveying or recombining fragmented methods without a unifying axis or a decisive controlled experiment yields a contribution reviewers dismiss as anecdotal.",
+            "candidate_match": "no",
+            "reasoning": "It specifies a single paired ledger and a prospective controlled experiment, rather than a survey."
+          }
+        ],
+        "verdict": "borderline"
+      },
+      {
+        "gap": "No retrieved frontier paper tests whether absolute per-action acceptability is an adequate basis for choosing among recovery candidates whose meaning is defined by improvement over a parent-specific Base — stakes: systems calibrated globally can reverse their choices across tasks, and published aggregate gains may rest on an unexamined comparison assumption.",
+        "main_pattern": "controlled_diagnostic_design",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_failure_mode_quoted": "Papers attempting this tactic fail most often when the constructed instrument isolates the confound only inside an artificial regime and never demonstrates that the isolated signal transfers to real deployment conditions — the synthetic-to-real gap is asserted rather than shown. A third is the confirmatory benchmark — the instrument re-derives an already-documented limitation and surfaces nothing that was not knowable in advance.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "A diagnostic that only re-confirms a shortcut already known in advance, surfacing no previously unmeasurable failure, is read as confirmatory rather than as a contribution.",
+            "candidate_match": "borderline",
+            "reasoning": "Parent permutation can quantify a new choice-reversal rate, but it is constructed to confirm the already asserted inadequacy of mismatched-parent comparison."
+          },
+          {
+            "lesson_quoted": "Validating a synthetic-ground-truth instrument only on synthetic data, without demonstrating that the controlled finding transfers to real-world instances, leaves ecological validity unestablished and undermines the central claim.",
+            "candidate_match": "no",
+            "reasoning": "The conclusion is explicitly scoped to LIBERO-Pro and is prospectively scored on held-out simulator execution."
+          },
+          {
+            "lesson_quoted": "Building the instrument around one contested definition of the target property means it cannot independently confirm that the definition is correct, and reviewers flag the resulting circularity.",
+            "candidate_match": "no",
+            "reasoning": "The manipulated variable is parent identity in a matched ledger and the endpoint is held-out task/harm outcome, not the selector's own judgment."
+          },
+          {
+            "lesson_quoted": "Resting an unsupervised evaluation on the unverified premise that the systems under test can reliably judge one another stakes the entire method on an assumption that collapses under scrutiny.",
+            "candidate_match": "no",
+            "reasoning": "Neither Base nor recovery candidates act as evaluators."
+          },
+          {
+            "lesson_quoted": "Pairing a single-task or small-sample instrument with broad capability claims triggers a scope-mismatch rejection, and assembling retrieval or engineering blocks without an isolating scientific insight reads as application rather than research.",
+            "candidate_match": "no",
+            "reasoning": "The claim remains confined to a disjoint 54-parent LIBERO-Pro cohort and names parent pairing as the isolated axis."
+          }
+        ],
+        "verdict": "borderline"
+      }
+    ],
+    "verdict": "borderline",
+    "reasoning": "The first and third controlled_diagnostic_design entries are borderline on the lesson that a diagnostic which only re-confirms a known shortcut is confirmatory: their reversal rates could be new, but contact rollout beating command integration and own-parent comparison are largely built into the setup. No lesson is a clean triggered match because claims are simulator-scoped and scoring is independent of the evaluated policy."
+  },
+  "recipe_application_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier method establishes whether a recovery candidate has positive rescue value relative to its own Base when task identity and rollout seed can reverse candidate rankings and prior outcome labels are unavailable for selection — stakes: robot-learning practitioners can deploy interventions that are merely different rather than better, while pooled benchmark conclusions fail to transfer across parent failures.",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_pattern_quoted": "Construct a controlled set of evaluation instances in which exactly one named confound is structurally blocked or independently varied, then report the divergence between apparent and de-confounded performance as the primary result. The load-bearing artifact is the controlled instance set paired with an oracle independent of the system under test.",
+        "instantiation_in_core_mechanism": "The same-parent, counter-based common-random-tape branches block parent and exogenous-draw variation, while official success and preregistered contact harm supply an independent outcome oracle; under the thin-corpus exception this instantiates C02's abstract controlled-pair move.",
+        "verdict": "applied"
+      },
+      {
+        "gap": "No retrieved frontier method determines when the evidence supports recovery, harmless non-intervention, or abstention while treating physical harm as a coequal outcome rather than a secondary safety screen — stakes: forced selection can turn recoverable failures into damaging actions, and the field lacks a falsifiable account of the rescue-safety tradeoff for frozen stochastic policies.",
+        "sub_pattern": "C00 (Reframe as a Solvable Object)",
+        "tactical_pattern_quoted": "Recast an opaque transparency question about an already-trained model or dataset as a concrete measurement over a well-studied object, with the right unit of analysis and faithfulness constraint. Buy tractability with one compression trick and certify fidelity by causal intervention or proof.",
+        "instantiation_in_core_mechanism": "The finite Pareto rule is a generic multi-objective decision wrapper over terminal rollouts; it does not produce a per-unit responsibility or uncertainty measurement about a fixed model, supply C00's compression move, or certify such a measurement's faithfulness.",
+        "verdict": "bypassed"
+      },
+      {
+        "gap": "No retrieved frontier paper tests whether absolute per-action acceptability is an adequate basis for choosing among recovery candidates whose meaning is defined by improvement over a parent-specific Base — stakes: systems calibrated globally can reverse their choices across tasks, and published aggregate gains may rest on an unexamined comparison assumption.",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_pattern_quoted": "Construct controlled instances that block or independently vary one named confound while holding everything else fixed, and report the resulting divergence as the headline result.",
+        "instantiation_in_core_mechanism": "The diagnostic holds every candidate trajectory fixed, permutes only Base ledgers across parents within task, and reports mismatch-induced choice reversals, directly isolating parent pairing.",
+        "verdict": "applied"
+      }
+    ],
+    "verdict": "bypassed",
+    "reasoning": "The second entry drives the aggregate: its Pareto selector performs generic finite-scenario multi-objective selection, not C00's distinctive faithful attribution/uncertainty measurement plus compression and causal-or-proof certification."
+  },
+  "anti_pattern_check": {
+    "composition_set": [
+      "controlled_diagnostic_design",
+      "reframe_as_solvable_object"
+    ],
+    "matched_pattern_id": null,
+    "required_mitigation_quoted": null,
+    "mitigation_substantively_delivered": "n/a",
+    "reasoning": "The composition includes neither heterogeneous_decomposition nor any of the three reject-favored pairs, so no listed mitigation applies."
+  },
+  "paper_pointed_threat": {
+    "threat_paper_id": "openalex:W2135997697",
+    "threat_source": "collision_hits",
+    "threat_channel": "alias",
+    "subsumption_argument": "On-line Policy Improvement using Monte-Carlo Search already simulates each available action under a base policy, estimates its long-term outcome, and executes the best simulated action. That result subsumes the candidate's high-level branch-and-select move; CR-PBD retains a narrower possible delta in common-random-number pairing, explicit Base-relative rescue/harm coordinates, and robust Pareto abstention, but cannot claim prospective rollout selection itself as novel.",
+    "addressable_via": "Narrow the hook and differentiation_from_lit to claim only the paired rescue/harm dominance diagnostic, explicitly treating Monte-Carlo rollout action selection as the baseline rather than the contribution.",
+    "parametric_family_concern": "Scenario-based stochastic MPC / robust multiobjective MPC; scoop-check queries: 'scenario tree robust MPC common random numbers' and 'multiobjective rollout safety constraint abstention'."
+  },
+  "falsification_structure_check": {
+    "minimal_experiment_named": "yes",
+    "outcome_metric_named": "yes",
+    "load_bearing_variable": "the same-parent coupling of O_p",
+    "negative_control_target": "outcome_metric",
+    "verdict": "sound",
+    "reasoning": "The fresh 54-parent comparison is concrete, names directional held-out rescue, net-rescue, excess-harm, and coverage outcomes, and parent-permuting Base rows predicts degradation of the downstream net-rescue/excess-harm metrics rather than merely changing the coupling variable itself."
+  },
+  "blocking_findings_disposition": [
+    {
+      "finding_ref": "Obstacle hole: the selector consumes official terminal-success and harm outcomes for Base and every candidate before acting",
+      "status": "upheld",
+      "basis": "The quoted steps consume all Base/candidate terminal-success and contact-harm branches, and the executed 24-branch instance shows zero decision divergence from finite-scenario rollout/MPC; no arithmetic, premise, or formalization flaw is present, so escaping it requires redesigning the evidence or decision problem."
+    }
+  ],
+  "verdict": "abandon",
+  "verdict_layer": "hard_floor",
+  "verdict_rationale": "The upheld executed obstacle shows the load-bearing selector is decision-equivalent on the constructed instance to naive finite-scenario rollout/MPC while consuming the same 24 realized terminal-label branches; the finding explicitly requires redesign, not a field-level repair. Independently, recipe_application_check.entries[1].verdict is bypassed because the Pareto rule does not enact C00's attribution/uncertainty measurement signature, and paper_pointed_threat.subsumption_argument identifies prior Monte-Carlo branch-and-select policy improvement, leaving only a narrower pairing/safety diagnostic delta.",
+  "revision_targets": []
+}

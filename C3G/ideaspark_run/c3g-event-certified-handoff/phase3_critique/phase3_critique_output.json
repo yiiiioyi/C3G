@@ -1,0 +1,91 @@
+{
+  "gap_closure_reject_check": {
+    "entries": [
+      {
+        "gap": "No reviewed method jointly provides: (1) a semantic contract proving that every declared recovery option is executable and behaviorally distinct, (2) an observable physical-event termination rule for handoff to a frozen policy, (3) safe abstention when the certificate is unsupported, and (4) a falsifiable harm/coverage guarantee without tuning on the evaluated candidate outcomes.",
+        "main_pattern": "assumption_audit_and_pivot",
+        "sub_pattern": "C11 (Audit and Pivot an Assumption)",
+        "tactical_failure_mode_quoted": "The dominant failure is substituting one selection rule for another that performs better empirically while omitting the theorem that explains when and why it wins — reviewers read this as a straightforward engineering combination without structural insight, even when the empirical gains are real. A second shape is pivoting an assumption the community regards as a reasonable modeling choice rather than a genuine restriction (removing an anchor or a repeated-query requirement that practitioners consider natural, or predicting an unmotivated quantity), which leaves both motivation and novelty in doubt.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "Substituting one selection heuristic for another without a theorem stating when and why it wins reads as an engineering combination, not a contribution, no matter how clean the empirical gain.",
+            "candidate_match": "yes",
+            "reasoning": "The core mechanism supplies simultaneous confidence intervals for cellwise rescue, regression, and harm, but no theorem connects the thresholded routing rule to a strict held-out success improvement over Candidate 2 or the phase-only selector at matched harm."
+          },
+          {
+            "lesson_quoted": "Pivoting an assumption the community treats as a reasonable modeling choice — rather than first proving it a genuine restriction — leaves both motivation and novelty in doubt.",
+            "candidate_match": "yes",
+            "reasoning": "The candidate asserts that fixed-0.50 labels fail because stopping state is causal, but its cited internal diagnostic varies candidate selection rather than stopping time and therefore does not establish that the separability assumption is actually restrictive."
+          },
+          {
+            "lesson_quoted": "A re-derived guarantee whose binding constant is dataset-dependent and cannot be controlled by the practitioner is vacuous in the worst case and fails to convince.",
+            "candidate_match": "no",
+            "reasoning": "The stated coverage level is controlled by preregistered alpha and a finite Bonferroni family; no fitted dataset-dependent constant appears in the coverage statement."
+          },
+          {
+            "lesson_quoted": "Building the entire analysis on a regularity condition (such as continuity or a Lipschitz bound) that the selection mechanism provably violates contradicts and undermines the formal claims.",
+            "candidate_match": "no",
+            "reasoning": "The interval claim is explicitly conditioned on iid valid complete blocks within registered cells, and the candidate does not invoke continuity or another regularity condition contradicted by its discrete router."
+          },
+          {
+            "lesson_quoted": "Improving a bound by a marginal factor with no matching lower bound fails to demonstrate that the improvement is significant or near-optimal enough to clear the bar.",
+            "candidate_match": "no",
+            "reasoning": "The candidate does not claim a marginal tightening of an existing bound, so the missing lower-bound issue is not the relevant failure mode."
+          },
+          {
+            "lesson_quoted": "Unlocking a new capability by violating an assumption while ignoring a protective property it guarded — detectability, validity, identifiability — invites rejection on the overlooked side effect rather than the headline result.",
+            "candidate_match": "no",
+            "reasoning": "The mechanism explicitly preserves physical safety through an excess-harm veto, safe-stop fallback, frozen gate, and matched-intervention estimand."
+          }
+        ],
+        "verdict": "triggered"
+      }
+    ],
+    "verdict": "triggered",
+    "reasoning": "The sole gap-closure entry, using assumption_audit_and_pivot, triggers two C11 reject lessons. Most decisively, the quoted lesson 'Substituting one selection heuristic for another without a theorem stating when and why it wins reads as an engineering combination, not a contribution, no matter how clean the empirical gain.' applies because Clopper-Pearson coverage of component probabilities is not a theorem that the compiled router improves the pre-pivot baseline."
+  },
+  "recipe_application_check": {
+    "entries": [
+      {
+        "gap": "No reviewed method jointly provides: (1) a semantic contract proving that every declared recovery option is executable and behaviorally distinct, (2) an observable physical-event termination rule for handoff to a frozen policy, (3) safe abstention when the certificate is unsupported, and (4) a falsifiable harm/coverage guarantee without tuning on the evaluated candidate outcomes.",
+        "sub_pattern": "C11 (Audit and Pivot an Assumption)",
+        "tactical_pattern_quoted": "The pivot takes one of two concrete forms: relax the structural crutch to a weaker condition and re-prove the guarantee, or reframe the selection task as a different and more tractable problem class and import that class's machinery. The invariant deliverable is a re-derived performance certificate for the pivoted rule, shown to match or strictly beat the pre-pivot baseline.",
+        "instantiation_in_core_mechanism": "Steps 2–7 reframe separately learned candidate selection and handoff as selection among frozen composite interventions, then import randomized matched-block inference and simultaneous one-sided bounds. However, those steps certify coverage of r_sk, q_sk, and h_sk, not a performance theorem under which the resulting router matches or strictly beats Candidate 2 or phase-only routing, so the cluster's invariant deliverable is incomplete.",
+        "verdict": "borderline"
+      }
+    ],
+    "verdict": "borderline",
+    "reasoning": "The sole entry performs C11's assumption pivot and changes the choice object to a composite intervention, but it stops at valid componentwise risk bounds rather than deriving the required baseline-relative performance certificate."
+  },
+  "anti_pattern_check": {
+    "composition_set": [
+      "assumption_audit_and_pivot",
+      "controlled_diagnostic_design"
+    ],
+    "matched_pattern_id": null,
+    "required_mitigation_quoted": null,
+    "mitigation_substantively_delivered": "n/a",
+    "reasoning": "The full composition contains no heterogeneous_decomposition pattern and therefore matches none of the three documented reject-favored pairs."
+  },
+  "paper_pointed_threat": {
+    "threat_paper_id": "no_threat_found",
+    "threat_source": "n/a",
+    "threat_channel": null,
+    "subsumption_argument": null,
+    "addressable_via": null,
+    "parametric_family_concern": "Safe policy improvement and high-confidence policy selection are an obvious older family not recovered by the pool; a scoop-check should query 'high-confidence off-policy policy selection' and 'safe policy improvement with baseline'."
+  },
+  "falsification_structure_check": {
+    "minimal_experiment_named": "yes",
+    "outcome_metric_named": "yes",
+    "load_bearing_variable": "M_sk=L(r_sk)-lambda U(q_sk)",
+    "negative_control_target": "outcome_metric",
+    "verdict": "sound",
+    "reasoning": "The paragraph specifies 54 new randomized matched blocks, names held-out task success and its expected direction, identifies M_sk, and predicts that permuting M_sk across candidates drives downstream task success toward the phase-only baseline."
+  },
+  "blocking_findings_disposition": [],
+  "verdict": "abandon",
+  "verdict_layer": "hard_floor",
+  "verdict_rationale": "The hard floor fires at gap_closure_reject_check.entries[0].reject_lessons_evaluated[0]: 'Substituting one selection heuristic for another without a theorem stating when and why it wins reads as an engineering combination, not a contribution, no matter how clean the empirical gain.' The recipe_application_check.entries[0].verdict is also borderline because simultaneous coverage for component probabilities does not establish baseline-relative performance, while the collision pool contains no exact-mechanism paper capable of rescuing or independently worsening this verdict.",
+  "revision_targets": []
+}

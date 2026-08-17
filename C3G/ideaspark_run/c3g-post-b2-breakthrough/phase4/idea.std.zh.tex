@@ -1,0 +1,78 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.55cm]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{fontspec}
+\usepackage[CJKmath=true]{xeCJK}
+% CJK main font is resolved at COMPILE time on the actual machine, not baked in at
+% generation time, so a .tex generated on one OS still renders on another (the older
+% Python-side probe hardcoded one OS's font name into the file and broke when moved).
+% Walk a cross-platform priority list and use the first font that exists; AutoFakeBold
+% + AutoFakeSlant give bold/italic CJK even on faces that ship no bold/italic cut.
+\newcommand{\setCJKto}[1]{\setCJKmainfont{#1}[AutoFakeBold=true,AutoFakeSlant=0.2]}
+\IfFontExistsTF{Noto Sans CJK SC}{\setCJKto{Noto Sans CJK SC}}{%        % Linux (fonts-noto-cjk); cross-platform if installed
+ \IfFontExistsTF{Source Han Sans SC}{\setCJKto{Source Han Sans SC}}{%   % Adobe 思源黑体; cross-platform
+  \IfFontExistsTF{PingFang SC}{\setCJKto{PingFang SC}}{%               % macOS 10.11+
+   \IfFontExistsTF{Hiragino Sans GB}{\setCJKto{Hiragino Sans GB}}{%    % older macOS
+    \IfFontExistsTF{Microsoft YaHei}{\setCJKto{Microsoft YaHei}}{%     % Windows
+     \IfFontExistsTF{WenQuanYi Micro Hei}{\setCJKto{WenQuanYi Micro Hei}}{% % older Linux
+      \setCJKto{Songti SC}}}}}}}                                       % macOS bottom fallback
+\definecolor{cblue}{HTML}{4C72B0}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\setlist[enumerate]{topsep=2pt,itemsep=2pt,parsep=1pt,partopsep=0pt}
+\setlist[itemize]{topsep=2pt,itemsep=2pt,parsep=1pt,partopsep=0pt}
+% Let prose-embedded inline math break across lines and absorb small overflows, so simple
+% formulas inserted mid-sentence stop running past the right margin.
+\tolerance=1200
+\emergencystretch=2.5em
+\relpenalty=20
+\binoppenalty=40
+\hfuzz=1pt
+\begin{document}
+
+\section*{冻结策略机器人恢复的切向轨道提升}
+\textbf{方法名称：} Tangent-Orbit Lifting (TOL)
+\section*{研究动机}
+核心问题不只是随机多样性不足。在 C3G 失败的困难恢复状态中，重复解码可能始终落在同一个由现有容差规则判定的物理转移类别里。因此，增加解码种子不一定会增加与任务相关的结果。不过，冻结策略仍可能通过视觉条件输入，对反事实场景变化产生有用的局部响应。普通采样既不会测量这种响应，也不会把它外推成新动作。这里提出的严格问题是：在 pi0.5、其权重和解码器全部保持不变时，仅在同一个恢复状态下进行少量具有物理意义的反事实查询，能否揭示一个任务对齐的动作切向量，并把可执行动作集合扩展到种子采样的 C3G 集合之外。
+
+现在研究这个问题的条件已经具备。近期系统让缺失的要素变得更清楚，但仍然通过学习来获得它们：MoE-DP 按阶段专门化生成过程，PALM 学习交互可供性与进度，TCoT 引入中间恢复推理，MIRTH 则构建时间潜变量规划。与此同时，冻结的 pi0.5 与 MuJoCo/LIBERO 中的确定性状态恢复，使研究者无需建立新的训练语料，就能进行匹配的反事实策略查询和精确回放。因此，可以受控检验恢复结构是否已经存在于冻结策略的条件响应中，只需用几何方式将其显露出来。
+
+以往恢复方法改变的是系统的其他部分。RecoveryChaining 从模拟器回放中学习局部恢复动作，再把控制交还给常规控制器；它没有从对不变视觉-语言-动作策略的成对查询中直接提取并执行 H 步恢复方向。RACER 把扰动产生的修正和丰富语言用作恢复策略的监督数据；它没有在推理时把同一种子的对称扰动响应转换为动作块。MoE-DP 把恢复专门化放入重新训练的专家和学习得到的路由器中；它没有在测试时变换单个固定生成器的输出支持。PALM 学习可供性和进度表示；它没有用成对的物体位姿反事实，对冻结策略进行无标签的局部探测。
+
+如果这一缺口得到解决，冻结策略的恢复就会变成提取可执行支持的问题。部署时可以从匹配的反事实查询中合成恢复动作块，而不必收集恢复示范或更新权重。这也能区分解码器多样性与行为可控性，从而说明何时需要 RecoveryChaining、RACER 这类学习式恢复策略，何时可以直接从基础策略中提升已有的潜在恢复方向。
+\section*{方法}
+\subsection*{匹配反事实探测}
+\emph{固定共同状态和种子，再沿四个物理场景轴测量冻结策略的成对响应。}
+\begin{enumerate}[leftmargin=*,start=1]
+  \item 载入一次已记录 C3G 失败的完整模拟器检查点及任务指令，重置到该检查点，并在不执行动作的情况下渲染策略使用的干净观测 o。将冻结的 pi0.5 设为推理模式，固定输入预处理和解码设置，设置解码种子 \(\xi \)，并只查询一次。把所得动作保存为 \(H\times D\) 张量 \(a⁽^{0}⁾\)，其中 H 是动作时域长度、D 是动作维数；同时保存 o、\(\xi \)、检查点标识、任务指令以及复现查询所需的观测和动作元数据。
+\par\emph{为什么：} 在测量策略对条件输入的响应之前，使用同一个恢复状态和解码种子可以排除回放变化与解码变化。
+  \item 构造四个确定性的正负成对场景改动；这些改动只改变渲染观测，不改变已保存的模拟器状态或动力学。对每个轴 j，从同一个干净状态复制出两个新副本，分别施加正、负改动；检查任务指令、相机标定、动力学以及所有非目标场景属性完全一致；再按 pi0.5 所需格式编码 \(o_{j}^{+}\) 和 \(o_{j}^{-}\)。【作者需决定：公开四个被改变的物理属性、正负渲染变换、带单位的各个幅度 \(\delta _{j}\)、必须保持不变的属性，以及判定观测对有效的检查规则。】用同一个解码种子 \(\xi \) 和相同设置查询两者，将两个 \(H\times D\) 动作输出逐元素相减，再除以 \(2\delta _{j}\)，得到 \(d_{j}\)。为每个轴保存 \(d_{j}\)、算子标识、正负变换、幅度、有效性检查结果和查询元数据。
+\noindent\emph{沿物理轴 j、固定解码种子得到的冻结策略 H 步动作响应中心差分。}
+\par\noindent{\small\ttfamily [eq~1, raw LaTeX, not typeset] d\_j = \textbackslash\{\}frac\{\textbackslash\{\}pi\_\{\textbackslash\{\}theta\}(o\_j\textasciicircum{}\{+\};\textbackslash\{\}xi)-\textbackslash\{\}pi\_\{\textbackslash\{\}theta\}(o\_j\textasciicircum{}\{-\};\textbackslash\{\}xi)\}\{2\textbackslash\{\}delta\_j\}}
+\par\emph{为什么：} 对称观测对可以抵消偶数阶偏移，共享种子则使测得的变化来自物理反事实，而不是随机解码。
+\end{enumerate}
+\subsection*{切向对齐与轨道提升}
+\emph{把四个响应对齐并合成为 q，再将其外推为 12 个有界、可执行的 H 步动作块。}
+\begin{enumerate}[leftmargin=*,start=3]
+  \item 把每个 \(d_{j}\) 表示为 \(H\times D\) 张量，并沿用 第1步（载入一次已记录 \(C3G\dots \)） 固定的动作坐标顺序。用与该轴对应的逆动作坐标块 \(B_{j}^{-1}\) 变换动作坐标，得到干净动作坐标系中的对齐张量 \(\tilde{d}_{j}\)。【作者需决定：把每个 \(B_{j}^{-1}\) 公开为明确的坐标索引映射或线性变换，并写清符号、单位、它如何作用于 H 个时域位置，以及哪些坐标保持不变。】在全部 \(H\times D\) 元素上计算每个对齐张量的欧几里得范数，按关联公式由这些范数得到权重，再加权求和形成 q。在下一步归一化 q 之前，把它的欧几里得范数保存为切向能量；同时保存四个对齐张量、各自范数、权重和映射版本标识，使置换控制只改变物理轴与动作坐标的对应关系。
+\noindent\emph{通过预先声明的逆动作坐标块，将每个响应映射回干净动作坐标系。}
+\par\noindent{\small\ttfamily [eq~2, raw LaTeX, not typeset] \textbackslash\{\}tilde d\_j = B\_j\textasciicircum{}\{-1\}d\_j}
+\noindent\emph{将四个对齐响应按范数加权，聚合为任务对齐切向量 q。}
+\par\noindent{\small\ttfamily [eq~3, raw LaTeX, not typeset] q = \textbackslash\{\}sum\_\{j=1\}\textasciicircum{}\{4\} w\_j\textbackslash\{\}tilde d\_j,\textbackslash\{\}qquad w\_j = \textbackslash\{\}frac\{\textbackslash\{\}|\textbackslash\{\}tilde d\_j\textbackslash\{\}|\_2\}\{\textbackslash\{\}sum\_\{k=1\}\textasciicircum{}\{4\}\textbackslash\{\}|\textbackslash\{\}tilde d\_k\textbackslash\{\}|\_2+\textbackslash\{\}varepsilon\}}
+\par\emph{为什么：} 坐标对齐使不同物理轴上的响应可以比较。合成后的任务对齐切向能量是预测和置换控制所使用的关键量。
+  \item 使用 \(H\times D\) 基础动作张量 \(a⁽^{0}⁾\) 和 第3步（把每个 \(d_{j}\) 表示为\(\dots \)） 得到的对齐聚合张量 q。先在 q 的全部元素上做一次归一化，再分别乘以每个标量 \(\alpha _{m}\)，并逐元素加到 \(a⁽^{0}⁾\) 上。【作者需决定：预先公开按顺序排列的 12 个带符号 \(\alpha _{m}\) 数值、单位、对称取值范围、间距以及是否排除零；不得根据执行结果再选择这些值。】对 12 个结果中的每一个，都把每个时域位置上的动作坐标裁剪到 pi0.5/LIBERO 控制器已有的逐坐标上下限。保存裁剪后的动作块 a⁽ᵐ⁾、编号与尺度、裁剪前数值、布尔裁剪掩码和被裁剪元素比例；不排序或筛除候选，而是保留全部 12 个。
+\noindent\emph{使用预先声明的带符号尺度外推归一化切向量，构造 12 个有界动作候选。}
+\par\noindent{\small\ttfamily [eq~4, raw LaTeX, not typeset] a\textasciicircum{}\{(m)\} = \textbackslash\{\}operatorname\{clip\}\_\{\textbackslash\{\}mathcal A\}\textbackslash\{\}!\textbackslash\{\}left(a\textasciicircum{}\{(0)\}+\textbackslash\{\}alpha\_m\textbackslash\{\}frac\{q\}\{\textbackslash\{\}|q\textbackslash\{\}|\_2+\textbackslash\{\}varepsilon\}\textbackslash\{\}right),\textbackslash\{\}quad m=1,\textbackslash\{\}ldots,12}
+\par\emph{为什么：} 外推使候选动作离开种子采样的支持范围，裁剪则保证每个候选都能通过原有控制接口执行。
+\end{enumerate}
+\subsection*{恢复效果评估}
+\emph{通过任务成功、物理转移类别及其与 \(\| q\| _{2}\) 的关联，对比 Base、C3G 和切向轨道。}
+\begin{enumerate}[leftmargin=*,start=5]
+  \item 对每个已记录的失败检查点，分别为 Base、普通 C3G 的每个候选以及 12 个切向轨道候选创建完全独立的精确恢复。确认每次回放的动作前检查点和任务指令相同，通过同一个控制器只执行一个 H 步动作块，并保存完整的结果模拟器状态和基准任务成功布尔值。把每个结果状态转换为现有容差稳定物理转移分类器所需的特征记录，再按确定性规则分配类别。【作者需决定：明确并冻结该分类器使用的终态特征、特征缩放、比较规则、各项容差值和类别分配流程。】对每个失败状态，只要 12 个切向轨道候选中至少一个成功，就把切向轨道的 oracle-any 记为成功；再减去 Base 的成功值，得到相对 Base 的挽救，并与 第3步（把每个 \(d_{j}\) 表示为\(\dots \)） 保存的切向能量配对。使用一个事先声明的分析，检验切向能量增大时挽救是否上升。【作者需决定：预先声明关联量及其具名估计方法、一个观测所对应的分析单位、并列值处理方式，以及针对二元挽救结果的置信区间或统计检验。】报告每个候选的结果和物理转移类别，以及每个检查点的挽救值与切向能量；普通 C3G 也使用完全相同的成功和转移定义。
+\noindent\emph{以切向能量和相对 Base 的 oracle-any 挽救指标，将机制强度连接到下游任务成功。}
+\par\noindent{\small\ttfamily [eq~5, raw LaTeX, not typeset] E\_\{\textbackslash\{\}mathrm\{tan\}\}=\textbackslash\{\}|q\textbackslash\{\}|\_2,\textbackslash\{\}qquad R\_\{\textbackslash\{\}mathrm\{any\}\}=\textbackslash\{\}max\_m \textbackslash\{\}mathbf\{1\}[\textbackslash\{\}operatorname\{success\}(a\textasciicircum{}\{(m)\})]-\textbackslash\{\}mathbf\{1\}[\textbackslash\{\}operatorname\{success\}(a\textasciicircum{}\{(0)\})]}
+\par\emph{为什么：} 任务成功可以检验新增支持是否真正有用，而不只是动作空间中的分布更分散。物理转移类别则显示该轨道是否离开了失败行为类别。
+\end{enumerate}
+\end{document}

@@ -1,0 +1,45 @@
+{
+  "schema_version": "c3g_f4_a1b_r2_support_consistency_recovery_v1",
+  "task_id": "F4-A1b-R2",
+  "authorization_text": "授权执行 F4-A1b-R2 support-consistency recovery：仅将成功 jitter calibration support 与 final replay support 统一为 first stable grasp → handoff，保持 0.99 quantile 和全部 margins 不变，并运行一次 Attempt-4；若仍失败，立即停止该本地 skill-graph 路线。",
+  "scope_change": {
+    "from": "first stable grasp through stable-lift endpoint inclusive",
+    "to": "first stable grasp through handoff inclusive",
+    "calibration_support_equals_replay_support": true
+  },
+  "frozen_statistics": {
+    "quantile": 0.99,
+    "quantile_method": "linear",
+    "translation_margin_m": 0.001,
+    "rotation_margin_rad": 0.017453292519943295,
+    "vertical_regression_margin_m": 0.002,
+    "contact_loss_window_steps": 3
+  },
+  "frozen_other_margins": {
+    "alignment_translation_margin_m": 0.002,
+    "alignment_vertical_margin_m": 0.05,
+    "alignment_rotation_margin_rad": 0.03490658503988659,
+    "approach_axis_margin_rad": 0.5,
+    "minimum_lift_progress_margin_m": -0.05,
+    "lift_height_margin_m": -0.002,
+    "handoff_clearance_margin_m": -0.05
+  },
+  "inputs": {
+    "canonical_numerical_sources": ["row0/repeat0", "row4/repeat0"],
+    "noncanonical_numerical_sources_allowed": 0,
+    "failure_parent_rows_allowed": 0,
+    "candidate_or_rescue_outcomes_allowed": 0
+  },
+  "single_run": {
+    "attempt_index": 4,
+    "automatic_retry": false,
+    "independent_validation_runs": 1
+  },
+  "pass_gate": "zero calibrated drop/slip triggers on both successful-source replay supports and all frozen R0/R1 calibration gates pass",
+  "fail_route": "STOP_C3G_LOCAL_SKILL_GRAPH_ROUTE",
+  "downstream_on_fail": {
+    "A1c": 0,
+    "Generator": 0,
+    "Critic": 0
+  }
+}

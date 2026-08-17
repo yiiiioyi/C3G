@@ -1,0 +1,34 @@
+[
+  {
+    "finding": "The (6,4,4) splice is type-correct for the unchanged consumer but has no static cross-phase continuity, swept-collision, workspace/reachability, or action-bound admission test; individually valid operator compilations do not imply a valid mixed program.",
+    "severity": "blocking",
+    "why_not_repaired": "Adding safety predicates changes the eligible codebook and can leave fewer than three words, which then requires redesigning the fixed eight-arm manifest and falsification allocation.",
+    "verbatim_step_quote": "4. Construct each routed target array by taking the pregrasp, alignment, and contact transforms from the existing primitive compilation named at that word position and the remaining three transforms from EQ_NOMINAL; output the same (6,4,4) target_transforms object consumed by the current runner.",
+    "executed_evidence": "dry_run.py: phase_x=(0.05,-0.05,0.05), bound=0.06. Output: jumps=[0.1,0.1], violations=2, crosses_obstacle=True. Shape still equals (6,4,4), proving type compatibility alone does not establish executability.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "The visible b_i control does not remove only phase routing: replacing c_i by a constant contact word also changes the pregrasp and alignment operator identities, so the load-bearing variable is confounded.",
+    "severity": "blocking",
+    "why_not_repaired": "A matched control that isolates routing requires a different factorial or permutation design and changes the locked falsification experiment.",
+    "verbatim_step_quote": "5. Construct visible controls b_i by repeating c_i's contact operator in all three executed positions, compile them by the identical splice, and freeze the seven non-base arm manifest as NOMINAL, c_1,c_2,c_3,b_1,b_2,b_3; output hashes and no reserve arms.",
+    "executed_evidence": "dry_run.py: c_i=(DEPTH_POS,YAW_NEG,LATERAL_POS), b_i=(LATERAL_POS,LATERAL_POS,LATERAL_POS). Output: changed_positions=[0,1], isolates_routing=False.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "Exact float64 action-prefix equality is not the required behavioral quotient: it ignores tolerance-aware state, action, and contact equivalence and therefore can count numerically negligible controller differences as distinct opportunities.",
+    "severity": "blocking",
+    "why_not_repaired": "Replacing exact K_eff with the Q1 tolerance-aware state/action/contact quotient changes the locked falsification metric and its preregistration, outside the coherence patch door.",
+    "verbatim_step_quote": "7. Before reading terminal outcomes, hash each recorded float64 action prefix together with its length and gripper vector, group exact matches within parent/repeat, and output the realized quotient without changing or rerunning any arm.",
+    "executed_evidence": "dry_run.py uses two traces with max state delta 4e-4, max action delta 3e-4, identical contact, and tolerance 1e-3. Output: exact_equal=False, tolerance_state_action_contact_equal=True, exact_K=2, tolerance_K=1.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "The six-parent pilot is not executable as a preregistered fresh/no-repeat sample: no exact task/reset/checkpoint registry, restore hashes, repeat seeds, or explicit proof of disjointness from B2 is produced, and it is ambiguous whether codebook feasibility is global or parent-specific.",
+    "severity": "blocking",
+    "why_not_repaired": "Choosing/registering parents and defining global-versus-parent-specific feasibility changes the experimental design and requires external identifiers unavailable in the two authorized inputs.",
+    "verbatim_step_quote": "6. For six preregistered fresh LIBERO parent restores, execute Base plus the seven frozen arms for three repeats through the unchanged closed-loop _controller_action path: at most 24 Cartesian-prefix steps with OPEN_UNTIL_TARGET_OBJECT_CONTACT_THEN_CLOSE, then deterministic-seed frozen pi0.5 V3 with request_execution_prefix=10; output exactly 6×8×3=144 branch records.",
+    "executed_evidence": "dry_run.py queries the only authorized candidate JSON for parent_registry and b2_parent_exclusion_evidence. Output: registered=0, required=6, b2_exclusion=None, no_reuse_verifiable=False. Budget arithmetic separately passes: branches=144, visible_controls=True, hidden_controls=0.",
+    "reading_dependence": "reading_robust for missing registration/B2 evidence; reading_dependent on whether selection is global or per-parent because the text never fixes that scope"
+  }
+]

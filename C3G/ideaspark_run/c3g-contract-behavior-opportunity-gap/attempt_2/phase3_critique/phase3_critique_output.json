@@ -1,0 +1,103 @@
+{
+  "gap_closure_reject_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier leaf tests whether descriptor or trajectory diversity must be treated as evidence of downstream utility complementarity at all — stakes: a field-wide inference used to justify repertoire quality may be invalid even when its coverage metrics are internally correct, blocking principled comparison of frozen recovery libraries.",
+        "main_pattern": "assumption_audit_and_pivot",
+        "sub_pattern": "C01 (Audit and Pivot an Assumption)",
+        "tactical_failure_mode_quoted": "The recurring failure is a successful relocation that is demonstrated but not adversarially closed: the paper shows its new-locus attack or defense beats a fixed, non-adaptive baseline, yet never stress-tests against an informed adversary who also operates at the new locus, so stealthiness, evasion, or robustness claims are asserted rather than proven. A second shape is novelty-boundary collapse or reintroducing the strong assumption being removed, while a demonstration without a mechanistic account reads as a stack of off-the-shelf parts.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "Claiming a relocated signal is 'stealthier' or 'harder to remove' without defeating an adaptive defender who searches the same new locus leaves the central claim unverified.",
+            "candidate_match": "no",
+            "reasoning": "The candidate makes no stealth, removal-resistance, attacker, or defender claim; its outcome is a randomized within-candidate success interaction."
+          },
+          {
+            "lesson_quoted": "Relocating to a locus already exploited by published work — normalization statistics, activation-similarity losses, semantic concept triggers — collapses the novelty boundary unless the difference is made explicit and measured.",
+            "candidate_match": "no",
+            "reasoning": "The six-paper audit pool contains passive QD diversity, skill discovery, and online behavior modulation, but none uses candidate-blind affordance-switch twins with a pre-treatment affinity interaction; the empty collision pool supplies no retrieved exact-locus ancestor, although novelty confidence is degraded by that retrieval failure."
+          },
+          {
+            "lesson_quoted": "A defense whose relocation silently depends on a clean reference model or a known anomaly distribution reintroduces precisely the strong assumption the move was supposed to eliminate.",
+            "candidate_match": "no",
+            "reasoning": "This is not a defense and requires neither a clean reference model nor a known anomaly distribution; its stated assumptions concern simulator twin validity and sham nuisance equivalence."
+          },
+          {
+            "lesson_quoted": "Demonstrating the new locus only on fixed, non-adaptive or outdated baselines while omitting any account of why it works reads as a stacked pipeline of existing components rather than a principled shift.",
+            "candidate_match": "no",
+            "reasoning": "The candidate explains the shift through pre-treatment affinity and within-candidate environment randomization, and includes targeted-versus-sham and affinity-zero mechanism controls rather than relying only on a fixed passive-diversity baseline."
+          },
+          {
+            "lesson_quoted": "Wiring off-the-shelf generators or tools into a new attack setting without a structural reason for the locus change gets judged as engineering integration, not insight.",
+            "candidate_match": "no",
+            "reasoning": "There is no attack setting, and the stated structural reason is that passive trajectory separation is confounded by checkpoint difficulty and closed-loop behavior whereas assigned affordance switches identify a within-candidate response."
+          }
+        ],
+        "verdict": "clear"
+      }
+    ],
+    "verdict": "clear",
+    "reasoning": "The sole gap relocates evidence from passive trajectory geometry to intervention-response geometry and does not match any C01 Reject lesson. In particular, it supplies a within-candidate causal account plus sham and affinity-zero controls rather than asserting a security-style robustness claim against only an outdated baseline."
+  },
+  "recipe_application_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier leaf tests whether descriptor or trajectory diversity must be treated as evidence of downstream utility complementarity at all — stakes: a field-wide inference used to justify repertoire quality may be invalid even when its coverage metrics are internally correct, blocking principled comparison of frozen recovery libraries.",
+        "sub_pattern": "C01 (Audit and Pivot an Assumption)",
+        "tactical_pattern_quoted": "The tactical move is to relocate the attack or defense to a different representational locus the field treated as irrelevant or invariant. The unifying verbs are 'relocate the signal,' 're-anchor enforcement,' and 'demonstrate exploitability/robustness at the new locus.'",
+        "instantiation_in_core_mechanism": "The core mechanism explicitly audits trajectory/contract separation as sufficient evidence, relocates the load-bearing signal to candidate-specific intervention response, and builds that new-locus measurement as a_pc times the within-candidate targeted-twin success contrast, checked against sham twins. Because how_closed declares thin robot-recovery corpus support, this satisfies C01's abstract relocate-and-build move despite the card's security-domain exemplars.",
+        "verdict": "applied"
+      }
+    ],
+    "verdict": "applied",
+    "reasoning": "The only entry performs C01's distinctive evidence-locus relocation and instantiates a measurement at the new locus rather than merely invoking the parent pattern's generic language."
+  },
+  "anti_pattern_check": {
+    "composition_set": [
+      "assumption_audit_and_pivot",
+      "controlled_diagnostic_design"
+    ],
+    "matched_pattern_id": null,
+    "required_mitigation_quoted": null,
+    "mitigation_substantively_delivered": "n/a",
+    "reasoning": "Neither pattern is heterogeneous_decomposition, so none of the three reject-favored compositions matches."
+  },
+  "paper_pointed_threat": {
+    "threat_paper_id": "no_threat_found",
+    "threat_source": "n/a",
+    "threat_channel": null,
+    "subsumption_argument": null,
+    "addressable_via": null,
+    "parametric_family_concern": "Causal policy evaluation via heterogeneous treatment effects and environment-intervention stress testing; scoop-check 'policy-treatment interaction' and 'counterfactual environment perturbation benchmark'. The retrieved collision file is empty and the literature table has only six rows, so this is a degraded-confidence novelty finding rather than evidence that the family is absent."
+  },
+  "falsification_structure_check": {
+    "minimal_experiment_named": "yes",
+    "outcome_metric_named": "yes",
+    "load_bearing_variable": "the pre-treatment affordance affinity a_pc derived from the nominal contact-and-swept-volume trace",
+    "negative_control_target": "outcome_metric",
+    "verdict": "sound",
+    "reasoning": "The prediction fixes targeted and matched-sham twin comparisons, names the signed downstream binary-success interaction and its positive targeted-over-sham direction, and intervenes with sham switches to predict that downstream interaction returns to zero. Its structural falsification form is sound even though the written producer of a_pc is not executable."
+  },
+  "blocking_findings_disposition": [
+    {
+      "finding_ref": "The three existing C3G tasks are not shown to admit an outcome-blind producer for A/B-mutually-exclusive affordance twins",
+      "status": "upheld",
+      "basis": "Steps 3-4 name no executable availability predicate, bidirectional edit operator, or candidate-independent nominal-failure certificate; the shown evidence contains no arithmetic error or illegal instance, so the claimed 120 accepted pairs per task have no written producer and the mechanism requires new task-specific artifacts."
+    },
+    {
+      "finding_ref": "The sham-pair rule consumes 'all task-relevant swept volumes' before any producer defines them",
+      "status": "upheld",
+      "basis": "Under the candidate-trace reading, Step 5 precedes the 2,880 Step-6 nominal traces and is circular and candidate-aware; under the task-envelope reading, no step produces the envelope. Both defensible readings therefore fail, and no concrete modeling or arithmetic flaw refutes the finding."
+    },
+    {
+      "finding_ref": "The pre-treatment affinity producer is not an executable function: raster resolution, A/B region representation, use threshold",
+      "status": "upheld",
+      "basis": "The equal-overlap A-and-B trace legally arises under the written premises yet can map to +1, -1, or 0 because resolution, threshold, precedence, and tie handling are absent; defining these choices changes the conditioned estimand population and requires a new deterministic classifier."
+    }
+  ],
+  "verdict": "abandon",
+  "verdict_layer": "soft_judgment",
+  "verdict_rationale": "Although gap_closure_reject_check is clear, recipe_application_check.entries[0].verdict is applied, and falsification_structure_check is sound, all three executed blocking findings are upheld: the targeted-twin producer is missing, the sham swept-volume dependency is circular or undefined, and a_pc has no deterministic producer. The workload arithmetic itself is correct for the written single-pass design—120 parents × 2 targeted/sham × 3 tasks × 8 candidates × 2 twin members = 11,520, plus 2,880 one-per-parent-candidate nominal executions = 14,400—but those counts do not make the workload generatable; three twin repeats would require 34,560 twin-member executions, for 37,440 total if the 2,880 nominal affinity runs are reused, or 43,200 total if nominal runs are also repeated three times. Repairing the three producer defects would redesign what the mechanism is, so the blocking-obstacle rule requires abandon rather than a tactical revision; novelty confidence is additionally degraded because collision_hits is empty and lit_table contains only six papers."
+  ,
+  "revision_targets": []
+}

@@ -1,0 +1,73 @@
+{
+  "material_passport": {
+    "origin_skill": "academic-research-suite/experiment-agent",
+    "origin_mode": "plan",
+    "origin_date": "2026-07-16T12:40:00+00:00",
+    "verification_status": "UNVERIFIED",
+    "version_label": "f3_a_attempt_2_recovery_protocol_v1"
+  },
+  "schema_version": "c3g_f3_a_attempt_2_recovery_protocol_v1",
+  "status": "F3_A_ATTEMPT_2_RECOVERY_PROTOCOL_LOCKED_NOT_EXECUTED",
+  "execution_authorization": "EXPLICIT_USER_AUTHORIZATION_RECEIVED",
+  "authorization_received_at_local": "2026-07-16 Asia/Shanghai",
+  "authorization_scope": "exactly 8 formal Base rollouts for F3-A attempt-2, followed by independent validation",
+  "base_protocol_sha256": "5289a4b50c2b167e55d7f6d0855689b21b1d8419c20e4a65ca1100e7c5111899",
+  "preserved_attempt_1": {
+    "status": "F3_A_ATTEMPT_1_FAILED_PRE_IMPORT_PRE_EXECUTION",
+    "collector_git_commit": "9be9859",
+    "completed_base_rollouts": 0,
+    "environment_resets": 0,
+    "environment_steps": 0,
+    "provider_inference_requests": 0,
+    "saved_parent_snapshots": 0,
+    "candidate_generations": 0,
+    "opportunity_runs": 0,
+    "critic_runs": 0,
+    "must_not_delete_overwrite_resume_or_count": true
+  },
+  "preserved_attempt_1_files_sha256": {
+    "F3_A_MULTI_PARENT_REPLAY_CONSOLE.log": "fc7a672b3c8dff0fa46226cbb258937c9181d44a86953e9eecce5380496d49eb"
+  },
+  "unique_root_cause": {
+    "classification": "VALIDATOR_HELPER_IMPORT_MODULE_MISMATCH",
+    "locked_scientific_inputs_drifted": false,
+    "base_policy_or_task_semantics_affected": false,
+    "attempt_1_scientific_outcome_observed": false,
+    "incorrect_import": "c3g.sim.libero_state.closure_mismatch_fields",
+    "correct_import": "c3g.experiments.position_restore_gate.closure_mismatch_fields",
+    "resolution_scope": "canonical import fix, recovery authority plumbing, and independent validator separation"
+  },
+  "attempt_2": {
+    "attempt_index": 2,
+    "output_dir": "outputs/f3_a_stage_aware_multi_parent_replay_attempt_2",
+    "start_from_zero": true,
+    "resume_attempt_1": false,
+    "failure_init_rows": [1, 2, 3, 5],
+    "repeats_per_row": 2,
+    "total_base_rollouts": 8,
+    "maximum_total_base_rollouts": 8,
+    "candidate_generation": false,
+    "opportunity": false,
+    "critic": false,
+    "automatic_retry": false
+  },
+  "frozen_implementation_sha256": {
+    "c3g/experiments/f3_a_multi_parent_replay.py": "c418f5f60bc17c5ac6f6bb6c369900ea70a8b6f59d8021490f09ab312065e0db",
+    "c3g/experiments/f3_a_multi_parent_validation.py": "c2c0c5b29f2aa69d9b1f4bda84a32f7485378da1a216a4205ed574b3bc3b66a6",
+    "scripts/run_f3_a_multi_parent_replay_attempt_2.py": "e7bd8170facb71bf508cb7fca23382e12da5fccb48268b6dd579215316964f9b",
+    "scripts/validate_f3_a_multi_parent_replay_attempt_2.py": "0738505337bc63c8a874f8cafbf5d71a8e5040f48db08b815768e3f23fa8b6e7",
+    "tests/test_f3_a_multi_parent_validation.py": "1c126ba9d41476c91828b1b9af453be69575ccd06c18f5cc7dd07f92093e31bd"
+  },
+  "required_pre_execution_checks": {
+    "preserved_attempt_1_hash_exact": true,
+    "base_protocol_hash_exact": true,
+    "source_hashes_exact": true,
+    "output_path_fresh": true,
+    "targeted_tests_pass": true,
+    "cpu_guard_pass": true,
+    "git_worktree_clean": true,
+    "frozen_v3_service_identity_exact": true
+  },
+  "exact_command_after_authorization": "C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MUJOCO_GL=glx PYOPENGL_PLATFORM=glx LIBGL_ALWAYS_SOFTWARE=1 MESA_LOADER_DRIVER_OVERRIDE=llvmpipe xvfb-run -a /home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f3_a_multi_parent_replay_attempt_2.py 2>&1 | tee F3_A_MULTI_PARENT_REPLAY_ATTEMPT_2_CONSOLE.log",
+  "next_action": "EXECUTE_ATTEMPT_2_ONCE_FROM_ZERO_THEN_INDEPENDENTLY_VALIDATE"
+}

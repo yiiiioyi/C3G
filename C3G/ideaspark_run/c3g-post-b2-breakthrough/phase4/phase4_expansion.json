@@ -1,0 +1,948 @@
+{
+  "title": "Tangent-Orbit Lifting for Frozen-Policy Robot Recovery",
+  "title_zh": "冻结策略机器人恢复的切向轨道提升",
+  "method_name": "Tangent-Orbit Lifting (TOL)",
+  "hook": "A frozen pi0.5 policy can have zero useful diversity across decoder seeds yet expose a task-enabling recovery direction through its response to paired, physically structured scene perturbations. On LIBERO-Pro, we predict that extrapolating this response tangent yields nonzero Base-relative oracle-any rescue where ordinary C3G candidates yield zero.",
+  "abstract_draft": "Frozen vision-language-action policies can fail deterministically: changing decoder seeds produces nominally different action chunks but no candidate that leaves the same physical transition class. Existing recovery systems instead learn recovery options from rollouts (semanticscholar:4c590291dbbefa850d56864639a8fa4d2ada7b8b), convert perturbations into supervised correction data (semanticscholar:8a340822717cb795e448631529d2fefbc588809c), or retrain specialized experts (semanticscholar:256d0ee85480fbece495fa5b67501b7c9eb3ef57). We propose Tangent-Orbit Lifting (TOL), an inference-only construction that queries frozen pi0.5 with same-seed, symmetric, physically structured scene perturbations, aligns the resulting finite-difference action responses back to the clean action frame, and extrapolates their aggregate tangent into a clipped 12-member action orbit. On existing LIBERO-Pro C3G failure seeds, the proposal is falsified unless this orbit achieves strictly positive Base-relative oracle-any task-success rescue, unlike the observed zero for ordinary seed-sampled C3G, and unless rescue increases with task-aligned tangent energy. Permuting the correspondence between perturbation axes and inverse action-coordinate blocks must erase downstream rescue while preserving query count, response norms, clipping, and potentially nominal diversity. A positive result would establish that a frozen policy's conditioning response can contain productive recovery support even when its decoder-seed support does not, enabling recovery without demonstrations, labels, auxiliary supervisors, or weight updates.",
+  "motivation": {
+    "problem_framing": "The structural problem is not merely insufficient stochastic diversity. On the difficult restored states where C3G fails, repeated decoding can remain inside one tolerance-stable physical transition class, so multiplying seeds does not enlarge the set of task-relevant outcomes. The frozen policy may nevertheless encode a useful local response to counterfactual scene changes through its visual conditioning interface; ordinary sampling never measures or extrapolates that response.\n\nClosest recovery work changes a different part of the system. RecoveryChaining (semanticscholar:4c590291dbbefa850d56864639a8fa4d2ada7b8b) learns local recovery policies, RACER (semanticscholar:8a340822717cb795e448631529d2fefbc588809c) turns perturbation corrections into supervision, MoE-DP (semanticscholar:256d0ee85480fbece495fa5b67501b7c9eb3ef57) retrains phase-specialized experts, and PALM (openalex:W7124117795) learns affordance and progress representations. The unresolved instance is stricter: pi0.5, its weights, and its decoder remain fixed, and the only permissible lever is a small set of physically meaningful counterfactual queries at the same restored state. The question is whether those queries expose a task-aligned action tangent that can lift the executable support beyond the seed-sampled C3G set.",
+    "why_now": "The gap is timely because recent systems have made the missing ingredients explicit but continue to learn them: MoE-DP (semanticscholar:256d0ee85480fbece495fa5b67501b7c9eb3ef57, 2025-11) specializes generation by phase, PALM (openalex:W7124117795, 2026) learns interaction affordances and progress, TCoT (semanticscholar:3e70433fec5209000598761c3d246acf4d82dc15, 2026) introduces intermediate recovery reasoning, and MIRTH (openalex:W7166870768, 2026-01) develops temporal latent planning. In parallel, frozen pi0.5 and deterministic state restoration in MuJoCo/LIBERO make matched counterfactual policy queries and exact replay available without a new training corpus. That combination permits a controlled test of whether recovery structure already exists in the frozen conditioning response and only needs to be exposed geometrically.",
+    "why_prior_stopped": [
+      {
+        "paper_id": "semanticscholar:4c590291dbbefa850d56864639a8fa4d2ada7b8b",
+        "venue_year": "IEEE/RJS International Conference on Intelligent RObots and Systems 2024",
+        "what_they_did": "RecoveryChaining learned primitive local recovery actions from simulator rollouts and chained them to a terminal nominal controller.",
+        "what_they_did_not_do": "It did not extract and directly execute an H-step recovery direction from paired queries to an unchanged vision-language-action policy.",
+        "structural_reason_they_stopped": "Its formulation treated sparse-reward recovery as a policy-learning and option-handoff problem rather than as hidden executable support in a frozen policy's conditioning response."
+      },
+      {
+        "paper_id": "semanticscholar:8a340822717cb795e448631529d2fefbc588809c",
+        "venue_year": "IEEE International Conference on Robotics and Automation 2024",
+        "what_they_did": "RACER generated perturbation-induced corrections with rich language and used them as supervised data for a learned failure-recovery policy.",
+        "what_they_did_not_do": "It did not preserve the actor unchanged and convert same-seed symmetric perturbation responses into action chunks executed at inference time.",
+        "structural_reason_they_stopped": "Its perturbations were designed to manufacture training supervision, so it lacked an inference-time finite-difference basis and a measurement of productive frozen-policy support."
+      },
+      {
+        "paper_id": "semanticscholar:256d0ee85480fbece495fa5b67501b7c9eb3ef57",
+        "venue_year": "arXiv 2025-11",
+        "what_they_did": "MoE-DP decomposed long-horizon manipulation into phase-specialized diffusion-policy experts with a learned router for disturbances and recovery.",
+        "what_they_did_not_do": "It did not test whether a single frozen generator could acquire new recovery candidates by extrapolating its response to structured visual counterfactuals.",
+        "structural_reason_they_stopped": "Its mechanism placed specialization inside retrained model parameters and routing rather than in a test-time transformation of the fixed generator's output support."
+      },
+      {
+        "paper_id": "openalex:W7124117795",
+        "venue_year": "arXiv (Cornell University) 2026",
+        "what_they_did": "PALM learned interaction-centric affordance and continuous progress representations to improve long-horizon policy generation.",
+        "what_they_did_not_do": "It did not recover a local action-response basis from paired object-pose counterfactuals while leaving policy generation entirely frozen.",
+        "structural_reason_they_stopped": "Its solution required learned affordance and progress machinery, not a label-free local probe of the existing conditioning interface."
+      }
+    ],
+    "what_changes_when_gap_closes": "Closing the gap would make frozen-policy recovery a support-extraction problem: a deployment could synthesize executable recovery chunks from matched counterfactual queries instead of collecting recovery demonstrations or updating weights. It would also separate decoder diversity from behavioral controllability, clarifying when learned recovery policies such as RecoveryChaining and RACER are necessary and when latent recovery directions can already be lifted from the base policy."
+  },
+  "core_claim": "Same-seed finite differences under paired physical scene perturbations can expose and extrapolate a task-aligned recovery direction from frozen pi0.5 even when decoder-seed sampling yields no useful behavioral diversity.",
+  "sub_claims": [
+    {
+      "id": "c1",
+      "statement": "Symmetric same-seed queries cancel seed variation and isolate the frozen policy's local action response to each physical perturbation axis.",
+      "supports_which_aspect": "Identifies a structured signal that ordinary C3G seed sampling does not measure."
+    },
+    {
+      "id": "c2",
+      "statement": "Inverse coordinate alignment makes responses from distinct perturbation axes composable into one clean-frame tangent q.",
+      "supports_which_aspect": "Turns heterogeneous counterfactual responses into an executable recovery direction rather than nominal action diversity."
+    },
+    {
+      "id": "c3",
+      "statement": "A bounded orbit around the base action can test multiple tangent magnitudes and signs without changing pi0.5 or training an auxiliary module.",
+      "supports_which_aspect": "Expands frozen-policy executable support under the deployment constraints."
+    },
+    {
+      "id": "c4",
+      "statement": "Axis-to-action permutation distinguishes task-aligned tangent structure from gains caused solely by candidate multiplication or large action norms.",
+      "supports_which_aspect": "Makes the proposed recovery mechanism falsifiable at the downstream task-success level."
+    }
+  ],
+  "key_equations": [
+    {
+      "id": "e1",
+      "linked_step_id": "S2",
+      "latex": "d_j = \\frac{\\pi_{\\theta}(o_j^{+};\\xi)-\\pi_{\\theta}(o_j^{-};\\xi)}{2\\delta_j}",
+      "description": "Same-seed central difference of the frozen policy's H-step action response along physical axis j.",
+      "description_zh": "沿物理轴 j、固定解码种子得到的冻结策略 H 步动作响应中心差分。"
+    },
+    {
+      "id": "e2",
+      "linked_step_id": "S3",
+      "latex": "\\tilde d_j = B_j^{-1}d_j",
+      "description": "Map each response through its declared inverse action-coordinate block into the clean action frame.",
+      "description_zh": "通过预先声明的逆动作坐标块，将每个响应映射回干净动作坐标系。"
+    },
+    {
+      "id": "e3",
+      "linked_step_id": "S3",
+      "latex": "q = \\sum_{j=1}^{4} w_j\\tilde d_j,\\qquad w_j = \\frac{\\|\\tilde d_j\\|_2}{\\sum_{k=1}^{4}\\|\\tilde d_k\\|_2+\\varepsilon}",
+      "description": "Aggregate four aligned responses into a norm-weighted task-aligned tangent q.",
+      "description_zh": "将四个对齐响应按范数加权，聚合为任务对齐切向量 q。"
+    },
+    {
+      "id": "e4",
+      "linked_step_id": "S4",
+      "latex": "a^{(m)} = \\operatorname{clip}_{\\mathcal A}\\!\\left(a^{(0)}+\\alpha_m\\frac{q}{\\|q\\|_2+\\varepsilon}\\right),\\quad m=1,\\ldots,12",
+      "description": "Construct a 12-member bounded orbit by extrapolating the normalized tangent at fixed, predeclared signed scales.",
+      "description_zh": "使用预先声明的带符号尺度外推归一化切向量，构造 12 个有界动作候选。"
+    },
+    {
+      "id": "e5",
+      "linked_step_id": "S5",
+      "latex": "E_{\\mathrm{tan}}=\\|q\\|_2,\\qquad R_{\\mathrm{any}}=\\max_m \\mathbf{1}[\\operatorname{success}(a^{(m)})]-\\mathbf{1}[\\operatorname{success}(a^{(0)})]",
+      "description": "The load-bearing tangent energy and Base-relative oracle-any rescue used to connect mechanism strength to downstream success.",
+      "description_zh": "以切向能量和相对 Base 的 oracle-any 挽救指标，将机制强度连接到下游任务成功。"
+    }
+  ],
+  "method_flow": {
+    "high_level_pipeline": "Restore a known pi0.5 failure state and obtain a clean H-step base action under a fixed decoder seed. Render symmetric positive and negative counterfactuals along four predefined physical scene axes, query the unchanged policy with the same seed, and central-difference each paired response. Map the four responses back through their corresponding inverse action-coordinate blocks and aggregate them into a clean-frame tangent q. Extrapolate q at 12 bounded signed scales around the base chunk, execute each candidate from the identical restored state, and evaluate whether the resulting physical transitions and task outcomes expand beyond Base and ordinary C3G.",
+    "steps": [
+      {
+        "step_id": "S1",
+        "title": "Anchor the matched query",
+        "what_changes": "Restore one recorded LIBERO-Pro failure state, render its clean observation o, fix decoder seed ξ, and query frozen pi0.5 once for the base H-step action chunk a^(0).",
+        "why_this_step": "A common state and seed remove rollout and decoding variation before measuring conditioning response.",
+        "linked_component": "engineering",
+        "linked_falsification": "metric_specification",
+        "input": "Recorded C3G failure seed, simulator state, task instruction, and frozen pi0.5",
+        "output": "Clean observation o, fixed seed ξ, and base action chunk a^(0)"
+      },
+      {
+        "step_id": "S2",
+        "title": "Probe paired physical counterfactuals",
+        "what_changes": "For each of four declared physical scene axes j, render o_j+ and o_j− at matched magnitude δ_j without advancing dynamics; query both with seed ξ and compute the central-difference H-step response d_j.",
+        "why_this_step": "Symmetry cancels the even-order offset while the shared seed isolates sensitivity to the physical counterfactual rather than stochastic decoding.",
+        "linked_component": "both",
+        "linked_falsification": "mechanism_distinguisher",
+        "input": "Clean restored state, four perturbation operators, δ_j values, and fixed seed ξ",
+        "output": "Four paired action-response tensors d_j"
+      },
+      {
+        "step_id": "S3",
+        "title": "Align and aggregate the tangent",
+        "what_changes": "Apply the predefined inverse action-coordinate block B_j^-1 associated with each physical axis, normalize only after alignment, and combine the four responses with norm-derived weights into q; retain ||q||_2 before normalization.",
+        "why_this_step": "Coordinate alignment makes perturbation responses commensurate and exposes the load-bearing task-aligned tangent energy used by the prediction and permutation control.",
+        "linked_component": "theory",
+        "linked_falsification": "mechanism_distinguisher",
+        "input": "Responses d_j and the declared axis-to-action block correspondence",
+        "output": "Clean-frame tangent q and tangent energy ||q||_2"
+      },
+      {
+        "step_id": "S4",
+        "title": "Lift a bounded action orbit",
+        "what_changes": "Add the normalized q to a^(0) at 12 fixed signed scales α_m and clip every action coordinate to the same pi0.5/LIBERO limits, yielding 12 H-step chunks without a weight update or learned selector.",
+        "why_this_step": "Extrapolation deliberately leaves the seed-sampled support while clipping keeps every candidate executable under the original control interface.",
+        "linked_component": "engineering",
+        "linked_falsification": "metric_specification",
+        "input": "Base chunk a^(0), tangent q, 12 scale coefficients, and action limits",
+        "output": "Twelve tangent-orbit action chunks a^(1)…a^(12)"
+      },
+      {
+        "step_id": "S5",
+        "title": "Execute and classify rescue",
+        "what_changes": "Replay Base, ordinary C3G, and each tangent-orbit chunk from identical restored states; record task success and cluster outcomes using the existing tolerance-stable physical transition rule, then compute Base-relative oracle-any rescue and its association with ||q||_2.",
+        "why_this_step": "The downstream metric tests productive support rather than action-space spread, while transition classes reveal whether the orbit actually escapes the failed behavior class.",
+        "linked_component": "engineering",
+        "linked_falsification": "both",
+        "input": "Restored failure states and Base, C3G, and tangent-orbit action chunks",
+        "output": "Task-success rescue, physical transition classes, and tangent-energy association"
+      }
+    ],
+    "design_reasoning_echo": "The design treats frozen-policy failure as a support-access problem rather than an immediate reason to retrain. Same-seed symmetric queries are chosen because they turn the existing visual conditioning interface into a zeroth-order local probe; physical perturbation axes give the probe semantics, inverse action-coordinate blocks make the responses composable, and extrapolation converts a measured sensitivity into executable candidates. The 12-member orbit is bounded and deliberately small so any rescue is attributable to the direction q rather than an unconstrained candidate search. Most importantly, the axis-to-block permutation control preserves query budget, response norms, and clipping while destroying the proposed semantic alignment, so nominal diversity alone cannot satisfy the mechanism claim."
+  },
+  "plain_motivation_en": "The main problem is not simply a lack of random variety. In the difficult restored states where C3G fails, repeated decoding can keep producing the same kind of physical transition under the existing tolerance rule. More decoder seeds therefore do not necessarily create more task-relevant outcomes. Even so, the frozen policy may respond usefully to counterfactual scene changes through its visual input. Ordinary sampling neither measures this response nor extends it into new actions. The strict question is whether a small set of physically meaningful counterfactual queries, made at the same restored state while pi0.5, its weights, and its decoder remain fixed, can reveal a task-aligned action tangent that expands the executable action set beyond seed-sampled C3G.\n\nThis question is timely because recent systems make the missing ingredients clearer but still learn them. MoE-DP specializes generation by phase; PALM learns interaction affordances and progress; TCoT introduces intermediate recovery reasoning; and MIRTH develops temporal latent planning. At the same time, frozen pi0.5 and deterministic state restoration in MuJoCo/LIBERO allow matched counterfactual policy queries and exact replay without building a new training corpus. This makes it possible to test whether recovery structure is already present in the frozen policy's conditioning response and only needs to be exposed geometrically.\n\nPrior recovery methods changed other parts of the system. RecoveryChaining learned local recovery actions from simulator rollouts and handed control back to a nominal controller, rather than directly extracting an H-step direction from paired queries to an unchanged vision-language-action policy. RACER used perturbation-induced corrections and rich language as supervision for a learned recovery policy, rather than turning same-seed symmetric responses into action chunks at inference time. MoE-DP put recovery specialization into retrained experts and a learned router, rather than transforming the output support of one fixed generator at test time. PALM learned affordance and progress representations, rather than using paired object-pose counterfactuals as a label-free local probe of a frozen policy.\n\nIf this gap is closed, recovery with a frozen policy becomes a problem of extracting executable support. A deployed system could create recovery chunks from matched counterfactual queries instead of collecting recovery demonstrations or updating weights. It would also separate decoder diversity from behavioral controllability, showing when learned recovery policies such as RecoveryChaining and RACER are needed and when useful recovery directions can already be lifted from the base policy.",
+  "plain_motivation_zh": "核心问题不只是随机多样性不足。在 C3G 失败的困难恢复状态中，重复解码可能始终落在同一个由现有容差规则判定的物理转移类别里。因此，增加解码种子不一定会增加与任务相关的结果。不过，冻结策略仍可能通过视觉条件输入，对反事实场景变化产生有用的局部响应。普通采样既不会测量这种响应，也不会把它外推成新动作。这里提出的严格问题是：在 pi0.5、其权重和解码器全部保持不变时，仅在同一个恢复状态下进行少量具有物理意义的反事实查询，能否揭示一个任务对齐的动作切向量，并把可执行动作集合扩展到种子采样的 C3G 集合之外。\n\n现在研究这个问题的条件已经具备。近期系统让缺失的要素变得更清楚，但仍然通过学习来获得它们：MoE-DP 按阶段专门化生成过程，PALM 学习交互可供性与进度，TCoT 引入中间恢复推理，MIRTH 则构建时间潜变量规划。与此同时，冻结的 pi0.5 与 MuJoCo/LIBERO 中的确定性状态恢复，使研究者无需建立新的训练语料，就能进行匹配的反事实策略查询和精确回放。因此，可以受控检验恢复结构是否已经存在于冻结策略的条件响应中，只需用几何方式将其显露出来。\n\n以往恢复方法改变的是系统的其他部分。RecoveryChaining 从模拟器回放中学习局部恢复动作，再把控制交还给常规控制器；它没有从对不变视觉-语言-动作策略的成对查询中直接提取并执行 H 步恢复方向。RACER 把扰动产生的修正和丰富语言用作恢复策略的监督数据；它没有在推理时把同一种子的对称扰动响应转换为动作块。MoE-DP 把恢复专门化放入重新训练的专家和学习得到的路由器中；它没有在测试时变换单个固定生成器的输出支持。PALM 学习可供性和进度表示；它没有用成对的物体位姿反事实，对冻结策略进行无标签的局部探测。\n\n如果这一缺口得到解决，冻结策略的恢复就会变成提取可执行支持的问题。部署时可以从匹配的反事实查询中合成恢复动作块，而不必收集恢复示范或更新权重。这也能区分解码器多样性与行为可控性，从而说明何时需要 RecoveryChaining、RACER 这类学习式恢复策略，何时可以直接从基础策略中提升已有的潜在恢复方向。",
+  "plain_method_steps_en": [
+    {
+      "step_id": "S1",
+      "what_to_do": "Use a recorded C3G failure seed, simulator state, task instruction, and frozen pi0.5 to restore one LIBERO-Pro failure state. Render the clean observation o, fix decoder seed ξ, and query pi0.5 once to obtain the base H-step action chunk a⁽⁰⁾. The outputs are o, ξ, and a⁽⁰⁾.",
+      "why_this_makes_sense": "Using the same restored state and decoder seed removes rollout and decoding variation before the policy's response to conditioning is measured."
+    },
+    {
+      "step_id": "S2",
+      "what_to_do": "Starting from the clean restored state, use the four declared perturbation operators and their δ_j values. For each physical scene axis j, render matched positive and negative observations o_j⁺ and o_j⁻ without advancing the dynamics, query both with the same seed ξ, and take their central difference to produce an H-step response tensor d_j. The output is four paired response tensors.",
+      "why_this_makes_sense": "The symmetric pair cancels the even-order offset, while the shared seed makes the measured change come from the physical counterfactual rather than random decoding."
+    },
+    {
+      "step_id": "S3",
+      "what_to_do": "For each response d_j, apply its predefined inverse action-coordinate block B_j⁻¹ so all four responses use the clean action frame. Normalize only after alignment, combine the responses using weights derived from their norms to form q, and retain the pre-normalization tangent energy ‖q‖₂. The outputs are q and ‖q‖₂.",
+      "why_this_makes_sense": "Alignment makes responses from different physical axes comparable. Their combined task-aligned tangent energy is the load-bearing quantity used by the prediction and the permutation control."
+    },
+    {
+      "step_id": "S4",
+      "what_to_do": "Use the base chunk a⁽⁰⁾, tangent q, 12 fixed signed scale coefficients α_m, and the action limits. Add normalized q to a⁽⁰⁾ at each scale and clip every action coordinate to the same pi0.5/LIBERO limits. This produces 12 H-step tangent-orbit chunks a⁽¹⁾…a⁽¹²⁾ without updating weights or learning a selector.",
+      "why_this_makes_sense": "Extrapolation moves beyond the seed-sampled support, while clipping keeps every candidate executable through the original control interface."
+    },
+    {
+      "step_id": "S5",
+      "what_to_do": "From identical restored failure states, replay Base, ordinary C3G, and every tangent-orbit chunk. Record task success, group outcomes with the existing tolerance-stable physical-transition rule, compute oracle-any rescue relative to Base, and measure its association with ‖q‖₂. The outputs are task-success rescue, physical transition classes, and the tangent-energy association.",
+      "why_this_makes_sense": "Task success tests whether the added support is useful rather than merely spread out in action space. The transition classes show whether the orbit leaves the failed behavior class."
+    }
+  ],
+  "plain_method_steps_zh": [
+    {
+      "step_id": "S1",
+      "what_to_do": "使用已记录的 C3G 失败种子、模拟器状态、任务指令和冻结的 pi0.5，恢复一个 LIBERO-Pro 失败状态。渲染干净观测 o，固定解码种子 ξ，并查询一次 pi0.5，得到基础 H 步动作块 a⁽⁰⁾。输出为 o、ξ 和 a⁽⁰⁾。",
+      "why_this_makes_sense": "在测量策略对条件输入的响应之前，使用同一个恢复状态和解码种子可以排除回放变化与解码变化。"
+    },
+    {
+      "step_id": "S2",
+      "what_to_do": "从干净的恢复状态出发，使用四个已声明的扰动算子及其 δ_j。对每个物理场景轴 j，在不推进动力学的情况下渲染幅度匹配的正、负观测 o_j⁺ 和 o_j⁻；使用相同种子 ξ 查询二者，并取中心差分，得到 H 步响应张量 d_j。输出为四个成对响应张量。",
+      "why_this_makes_sense": "对称观测对可以抵消偶数阶偏移，共享种子则使测得的变化来自物理反事实，而不是随机解码。"
+    },
+    {
+      "step_id": "S3",
+      "what_to_do": "对每个响应 d_j 应用预先定义的逆动作坐标块 B_j⁻¹，把四个响应都映射到干净动作坐标系。只在对齐后进行归一化，再使用由各响应范数得到的权重将它们合成为 q，并保留归一化前的切向能量 ‖q‖₂。输出为 q 和 ‖q‖₂。",
+      "why_this_makes_sense": "坐标对齐使不同物理轴上的响应可以比较。合成后的任务对齐切向能量是预测和置换控制所使用的关键量。"
+    },
+    {
+      "step_id": "S4",
+      "what_to_do": "使用基础动作块 a⁽⁰⁾、切向量 q、12 个固定的带符号尺度系数 α_m 和动作限制。在每个尺度上把归一化的 q 加到 a⁽⁰⁾，并将每个动作坐标裁剪到相同的 pi0.5/LIBERO 限制内。由此得到 12 个 H 步切向轨道动作块 a⁽¹⁾…a⁽¹²⁾，不更新权重，也不学习选择器。",
+      "why_this_makes_sense": "外推使候选动作离开种子采样的支持范围，裁剪则保证每个候选都能通过原有控制接口执行。"
+    },
+    {
+      "step_id": "S5",
+      "what_to_do": "从完全相同的恢复失败状态开始，分别回放 Base、普通 C3G 和每个切向轨道动作块。记录任务成功，使用现有的容差稳定物理转移规则对结果分组，计算相对 Base 的 oracle-any 挽救，并测量它与 ‖q‖₂ 的关联。输出为任务成功挽救、物理转移类别和切向能量关联。",
+      "why_this_makes_sense": "任务成功可以检验新增支持是否真正有用，而不只是动作空间中的分布更分散。物理转移类别则显示该轨道是否离开了失败行为类别。"
+    }
+  ],
+  "plain_method_modules_en": [
+    {
+      "module_id": "Matched Counterfactual Probe",
+      "purpose_oneline": "Fix a common state and seed, then measure the frozen policy's paired responses along four physical scene axes.",
+      "step_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "module_id": "Tangent Alignment and Orbit Lifting",
+      "purpose_oneline": "Align the four responses into q and extrapolate it into 12 bounded, executable H-step action chunks.",
+      "step_ids": [
+        "S3",
+        "S4"
+      ]
+    },
+    {
+      "module_id": "Rescue Evaluation",
+      "purpose_oneline": "Compare Base, C3G, and the tangent orbit through task success, physical transition classes, and the association with ‖q‖₂.",
+      "step_ids": [
+        "S5"
+      ]
+    }
+  ],
+  "plain_method_modules_zh": [
+    {
+      "module_id": "匹配反事实探测",
+      "purpose_oneline": "固定共同状态和种子，再沿四个物理场景轴测量冻结策略的成对响应。",
+      "step_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "module_id": "切向对齐与轨道提升",
+      "purpose_oneline": "把四个响应对齐并合成为 q，再将其外推为 12 个有界、可执行的 H 步动作块。",
+      "step_ids": [
+        "S3",
+        "S4"
+      ]
+    },
+    {
+      "module_id": "恢复效果评估",
+      "purpose_oneline": "通过任务成功、物理转移类别及其与 ‖q‖₂ 的关联，对比 Base、C3G 和切向轨道。",
+      "step_ids": [
+        "S5"
+      ]
+    }
+  ],
+  "falsification_prediction": "On the existing C3G failure seeds in LIBERO-Pro with frozen pi0.5, compare Base, the original seed-sampled C3G set, and the 12-member tangent orbit from identical restored states; measure Base-relative oracle-any task-success rescue and tolerance-stable physical transition classes. If the mechanism works, tangent-orbit oracle-any rescue is strictly above the observed zero of C3G and increases with the named load-bearing variable, task-aligned tangent energy ||q||_2. As a negative control, permute the association between the four physical perturbation axes and the inverse action-coordinate blocks before forming q while preserving query count, response norms, and clipping; downstream oracle-any task-success rescue should return to the original C3G/Base level even if nominal action diversity remains high. A positive control uses the true paired clean-state residual e with only q and alpha=1 and should recover most of any aggregate rescue, distinguishing the task-aligned tangent from generic candidate multiplication.",
+  "compute_budget": "18 GPU-day on one 80GB-class GPU for frozen pi0.5 paired queries and full LIBERO-Pro replay campaign; $0 API because pi0.5 and MuJoCo/LIBERO run locally.",
+  "almost_prior_paper_id": "semanticscholar:8a340822717cb795e448631529d2fefbc588809c",
+  "almost_prior_venue_year": "IEEE International Conference on Robotics and Automation 2024",
+  "what_step_was_missed": "RACER would have needed to preserve the actor unchanged and turn each perturbation pair into a same-seed finite-difference basis whose extrapolated action chunks are executed directly, rather than converting perturbation trajectories into supervised recovery data for training.",
+  "feasibility_validation": {
+    "compute": {
+      "verdict": "feasible",
+      "rationale": "GPU line ≈ 18 vs 150 GPU-day (12%) → feasible; API line ≈ $0 vs $10000 (0%) → feasible. Overall (worse line) → feasible."
+    },
+    "data": {
+      "verdict": "feasible",
+      "rationale": "LIBERO-Pro failure seeds, restored MuJoCo states, task-success signals, and local pi0.5 checkpoints provide all required inputs without private annotations or new demonstrations."
+    },
+    "theoretical": {
+      "verdict": "tight",
+      "rationale": "The local-tangent interpretation is conditional on symmetric renders being small enough for stable finite differences and on the declared physical-to-action coordinate maps being valid, so the contribution should remain mechanistic rather than theorem-grade."
+    },
+    "engineering": {
+      "verdict": "feasible",
+      "rationale": "The binding work is implementing paired counterfactual renders, same-seed pi0.5 queries, coordinate-block inversion, and identical-state replay, all supported by the existing MuJoCo/LIBERO stack."
+    },
+    "falsification": {
+      "verdict": "feasible",
+      "rationale": "The comparison uses existing failure seeds and tooling, and the axis-to-block permutation is a direct implementable intervention that preserves the main nuisance quantities while testing downstream rescue."
+    },
+    "overall": "tight"
+  },
+  "differentiation_from_lit": [
+    {
+      "paper_id": "semanticscholar:4c590291dbbefa850d56864639a8fa4d2ada7b8b",
+      "venue_year": "IEEE/RJS International Conference on Intelligent RObots and Systems 2024",
+      "delta": "RecoveryChaining learns primitive recovery actions and terminal nominal options from simulator rollouts, whereas this candidate constructs an extrapolative H-step action-response tangent solely from paired queries to an unchanged VLA and tests whether that tangent adds productive frozen-policy support."
+    },
+    {
+      "paper_id": "semanticscholar:8a340822717cb795e448631529d2fefbc588809c",
+      "venue_year": "IEEE International Conference on Robotics and Automation 2024",
+      "delta": "RACER turns perturbation-induced corrections and rich language into actor-training data, while this candidate uses symmetric perturbation renders only at inference to synthesize new action chunks without demonstrations, labels, a supervisor, or weight updates."
+    },
+    {
+      "paper_id": "semanticscholar:256d0ee85480fbece495fa5b67501b7c9eb3ef57",
+      "venue_year": "arXiv 2025-11",
+      "delta": "MoE-DP learns phase-specialized experts and a router inside a retrained diffusion policy, whereas this candidate holds the entire pi0.5 generator fixed and expands its executable action set by finite-differencing the existing conditioning interface."
+    },
+    {
+      "paper_id": "openalex:W7124117795",
+      "venue_year": "arXiv (Cornell University) 2026",
+      "delta": "PALM trains affordance and progress representations that alter policy generation, whereas this candidate requires no learned progress or affordance module and derives a local action basis from counterfactual object-pose responses of the already frozen policy."
+    }
+  ],
+  "reviewer_concerns_and_responses": [
+    {
+      "attack": "Un-retrieved mechanism family flagged by the audit (parametric knowledge, not in the retrieved pool): The mechanism resembles local policy linearization / Jacobian-based control using zeroth-order finite differences; a dedicated scoop-check should query \"finite-difference policy Jacobian\" and \"local behavioral controllability\" in robot manipulation and test-time adaptation. — novelty vs this family is UNVERIFIED; run a targeted scoop-check on that vocabulary before investing.",
+      "severity": "non_blocking",
+      "response": "A targeted scoop-check must determine whether prior finite-difference policy-Jacobian or local behavioral-controllability work already uses paired physically structured scene renders, same-seed H-step VLA responses, inverse action-coordinate alignment, and direct frozen-policy orbit execution for recovery. The candidate's novelty survives only if that conjunction, rather than generic zeroth-order policy linearization, remains absent; until then the novelty claim is explicitly unverified.",
+      "fields_changed_to_address": []
+    }
+  ],
+  "domain_landscape": {
+    "n_papers": 15,
+    "pattern_distribution": [
+      {
+        "pattern_id": "assumption_audit_and_pivot",
+        "count": 2,
+        "share": 0.13,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "architectural_operator_substitution",
+        "count": 4,
+        "share": 0.27,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "generative_process_redesign",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "unify_into_shared_representation",
+        "count": 1,
+        "share": 0.07,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "count": 4,
+        "share": 0.27,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering",
+        "count": 5,
+        "share": 0.33,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "structural_prior_encoding",
+        "count": 4,
+        "share": 0.27,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "algebraic_equivalence_unification",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition",
+        "count": 5,
+        "share": 0.33,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "decompose_and_delegate",
+        "count": 8,
+        "share": 0.53,
+        "saturation_band": "saturated"
+      },
+      {
+        "pattern_id": "relax_discrete_search_to_continuous",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "adapt_via_conditioning",
+        "count": 8,
+        "share": 0.53,
+        "saturation_band": "saturated"
+      },
+      {
+        "pattern_id": "characterize_limit_then_surpass",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "targeted_self_supervised_objective",
+        "count": 3,
+        "share": 0.2,
+        "saturation_band": "mid_frequency"
+      }
+    ],
+    "candidate_uses": [
+      {
+        "pattern_id": "generative_process_redesign",
+        "role": "closes Gap 1",
+        "sub_pattern_id": "C24 (Liberate a Fixed Generative Component)",
+        "saturation_in_domain": "untested"
+      }
+    ],
+    "position_note": "The candidate uses generative-process redesign, an untested pattern in this 15-paper on-topic landscape, while the dominant approaches rely on saturated conditioning or solver-decomposition patterns and mid-frequency learned supervision or structure."
+  },
+  "literature_breakdown": {
+    "summary": {
+      "n_phase0_total": 29,
+      "n_phase0_on_topic": 21,
+      "n_phase0_outside_taxonomy": 8,
+      "n_phase3_collision": 56
+    },
+    "phase0_by_pattern": [
+      {
+        "pattern_id": "adapt_via_conditioning",
+        "pattern_name": "Adapt by Conditioning, Not Retraining",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:adf2864e8e4d29599ed69022994d4e58d4b0b5e9",
+            "title": "Phase-Conditioned Imitation Learning with Autonomous Failure Recovery for Robust Deformable Object Manipulation",
+            "venue_year": "IEEE/ASME transactions on mechatronics 2026",
+            "bottleneck_targeted": "State aliasing and contact-failure recovery using phase and force"
+          },
+          {
+            "paper_id": "openalex:W7078768069",
+            "title": "ChatThero: An LLM-Supported Chatbot for Behavior Change and Therapeutic Support in Addiction Recovery",
+            "venue_year": "arXiv (Cornell University) 2025",
+            "bottleneck_targeted": "Persistent stressor-aware therapeutic support"
+          }
+        ]
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot",
+        "pattern_name": "Audit and Pivot an Assumption",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:c2ab190c67a63734ad93e41d36972219a722084c",
+            "title": "Robust Slip Detection Using Magnetic Tactile Sensors During Dynamic Robotic Manipulation via Stray Magnetic Fields Compensation",
+            "venue_year": "IEEE Sensors Journal 2025",
+            "bottleneck_targeted": "Separating true tactile slip from stray-field confounding"
+          }
+        ]
+      },
+      {
+        "pattern_id": "decompose_and_delegate",
+        "pattern_name": "Decompose and Delegate to Solvers",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:bb9d1e2de8d4a982b5c8d0e407abadfe11432246",
+            "title": "Closed-Loop Open-Vocabulary Mobile Manipulation with GPT-4V",
+            "venue_year": "IEEE International Conference on Robotics and Automation 2024",
+            "bottleneck_targeted": "Closed-loop replanning and module-level failure diagnosis"
+          },
+          {
+            "paper_id": "semanticscholar:d5a979c7c93b28c111387baae9efc652abcafb4e",
+            "title": "RoboDexVLM: Visual Language Model-Enabled Task Planning and Motion Control for Dexterous Robot Manipulation",
+            "venue_year": "IEEE/RJS International Conference on Intelligent RObots and Systems 2025",
+            "bottleneck_targeted": "Open-vocabulary long-horizon planning and dexterous grasping"
+          },
+          {
+            "paper_id": "semanticscholar:a3512cf0141a4a88c98ac6e3d88ae09a28f667c4",
+            "title": "Enhancing Humanoid Robot functionality through vision-based navigation with fall recovery and object manipulation",
+            "venue_year": "Journal of Innovations in Engineering Education 2025",
+            "bottleneck_targeted": "Integrated navigation, fall recovery and manipulation"
+          },
+          {
+            "paper_id": "semanticscholar:3e70433fec5209000598761c3d246acf4d82dc15",
+            "title": "TCoT: Trajectory Chain-of-Thoughts for Robotic Manipulation with Failure Recovery in Vision-Language-Action Model",
+            "venue_year": "AAAI Conference on Artificial Intelligence 2026",
+            "bottleneck_targeted": "Intermediate task planning, failure detection and recovery for VLA models"
+          },
+          {
+            "paper_id": "semanticscholar:251fad87fe4f627535ba32a29eae343803fa5605",
+            "title": "STAR: A Foundation Model-driven Framework for Robust Task Planning and Failure Recovery in Robotic Systems",
+            "venue_year": "Int. J. Artif. Intell. Robotics Res. 2025",
+            "bottleneck_targeted": "Dynamic knowledge-graph planning and autonomous task recovery"
+          },
+          {
+            "paper_id": "openalex:W4416246949",
+            "title": "NeSyPr: Neurosymbolic Proceduralization For Efficient Embodied Reasoning",
+            "venue_year": "arXiv (Cornell University) 2025",
+            "bottleneck_targeted": "Compile symbolic plans into efficient procedural representations"
+          },
+          {
+            "paper_id": "openalex:W7082245280",
+            "title": "CAMI: A Counselor Agent Supporting Motivational Interviewing through State Inference and Topic Exploration",
+            "venue_year": "Underline Science Inc. 2025",
+            "bottleneck_targeted": "State-aware counseling intervention"
+          }
+        ]
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition",
+        "pattern_name": "Decompose for Differentiated Treatment",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:256d0ee85480fbece495fa5b67501b7c9eb3ef57",
+            "title": "MoE-DP: An MoE-Enhanced Diffusion Policy for Robust Long-Horizon Robotic Manipulation with Skill Decomposition and Failure Recovery",
+            "venue_year": "arXiv 2025-11",
+            "bottleneck_targeted": "Specialized experts for task phases and disturbance recovery"
+          },
+          {
+            "paper_id": "semanticscholar:1bd3567a7f06d553d70e5343bbe6e5237f6a6c8c",
+            "title": "Toward Robust Task Execution through Telerobotic Failure Recovery in Space Operations",
+            "venue_year": "IEEE Aerospace Conference 2025",
+            "bottleneck_targeted": "Scalable autonomy and human intervention under communication delay"
+          },
+          {
+            "paper_id": "openalex:W4415199941",
+            "title": "Efficient Adaptation of Reinforcement Learning Agents to Sudden Environmental Change",
+            "venue_year": "arXiv (Cornell University) 2025",
+            "bottleneck_targeted": "Fast online adaptation without catastrophic forgetting"
+          }
+        ]
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "pattern_name": "Reframe as a Solvable Object",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:4c590291dbbefa850d56864639a8fa4d2ada7b8b",
+            "title": "RecoveryChaining: Learning Local Recovery Policies for Robust Manipulation",
+            "venue_year": "IEEE/RJS International Conference on Intelligent RObots and Systems 2024",
+            "bottleneck_targeted": "Sparse-reward recovery and handoff to nominal controllers"
+          },
+          {
+            "paper_id": "openalex:W7101420021",
+            "title": "Adaptive Intervention Planning for Autism Care: A Reinforcement Learning Framework for Real-Time Escalation Prevention",
+            "venue_year": "Zenodo (CERN European Organization for Nuclear Research) 2025",
+            "bottleneck_targeted": "Adaptive intervention outside robotics"
+          }
+        ]
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering",
+        "pattern_name": "Manufacture the Supervisory Signal",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:8a340822717cb795e448631529d2fefbc588809c",
+            "title": "RACER: Rich Language-Guided Failure Recovery Policies for Imitation Learning",
+            "venue_year": "IEEE International Conference on Robotics and Automation 2024",
+            "bottleneck_targeted": "Scalable recovery data and corrective supervision for visuomotor policies"
+          },
+          {
+            "paper_id": "semanticscholar:59c25145f4bb33176f7a1f4c37918fd12cdc85cd",
+            "title": "A GP-based Robust Motion Planning Framework for Agile Autonomous Robot Navigation and Recovery in Unknown Environments",
+            "venue_year": "IEEE International Conference on Robotics and Automation 2024",
+            "bottleneck_targeted": "Proactive prediction of planning failure and GP-based recovery"
+          },
+          {
+            "paper_id": "openalex:W4413759016",
+            "title": "Adaptive Positioning of Temporal Intervals for Key Interventions and Burnout Tracking",
+            "venue_year": "arXiv 2025-08",
+            "bottleneck_targeted": "Timing of interventions in online learning behavior"
+          }
+        ]
+      },
+      {
+        "pattern_id": "structural_prior_encoding",
+        "pattern_name": "Encode Structure by Construction",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:a84ad57caea4d15879bafc4e17dbe20f0ed38354",
+            "title": "Robust and Resilient Soft Robotic Object Insertion with Compliance-Enabled Contact Formation and Failure Recovery",
+            "venue_year": "arXiv 2025-09",
+            "bottleneck_targeted": "Contact-rich insertion robustness through passive compliance and contact-state sequencing"
+          }
+        ]
+      },
+      {
+        "pattern_id": "targeted_self_supervised_objective",
+        "pattern_name": "Design a Property-Targeting Pretext Objective",
+        "papers": [
+          {
+            "paper_id": "openalex:W7124117795",
+            "title": "PALM: Progress-Aware Policy Learning via Affordance Reasoning for Long-Horizon Robotic Manipulation",
+            "venue_year": "arXiv (Cornell University) 2026",
+            "bottleneck_targeted": "Interaction-centric affordances and continuous subtask progress"
+          }
+        ]
+      },
+      {
+        "pattern_id": "unify_into_shared_representation",
+        "pattern_name": "Unify Heterogeneous Inputs into One Space",
+        "papers": [
+          {
+            "paper_id": "openalex:W7166870768",
+            "title": "MIRTH: Mutual-Information Reasoning with Temporal Hubs for Vision-Language-Action Agents",
+            "venue_year": "arXiv 2026-01",
+            "bottleneck_targeted": "Temporal memory, latent planning and efficient action decoding"
+          }
+        ]
+      }
+    ],
+    "phase0_outside_taxonomy": [
+      {
+        "paper_id": "openalex:W4414198610",
+        "title": "Vision-Language-Action Models for Robotics: A Review Towards Real-World Applications",
+        "venue_year": "IEEE Access 2025",
+        "bottleneck_targeted": "Survey of VLA architecture and deployment"
+      },
+      {
+        "paper_id": "openalex:W4413638658",
+        "title": "Recipe for Vision-Language-Action Models in Robotic Manipulation: A Survey",
+        "venue_year": "arXiv 2025-08",
+        "bottleneck_targeted": "Survey of VLA training and architecture"
+      },
+      {
+        "paper_id": "openalex:W7123345798",
+        "title": "Towards Computationally Efficient Large Vision Language Models for Scalable Multimodal Intelligence",
+        "venue_year": "arXiv 2026-01",
+        "bottleneck_targeted": "Survey of multimodal model efficiency"
+      },
+      {
+        "paper_id": "openalex:W7151313267",
+        "title": "面向具身智能的视觉—语言—动作模型研究进展",
+        "venue_year": "Journal of Image and Graphics 2026",
+        "bottleneck_targeted": "Survey of VLA methods and deployment challenges"
+      },
+      {
+        "paper_id": "openalex:W7171272805",
+        "title": "Gli esiti del G7 di Evian 2026",
+        "venue_year": "Archivio istituzionale della ricerca (Alma Mater Studiorum Università di Bologna) 2026",
+        "bottleneck_targeted": "Not relevant to robotics"
+      },
+      {
+        "paper_id": "openalex:W4412800354",
+        "title": "Recensioni / Reviews",
+        "venue_year": "Studi irlandesi A Journal of Irish Studies 2025",
+        "bottleneck_targeted": "Not relevant to robotics"
+      },
+      {
+        "paper_id": "openalex:W7115614448",
+        "title": "Review of Joseph Bristow, Oscar Wilde on Trial",
+        "venue_year": "CINECA IRIS Institutial research information system (University of Pisa) 2025",
+        "bottleneck_targeted": "Not relevant to robotics"
+      },
+      {
+        "paper_id": "openalex:W4406775497",
+        "title": "Towards Architectural Support for Cognitive-Behavioral Therapy for ADHD",
+        "venue_year": "HAL (Le Centre pour la Communication Scientifique Directe) 2024",
+        "bottleneck_targeted": "Not relevant to robotics"
+      }
+    ],
+    "phase3_collision": [
+      {
+        "paper_id": "openalex:W7162044932",
+        "title": "Explainable Wastewater Digital Twins: Adaptive Context-Conditioned Structured Simulators with Self-Falsifying Decision Support",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W7117777672",
+        "title": "Economic impacts of war on Ukraine’s agricultural sector: a policy framework for recovery and resilience",
+        "venue_year": "Agricultural and Resource Economics International Scientific E-Journal 2025"
+      },
+      {
+        "paper_id": "openalex:W7167967603",
+        "title": "The Great Expansion: Proto-Mark and the Gentile Enlargement of Canonical Mark",
+        "venue_year": "Qeios 2026"
+      },
+      {
+        "paper_id": "openalex:W7162606448",
+        "title": "UWM-JEPA: Predictive World Models That Imagine in Belief Space",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W7165876664",
+        "title": "Quantum–AI Earth Observation Intelligence: Satellite Data Analytics for Climate, Security and Sustainable Development",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "openalex:W4416307771",
+        "title": "From Privacy Chains to ChainShield: Structured Privacy Risks and Defense in Vision-Language Models",
+        "venue_year": "2025"
+      },
+      {
+        "paper_id": "openalex:W7118218925",
+        "title": "Green Extraction at Scale: Hydrodynamic Cavitation for Bioactive Recovery and Protein Functionalization—A Narrative Review",
+        "venue_year": "Molecules 2026"
+      },
+      {
+        "paper_id": "openalex:W4415082298",
+        "title": "Ultrasound Applications in Bioactive Peel Compounds: Enhancing Gut, Food, and Plant Health",
+        "venue_year": "Journal of Global Innovations in Agricultural Sciences 2025"
+      },
+      {
+        "paper_id": "openalex:W7165064036",
+        "title": "Towards Next-Generation Healthcare: A Survey of Medical Embodied AI for Perception, Decision-Making, and Action",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W7167290105",
+        "title": "Testing Frontier Large Language Models' Physics Literacy in Parallel Physical Worlds",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W4416054719",
+        "title": "Intuitionistic $j$-Do-Calculus in Topos Causal Models",
+        "venue_year": "arXiv (Cornell University) 2025"
+      },
+      {
+        "paper_id": "openalex:W7167710081",
+        "title": "Quantum Information Science for Photonic Networks, Secure Satellites and Future Internet Architectures",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "openalex:W4415639458",
+        "title": "CMMF and STAM-FNet: Multimodal Fusion Architectures for Complex Scene Understanding in Dynamic Environments",
+        "venue_year": "Informatica 2025"
+      },
+      {
+        "paper_id": "openalex:W7114889968",
+        "title": "A Systematic Literature Review of Retrieval-Augmented Generation: Techniques, Metrics, and Challenges",
+        "venue_year": "Big Data and Cognitive Computing 2025"
+      },
+      {
+        "paper_id": "openalex:W7133498144",
+        "title": "TGR-T: Truncated-Gaussian-Weighted Reliability for Adaptive Dynamic Thresholding in Weakly Supervised Indoor 3D Point Cloud Segmentation",
+        "venue_year": "ISPRS International Journal of Geo-Information 2026"
+      },
+      {
+        "paper_id": "openalex:W4405627071",
+        "title": "Adversarial Hubness in Multi-Modal Retrieval",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "openalex:W4415118234",
+        "title": "AI Judging Architecture for Well-Being: Large Language Models Simulate Human Empathy and Predict Public Preference",
+        "venue_year": "Designs 2025"
+      },
+      {
+        "paper_id": "openalex:W7134197476",
+        "title": "&lt;b&gt;A Robust Two-Stage Retrieval-Augmented Vision-Language Framework for Knowledge-Intensive Multimodal Reasoning and Alignment&lt;/b&gt;",
+        "venue_year": "Computational Discovery and Intelligent Systems (CDIS) 2026"
+      },
+      {
+        "paper_id": "openalex:W7131874848",
+        "title": "Application of Machine Learning for Effective Screening of Enhanced Oil Recovery Methods",
+        "venue_year": "Reservoir Science 2026"
+      },
+      {
+        "paper_id": "openalex:W4414934172",
+        "title": "Rapid amyloid-β clearance and cognitive recovery through multivalent modulation of blood–brain barrier transport",
+        "venue_year": "Signal Transduction and Targeted Therapy 2025"
+      },
+      {
+        "paper_id": "openalex:W7125781557",
+        "title": "From microbiome collapse to recovery: a roadmap for microbiome-informed grassland restoration under global change",
+        "venue_year": "Frontiers in Microbiology 2026"
+      },
+      {
+        "paper_id": "openalex:W7126401931",
+        "title": "Cascade Valorisation of Lemon-Processing Residues (Part I): Current Trends in Green Extraction Technologies and High-Value Bioactive Recovery",
+        "venue_year": "Foods 2026"
+      },
+      {
+        "paper_id": "openalex:W4414860558",
+        "title": "TGF-β1-triggered maladaptive bone marrow endothelium impedes hematopoietic recovery",
+        "venue_year": "Signal Transduction and Targeted Therapy 2025"
+      },
+      {
+        "paper_id": "openalex:W4417312466",
+        "title": "Hydraulic–physiological coordination predicts drought recovery: evidence from ten dry–hot valley species",
+        "venue_year": "Frontiers in Plant Science 2025"
+      },
+      {
+        "paper_id": "openalex:W7122613413",
+        "title": "Integrated Microalgal–Aquaponic Systems for Enhanced Water Treatment and Food Security: A Critical Review of Recent Advances in Process Integration and Resource Recovery",
+        "venue_year": "Phycology 2026"
+      },
+      {
+        "paper_id": "openalex:W4416133452",
+        "title": "Hypersonic turbulent quantities in support of Morkovin’s hypothesis",
+        "venue_year": "Nature Communications 2025"
+      },
+      {
+        "paper_id": "openalex:W4417073702",
+        "title": "Circular valorization of Argemone ochroleuca seed meal: biomass fractionation, bioethanol production, and hydrothermal carbonization",
+        "venue_year": "Bioresources and Bioprocessing 2025"
+      },
+      {
+        "paper_id": "openalex:W7136035657",
+        "title": "Seed Universality for Reflexive Polytopes in Dimension Four: Generation of the Kreuzer—Skarke Calabi—Yau Landscape via Toric Seed Orbits",
+        "venue_year": "Preprints.org 2026"
+      },
+      {
+        "paper_id": "openalex:W7117250533",
+        "title": "Ultrasound-assisted recovery of lycopene from tomato waste: a systematic review supported by generative artificial intelligence",
+        "venue_year": "Trends in Food Science & Technology 2025"
+      },
+      {
+        "paper_id": "openalex:W4415665518",
+        "title": "Advancements in zinc oxide nanofibers for enhanced rehabilitation and injury recovery: mechanisms, applications, and future directions",
+        "venue_year": "Journal of Biological Engineering 2025"
+      },
+      {
+        "paper_id": "openalex:W4416723645",
+        "title": "Green Extraction of Bioactive Compounds from Plant-Based Agri-Food Residues: Advances Toward Sustainable Valorization",
+        "venue_year": "Plants 2025"
+      },
+      {
+        "paper_id": "openalex:W7139146466",
+        "title": "Cohomological Obstructions to Global Counterfactuals: A Sheaf-Theoretic Foundation for Generative Causal Models",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W4415938232",
+        "title": "Physical AI: Bridging the Sim-to-Real Divide Toward Embodied, Ethical, and Autonomous Intelligence",
+        "venue_year": "2025"
+      },
+      {
+        "paper_id": "openalex:W7127171599",
+        "title": "Competition, Procurement and Learning-By-Doing in the Space Launch Industry",
+        "venue_year": "National Bureau of Economic Research 2026"
+      },
+      {
+        "paper_id": "openalex:W7154245483",
+        "title": "Bayesian Optimization of Catalysis with In-Context Learning",
+        "venue_year": "ACS Central Science 2026"
+      },
+      {
+        "paper_id": "openalex:W7160178427",
+        "title": "Illusions of Understanding in the Sciences",
+        "venue_year": "Computational Brain & Behavior 2026"
+      },
+      {
+        "paper_id": "openalex:W7128166313",
+        "title": "Immersive Fairness in E-Commerce: How Can a Bias-Aware WebXR Pipeline Transform Regional Delivery Analytics?",
+        "venue_year": "International Journal of Engineering and Information Management 2026"
+      },
+      {
+        "paper_id": "openalex:W7140084544",
+        "title": "Towards an Explainable Reinforcement Learning Agent for Resource-Constrained Robots",
+        "venue_year": "2025"
+      },
+      {
+        "paper_id": "openalex:W7164234206",
+        "title": "WeaveBench: A Long-Horizon, Real-World Benchmark for Computer-Use Agents with Hybrid Interfaces",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W7156380995",
+        "title": "Simulation and Agent-Based Simulation at WOA: 25 of Years of Simulation-Related Contributions, and an Outlook of What Awaits Us",
+        "venue_year": "Lecture notes in computer science 2026"
+      },
+      {
+        "paper_id": "openalex:W7106326052",
+        "title": "Post-Processing Strategies for Detecting and Mitigating Adversarial Perturbations in Segmentation Networks",
+        "venue_year": "2025"
+      },
+      {
+        "paper_id": "openalex:W7131348260",
+        "title": "TopoFarm: A Topology-Annotated Panoptic Dataset for Unauthorized Farmland Excavation Scene Representation",
+        "venue_year": "ISPRS International Journal of Geo-Information 2026"
+      },
+      {
+        "paper_id": "openalex:W4416946227",
+        "title": "Diffusion-Enhanced Underwater Debris Detection via Improved YOLOv12n Framework",
+        "venue_year": "Remote Sensing 2025"
+      },
+      {
+        "paper_id": "openalex:W7162032681",
+        "title": "Learning semantic similarity from sentence pairs using hybrid features centric approach and explainable siamese neural networks",
+        "venue_year": "PLoS ONE 2026"
+      },
+      {
+        "paper_id": "openalex:W4414490788",
+        "title": "HeteroRAG: A Heterogeneous Retrieval-Augmented Generation Framework for Medical Vision Language Tasks",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "openalex:W4414967429",
+        "title": "A Survey on Proactive Deepfake Defense: Disruption and Watermarking",
+        "venue_year": "ACM Computing Surveys 2025"
+      },
+      {
+        "paper_id": "openalex:W7110983869",
+        "title": "A Comprehensive Review of Neuro-symbolic AI for Robustness, Uncertainty Quantification, and Intervenability",
+        "venue_year": "Arabian Journal for Science and Engineering 2025"
+      },
+      {
+        "paper_id": "openalex:W7127579692",
+        "title": "LGH-YOLOv12n: Latent Diffusion Inpainting Data Augmentation and Improved YOLOv12n Model for Rice Leaf Disease Detection",
+        "venue_year": "Agriculture 2026"
+      },
+      {
+        "paper_id": "openalex:W4362515116",
+        "title": "A Survey of Large Language Models",
+        "venue_year": "Frontiers of Computer Science 2026"
+      },
+      {
+        "paper_id": "openalex:W7131622784",
+        "title": "Macrophytes-based solutions as tools to halt the collapse of freshwater biodiversity, functions and benefits",
+        "venue_year": "Discover Ecology 2026"
+      },
+      {
+        "paper_id": "openalex:W7118987319",
+        "title": "Post-fire recovery in fire-sensitive tropical forests: the role of habitat loss and resilience thresholds",
+        "venue_year": "Oecologia 2026"
+      },
+      {
+        "paper_id": "openalex:W7143416270",
+        "title": "Vegetation recovery following retrogressive thaw slumps across northern tundra regions",
+        "venue_year": "Nature Climate Change 2026"
+      },
+      {
+        "paper_id": "openalex:W4415284080",
+        "title": "Mitigating Wetting and Scaling in Air Gap Membrane Distillation Crystallization via SiO2 Seeding",
+        "venue_year": "Membranes 2025"
+      },
+      {
+        "paper_id": "openalex:W7128918477",
+        "title": "Animal‐mediated seed dispersal: A review of study methods",
+        "venue_year": "Applications in Plant Sciences 2026"
+      },
+      {
+        "paper_id": "openalex:W1518234669",
+        "title": "American Economic History",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "openalex:W7130380939",
+        "title": "Eelgrass ecosystem collapse and social-ecological regime shift driven by hydropower development and climate change",
+        "venue_year": "Nature Communications 2026"
+      }
+    ]
+  }
+}

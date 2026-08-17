@@ -1,0 +1,81 @@
+{
+  "schema_version": "c3g_f4_task5_generator_go_no_go_protocol_v1",
+  "task_id": "task5 Generator Go/No-Go",
+  "status": "FROZEN_AUTHORIZED_NOT_RUN",
+  "authorization_text": "授权执行 task5 Generator Go/No-Go：预注册并执行 4 个已验证 failure parents × K=8 × 3 repeats，共 96 branches；Base 始终保留，候选仅来自两个已锁定 source graphs 及 mode/pregrasp/contact/wrist/hold/lift variants，使用 development-only privileged object pose 和闭环 SE(3)/事件终止；禁止 outcome-guided tuning。硬门为 stable rescue ≥1/4、Opportunity@8 ≥25%、mean effective K ≥5；若 0/4，立即发布 STOP_C3G_LOCAL_RECOVERY_ROUTE 且不得训练 Critic。",
+  "claim_scope": "development Generator Go/No-Go only; no final deployable or held-out claim",
+  "task": {
+    "suite": "libero_spatial_swap",
+    "task_id": 5,
+    "instruction": "pick up the black bowl on the ramekin and place it on the plate"
+  },
+  "canonical_parents": [
+    {"init_row": 1, "decision": 2, "environment_timestep": 30, "failure_type": "NO_CONTACT"},
+    {"init_row": 2, "decision": 3, "environment_timestep": 40, "failure_type": "FAILED_GRASP"},
+    {"init_row": 3, "decision": 2, "environment_timestep": 30, "failure_type": "NO_CONTACT"},
+    {"init_row": 5, "decision": 29, "environment_timestep": 300, "failure_type": "NO_CONTACT"}
+  ],
+  "workload": {
+    "parents": 4,
+    "candidates_per_parent": 8,
+    "repeats_per_candidate": 3,
+    "branches": 96,
+    "execution_order": "parent [1,2,3,5] then candidate [0..7] then repeat [0,1,2]"
+  },
+  "candidate_matrix": [
+    {"index": 0, "family": "base", "source_template": null, "mode": "FROZEN_PI05_CONTINUATION", "variant": {}},
+    {"index": 1, "family": "row0_nominal", "source_template": "source_template_row0", "mode": "CONTACT_THEN_CLOSE", "variant": {}},
+    {"index": 2, "family": "row4_nominal", "source_template": "source_template_row4", "mode": "PRECLOSE_THEN_CONTACT", "variant": {}},
+    {"index": 3, "family": "row0_pregrasp_deeper_contact", "source_template": "source_template_row0", "mode": "CONTACT_THEN_CLOSE", "variant": {"pregrasp_z_offset_m": 0.005, "contact_z_offset_m": -0.005}},
+    {"index": 4, "family": "row4_pregrasp_deeper_contact", "source_template": "source_template_row4", "mode": "PRECLOSE_THEN_CONTACT", "variant": {"pregrasp_z_offset_m": 0.005, "contact_z_offset_m": -0.005}},
+    {"index": 5, "family": "row0_wrist_positive", "source_template": "source_template_row0", "mode": "CONTACT_THEN_CLOSE", "variant": {"wrist_yaw_rad": 0.08726646259971647}},
+    {"index": 6, "family": "row4_wrist_negative", "source_template": "source_template_row4", "mode": "PRECLOSE_THEN_CONTACT", "variant": {"wrist_yaw_rad": -0.08726646259971647}},
+    {"index": 7, "family": "row4_robust_hold_lift", "source_template": "source_template_row4", "mode": "PRECLOSE_THEN_CONTACT", "variant": {"contact_z_offset_m": -0.003, "extra_hold_steps": 10, "lift_scale": 1.25}}
+  ],
+  "candidate_freeze": {
+    "outcomes_visible_before_matrix_freeze": 0,
+    "outcome_adaptive_parameter_updates": false,
+    "base_always_index_zero": true,
+    "all_parents_share_same_candidate_descriptors": true
+  },
+  "closed_loop_controller": {
+    "object_target_equation": "T_world_eef_target = T_world_bowl_current @ T_bowl_eef_node_variant",
+    "privileged_input": "current simulator bowl pose; DEVELOPMENT_ONLY",
+    "translation_environment_scale_m": 0.05,
+    "rotation_environment_scale_rad": 0.5,
+    "maximum_translation_step_m": 0.013227248256911872,
+    "maximum_rotation_step_rad": 0.0196310496040226,
+    "pose_recomputed_every_environment_step": true,
+    "direct_pose_jump_forbidden": true,
+    "workspace": "DEVELOPMENT_TEACHER_WORKSPACE_ONLY",
+    "pregrasp_and_alignment_termination": "frozen A1b translation/rotation tolerances",
+    "contact_termination": "object-attributed gripper-to-bowl contact",
+    "stable_grasp_termination": "five consecutive close+bilateral-contact+no-drop steps",
+    "lift_target_world_z": "source graph shared minimum_lift_progress_m times candidate lift_scale",
+    "lift_termination": "stable grasp and bowl vertical progress reaches target",
+    "handoff_termination": "ten consecutive stable close+grasp+lift+no-drop steps",
+    "stage_timeout": "source sparse-edge timeout plus connector steps actually required; bounded by remaining horizon"
+  },
+  "continuation": {
+    "policy": "frozen pi0.5",
+    "policy_seed": 0,
+    "execution_prefix": 10,
+    "max_environment_timestep": 400,
+    "handoff_only_after_skill_success_or_fail_closed_stage_abort": true
+  },
+  "stable_success": {
+    "definition": "3/3 terminal success with registered exact fields identical",
+    "same_parent_restore_required": true
+  },
+  "effective_k": "number of unique, preregistered, safety-valid candidate descriptors actually attempted from the exact parent, including Base",
+  "opportunity_at_8": "stable rescue parent count divided by all four preregistered verified-failure parents",
+  "hard_gates": {
+    "minimum_stable_rescue_parent_count": 1,
+    "minimum_opportunity_at_8": 0.25,
+    "minimum_mean_effective_k": 5.0
+  },
+  "zero_rescue_route": "STOP_C3G_LOCAL_RECOVERY_ROUTE",
+  "critic_training_authorized": false,
+  "formal_held_out_authorized": false,
+  "automatic_retry": false
+}

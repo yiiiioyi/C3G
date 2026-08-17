@@ -1,0 +1,461 @@
+{
+  "trace_report": {
+    "formalized_procedure": [
+      {
+        "step": "S1",
+        "consumes": [
+          "fresh parent identifiers: list[parent_id]",
+          "shadow seeds: uint[8]",
+          "held-out seed: uint",
+          "H=64: int",
+          "forbidden geom pairs: set[pair]",
+          "J_max: positive float",
+          "candidate list C: list[candidate_id]"
+        ],
+        "produces": [
+          "immutable manifest M"
+        ],
+        "note": "Quote: \"1. In the existing LIBERO-Pro evaluator, register the fresh parent identifiers, eight shadow seeds and one held-out deployment seed, H=64, forbidden MuJoCo geom pairs, J_max, and the candidate list before collecting outcomes; output an immutable run manifest.\" J_max positivity and candidate-count bounds are not stated in the original wording."
+      },
+      {
+        "step": "S2",
+        "consumes": [
+          "live failed parent p",
+          "all claimed simulator/wrapper/controller/history/RNG state"
+        ],
+        "produces": [
+          "snapshot x_p",
+          "restoration checksum h_p"
+        ],
+        "note": "Quote: \"2. At each parent failure, serialize the full MuJoCo mjSTATE_FULLPHYSICS state plus LIBERO task state, controller/action-chunk history, observation stack, and pi0.5/environment PRNG states; input the live parent and output x_p plus a restoration checksum.\" The premise explicitly makes exact restoration conditional on verification; the checksum's covered fields are not defined."
+      },
+      {
+        "step": "S3",
+        "consumes": [
+          "x_p",
+          "Base b",
+          "seed s",
+          "H",
+          "frozen policy and ordinary env.step"
+        ],
+        "produces": [
+          "Base trajectory T_pbs",
+          "Y_pbs: bit",
+          "contact impulses",
+          "grasp transitions",
+          "harm predicates"
+        ],
+        "note": "Quote: \"3. Restore x_p for Base at shadow seed s, query frozen pi0.5 through the existing C3G Base path, and call the normal LIBERO env.step for every control step through H or termination; input (x_p,b,s) and output the Base trajectory, task predicate, contact impulses, grasp transitions, and harm predicates.\""
+      },
+      {
+        "step": "S4",
+        "consumes": [
+          "x_p",
+          "candidate c",
+          "seed s",
+          "candidate modification",
+          "H",
+          "frozen policy and ordinary env.step"
+        ],
+        "produces": [
+          "candidate trajectory T_pcs",
+          "Y_pcs: bit",
+          "contact impulses",
+          "grasp transitions",
+          "harm predicates"
+        ],
+        "note": "Quote: \"4. Restore the identical x_p and PRNG seed for each candidate c, apply only C3G's candidate-specific recovery modification, and execute the same env.step loop; input (x_p,c,s) and output a contact-realized candidate trajectory with the same fields.\" Reading A: same initial PRNG state only. Reading B: the same exogenous variate is keyed to each source and control step. Contact-dependent draw counts break coupling under A but not B; the wording is therefore ambiguous and is patched to B."
+      },
+      {
+        "step": "S5",
+        "consumes": [
+          "all S3-S4 branches for 8 seeds",
+          "restoration checksum"
+        ],
+        "produces": [
+          "complete tensor B_p of shape (|C|+1,8,trajectory_fields)"
+        ],
+        "note": "Quote: \"5. Repeat Steps 3-4 for all eight seeds; on restoration-checksum mismatch or simulator exception, discard and rerun that branch rather than mapping the failure to ABSTAIN; output a complete branch tensor with no command-integrated proxy entries.\" Unbounded rerun does not halt under a persistent fault; patched to abort the run after three failed attempts rather than produce a scientific decision."
+      },
+      {
+        "step": "S6",
+        "consumes": [
+          "complete tensor B_p",
+          "positive J_max",
+          "registered harm predicates"
+        ],
+        "produces": [
+          "Y_pcs: bit",
+          "A_pcs: float in [0,1]",
+          "DeltaY_pcs: integer in {-1,0,1}",
+          "DeltaA_pcs: float in [-1,1]",
+          "ledger O_p"
+        ],
+        "note": "Quote: \"6. Compute Y, A, DeltaY, and DeltaA exactly as defined, attach each branch's realized contact-pair/grasp-transition sequence, and assemble O_p; input the complete tensor and output the paired contact ledger.\""
+      },
+      {
+        "step": "S7",
+        "consumes": [
+          "O_p"
+        ],
+        "produces": [
+          "decision D_p in {RECOVER(c), BASE, ABSTAIN}",
+          "seed-wise witnesses"
+        ],
+        "note": "Quote: \"7. Apply the finite Pareto rule across registered seeds, then the strict-rescue-count and summed-harm tie breakers; input O_p and output exactly one of RECOVER(c), BASE, or ABSTAIN with the seed-wise witness rows that caused it.\" The prose did not define the no-dominator/Base-not-dominant mixed case; patched to ABSTAIN."
+      },
+      {
+        "step": "S8",
+        "consumes": [
+          "untouched x_p",
+          "D_p",
+          "held-out deployment seed"
+        ],
+        "produces": [
+          "one prospective record with rescue, induced failure, excess harm, and coverage"
+        ],
+        "note": "Quote: \"8. Restore the untouched x_p once more and enact the selected candidate, Base, or benchmark abstention protocol using the held-out deployment seed through ordinary env.step; input the decision and held-out seed and output the prospective rescue, induced-failure, excess-harm, and coverage record.\" Across parents these records target the declared held-out-parent/held-out-seed estimand."
+      },
+      {
+        "step": "S9",
+        "consumes": [
+          "O_p ledgers grouped by task",
+          "parent permutation"
+        ],
+        "produces": [
+          "mismatch-induced choice-reversal rate: float in [0,1]"
+        ],
+        "note": "Quote: \"9. For the diagnostic only, permute Base rows across parent IDs within each task while leaving all candidate trajectories unchanged, rerun Step 7, and output the mismatch-induced choice-reversal rate; this does not alter deployment decisions.\""
+      }
+    ],
+    "dry_run": {
+      "instance": "One parent, Base plus two candidates, eight registered seeds, H abstracted into terminal Y/A values. Base has Y=0 and A=0.40 on all seeds; c1 has Y=1 and A=0.40 on all seeds; c2 has Y=1 on seeds 0-3, Y=0 on seeds 4-7, and A=0.20 on all seeds. Command-proxy scores are c1=0.55,c2=0.80. A seed-7 branch-dependent extra draw probes common-seed semantics. Workload is evaluated for 54 parents and K recovery candidates.",
+      "execution": {
+        "mode": "executed",
+        "script": "import random\nSEEDS=list(range(8)); base_y=[0]*8; base_a=[.4]*8\ncandidates={'c1':([1]*8,[.4]*8),'c2':([1,1,1,1,0,0,0,0],[.2]*8)}\ndef deltas(y,a): return [v-b for v,b in zip(y,base_y)],[v-b for v,b in zip(a,base_a)]\ndef dominates(y,a):\n dy,da=deltas(y,a); return all(v>=0 for v in dy) and all(v<=0 for v in da) and any(v>0 for v in dy+[-v for v in da])\nd=[n for n,ya in candidates.items() if dominates(*ya)]\nfull=sorted(d,key=lambda n:(-sum(deltas(*candidates[n])[0]),sum(deltas(*candidates[n])[1])))[0]\nmpc=sorted(candidates,key=lambda n:(-sum(candidates[n][0]),sum(candidates[n][1])))[0]\nproxy=max({'c1':.55,'c2':.80},key={'c1':.55,'c2':.80}.get)\nprint('branches_consumed',(1+len(candidates))*len(SEEDS))\nfor n,ya in candidates.items(): print(n,'sumY',sum(ya[0]),'sumA',round(sum(ya[1]),2),'dY',deltas(*ya)[0],'dA',[round(x,2) for x in deltas(*ya)[1]],'dominates',dominates(*ya))\nprint('CR_PBD',full,'naive_scenario_MPC',mpc,'divergence',full!=mpc); print('command_proxy',proxy)\nr0=random.Random(7); b=r0.random(); r1=random.Random(7); contact=r1.random(); c=r1.random(); print('seed7',round(b,6),round(contact,6),round(c,6),'policy_draws_equal',b==c)\nfor k in (0,1,2,12): print('workload_K',k,'episodes',54*(k+1)*8+54)",
+        "output": "branches_consumed 24\nc1 sumY 8 sumA 3.2 dY [1, 1, 1, 1, 1, 1, 1, 1] dA [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] dominates True\nc2 sumY 4 sumA 1.6 dY [1, 1, 1, 1, 0, 0, 0, 0] dA [-0.2, -0.2, -0.2, -0.2, -0.2, -0.2, -0.2, -0.2] dominates True\nCR_PBD c1 naive_scenario_MPC c1 divergence False\ncommand_proxy c2\nseed7 0.323833 0.323833 0.150849 policy_draws_equal False\nworkload_K 0 episodes 486\nworkload_K 1 episodes 918\nworkload_K 2 episodes 1350\nworkload_K 12 episodes 5670"
+      },
+      "computed_quantities": [
+        {
+          "quantity": "c1 paired effects",
+          "value": "DeltaY=[1]*8; DeltaA=[0]*8; strict rescue count=8",
+          "arithmetic": "Y_c1-Y_b=1-0=1 and A_c1-A_b=0.40-0.40=0 on each seed"
+        },
+        {
+          "quantity": "c2 paired effects",
+          "value": "DeltaY=[1,1,1,1,0,0,0,0]; DeltaA=[-0.2]*8; strict rescue count=4",
+          "arithmetic": "first four: 1-0=1; last four: 0-0=0; harm: 0.20-0.40=-0.20"
+        },
+        {
+          "quantity": "CR-PBD decision",
+          "value": "RECOVER(c1)",
+          "arithmetic": "both dominate; strict rescue counts 8 versus 4, so c1 wins before summed-harm tie-break"
+        },
+        {
+          "quantity": "independent naive scenario-MPC decision",
+          "value": "c1",
+          "arithmetic": "terminal-success sums are 8 versus 4, hence the exhaustive rollout rule chooses c1; divergence from CR-PBD is 0"
+        },
+        {
+          "quantity": "common-seed draw alignment under reading A",
+          "value": "Base policy draw=0.323833; candidate policy draw=0.150849",
+          "arithmetic": "candidate contact path consumes the first seed-7 draw (0.323833), shifting its policy draw to the second (0.150849)"
+        },
+        {
+          "quantity": "54-parent episode workload",
+          "value": "54*(K+1)*8+54; 5670 at K=12",
+          "arithmetic": "shadow branches plus one held-out enactment per parent; unspecified K means the claimed approximately 6000 episodes is conditional"
+        }
+      ],
+      "anomalies": [
+        "The full method and independently obvious terminal-rollout/MPC baseline consume the same 24 outcome-labeled branches and both choose c1 (decision divergence=0); the declared command proxy's c2 decision does not establish a distinction from brute-force simulation.",
+        "Under the defensible same-initial-seed reading, a contact-dependent extra RNG draw changes the policy variate from 0.323833 to 0.150849, so 'share s' does not by itself couple corresponding stochastic decisions.",
+        "The approximately 6000-episode workload is obtained only near K=12 (5670); K is not numerically bounded in the candidate, and workload grows by 432 episodes per added candidate."
+      ]
+    },
+    "degenerate_probes": [
+      {
+        "probe": "empty recovery-candidate set / k=0",
+        "behavior": "The original phrase 'Base weakly dominates every candidate' is vacuously true and would return BASE, but the text also says the candidate list includes Base, making the container convention ambiguous.",
+        "finding": "Clarify that C contains recovery candidates and Base is the separate comparator; workload and tensor dimensions otherwise remain ambiguous."
+      },
+      {
+        "probe": "one candidate identical to Base on all eight seeds",
+        "behavior": "No strict inequality, so the candidate does not dominate; Base weakly dominates it and BASE is returned.",
+        "finding": null
+      },
+      {
+        "probe": "all candidates tied as dominators",
+        "behavior": "Strict-rescue and summed-harm tie breakers remain tied, so ABSTAIN is returned.",
+        "finding": null
+      },
+      {
+        "probe": "no candidate dominates Base and Base does not weakly dominate every candidate",
+        "behavior": "For example DeltaY=[1,-1,0,...] and DeltaA=0 is incomparable; the original prose names no output despite Step 7 promising exactly one.",
+        "finding": "Decision rule is non-total; patched to ABSTAIN for this mixed incomparable case."
+      },
+      {
+        "probe": "J_max=0",
+        "behavior": "min(1,J/J_max) divides by zero.",
+        "finding": "The manifest must require finite J_max>0; patched."
+      },
+      {
+        "probe": "persistent restoration-checksum mismatch or simulator exception",
+        "behavior": "Original 'discard and rerun' repeats forever and never produces the complete tensor.",
+        "finding": "Non-halting retry loop; patched with a three-attempt run-abort rule."
+      },
+      {
+        "probe": "maximum candidate list",
+        "behavior": "No maximum is specified. At 54 parents workload is 486+432K episodes, so neither the branch tensor nor the approximately 6000-episode budget has a declared maximum.",
+        "finding": "Unrepaired note because compute_budget is forbidden and candidate cardinality must be supplied by the registered C3G candidate artifact."
+      }
+    ],
+    "claim_step_map": [
+      {
+        "claim": "same-parent common-seed branching isolates candidate choice from parent and seed variation",
+        "established_by": "S2-S4",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "complete restoration of every behavior-relevant state",
+          "counter-based or otherwise call-aligned random variates across divergent branches",
+          "candidate modification is the only intervention"
+        ],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "every branch continues through contact rather than using a kinematic proxy",
+        "established_by": "S3-S5",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "ordinary env.step actually invokes the intended controller and contact solver",
+          "persistent branch faults abort rather than silently omit cases"
+        ],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "O_p uses no historical rescue or harm labels",
+        "established_by": "S3-S6",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "RECOVER has no observed registered seed with lower success or greater defined harm than its own Base",
+        "established_by": "S6-S7",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "complete branch tensor",
+          "finite positive J_max",
+          "exact implementation of the dominance inequalities"
+        ],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "certificate is literal rather than distributional",
+        "established_by": "S6-S7",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "the method returns exactly one of RECOVER, BASE, or ABSTAIN",
+        "established_by": "S7",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "held-out deployment records estimate rescue precision, excess harm, net rescue, and coverage over the declared population",
+        "established_by": "S8",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "fresh parents are sampled from the declared target population",
+          "held-out seeds are independent",
+          "cohort aggregation and denominator conventions are preregistered"
+        ],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "the parent-permutation diagnostic measures choice reversals caused solely by absolute or mismatched-parent comparison",
+        "established_by": "S9",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "within-task permutation preserves every non-parent factor relevant to the diagnostic",
+          "the diagnostic rule is otherwise byte-identical"
+        ],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "CR-PBD is distinct from generic rollout planning because of paired finite-seed dominance and its diagnostic",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "held-out rescue precision and net rescue increase while excess harm decreases",
+        "established_by": "S8",
+        "strength_grade": "empirical",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      }
+    ],
+    "naive_comparison": {
+      "declared_branch": "(i) false-premise",
+      "naive_version": "A finite-scenario rollout/MPC selector independently obvious from the anchor inputs: restore the simulator, execute Base and every candidate through env.step on all registered seeds, then choose the candidate with the most terminal successes and lowest total harm, otherwise Base.",
+      "instance_behavior": {
+        "naive": "Consumes 24 Base/candidate branches and chooses c1 because its terminal-success count is 8 versus c2's 4.",
+        "mechanism": "Consumes the same 24 branches; both candidates dominate Base, and CR-PBD chooses c1 because its strict-rescue count is 8 versus c2's 4.",
+        "divergence": "none: both choose c1; 0 differing decisions on the executed instance"
+      },
+      "verdict": "equivalent_to_naive",
+      "reasoning": "The candidate compares itself only to a weaker command-integration proxy, but exact env.step scenario rollout is independently obvious once snapshot access and terminal success/harm are inputs. The paired ledger changes bookkeeping and robustness semantics on other instances, yet on this witness it supplies no decision beyond exhaustive simulator lookahead, so the claimed confrontation is not demonstrated."
+    }
+  },
+  "verdict": "patched",
+  "unrepaired": [
+    {
+      "finding": "Obstacle hole: the selector consumes official terminal-success and harm outcomes for Base and every candidate before acting, and on the executed instance is decision-equivalent to independently obvious brute-force finite-scenario rollout/MPC. Distinguishing it from that oracle would require changing what evidence the selector consumes or what decision problem it solves, i.e. redesign rather than a wording repair.",
+      "severity": "blocking",
+      "why_not_repaired": "T5 equivalent_to_naive coincides with the candidate's declared contact-realization obstacle. Avoiding terminal/contact branches, truncating them, or abstaining on them would sidestep that obstacle; adding a non-oracular inference mechanism would redesign the idea.",
+      "verbatim_step_quote": "3. Restore x_p for Base at shadow seed s, query frozen pi0.5 through the existing C3G Base path, and call the normal LIBERO env.step for every control step through H or termination; input (x_p,b,s) and output the Base trajectory, task predicate, contact impulses, grasp transitions, and harm predicates. 4. Restore the identical x_p and PRNG seed for each candidate c, apply only C3G's candidate-specific recovery modification, and execute the same env.step loop; input (x_p,c,s) and output a contact-realized candidate trajectory with the same fields. 7. Apply the finite Pareto rule across registered seeds, then the strict-rescue-count and summed-harm tie breakers; input O_p and output exactly one of RECOVER(c), BASE, or ABSTAIN with the seed-wise witness rows that caused it.",
+      "executed_evidence": "Model: one parent, eight seeds, Base Y=[0]*8,A=[0.4]*8; c1 Y=[1]*8,A=[0.4]*8; c2 Y=[1,1,1,1,0,0,0,0],A=[0.2]*8. Script core: dominators=[n for n in candidates if all(DeltaY>=0) and all(DeltaA<=0) and any strict]; CR_PBD sorts by -sum(DeltaY),sum(DeltaA); naive scenario MPC sorts the same executed candidates by -sum(Y),sum(A). Executed stdout: branches_consumed 24; c1 sumY 8 sumA 3.2 dominates True; c2 sumY 4 sumA 1.6 dominates True; CR_PBD c1 naive_scenario_MPC c1 divergence False. Thus both consume the same 24 realized terminal-label branches and return c1; observed decision divergence is exactly 0.",
+      "reading_dependence": "reading_robust"
+    },
+    {
+      "finding": "Workload is not fully determined because the number K of recovery candidates has no numeric bound; the branch-episode count is 54*(K+1)*8+54=486+432K, so approximately 6000 holds only near K=12.",
+      "severity": "note",
+      "why_not_repaired": "The compute_budget field is forbidden at this gate, and imposing a candidate cap not present in the inputs would change the registered experimental scope.",
+      "verbatim_step_quote": "1. In the existing LIBERO-Pro evaluator, register the fresh parent identifiers, eight shadow seeds and one held-out deployment seed, H=64, forbidden MuJoCo geom pairs, J_max, and the candidate list before collecting outcomes; output an immutable run manifest.",
+      "executed_evidence": "Executed formula for 54 parents: episodes=54*(K+1)*8+54. Stdout: workload_K 0 episodes 486; workload_K 1 episodes 918; workload_K 2 episodes 1350; workload_K 12 episodes 5670. Each added candidate costs 54*8=432 branch episodes.",
+      "reading_dependence": "reading_robust"
+    }
+  ],
+  "applied_revisions": [
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "core_mechanism",
+      "value": "Here a shared seed means a counter-based exogenous random tape keyed by (seed, randomness source, control step), so branch-dependent contact code cannot shift later policy or environment draws; it couples exogenous randomness but does not suppress contact-amplified trajectory divergence.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the T1/T2 ambiguity in 'share s', under whose initial-PRNG-only reading seed 7 produced policy draws 0.323833 versus 0.150849."
+    },
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "core_mechanism_reasoning",
+      "value": "P2 clarification: common random numbers couple indexed exogenous draws rather than remove stochasticity, and discontinuous contacts may still amplify the candidate intervention into divergent trajectories; that divergence is retained in the paired outcome rather than interpreted as seed noise.",
+      "outcome": "applied",
+      "delta_summary": "Downgrades the overstrong T4 claim that common seeds remove variation and states the contact-discontinuity assumption honestly."
+    },
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "core_mechanism_steps",
+      "value": "Step 1 requires finite J_max>0 and treats Base as a comparator separate from the recovery-candidate list C; the manifest records |C| so the branch tensor has shape (|C|+1) by 8.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the T3 J_max=0 division and k=0/container ambiguity."
+    },
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "core_mechanism_steps",
+      "value": "For Steps 3-4, stochastic draws come from streams keyed by (shadow seed, randomness source, control step), independent of branch-local draw counts.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the T2 common-seed misalignment exposed by the branch-dependent extra-draw probe."
+    },
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "core_mechanism_steps",
+      "value": "For Step 5, retry a failed branch from x_p at most three times; a third checksum mismatch or simulator exception aborts the preregistered run with a diagnostic and produces no selector result for that run.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the T3 non-halting behavior under a persistent restore failure without converting the scientific case to ABSTAIN."
+    },
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "core_mechanism_steps",
+      "value": "Step 7 is total: choose the unique tie-broken dominator when one exists; otherwise return BASE if Base weakly dominates every recovery candidate, and return ABSTAIN for all remaining incomparable or tied cases.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the T3 undefined output when neither a candidate dominates Base nor Base dominates every candidate."
+    }
+  ],
+  "final_candidate": {
+    "title": "Contact-Realized Branch Dominance for Frozen VLA Recovery",
+    "hook": "A selector with no learned parameters and no prior rescue labels can outperform score-based recovery selection by spending its budget on paired contact-realized shadow branches. The key comparison is not whether a candidate action looks acceptable, but whether it dominates its own Base after both are advanced through the same contact dynamics.",
+    "hook_shape_rationale": "This is counter-intuitive minimalism: compared with label-calibrated or learned scoring, the mechanism uses zero fitted selector parameters and zero historical outcome labels, while its predicted rescue precision and excess-harm rate are evaluated prospectively. A surprising-reveal hook based on ranking reversals was also viable, but rejected because the central contribution is the strictly smaller supervision/parameter axis, not the magnitude of a yet-unmeasured reversal rate.",
+    "gap_closure": [
+      {
+        "gap": "No retrieved frontier method establishes whether a recovery candidate has positive rescue value relative to its own Base when task identity and rollout seed can reverse candidate rankings and prior outcome labels are unavailable for selection — stakes: robot-learning practitioners can deploy interventions that are merely different rather than better, while pooled benchmark conclusions fail to transfer across parent failures.",
+        "main_pattern": "controlled_diagnostic_design",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "companion_pattern": "reframe_as_solvable_object",
+        "how_closed": "Closed by same-parent, common-seed cloned-state env.step branches that isolate candidate choice from parent and seed variation, followed by a paired counterfactual dominance rule over the resulting contact-realized ledger; corpus support is thin in frozen VLA recovery, so the closest C02 exemplars are controlled evaluation instruments from other domains."
+      },
+      {
+        "gap": "No retrieved frontier method determines when the evidence supports recovery, harmless non-intervention, or abstention while treating physical harm as a coequal outcome rather than a secondary safety screen — stakes: forced selection can turn recoverable failures into damaging actions, and the field lacks a falsifiable account of the rescue-safety tradeoff for frozen stochastic policies.",
+        "main_pattern": "reframe_as_solvable_object",
+        "sub_pattern": "C00 (Reframe as a Solvable Object)",
+        "companion_pattern": null,
+        "how_closed": "Closed by representing every candidate as a vector of paired contact-realized rescue and harm differences and solving a finite Pareto-dominance decision that returns RECOVER, BASE, or ABSTAIN only after all registered contact branches execute; corpus support is thin in robot recovery, with C00's closest exemplars coming from faithful counterfactual measurement."
+      },
+      {
+        "gap": "No retrieved frontier paper tests whether absolute per-action acceptability is an adequate basis for choosing among recovery candidates whose meaning is defined by improvement over a parent-specific Base — stakes: systems calibrated globally can reverse their choices across tasks, and published aggregate gains may rest on an unexamined comparison assumption.",
+        "main_pattern": "controlled_diagnostic_design",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "companion_pattern": null,
+        "how_closed": "Closed by a matched-ledger diagnostic that holds each candidate's env.step trajectory fixed while replacing its own-parent Base with another parent's realized Base, measuring the choice reversals caused solely by absolute or mismatched-parent comparison."
+      }
+    ],
+    "core_mechanism": "Contact-Realized Paired Branch Dominance (CR-PBD) starts from a LIBERO-Pro failure parent p and saves the complete MuJoCo and wrapper state x_p: qpos, qvel, actuator and mocap state, task objects, controller history, observation history, and all policy/environment PRNG states. For each C3G candidate c (including Base b) and each of eight preregistered shadow seeds s, it restores x_p and executes the ordinary LIBERO environment step path for H=64 control steps or until the official task terminal predicate; Base and c share s, and every branch continues through contact rather than using kinematic action integration or mj_forward as a progress/harm proxy. The branch output is Y_pcs in {0,1}, the existing LIBERO task-success predicate, and A_pcs in [0,1], a preregistered contact-harm functional: the maximum of the binary existing object-drop/out-of-workspace/forbidden-contact predicates and min(1,J_pcs/J_max), where J_pcs is peak MuJoCo contact impulse on forbidden geom pairs and J_max is fixed from the robot action contract before the cohort is run. The shared object O_p is the ledger of paired effects DeltaY_pcs=Y_pcs-Y_pbs and DeltaA_pcs=A_pcs-A_pbs plus the realized contact-pair and grasp-transition sequence for every (c,s); no historical rescue or harm label enters O_p. Candidate c contact-dominates Base on the registered seeds iff DeltaY_pcs>=0 and DeltaA_pcs<=0 for every s and at least one inequality is strict; among dominating candidates CR-PBD selects the unique candidate maximizing the number of strict rescue improvements, then minimizing summed DeltaA, otherwise it returns ABSTAIN on a remaining candidate tie. If Base weakly dominates every candidate it returns BASE; critically, both BASE and ABSTAIN are decisions made after all mandatory env.step contact branches, and a simulator exception is rerun from x_p rather than treated as scientific abstention. The C02 diagnostic reuses O_p, holds candidate trajectories fixed, and permutes only Base ledgers across parents within a task to quantify how often absolute or mismatched-parent rules reverse the CR-PBD choice. Under exact snapshot restoration and simulator fidelity, the finite registered-seed certificate is literal rather than distributional: RECOVER implies no observed seed has lower success or greater defined contact harm than its own Base, but no claim is made beyond those seeds or outside LIBERO-Pro. Here a shared seed means a counter-based exogenous random tape keyed by (seed, randomness source, control step), so branch-dependent contact code cannot shift later policy or environment draws; it couples exogenous randomness but does not suppress contact-amplified trajectory divergence.",
+    "core_mechanism_reasoning": "BLOCK 1 — PREMISES ledger:\nP1. LIBERO-Pro exposes restorable MuJoCo simulator state and an ordinary env.step path that realizes contacts; believed true because its benchmark implementation runs tasks in MuJoCo, but complete wrapper/controller/RNG restoration must be verified.\nP2. Same-seed Base/candidate branching removes policy-sampling variation sufficiently to make their difference attributable to the candidate; untested — falsification target, because discontinuous contacts can amplify tiny action differences.\nP3. The official LIBERO terminal success predicate and preregistered forbidden-contact, drop, workspace, and impulse predicates operationalize prospective rescue and harm in this simulator; believed true only for the scoped benchmark, not real-world injury.\nObservation-model. Each input signal is observed from a full env.step branch restored from the same parent state; branch samples are complete over eight registered shadow seeds but not an unbiased sample of all seeds, so the certificate is finite-set and the held-out-seed result is the generalization estimand.\nESTIMAND. Over the new disjoint LIBERO-Pro parent population and an independently held-out deployment seed per parent, estimate CR-PBD's probability of selecting a candidate that succeeds when its own Base fails, its excess-harm probability relative to Base, net rescue (rescue minus induced failure), and decision coverage.\nBLOCK 2 — NAIVE-BASELINE AUDIT: The naive mechanism integrates each VLA action chunk into commanded qpos and calls mj_forward to score geometric progress and harm before selecting. Branch (i): it falsely assumes supplied command-integrated states equal contact-realized states, although mj_forward does not advance impulses, slip, blockage, velocities, or contact-driven object motion; CR-PBD confronts this directly by restoring exact parents and running every Base/candidate branch through env.step before any decision, never by abstaining from contact cases. Simulation rollout is a textbook planning tool, but this instance couples a frozen stochastic chunked VLA, a parent-specific Base, full controller/policy RNG restoration, and discontinuous contact outcomes under a fixed shadow-rollout budget; the contribution is the paired finite-seed dominance object and its contact-confound diagnostic, not generic rollout planning.\nBLOCK 3 — The three selected gaps share O_p: the anchor constructs it, the harm decision reads its second coordinate, and the adequacy test changes only its parent pairing, so separate learned modules would add confounding without adding information. I rejected confidence/conformal filtering, phase lookup, TIDE, Tangent-Orbit, Gate-First routing, and pooled pairwise rankers because they either require prior labels or leave the contact-realization mismatch untouched; I also rejected a learned dynamics surrogate because its model error would recreate the same obstacle the mechanism is meant to remove. P2 clarification: common random numbers couple indexed exogenous draws rather than remove stochasticity, and discontinuous contacts may still amplify the candidate intervention into divergent trajectories; that divergence is retained in the paired outcome rather than interpreted as seed noise.",
+    "core_mechanism_steps": "1. In the existing LIBERO-Pro evaluator, register the fresh parent identifiers, eight shadow seeds and one held-out deployment seed, H=64, forbidden MuJoCo geom pairs, J_max, and the candidate list before collecting outcomes; output an immutable run manifest.\n2. At each parent failure, serialize the full MuJoCo mjSTATE_FULLPHYSICS state plus LIBERO task state, controller/action-chunk history, observation stack, and pi0.5/environment PRNG states; input the live parent and output x_p plus a restoration checksum.\n3. Restore x_p for Base at shadow seed s, query frozen pi0.5 through the existing C3G Base path, and call the normal LIBERO env.step for every control step through H or termination; input (x_p,b,s) and output the Base trajectory, task predicate, contact impulses, grasp transitions, and harm predicates.\n4. Restore the identical x_p and PRNG seed for each candidate c, apply only C3G's candidate-specific recovery modification, and execute the same env.step loop; input (x_p,c,s) and output a contact-realized candidate trajectory with the same fields.\n5. Repeat Steps 3-4 for all eight seeds; on restoration-checksum mismatch or simulator exception, discard and rerun that branch rather than mapping the failure to ABSTAIN; output a complete branch tensor with no command-integrated proxy entries.\n6. Compute Y, A, DeltaY, and DeltaA exactly as defined, attach each branch's realized contact-pair/grasp-transition sequence, and assemble O_p; input the complete tensor and output the paired contact ledger.\n7. Apply the finite Pareto rule across registered seeds, then the strict-rescue-count and summed-harm tie breakers; input O_p and output exactly one of RECOVER(c), BASE, or ABSTAIN with the seed-wise witness rows that caused it.\n8. Restore the untouched x_p once more and enact the selected candidate, Base, or benchmark abstention protocol using the held-out deployment seed through ordinary env.step; input the decision and held-out seed and output the prospective rescue, induced-failure, excess-harm, and coverage record.\n9. For the diagnostic only, permute Base rows across parent IDs within each task while leaving all candidate trajectories unchanged, rerun Step 7, and output the mismatch-induced choice-reversal rate; this does not alter deployment decisions. Step 1 requires finite J_max>0 and treats Base as a comparator separate from the recovery-candidate list C; the manifest records |C| so the branch tensor has shape (|C|+1) by 8. For Steps 3-4, stochastic draws come from streams keyed by (shadow seed, randomness source, control step), independent of branch-local draw counts. For Step 5, retry a failed branch from x_p at most three times; a third checksum mismatch or simulator exception aborts the preregistered run with a diagnostic and produces no selector result for that run. Step 7 is total: choose the unique tie-broken dominator when one exists; otherwise return BASE if Base weakly dominates every recovery candidate, and return ABSTAIN for all remaining incomparable or tied cases.",
+    "falsification_prediction": "On a fresh disjoint 54-parent LIBERO-Pro cohort with frozen pi0.5 and C3G candidates, run eight shadow seeds per branch for selection and one independently held-out deployment seed for scoring, comparing CR-PBD with Base, absolute per-action harm ranking, globally pooled candidate ranking, and the command-integration-plus-mj_forward selector. If the mechanism works, held-out rescue precision and net rescue increase while excess-harm rate decreases, with decision coverage reported rather than optimized. The single load-bearing variable is the same-parent coupling of O_p: as a negative control, parent-permute only the Base rows before dominance computation while preserving every contact-realized candidate branch; CR-PBD predicts that this intervention reduces held-out net rescue toward Base and/or raises excess harm. As a positive upper-bound control, pair each candidate with its held-out same-parent Base branch before selection; failure of the ordinary eight-seed ledger to recover a meaningful fraction of that oracle's downstream net-rescue gain falsifies the claim that registered contact branches are informative.",
+    "compute_budget": "12 GPU-days on one 80GB A100/H100 for frozen pi0.5 inference plus approximately 10 CPU-days for about 6,000 MuJoCo branch episodes, and $0 paid-API cost for the full campaign; comfortable within the stated 150 GPU-day and $10k envelope.",
+    "differentiation_from_lit": [
+      {
+        "paper_id": "openalex:W4414035058",
+        "delta": "That method filters absolute unwanted-item risk from binary feedback, whereas CR-PBD constructs same-parent Base/candidate rescue-and-contact-harm differences from prospective env.step branches without a labeled calibration cohort."
+      },
+      {
+        "paper_id": "openalex:W4402830181",
+        "delta": "That method shields POMDP actions using conformal predictions of external-agent trajectories, whereas CR-PBD restores one frozen VLA failure state and couples each recovery candidate to its own Base through identical-seed contact-realized simulator branches."
+      },
+      {
+        "paper_id": "openalex:W4403677337",
+        "delta": "That method learns parameters for known recovery skills in a BTMG primitive space, whereas CR-PBD leaves pi0.5 and its candidates frozen and supplies a branch-and-restore rule for deciding whether any candidate improves its own Base without greater realized contact harm."
+      },
+      {
+        "paper_id": "openalex:W4415368602",
+        "delta": "That work bounds prediction-set inefficiency under covariate shift with invariant conditional targets and labeled calibration data, whereas CR-PBD makes no shift guarantee and instead yields a finite registered-seed dominance certificate from newly executed same-parent contact branches."
+      }
+    ],
+    "almost_prior_paper_id": "openalex:W4402830181",
+    "what_step_was_missed": "It would have needed to clone each frozen-policy failure state, execute every recovery candidate and its own Base with common policy seeds through the same contact solver, and define selection from their paired rescue/harm outcomes rather than shielding actions from predicted external-agent trajectories.",
+    "signature_terms": [
+      "contact-realized paired recovery selector",
+      "same-seed Base candidate branching",
+      "state-restored VLA shadow rollouts",
+      "parent-conditioned rescue harm dominance"
+    ],
+    "alias_terms": [
+      "common random numbers policy comparison",
+      "paired counterfactual rollout evaluation",
+      "snapshot branching model predictive control",
+      "simulation-based safe policy improvement"
+    ],
+    "composition_note": ""
+  },
+  "falsification_rewritten": false
+}

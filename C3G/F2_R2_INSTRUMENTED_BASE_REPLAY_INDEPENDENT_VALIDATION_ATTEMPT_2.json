@@ -1,0 +1,517 @@
+{
+  "bundle_details": [
+    {
+      "bundle_id": "task-05-init-01-repeat-0",
+      "decision_count": 39,
+      "init_row": 1,
+      "maximum_reached_stage": "S0_APPROACH_BLACK_BOWL",
+      "object_event_count": 0,
+      "primary_failure_type": "NO_CONTACT",
+      "repeat_index": 0,
+      "snapshot": {
+        "bool_field_count": 37,
+        "canonical_key_set_exact": true,
+        "field_count": 203,
+        "nonfinite_fields": [],
+        "nonfinite_value_count": 0,
+        "numeric_field_count": 166,
+        "unsupported_dtype_count": 0,
+        "unsupported_dtypes": [],
+        "zero_length_fields": {
+          "sim/data/act": [
+            0
+          ],
+          "sim/data/mocap_pos": [
+            0,
+            3
+          ],
+          "sim/data/mocap_quat": [
+            0,
+            4
+          ]
+        }
+      },
+      "stage_transition_count": 0,
+      "termination_reason": "TIME_LIMIT"
+    },
+    {
+      "bundle_id": "task-05-init-01-repeat-1",
+      "decision_count": 39,
+      "init_row": 1,
+      "maximum_reached_stage": "S0_APPROACH_BLACK_BOWL",
+      "object_event_count": 0,
+      "primary_failure_type": "NO_CONTACT",
+      "repeat_index": 1,
+      "snapshot": {
+        "bool_field_count": 37,
+        "canonical_key_set_exact": true,
+        "field_count": 203,
+        "nonfinite_fields": [],
+        "nonfinite_value_count": 0,
+        "numeric_field_count": 166,
+        "unsupported_dtype_count": 0,
+        "unsupported_dtypes": [],
+        "zero_length_fields": {
+          "sim/data/act": [
+            0
+          ],
+          "sim/data/mocap_pos": [
+            0,
+            3
+          ],
+          "sim/data/mocap_quat": [
+            0,
+            4
+          ]
+        }
+      },
+      "stage_transition_count": 0,
+      "termination_reason": "TIME_LIMIT"
+    },
+    {
+      "bundle_id": "task-05-init-02-repeat-0",
+      "decision_count": 39,
+      "init_row": 2,
+      "maximum_reached_stage": "S1_CONTACT_BLACK_BOWL",
+      "object_event_count": 320,
+      "primary_failure_type": "FAILED_GRASP",
+      "repeat_index": 0,
+      "snapshot": {
+        "bool_field_count": 37,
+        "canonical_key_set_exact": true,
+        "field_count": 203,
+        "nonfinite_fields": [],
+        "nonfinite_value_count": 0,
+        "numeric_field_count": 166,
+        "unsupported_dtype_count": 0,
+        "unsupported_dtypes": [],
+        "zero_length_fields": {
+          "sim/data/act": [
+            0
+          ],
+          "sim/data/mocap_pos": [
+            0,
+            3
+          ],
+          "sim/data/mocap_quat": [
+            0,
+            4
+          ]
+        }
+      },
+      "stage_transition_count": 1,
+      "termination_reason": "TIME_LIMIT"
+    },
+    {
+      "bundle_id": "task-05-init-02-repeat-1",
+      "decision_count": 39,
+      "init_row": 2,
+      "maximum_reached_stage": "S1_CONTACT_BLACK_BOWL",
+      "object_event_count": 320,
+      "primary_failure_type": "FAILED_GRASP",
+      "repeat_index": 1,
+      "snapshot": {
+        "bool_field_count": 37,
+        "canonical_key_set_exact": true,
+        "field_count": 203,
+        "nonfinite_fields": [],
+        "nonfinite_value_count": 0,
+        "numeric_field_count": 166,
+        "unsupported_dtype_count": 0,
+        "unsupported_dtypes": [],
+        "zero_length_fields": {
+          "sim/data/act": [
+            0
+          ],
+          "sim/data/mocap_pos": [
+            0,
+            3
+          ],
+          "sim/data/mocap_quat": [
+            0,
+            4
+          ]
+        }
+      },
+      "stage_transition_count": 1,
+      "termination_reason": "TIME_LIMIT"
+    },
+    {
+      "bundle_id": "task-05-init-03-repeat-0",
+      "decision_count": 39,
+      "init_row": 3,
+      "maximum_reached_stage": "S0_APPROACH_BLACK_BOWL",
+      "object_event_count": 0,
+      "primary_failure_type": "NO_CONTACT",
+      "repeat_index": 0,
+      "snapshot": {
+        "bool_field_count": 37,
+        "canonical_key_set_exact": true,
+        "field_count": 203,
+        "nonfinite_fields": [],
+        "nonfinite_value_count": 0,
+        "numeric_field_count": 166,
+        "unsupported_dtype_count": 0,
+        "unsupported_dtypes": [],
+        "zero_length_fields": {
+          "sim/data/act": [
+            0
+          ],
+          "sim/data/mocap_pos": [
+            0,
+            3
+          ],
+          "sim/data/mocap_quat": [
+            0,
+            4
+          ]
+        }
+      },
+      "stage_transition_count": 0,
+      "termination_reason": "TIME_LIMIT"
+    },
+    {
+      "bundle_id": "task-05-init-03-repeat-1",
+      "decision_count": 39,
+      "init_row": 3,
+      "maximum_reached_stage": "S0_APPROACH_BLACK_BOWL",
+      "object_event_count": 0,
+      "primary_failure_type": "NO_CONTACT",
+      "repeat_index": 1,
+      "snapshot": {
+        "bool_field_count": 37,
+        "canonical_key_set_exact": true,
+        "field_count": 203,
+        "nonfinite_fields": [],
+        "nonfinite_value_count": 0,
+        "numeric_field_count": 166,
+        "unsupported_dtype_count": 0,
+        "unsupported_dtypes": [],
+        "zero_length_fields": {
+          "sim/data/act": [
+            0
+          ],
+          "sim/data/mocap_pos": [
+            0,
+            3
+          ],
+          "sim/data/mocap_quat": [
+            0,
+            4
+          ]
+        }
+      },
+      "stage_transition_count": 0,
+      "termination_reason": "TIME_LIMIT"
+    },
+    {
+      "bundle_id": "task-05-init-05-repeat-0",
+      "decision_count": 39,
+      "init_row": 5,
+      "maximum_reached_stage": "S0_APPROACH_BLACK_BOWL",
+      "object_event_count": 0,
+      "primary_failure_type": "NO_CONTACT",
+      "repeat_index": 0,
+      "snapshot": {
+        "bool_field_count": 37,
+        "canonical_key_set_exact": true,
+        "field_count": 203,
+        "nonfinite_fields": [],
+        "nonfinite_value_count": 0,
+        "numeric_field_count": 166,
+        "unsupported_dtype_count": 0,
+        "unsupported_dtypes": [],
+        "zero_length_fields": {
+          "sim/data/act": [
+            0
+          ],
+          "sim/data/mocap_pos": [
+            0,
+            3
+          ],
+          "sim/data/mocap_quat": [
+            0,
+            4
+          ]
+        }
+      },
+      "stage_transition_count": 0,
+      "termination_reason": "TIME_LIMIT"
+    },
+    {
+      "bundle_id": "task-05-init-05-repeat-1",
+      "decision_count": 39,
+      "init_row": 5,
+      "maximum_reached_stage": "S0_APPROACH_BLACK_BOWL",
+      "object_event_count": 0,
+      "primary_failure_type": "NO_CONTACT",
+      "repeat_index": 1,
+      "snapshot": {
+        "bool_field_count": 37,
+        "canonical_key_set_exact": true,
+        "field_count": 203,
+        "nonfinite_fields": [],
+        "nonfinite_value_count": 0,
+        "numeric_field_count": 166,
+        "unsupported_dtype_count": 0,
+        "unsupported_dtypes": [],
+        "zero_length_fields": {
+          "sim/data/act": [
+            0
+          ],
+          "sim/data/mocap_pos": [
+            0,
+            3
+          ],
+          "sim/data/mocap_quat": [
+            0,
+            4
+          ]
+        }
+      },
+      "stage_transition_count": 0,
+      "termination_reason": "TIME_LIMIT"
+    }
+  ],
+  "candidate_generation_used": false,
+  "canonical_snapshot_key_count": 203,
+  "check_count": 25,
+  "checks": {
+    "aggregate_episode_rows_exact": true,
+    "aggregate_manifest_all_file_hashes_exact": true,
+    "aggregate_manifest_canonical_exact": true,
+    "aggregate_manifest_file_set_exact": true,
+    "aggregate_object_events_exact": true,
+    "aggregate_stage_transitions_exact": true,
+    "all_locked_repeat_fields_exact": true,
+    "collector_commit_exists": true,
+    "episode_bundle_set_exact": true,
+    "episode_bundles_content_and_hashes_exact": true,
+    "execution_counts_exact": true,
+    "locked_init_preflight_exact": true,
+    "locked_outcome_labels_exact": true,
+    "markdown_status_exact": true,
+    "no_temporary_files": true,
+    "preserved_existing_artifact_hashes_exact": true,
+    "privileged_fields_absent_from_future_critic_schema": true,
+    "privileged_fields_absent_from_provider_requests": true,
+    "protocol_schema_recovery_hashes_exact": true,
+    "raw_log_preserves_pass_and_xvfb_cleanup_warning": true,
+    "report_status_attempt_scope_exact": true,
+    "root_output_report_bytes_exact": true,
+    "service_report_exact": true,
+    "snapshot_203_field_canonical_schema_exact": true,
+    "validator_source_committed_and_tracked_worktree_clean": true
+  },
+  "critic_trained": false,
+  "infrastructure_failure_count": 0,
+  "material_passport": {
+    "origin_date": "2026-07-16T09:44:33.083029+00:00",
+    "origin_mode": "validate",
+    "origin_skill": "academic-research-suite/experiment-agent",
+    "verification_status": "VERIFIED",
+    "version_label": "f2_r2_t2_independent_validation_attempt_2_v1"
+  },
+  "next_task_state": "F2-R2-T3_AUTHORIZED_NOT_RUN",
+  "outer_wrapper_exit_code": 1,
+  "outer_wrapper_exit_interpretation": "xvfb-run cleanup warning after Python report and manifest publication; not a simulator or policy infrastructure failure",
+  "preserved_existing_artifact_sha256": {
+    "F2_R2_INSTRUMENTED_BASE_REPLAY_ATTEMPT_2.log": "47bc81d84eb2268020001c2e888643587e85c815e36c882899cd374a51120e39",
+    "F2_R2_INSTRUMENTED_BASE_REPLAY_REPORT.json": "eb44ae5fb9f8c9d1fb887fa07ffd58f8d395e56278f8ebcf4f0b84b74ad91173",
+    "F2_R2_INSTRUMENTED_BASE_REPLAY_REPORT.md": "ee54f36a870a5e68fcdeb229b644985fcd6df5fc2471fd8d0ec02973bcbb8913",
+    "F2_R2_INSTRUMENTED_BASE_REPLAY_VALIDATION_ATTEMPT_1.log": "e80050d4a9ab81f09cb9faa15de6dcba927615436a32b39022dc41c03097d2a5",
+    "outputs/f2_r2_observability_candidate_truth_v1/instrumented_base_replay_attempt_2/F2_R2_INSTRUMENTED_BASE_REPLAY_MANIFEST.json": "df7d5214e15e28d6fea7534031d9636386dc47e6df89990ab5c9a01f5d47d87c",
+    "outputs/f2_r2_observability_candidate_truth_v1/t2_independent_validation_attempt_1_failed/F2_R2_INSTRUMENTED_BASE_REPLAY_VALIDATION_ATTEMPT_1_FAILURE.json": "e5a79d3b5059a7f9f27ccc6d4706bddeb45ffc21f505786ecf23838e4aa7ca90"
+  },
+  "provider_request_count": 312,
+  "raw_log_sha256": "47bc81d84eb2268020001c2e888643587e85c815e36c882899cd374a51120e39",
+  "request_schema_separation_evidence": {
+    "collector_commit": "1bc676af567f97f6edb04c32b005fe82eb31740f",
+    "collector_context_keyword_fields": [
+      "decision_index",
+      "environment_step",
+      "init_row",
+      "repeat_index",
+      "schema",
+      "suite",
+      "task_id"
+    ],
+    "collector_infer_keyword_fields": [
+      "deterministic_seed",
+      "instruction",
+      "observation_bytes",
+      "request_context",
+      "request_id"
+    ],
+    "collector_source_path": "c3g/experiments/f2_r2_instrumented_replay.py",
+    "collector_source_sha256": "fd8eb9ad05d010d1389587275fb0ee1df07f8056138bfdd0893e1110623b89f6",
+    "critic_privileged_overlap": [],
+    "future_critic_feature_fields": [
+      "after_safety_action_hash",
+      "before_safety_action_hash",
+      "candidate_family",
+      "candidate_parameters",
+      "executed_prefix_hash",
+      "lineage_id",
+      "observation_reference"
+    ],
+    "privileged_fields": [
+      "black_bowl_pose",
+      "bowl_displacement_from_initial_pose",
+      "bowl_grasp_state",
+      "bowl_height_above_plate",
+      "bowl_height_relative_to_ramekin",
+      "bowl_stable_on_plate_evidence",
+      "bowl_to_plate_distance",
+      "drop_slip_event",
+      "eef_pose",
+      "eef_to_black_bowl_distance",
+      "failure_type",
+      "gripper_to_bowl_contact",
+      "left_finger_to_bowl_distance",
+      "maximum_reached_stage",
+      "object_attributed_collision_pairs",
+      "object_attributed_contact_pairs",
+      "plate_pose",
+      "ramekin_pose",
+      "recoverability_label",
+      "right_finger_to_bowl_distance"
+    ],
+    "proof_basis": "collector source loaded from the exact recorded git commit",
+    "provider_privileged_overlap": [],
+    "provider_schema_fields": [
+      "decision_index",
+      "deterministic_seed",
+      "environment_step",
+      "init_row",
+      "instruction",
+      "observation_bytes",
+      "repeat_index",
+      "request_id",
+      "suite",
+      "task_id"
+    ]
+  },
+  "requirement_checks": [
+    {
+      "id": 1,
+      "passed": true,
+      "requirement": "8/8 episode bundles and exact manifests"
+    },
+    {
+      "id": 2,
+      "passed": true,
+      "requirement": "203 snapshot fields per bundle"
+    },
+    {
+      "id": 3,
+      "passed": true,
+      "requirement": "numeric, bool, and canonical zero-length closure validation"
+    },
+    {
+      "id": 4,
+      "passed": true,
+      "requirement": "unsupported dtype count equals zero"
+    },
+    {
+      "id": 5,
+      "passed": true,
+      "requirement": "non-finite value count equals zero"
+    },
+    {
+      "id": 6,
+      "passed": true,
+      "requirement": "rows 1,2,3,5 each have repeats 0 and 1"
+    },
+    {
+      "id": 7,
+      "passed": true,
+      "requirement": "all ten preregistered repeat fields exact"
+    },
+    {
+      "id": 8,
+      "passed": true,
+      "requirement": "all terminal reasons are TIME_LIMIT"
+    },
+    {
+      "id": 9,
+      "passed": true,
+      "requirement": "rows 1,3,5 are S0/NO_CONTACT"
+    },
+    {
+      "id": 10,
+      "passed": true,
+      "requirement": "row 2 is S1/FAILED_GRASP"
+    },
+    {
+      "id": 11,
+      "passed": true,
+      "requirement": "provider requests equal 312"
+    },
+    {
+      "id": 12,
+      "passed": true,
+      "requirement": "post-terminal environment steps equal zero"
+    },
+    {
+      "id": 13,
+      "passed": true,
+      "requirement": "post-terminal provider requests equal zero"
+    },
+    {
+      "id": 14,
+      "passed": true,
+      "requirement": "infrastructure failures equal zero"
+    },
+    {
+      "id": 15,
+      "passed": true,
+      "requirement": "candidate generation is false"
+    },
+    {
+      "id": 16,
+      "passed": true,
+      "requirement": "critic is false"
+    },
+    {
+      "id": 17,
+      "passed": true,
+      "requirement": "privileged fields absent from provider requests"
+    },
+    {
+      "id": 18,
+      "passed": true,
+      "requirement": "privileged fields absent from future Critic feature schema"
+    }
+  ],
+  "requirement_pass_count": 18,
+  "rollout_count": 8,
+  "schema_version": "c3g_f2_r2_t2_independent_validation_attempt_2_v1",
+  "service_identity_drift": false,
+  "snapshot_totals": {
+    "bool_field_count_per_bundle": 37,
+    "bundle_count": 8,
+    "field_count_per_bundle": 203,
+    "nonfinite_value_count": 0,
+    "numeric_field_count_per_bundle": 166,
+    "unsupported_dtype_count": 0,
+    "zero_length_field_count_per_bundle": 3
+  },
+  "source_manifest_canonical_sha256": "7b75cf4a924970e2c3354ad2d1a51d60d76c0a3b5be8d95624c32599a4cf3add",
+  "source_manifest_file_sha256": "df7d5214e15e28d6fea7534031d9636386dc47e6df89990ab5c9a01f5d47d87c",
+  "source_report_sha256": "eb44ae5fb9f8c9d1fb887fa07ffd58f8d395e56278f8ebcf4f0b84b74ad91173",
+  "status": "F2_R2_T2_INDEPENDENT_VALIDATION_PASS",
+  "validation_attempt_index": 2,
+  "validation_execution": {
+    "candidate_generations": 0,
+    "critic_training_runs": 0,
+    "environment_resets": 0,
+    "opportunity_runs": 0,
+    "policy_inference_requests": 0,
+    "selector_runs": 0,
+    "simulator_rollouts": 0
+  },
+  "validation_raw_log_sha256": "fd3430fe884a29ad064877adf08ba5ca0ffb5353c5e4386acb53ad5bf98fa3dd",
+  "validator_git_commit": "6f709b04d9e01aa059629dc63db1d9b078b071c2",
+  "validator_sha256": "76e57d6d20a409b937bac065014763fc2c964287caa9f6ad6088a7ee4dfc9e56"
+}

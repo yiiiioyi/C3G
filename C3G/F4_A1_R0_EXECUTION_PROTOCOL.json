@@ -1,0 +1,75 @@
+{
+  "schema_version": "c3g_f4_a1_r0_execution_protocol_v1",
+  "task_id": "F4-A1-R0",
+  "status": "AUTHORIZED_OFFLINE_PROTOCOL_REPAIR_ATTEMPT_2",
+  "source_lock_commit": "91ed30e6af773268892571960206b67295ae0f84",
+  "source_sha256": {
+    "c3g/experiments/f4_a1_r0_protocol_repair.py": "e99e5119c5e559375921041a5d4fa6eacd596c1da7a381da4022161bf7845244",
+    "c3g/experiments/f4_a1_r0_validation.py": "6e43e27e4c4f5cef2bc66138f4d478dc17dcce4e98bb81d1973a70c04650b131",
+    "scripts/run_f4_a1_r0_protocol_repair.py": "d77ce681e07710e2745fcce97e08fdf280225b0e5e04ed710dfcbd786cc33a9d",
+    "scripts/validate_f4_a1_r0_protocol_repair.py": "6ac132d6a66fd126b0fc10db79a95658adc6ac1e477fe9df4b048f7a4cf352cd",
+    "tests/test_f4_a1_r0_se3.py": "6a80f02f379938477a67b38f7afff2b51517f09e7cbd605d8f615b160742daf0",
+    "protocols/F4_A1_R0_PROTOCOL_REPAIR.json": "b715c679792622a9ff2878005ce97cb03e6bc257aaf296dd06385fe1eb13c129",
+    "protocols/F4_A1_R0_PROTOCOL_REPAIR.md": "cde6119fa968e3f254e494c494ae311705395681dfa8b4379049066aa491a87a",
+    "protocols/F4_A1A_RAW_SUCCESS_COLLECTION_PROTOCOL.json": "d113a2b749162a5bb97030ffe04360eb80d89a394da21c9127e79366e47dbc57",
+    "protocols/F4_A1A_RAW_SUCCESS_COLLECTION_PROTOCOL.md": "068157343074dc2225ec3ab5a8e7c900c6497fc0f8fe02c820c29f0942ff07eb",
+    "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json": "2744d7b053b9af3e7a1ccba8bc3d1f900fef92b2e625f37212aeadefcad9102e",
+    "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.md": "ad5fcbc667d51536d7ca37c7902637222ed847d074e8312a45e9350728bfd70b",
+    "protocols/F4_A1C_SKILL_BANK_BUILD_PROTOCOL.json": "138cc985e9f01d26de1ae154ebce9be28b003262328e4a9957d1dec9523dfc5d",
+    "protocols/F4_A1C_SKILL_BANK_BUILD_PROTOCOL.md": "f5e41f4fdf27a06091e2a2442d40fdfd1dcf9584092d88735d0b96df3c97482b"
+  },
+  "input_sha256": {
+    "F4_A1_PROTOCOL_PREFLIGHT.json": "bdb793c76bf6f3b753ef300cf19391566353ebc00a84bd2a1544f27c2c47197d",
+    "protocols/F4_A1_SUCCESS_SKILL_COLLECTION_PROTOCOL.json": "8c8af4558a508bd7b1da2c567c40855034b4c29e40e22cfef08830a511db8edd",
+    "protocols/F4_A2_PRIVILEGED_OCS_C3G_UPPER_BOUND_PROTOCOL.json": "7a5654eafafdceebb8bf68c50173dbdcce94d79034e71ee35ff4a5725817b2cf",
+    "protocols/F4_OCS_C3G_METHOD_PROTOCOL.json": "12bb6b7b5a7f680812f9128b94b943e5850b9899dedd4d44cbc0c95c6ccef16c",
+    "outputs/f4_a0_zero_opportunity_audit/F4_A0_REPORT.json": "e26bd5657c1699efd0ae947ea9d007dcaed279cff59845d9f4a2093253e1bd70",
+    "outputs/f4_a0_zero_opportunity_audit/F4_A0_INDEPENDENT_VALIDATION.json": "8aecfd5e50c7b1f94767cb0d007ffa56121e3e06721410a9eb625f5efedc6b59",
+    "outputs/f4_a0_zero_opportunity_audit/F4_A0_MANIFEST.json": "1563d004ab2ac891ceb3e40d6d136d8702e4092ecd998b9209023392eac217c1",
+    "outputs/f2_r1_t6_position_base_screen_restart_v1/F2_R1_T6_POSITION_BASE_SCREEN_MANIFEST.json": "25cd66fd6a5497ad9587d58795b612c816ed564a61abb5da441e50edd0f0a2d9",
+    "outputs/f2_r1_t6_position_base_screen_restart_v1/F2_R1_T6_POSITION_BASE_SCREEN_REPORT.json": "9dd3276447ac88a44b16b7e67d227332378eb3c98427515cde9a972fae800702",
+    "outputs/f2_r1_t6_position_base_screen_restart_v1/F2_R1_T6_PER_EPISODE_ROWS.jsonl": "05a52f685b4546fddd7b869ae4e459923ccc4b03ca16dad915c0d0eed9f206d9",
+    "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/utils/transform_utils.py": "1c2317895733449883b56af0decefb3529649b3a7779dc2ef3ed00816bb25bb0",
+    "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/robots/single_arm.py": "d233b1b785e8f88ffb5df1357666b02a397ae930ce98181b079e0496ab35fc57",
+    "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/base_controller.py": "61f99a2daeb4eb6e39bfb996d94c5a5689ef3bc771d030d070193ea56d6a8332",
+    "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/config/osc_pose.json": "07f3a8b41d3eecc8a36700a85bd8207ee3fbc36eb73f6a2248340c96770d1e45",
+    "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/models/grippers/panda_gripper.py": "a3760a8fc4599fa6f79914304b82466f3c1bda1a945943ca693bb57f00dc59eb",
+    "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/libero/libero/envs/env_wrapper.py": "a782fb76c9792268d28979474fe72849e1e98ada49c8e997a65359a8d6b6acd0",
+    "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/libero/libero/envs/bddl_base_domain.py": "4f4da47dd241ac6590d66c7559d76e44b68669924207f53143ca3a4962921f24",
+    "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate.bddl": "10239815a9d18ad53e09365d453a362ee54d29ca276e04eef411cf1db8d72940",
+    "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/robot.xml": "51e3a4a6d54bcaf77e9d36a27372b871728590eedf53d4fd0e195525950eb988",
+    "c3g/experiments/f2_r2_observability.py": "3f52ef01a8e9f3e1d52ac052fd4fde5eb1c38df97a8e8c2077bc61ff2c55c4ba",
+    "c3g/action/adapter.py": "dcb66b7983040e6fb168b04a953719391fc54078e35f34803b4058db25b7f845"
+  },
+  "commands": {
+    "builder": "python scripts/run_f4_a1_r0_protocol_repair.py",
+    "independent_validator": "python scripts/validate_f4_a1_r0_protocol_repair.py"
+  },
+  "output_directory": "outputs/f4_a1_r0_protocol_repair",
+  "automatic_retry": false,
+  "attempt_history": {
+    "attempt_1": {
+      "status": "F4_A1_R0_PIPELINE_BLOCKED_LAUNCH_IMPORT_FAILURE",
+      "failure_artifact": "F4_A1_R0_ATTEMPT_1_LAUNCH_FAILURE.json",
+      "formal_output_created": false,
+      "authorization_consumed": true
+    },
+    "attempt_2": "EXPLICITLY_AUTHORIZED_NOT_RUN"
+  },
+  "attempt_2_authorization": {
+    "authorized_at": "2026-07-18T12:41:21+08:00",
+    "authorization_text": "授权执行 F4-A1-R0 protocol repair attempt-2。",
+    "scope": "one offline builder execution followed by one independent-validator execution",
+    "a1a_execution_authorized": false,
+    "automatic_retry": false
+  },
+  "execution_counts": {
+    "simulator_resets": 0,
+    "environment_steps": 0,
+    "provider_requests": 0,
+    "successful_rollouts": 0,
+    "candidate_branches": 0,
+    "f4_a2_branches": 0,
+    "critic_training_runs": 0
+  }
+}

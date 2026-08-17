@@ -1,0 +1,91 @@
+{
+  "schema_version": "c3g_f4_a1_protocol_preflight_v1",
+  "task_id": "F4-A1",
+  "audited_at": "2026-07-17T23:38:02+08:00",
+  "git_commit_before_audit": "c1d7b4902ebee7aca7634386f55d89481e183218",
+  "status": "F4_A1_BLOCKED_PROTOCOL_INCOMPLETE",
+  "umbrella_route": "F4_A1_BLOCKED_INPUT_OR_PROTOCOL_DRIFT",
+  "execution_authorized_but_not_started": true,
+  "automatic_retry": false,
+  "checks": {
+    "f4_a1_protocol_present": true,
+    "f4_a1_protocol_hash_matches_f4_a0_manifest": true,
+    "f4_a0_report_pass": true,
+    "f4_a0_independent_validation_pass": true,
+    "f4_a0_manifest_present": true,
+    "source_rows_frozen_as_0_and_4": true,
+    "repeat_indices_frozen_as_0_1_2": true,
+    "skill_budget_margin_frozen_as_20_actions": true,
+    "pi05_continuation_reserve_frozen_as_100_actions": true,
+    "numeric_segmentation_thresholds_complete": false,
+    "se3_and_quaternion_conventions_complete": false,
+    "offline_skill_bank_validation_limits_complete": false,
+    "stage_sequence_exactly_matches_authorization": false,
+    "safe_to_start_formal_collection": false
+  },
+  "missing_required_frozen_fields": [
+    {
+      "field": "MOVE_TO_PREGRASP numeric SE(3) completion tolerance",
+      "evidence": "F4_OCS_C3G_METHOD_PROTOCOL.json says 'within frozen tolerance' but stores no numeric translation or rotation tolerance"
+    },
+    {
+      "field": "ALIGN_WITH_BOWL numeric lateral and wrist tolerances",
+      "evidence": "the protocol references frozen tolerance without a value"
+    },
+    {
+      "field": "DESCEND_TO_CONTACT contact/keypoint threshold",
+      "evidence": "the protocol references a frozen contact keypoint threshold without a value or exact attributed-contact rule"
+    },
+    {
+      "field": "VERIFY_GRASP stable bilateral consecutive-step threshold",
+      "evidence": "the protocol references frozen consecutive steps without a count"
+    },
+    {
+      "field": "INITIAL_LIFT displacement threshold",
+      "evidence": "the protocol references a frozen displacement threshold without a value"
+    },
+    {
+      "field": "drop/slip event thresholds",
+      "evidence": "no frozen geometric or contact-loss rule is present"
+    },
+    {
+      "field": "SE(3) validation tolerances and quaternion convention",
+      "evidence": "quaternion ordering, handedness/axis order, multiplication direction, sign continuity, rotation orthogonality tolerance, determinant tolerance and last-row tolerance are not manifested"
+    },
+    {
+      "field": "offline template workspace and path limits",
+      "evidence": "workspace bounds, path-continuity limit, maximum translation step and maximum rotation step are absent"
+    },
+    {
+      "field": "repeat-exact frozen field set",
+      "evidence": "repeat exactness is required but the exact comparison field inventory is not frozen"
+    }
+  ],
+  "scientific_field_conflicts": [
+    {
+      "field": "stage_6_name_and_contract",
+      "frozen_protocol": "HANDOFF_TO_PI05",
+      "current_authorization": "S6 HANDOFF_CONTINUATION",
+      "impact": "the required seven-stage sequence is not textually or contractually exact; silently treating these as aliases is forbidden"
+    }
+  ],
+  "verified_input_sha256": {
+    "protocols/F4_A1_SUCCESS_SKILL_COLLECTION_PROTOCOL.json": "8c8af4558a508bd7b1da2c567c40855034b4c29e40e22cfef08830a511db8edd",
+    "protocols/F4_OCS_C3G_METHOD_PROTOCOL.json": "12bb6b7b5a7f680812f9128b94b943e5850b9899dedd4d44cbc0c95c6ccef16c",
+    "protocols/F4_A2_PRIVILEGED_OCS_C3G_UPPER_BOUND_PROTOCOL.json": "7a5654eafafdceebb8bf68c50173dbdcce94d79034e71ee35ff4a5725817b2cf",
+    "outputs/f4_a0_zero_opportunity_audit/F4_A0_REPORT.json": "e26bd5657c1699efd0ae947ea9d007dcaed279cff59845d9f4a2093253e1bd70",
+    "outputs/f4_a0_zero_opportunity_audit/F4_A0_INDEPENDENT_VALIDATION.json": "8aecfd5e50c7b1f94767cb0d007ffa56121e3e06721410a9eb625f5efedc6b59",
+    "outputs/f4_a0_zero_opportunity_audit/F4_A0_MANIFEST.json": "1563d004ab2ac891ceb3e40d6d136d8702e4092ecd998b9209023392eac217c1"
+  },
+  "execution_counts": {
+    "formal_rollouts_started": 0,
+    "environment_resets": 0,
+    "environment_steps": 0,
+    "provider_requests": 0,
+    "candidate_branches": 0,
+    "critic_training_runs": 0,
+    "f4_a2_runs": 0
+  },
+  "required_resolution": "Create a separately authorized protocol amendment that freezes every missing numeric/event/SE(3)/offline-validation field and explicitly resolves the S6 contract; do not modify the existing frozen protocol silently.",
+  "stop_confirmed": true
+}

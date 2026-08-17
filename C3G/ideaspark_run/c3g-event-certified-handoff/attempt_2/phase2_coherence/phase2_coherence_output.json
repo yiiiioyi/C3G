@@ -1,0 +1,345 @@
+{
+  "trace_report": {
+    "formalized_procedure": [
+      {
+        "step": "S1",
+        "consumes": [
+          "current C3G code",
+          "existing logs",
+          "controller IDs {1,2,5,7}",
+          "recovery horizon",
+          "frozen pi_0.5"
+        ],
+        "produces": [
+          "immutable registry: three callable controllers plus telemetry schema and horizon"
+        ],
+        "note": "Quote: \"1. Freeze the current C3G generators, Candidates 1, 2, and 5, recovery horizon, and pi_0.5; register each callable controller and its existing telemetry fields, and exclude Candidate 7 without claiming that this audit proves global semantic equivalence. Input: current C3G code and logs; output: an immutable three-candidate registry.\" Candidate 7 is excluded empirically; no structural-distinctness output is produced."
+      },
+      {
+        "step": "S2",
+        "consumes": [
+          "resettable development perturbation blocks",
+          "registry",
+          "an unspecified rule for ending each candidate and starting pi_0.5"
+        ],
+        "produces": [
+          "paired binary y_ik for i by k",
+          "pre-outcome telemetry sequences"
+        ],
+        "note": "Quote: \"2. On development perturbation blocks, reset and replay all three candidates in randomized order, then run the same frozen pi_0.5; record final success y_ik and the complete pre-outcome state/event log. Input: resettable C3G trials; output: paired outcomes and telemetry per block.\" Reading A: 'then' uses the later event-window handoff; S2 circularly consumes w from S5. Reading B: 'then' uses the old fixed-0.50 handoff; y labels a different composite intervention from S7 deployment."
+      },
+      {
+        "step": "S3",
+        "consumes": [
+          "paired y_ik table",
+          "pre-routing telemetry"
+        ],
+        "produces": [
+          "x_i in R^d",
+          "R_ik and H_ik bits for k in {1,5}",
+          "block-disjoint train/calibration/test partitions"
+        ],
+        "note": "Quote: \"3. Build x_i only from values available before routing and derive R_ik and H_ik from paired outcomes; split by perturbation block so no replay of an evaluation block enters fitting or calibration. Input: paired table; output: leak-free train, calibration, and prospective-test partitions.\" R_ik=1[y_i2=0,y_ik=1] and H_ik=1[y_i2=1,y_ik=0]."
+      },
+      {
+        "step": "S4",
+        "consumes": [
+          "training and calibration partitions",
+          "a pre-registered confidence-limit construction and level (implicit in the original text)"
+        ],
+        "produces": [
+          "four fitted functions r_1,h_1,r_5,h_5",
+          "L_k(x), U_k(x) maps"
+        ],
+        "note": "Quote: \"4. Fit candidate-specific rescue and regression logistic heads with scikit-learn and obtain calibrated one-sided L_k and U_k values on the outcome-disjoint calibration blocks. Input: training/calibration partitions; output: four probability functions and fixed confidence-limit maps.\" 'Calibrated one-sided' admits multiple procedures and confidence levels; the revision makes the selected construction and level registered inputs rather than silently selecting one reading."
+      },
+      {
+        "step": "S5",
+        "consumes": [
+          "calibration predictions",
+          "event traces",
+          "registered finite search grids",
+          "registered alpha, lambda, confidence level"
+        ],
+        "produces": [
+          "tau",
+          "positive integer w",
+          "deterministic tie rules",
+          "frozen selector/handoff parameters"
+        ],
+        "note": "Quote: \"5. Pre-register alpha, lambda, and choose tau and the event stability window w using only calibration blocks, maximizing accepted alternative coverage subject to the upper regression bound. Input: calibration predictions and event traces; output: frozen selector and handoff parameters.\" The original does not define domains, confidence level, grids, or tie handling; the revision supplies procedural guards but cannot cure S2/S5 outcome circularity."
+      },
+      {
+        "step": "S6",
+        "consumes": [
+          "new x in R^d",
+          "L/U maps",
+          "lambda, tau, alpha",
+          "tie rule"
+        ],
+        "produces": [
+          "controller ID in {1,2,5}"
+        ],
+        "note": "Quote: \"6. At a new failure state, compute M_1 and M_5, route to the highest eligible alternative only if M_k>tau and U_k<=alpha, and otherwise execute Candidate 2; this routing decision changes the actual corrective trajectory sent to the robot. Input: pre-outcome x; output: one executable controller ID.\" Compute M_k=L_k-lambda U_k; ties were undefined in the original."
+      },
+      {
+        "step": "S7",
+        "consumes": [
+          "chosen controller",
+          "live Boolean event predicate per frame",
+          "positive integer w",
+          "finite recovery horizon",
+          "frozen pi_0.5"
+        ],
+        "produces": [
+          "handoff at first run of w true frames, or termination at horizon",
+          "final task outcome"
+        ],
+        "note": "Quote: \"7. During that controller's execution, update its registered grasp/contact/support predicate every control frame; after w consecutive true frames, invoke pi_0.5 on the resulting observation so the event decision changes the downstream action stream, while timeout terminates the episode without a pi_0.5 handoff. Input: live telemetry and chosen candidate actions; output: an event-timed handoff or unsupported termination.\" 'True' is exact Boolean telemetry, so there is no second defensible threshold reading."
+      },
+      {
+        "step": "S8",
+        "consumes": [
+          "frozen S4-S7 procedure",
+          "new randomized matched blocks",
+          "prospective outcomes"
+        ],
+        "produces": [
+          "success, rescue capture, regression, coverage, false-handoff rate, and Clopper-Pearson upper bound"
+        ],
+        "note": "Quote: \"8. Run the frozen procedure on new randomized matched blocks and report overall success, rescue capture, regression relative to Candidate 2, alternative coverage, event false-handoff rate, and the pre-registered marginal regression upper bound. Input: prospective trials; output: the falsification table.\" Estimand match holds only if S2 y_ik uses the same event-timed composite interventions as S7; that reading is circular as written."
+      }
+    ],
+    "dry_run": {
+      "instance": "Three same-phase blocks A,B,C; y_2=[0,1,0], y_1=[1,0,0], y_5=[0,1,1]. L_1=[.70,.15,.10], U_1=[.05,.65,.05], L_5=[.20,.10,.75], U_5=[.05,.05,.04], lambda=1, tau=.20, alpha=.80, w=2; event bits A=11, B=11, C=011. L/U are treated as S4 outputs because the original does not specify a unique confidence-map construction.",
+      "execution": {
+        "mode": "executed",
+        "script": "from math import pow\nblocks=['A','B','C']; y={2:[0,1,0],1:[1,0,0],5:[0,1,1]}\nL={1:[.70,.15,.10],5:[.20,.10,.75]}; U={1:[.05,.65,.05],5:[.05,.05,.04]}\nlam,tau,alpha=1.,.20,.80; w=2; events={'A':[1,1],'B':[1,1],'C':[0,1,1]}\nR={k:[int(y[2][i]==0 and y[k][i]==1) for i in range(3)] for k in (1,5)}\nH={k:[int(y[2][i]==1 and y[k][i]==0) for i in range(3)] for k in (1,5)}\nM={k:[L[k][i]-lam*U[k][i] for i in range(3)] for k in (1,5)}\nroutes=[]\nfor i in range(3):\n eligible=[k for k in (1,5) if M[k][i]>tau and U[k][i]<=alpha]\n routes.append(max(eligible,key=lambda k:M[k][i]) if eligible else 2)\nfull=[y[routes[i]][i] for i in range(3)]\ndef handoff(v):\n run=0\n for idx,z in enumerate(v,1):\n  run=run+1 if z else 0\n  if run>=w:return idx\n return None\nhandoffs=[handoff(events[b]) for b in blocks]\naccepted=sum(r!=2 for r in routes); regressions=sum(int(r!=2 and y[2][i]==1 and full[i]==0) for i,r in enumerate(routes))\ncp=1-pow(.05,1/accepted) if accepted and regressions==0 else None\nnaive_routes=[1,1,1]; naive=[y[1][i] for i in range(3)]\nprint('R=',R,'H=',H); print('M=',M); print('routes=',routes,'full_outcomes=',full,'success=',sum(full),'/3'); print('handoff_frames=',handoffs); print('accepted=',accepted,'regressions=',regressions,'CP95_upper=',round(cp,6)); print('naive_routes=',naive_routes,'naive_outcomes=',naive,'success=',sum(naive),'/3'); print('success_divergence=',sum(full)-sum(naive),'rescue_divergence=',1,'regression_divergence=',-1)",
+        "output": "R= {1: [1, 0, 0], 5: [0, 0, 1]} H= {1: [0, 1, 0], 5: [0, 0, 0]}\nM= {1: [0.6499999999999999, -0.5, 0.05], 5: [0.15000000000000002, 0.05, 0.71]}\nroutes= [1, 2, 5] full_outcomes= [1, 1, 1] success= 3 /3\nhandoff_frames= [2, 2, 3]\naccepted= 2 regressions= 0 CP95_upper= 0.776393\nnaive_routes= [1, 1, 1] naive_outcomes= [1, 0, 0] success= 1 /3\nsuccess_divergence= 2 rescue_divergence= 1 regression_divergence= -1"
+      },
+      "computed_quantities": [
+        {
+          "quantity": "paired labels",
+          "value": "R1=[1,0,0], H1=[0,1,0], R5=[0,0,1], H5=[0,0,0]",
+          "arithmetic": "Apply the two indicator definitions blockwise to the listed y arrays."
+        },
+        {
+          "quantity": "margins and routes",
+          "value": "M1=[.65,-.50,.05], M5=[.15,.05,.71]; route=[1,2,5]",
+          "arithmetic": "M=L-U; require M>.20 and U<=.80, then take largest M."
+        },
+        {
+          "quantity": "event handoffs",
+          "value": "frames [2,2,3]",
+          "arithmetic": "First occurrence of two consecutive true predicate frames."
+        },
+        {
+          "quantity": "full outcome",
+          "value": "3/3 success, two rescues, zero regressions",
+          "arithmetic": "Selected outcomes are y_1A=1, y_2B=1, y_5C=1."
+        },
+        {
+          "quantity": "95% CP upper bound with 0/2 accepted-route regressions",
+          "value": "0.776393",
+          "arithmetic": "1-0.05^(1/2)."
+        }
+      ],
+      "anomalies": [
+        "The routing/event calculations execute once L/U and w are supplied, but the text cannot generate the same y table and w in order: under the event-gated reading y requires w before S2, while S5 produces w only after consuming S2-derived outcomes.",
+        "Zero observed regressions among two accepted routes still gives a 95% Clopper-Pearson upper bound of 0.776393; the report must not equate zero empirical harms with a tight certificate."
+      ]
+    },
+    "degenerate_probes": [
+      {
+        "probe": "empty development/calibration set",
+        "behavior": "Logistic heads and calibration maps cannot be fit and tau/w optimization has no observations.",
+        "finding": "Original procedure gives no halt/fail-closed rule; revision requires nonempty, class-supported registered inputs and otherwise leaves the selector undeployed."
+      },
+      {
+        "probe": "k=0 eligible alternatives",
+        "behavior": "Strict eligibility yields an empty set and S6 executes Candidate 2.",
+        "finding": null
+      },
+      {
+        "probe": "all-identical covariates",
+        "behavior": "Heads reduce to constant scores if fitting succeeds, and routing is constant across blocks; single-class labels can make ordinary unregularized logistic fitting undefined.",
+        "finding": "Revision requires a registered fitting rule that handles single-class labels."
+      },
+      {
+        "probe": "ties at every threshold and between alternatives",
+        "behavior": "M=tau is rejected because the inequality is strict, but equal eligible M values make argmax non-unique.",
+        "finding": "Revision defines lowest controller ID as the deterministic tie break."
+      },
+      {
+        "probe": "single block",
+        "behavior": "A three-way block-disjoint train/calibration/test split cannot populate all partitions; a 0/1 accepted-route regression count has a 95% CP upper bound of 0.95.",
+        "finding": "The procedure must not deploy without registered minimum partition support."
+      },
+      {
+        "probe": "w=0",
+        "behavior": "The completion predicate is vacuously stable before observing a frame.",
+        "finding": "Revision restricts w to positive integers."
+      },
+      {
+        "probe": "predicate never true through maximum registered horizon",
+        "behavior": "S7 halts at the finite horizon and does not invoke pi_0.5.",
+        "finding": null
+      }
+    ],
+    "claim_step_map": [
+      {
+        "claim": "outcome-blind candidate selection",
+        "established_by": "S3,S6",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "abstention means baseline preservation",
+        "established_by": "S6",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "stable physical-event predicate controls handoff",
+        "established_by": "S7",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "Clopper-Pearson upper bound is a finite-sample marginal statement",
+        "established_by": "S8",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "independent exchangeable prospective blocks",
+          "fixed pre-registered selector",
+          "binary accepted-route regression observations",
+          "pre-registered confidence level"
+        ],
+        "arbitration": "proof-obligations",
+        "measured": null
+      },
+      {
+        "claim": "semantic contract proving every declared recovery option executable and behaviorally distinct",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "leak-free train, calibration, and test partitions",
+        "established_by": "S3",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "all reset replays sharing a perturbation block identifier are grouped before splitting",
+          "feature construction does not use post-routing telemetry"
+        ],
+        "arbitration": "argument",
+        "measured": null
+      }
+    ],
+    "naive_comparison": {
+      "declared_branch": "(i) false-premise",
+      "naive_version": "For each registered phase, always choose its fixed mapped candidate (Candidate 1 for the shared phase in this instance) and hand off at the fixed 0.50 boundary.",
+      "instance_behavior": {
+        "naive": "Routes [1,1,1], outcomes [1,0,0]: 1/3 success, one rescue, one regression.",
+        "mechanism": "Routes [1,2,5], outcomes [1,1,1]: 3/3 success, two rescues, zero regressions; handoff frames [2,2,3] under w=2.",
+        "divergence": "+2 successes, +1 rescue, -1 regression."
+      },
+      "verdict": "confronts_obstacle",
+      "reasoning": "All blocks share phase, so the naive rule cannot distinguish them and achieves 1/3. Candidate-specific margins distinguish all three, abstain on the harmful block, and achieve 3/3; this confirms the declared phase-insufficiency obstacle on the executed instance, conditional on supplied S4 scores."
+    }
+  },
+  "verdict": "patched",
+  "unrepaired": [
+    {
+      "finding": "The outcome labels used to learn rescue/regression are not coherently tied to the deployed event-gated intervention. If S2 uses the new event gate, it consumes w before S5 produces w; if S2 uses the old fixed-0.50 handoff, its y_ik labels and declared r_k/h_k estimands concern a different composite intervention from S7. The same defect also makes 'abstention means baseline preservation' false behaviorally: Candidate 2 with a changed handoff rule need not reproduce the baseline outcome.",
+      "severity": "blocking",
+      "why_not_repaired": "This coincides with the declared joint event-censoring obstacle. Repair requires redesigning the data-collection order (freeze an event rule before collecting paired routing outcomes, or recollect outcomes after event calibration) and corresponding experiment, which exceeds a wording patch and cannot be sidestepped by disabling the gate.",
+      "verbatim_step_quote": "\"2. On development perturbation blocks, reset and replay all three candidates in randomized order, then run the same frozen pi_0.5; record final success y_ik and the complete pre-outcome state/event log.\" \"5. Pre-register alpha, lambda, and choose tau and the event stability window w using only calibration blocks, maximizing accepted alternative coverage subject to the upper regression bound.\" \"7. During that controller's execution, update its registered grasp/contact/support predicate every control frame; after w consecutive true frames, invoke pi_0.5 on the resulting observation so the event decision changes the downstream action stream.\"",
+      "executed_evidence": "Toy paired outcomes y2=[0,1,0], y1=[1,0,0], y5=[0,1,1], event traces A=11,B=11,C=011 and w=2 give event handoffs at frames [2,2,3]. The executed router computes M1=[.65,-.50,.05], M5=[.15,.05,.71], routes [1,2,5], and reports 3/3 only by treating those y values as outcomes of the event-gated composites. But generating those y values at S2 requires the w=2 rule, while the written dataflow does not choose w until S5; under the alternative fixed-0.50 reading, the same y values do not identify outcomes of the event-gated composites at all. Thus the defect holds under both defensible readings.",
+      "reading_dependence": "reading_robust"
+    }
+  ],
+  "applied_revisions": [
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "core_mechanism_steps",
+      "value": "Before fitting, register the one-sided confidence-limit construction and confidence level, finite grids for tau and positive-integer w, deterministic optimization tie rules, and minimum block/class support; if support is absent, do not deploy a learned selector, and break equal eligible margins by lowest controller ID.",
+      "outcome": "applied",
+      "delta_summary": "Repairs T1/T3 undefined confidence-level, parameter-domain, empty/single-class, and argmax-tie findings without changing the selector."
+    },
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "core_mechanism",
+      "value": "In this description, baseline preservation under abstention refers only to preserving the Candidate-2 controller identity; it does not guarantee the baseline trajectory or outcome when the handoff rule differs.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the T4 overclaim that selecting Candidate 2 alone preserves baseline behavior despite an altered handoff rule."
+    },
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "gap_closure[0].how_closed",
+      "value": "Here safe abstention means a controller-identity fallback to Candidate 2, not certified preservation of its original fixed-boundary behavior or absolute physical safety.",
+      "outcome": "applied",
+      "delta_summary": "Aligns the gap narrative with the T4 downgrade of the baseline-preservation claim."
+    }
+  ],
+  "final_candidate": {
+    "title": "Rescue-Veto Routing for Outcome-Blind Handoff to Frozen Manipulation Policies",
+    "hook": "On S4, a phase-only selector improves fixed Candidate 2 from 43/54 to just 44/54 with one rescue, even though Candidates {1,2,5} contain a success on 52/54 cases and the oracle reaches 54/54. The missing variable is not phase but candidate-specific rescue without regression, which should raise held-out task success while keeping baseline-relative harm below a pre-registered bound.",
+    "hook_shape_rationale": "This is shape (a), a surprising empirical reveal: held-out task success and rescue capture should increase sharply over the phase selector despite using the same three executable candidates, because the observed 44/54 versus 52/54 split names the non-obvious regime gap. Shape (c) was viable because the method uses only Candidates {1,2,5}, but it was rejected because a smaller candidate set is supporting evidence rather than the opening scientific claim.",
+    "gap_closure": [
+      {
+        "gap": "No reviewed method jointly provides: (1) a semantic contract proving that every declared recovery option is executable and behaviorally distinct, (2) an observable physical-event termination rule for handoff to a frozen policy, (3) safe abstention when the certificate is unsupported, and (4) a falsifiable harm/coverage guarantee without tuning on the evaluated candidate outcomes.",
+        "main_pattern": "reframe_as_solvable_object",
+        "sub_pattern": "C00 (Reframe as a Solvable Object)",
+        "companion_pattern": "controlled_diagnostic_design",
+        "how_closed": "The C00 move replaces unverifiable semantic labels with candidate-specific paired rescue and regression estimands for the fixed executable interventions {1,2,5}; the companion supplies randomized matched replays and a prospective holdout, while a pre-outcome rescue-veto margin selects or abstains and a stable physical-event predicate controls handoff. Here safe abstention means a controller-identity fallback to Candidate 2, not certified preservation of its original fixed-boundary behavior or absolute physical safety."
+      }
+    ],
+    "core_mechanism": "Define one unit as a perturbation block i that can be reset and replayed in randomized order under the same frozen C3G stack, and restrict routing to the already executable Candidates k in {1,2,5}; Candidate 2 is the default, Candidate 7 is excluded because the measured audit gives K_eff=7, and this is explicitly an empirical registry decision rather than a structural distinctness guarantee. For each block and candidate, y_ik is final task success after executing k and then frozen pi_0.5, R_ik=1[y_i2=0 and y_ik=1] is rescue, and H_ik=1[y_i2=1 and y_ik=0] is regression. Before any candidate outcome is observed, compute x_i from the existing C3G failure-state log: registered phase, object pose, gripper width/force, contact/support predicates, and the planned candidate's geometric residuals; two cross-fitted logistic heads estimate r_k(x)=P(R_ik=1|x) and h_k(x)=P(H_ik=1|x). On an outcome-disjoint calibration split, form one-sided confidence limits L_k(x) for rescue and U_k(x) for regression, and define the load-bearing rescue-veto margin M_k(x)=L_k(x)-lambda U_k(x), where lambda is a pre-registered unitless harm-aversion hyperparameter selected only on calibration blocks. Route to argmax over k in {1,5} only when its M_k exceeds the calibrated threshold tau and U_k is at most the registered harm level alpha; otherwise abstain to Candidate 2, so abstention means baseline preservation rather than a claim of absolute physical safety. After routing, execute the chosen candidate until its pre-registered grasp/contact/support completion predicate has remained true for w consecutive control frames, where w is fixed on calibration logs; only then hand off to frozen pi_0.5, and if the predicate never stabilizes within the existing C3G recovery horizon, terminate without handing control to pi_0.5. The companion diagnostic estimates every R_ik and H_ik from randomized matched replays, reports rescue capture and regression separately rather than only aggregate success, and evaluates all thresholds on a new prospective block set. A Clopper-Pearson upper bound on accepted-route regression is a finite-sample marginal statement only under independent exchangeable prospective blocks and the fixed pre-registered selector; no claim is made that finite replay signatures prove semantic equivalence outside that population. Thus the mechanism targets the observed S4 gap—43/54 fixed, 44/54 phase-selected, 52/54 restricted opportunity, 54/54 oracle—without converting graph wiring, candidate counts, or finite-suite quotienting into a structural guarantee. In this description, baseline preservation under abstention refers only to preserving the Candidate-2 controller identity; it does not guarantee the baseline trajectory or outcome when the handoff rule differs.",
+    "core_mechanism_reasoning": "BLOCK 1 — PREMISES LEDGER\nP1: The S4 counts show that phase is an insufficient routing statistic: the phase selector adds only one rescue although the {1,2,5} opportunity set leaves only two failures; this is established internal evidence, not a literature claim.\nP2: Candidate-specific pre-outcome state and plan residuals contain information about rescue versus regression beyond phase — untested — falsification target; the proposed selector is useful only if M_k transfers prospectively.\nP3 — OBSERVATION-MODEL: matched physical resets are neither exact nor IID at the rollout level, so candidate order is randomized within perturbation blocks and inference targets new blocks from the same registered disturbance process; exchangeability across blocks is assumed for the marginal harm bound.\nP4: The registered grasp/contact/support telemetry is available before final task outcome and can gate frozen-policy handoff; this is checkable directly in existing C3G logs.\nP5: K_eff=7 is treated only as a measured audit of this implementation; no finite trace suite is assumed complete enough to prove behavioral identity.\nESTIMAND: for each k in {1,5}, r_k(x) and h_k(x) are the probabilities, over a new randomized perturbation block from the registered C3G deployment process, that k respectively converts a Candidate-2 failure into success or converts a Candidate-2 success into failure, conditional on pre-outcome covariates x; rescue capture is the fraction of realizable alternative rescues selected on matched prospective blocks.\nBLOCK 2 — NAIVE-BASELINE AUDIT\nBranch (i): the runnable naive method is to map registered manipulation phase directly to Candidate 1, 2, or 5 and hand off at the fixed 0.50 boundary; it fails because it assumes phase is sufficient for candidate advantage, which S4 contradicts at 44/54 with only one rescue. The contribution confronts that false premise by learning paired candidate-specific rescue and regression, not by decorating the phase rule. Selective classification and matched potential-outcome estimation are standard tools, but this instance is not a textbook application because irreversible physical interventions make counterfactuals observable only through randomized resets, rescue and regression have asymmetric costs, and candidate-specific event censoring couples routing to the later handoff decision; the joint rescue-veto/event-censoring construction is the method contribution.\nBLOCK 3 — DESIGN RATIONALE\nThere is one anchor gap, so the estimator, abstention rule, and handoff gate share one causal object rather than becoming separate paper legs; the controlled diagnostic is necessary because without matched outcomes the rescue and regression estimands are not identified. I rejected the previous event-contract graph and finite-suite quotient because neither warrants a behavioral guarantee, rejected an all-seven-candidate classifier because S4 already localizes most opportunity to {1,2,5} and K_eff is only seven, and rejected a phase-conditioned multiclass classifier because it reproduces the observed failed baseline while hiding regressions inside aggregate accuracy.",
+    "core_mechanism_steps": "1. Freeze the current C3G generators, Candidates 1, 2, and 5, recovery horizon, and pi_0.5; register each callable controller and its existing telemetry fields, and exclude Candidate 7 without claiming that this audit proves global semantic equivalence. Input: current C3G code and logs; output: an immutable three-candidate registry.\n2. On development perturbation blocks, reset and replay all three candidates in randomized order, then run the same frozen pi_0.5; record final success y_ik and the complete pre-outcome state/event log. Input: resettable C3G trials; output: paired outcomes and telemetry per block.\n3. Build x_i only from values available before routing and derive R_ik and H_ik from paired outcomes; split by perturbation block so no replay of an evaluation block enters fitting or calibration. Input: paired table; output: leak-free train, calibration, and prospective-test partitions.\n4. Fit candidate-specific rescue and regression logistic heads with scikit-learn and obtain calibrated one-sided L_k and U_k values on the outcome-disjoint calibration blocks. Input: training/calibration partitions; output: four probability functions and fixed confidence-limit maps.\n5. Pre-register alpha, lambda, and choose tau and the event stability window w using only calibration blocks, maximizing accepted alternative coverage subject to the upper regression bound. Input: calibration predictions and event traces; output: frozen selector and handoff parameters.\n6. At a new failure state, compute M_1 and M_5, route to the highest eligible alternative only if M_k>tau and U_k<=alpha, and otherwise execute Candidate 2; this routing decision changes the actual corrective trajectory sent to the robot. Input: pre-outcome x; output: one executable controller ID.\n7. During that controller's execution, update its registered grasp/contact/support predicate every control frame; after w consecutive true frames, invoke pi_0.5 on the resulting observation so the event decision changes the downstream action stream, while timeout terminates the episode without a pi_0.5 handoff. Input: live telemetry and chosen candidate actions; output: an event-timed handoff or unsupported termination.\n8. Run the frozen procedure on new randomized matched blocks and report overall success, rescue capture, regression relative to Candidate 2, alternative coverage, event false-handoff rate, and the pre-registered marginal regression upper bound. Input: prospective trials; output: the falsification table. Before fitting, register the one-sided confidence-limit construction and confidence level, finite grids for tau and positive-integer w, deterministic optimization tie rules, and minimum block/class support; if support is absent, do not deploy a learned selector, and break equal eligible margins by lowest controller ID.",
+    "falsification_prediction": "Fit and calibrate on the existing 54-block C3G S4 record, then freeze the procedure and run 54 new randomized matched perturbation blocks for Candidates {1,2,5} with the same frozen pi_0.5, measuring final task success, rescue capture, baseline-relative regression, alternative coverage, and false handoffs. If the idea works, overall success and rescue capture must exceed the 44/54 phase-selector level at matched alternative coverage, while the prospective regression upper confidence bound remains at or below pre-registered alpha and false-handoff rate decreases relative to the fixed-0.50 boundary. The single load-bearing variable is the rescue-veto margin M_k; as a negative control, permute M_k within phase strata while preserving the number of accepted alternatives, which should drive downstream task success back toward the phase selector and increase regression rather than merely changing M_k itself. As a positive control, replace M_k with the matched-block oracle rescue/regression label; failure to recover the restricted opportunity ceiling under that control falsifies the routing implementation before judging the learned estimator.",
+    "compute_budget": "Approximately 8 GPU-days on one 80GB-class GPU for log extraction, cross-fitting, and repeated calibration stress tests; about 162 prospective robot episodes (54 blocks x 3 candidates) on the existing C3G platform; $0 paid API inference.",
+    "differentiation_from_lit": [
+      {
+        "paper_id": "semanticscholar:4c590291dbbefa850d56864639a8fa4d2ada7b8b",
+        "delta": "RecoveryChaining learns reward-trained recovery-to-nominal switching, whereas this candidate estimates paired rescue and regression potential outcomes among frozen executable corrections and permits an alternative only under a baseline-relative harm veto plus an observed completion event."
+      },
+      {
+        "paper_id": "semanticscholar:31aa1da03b31cf1e83af874c98d68d6888bd105f",
+        "delta": "Rewind-IL conformally detects inconsistency and respawns a checkpoint action, whereas this candidate selects among exact frozen corrective controllers using matched counterfactual rescue/regression labels and then gates pi_0.5 handoff on candidate-specific physical completion."
+      },
+      {
+        "paper_id": "semanticscholar:8a340822717cb795e448631529d2fefbc588809c",
+        "delta": "RACER trains a language-guided recovery policy with augmented failure trajectories, whereas this candidate leaves both recovery candidates and pi_0.5 frozen and learns only a selective baseline-relative routing interface from randomized paired executions."
+      }
+    ],
+    "almost_prior_paper_id": "semanticscholar:4c590291dbbefa850d56864639a8fa4d2ada7b8b",
+    "what_step_was_missed": "RecoveryChaining would have needed to hold the nominal and corrective controllers fixed, replay the same perturbation under each controller to separately label rescue and regression relative to a default, and couple a harm-vetoed selector to an observable candidate-completion handoff rather than learning one reward-trained switch policy.",
+    "signature_terms": [
+      "paired rescue regression routing",
+      "event-censored frozen policy handoff",
+      "baseline-relative manipulation recovery",
+      "outcome-blind candidate selection"
+    ],
+    "alias_terms": [
+      "selective treatment policy",
+      "uplift modeling with reject option",
+      "individual treatment effect triage",
+      "safe policy improvement baseline"
+    ],
+    "composition_note": ""
+  },
+  "falsification_rewritten": false
+}

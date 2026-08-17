@@ -1,0 +1,101 @@
+{
+  "schema_version": "c3g_f6_ocbs_method_lock_v1",
+  "status": "F6_A_METHOD_LOCKED",
+  "method_name": "C3G-OCBS",
+  "method_expansion": "Counterfactual Object-Centric Basin Steering for Frozen VLA Recovery",
+  "main_generator_family": "OBJECT_CENTRIC_GEOMETRY_K8",
+  "main_generator": {
+    "candidate_count": 8,
+    "base_candidate_index": 0,
+    "teacher_authority": "two preregistered independent successful init rows per selected task",
+    "teacher_repeat_authority": "three exact successful repeats per teacher row; repeats do not increase independent teacher count",
+    "sparse_geometry_landmarks": [
+      "pregrasp",
+      "alignment",
+      "contact_region_pose",
+      "grasp_region_pose",
+      "initial_lift_direction_pose"
+    ],
+    "dense_action_storage": false,
+    "event_factorized_gripper_graph": false,
+    "source_specific_gripper_timing": false,
+    "object_centric_target_equation": "T_world_eef_target = T_world_object_current @ T_object_eef_landmark",
+    "object_pose_recomputed_each_environment_step": true,
+    "privileged_pose_scope": "development-only simulator object pose",
+    "connector": {
+      "type": "bounded closed-loop SE(3) connector",
+      "direct_pose_jump_forbidden": true,
+      "maximum_translation_step_m": 0.013227248256911872,
+      "maximum_rotation_step_rad": 0.0196310496040226,
+      "translation_environment_scale_m": 0.05,
+      "rotation_environment_scale_rad": 0.5,
+      "workspace": "DEVELOPMENT_TEACHER_WORKSPACE_ONLY"
+    },
+    "gripper_rule": "task-general unified geometry-family rule frozen before outcomes; no source-specific timing",
+    "intervention": "short, bounded, closed-loop geometric state steering ending before frozen continuation",
+    "continuation": {
+      "policy": "frozen pi0.5",
+      "policy_seed": 0,
+      "execution_prefix": 10,
+      "maximum_environment_timestep": 400,
+      "same_terminal_success_definition": true
+    },
+    "automatic_retry": false
+  },
+  "baseline_families": [
+    "BASE_PI05",
+    "OLD_TEMPORAL_RESIDUAL_K8",
+    "WORLD_FRAME_GEOMETRY_K8",
+    "MAGNITUDE_MATCHED_BLIND_K8",
+    "OBJECT_CENTRIC_GEOMETRY_K8"
+  ],
+  "baseline_authorities": {
+    "BASE_PI05": "same-parent frozen pi0.5 continuation, candidate index 0",
+    "OLD_TEMPORAL_RESIDUAL_K8": "protocols/F3_EQUAL_BUDGET_TEMPORAL_RESIDUAL_K8.json",
+    "WORLD_FRAME_GEOMETRY_K8": "source teacher landmarks expressed once in world frame; no current-object pose read",
+    "MAGNITUDE_MATCHED_BLIND_K8": "pre-outcome deterministic blind directions matched per step in translation magnitude, rotation magnitude, duration and gripper-change magnitude",
+    "OBJECT_CENTRIC_GEOMETRY_K8": "same teacher/candidate mapping as World and Blind, retargeted from current object pose"
+  },
+  "removed_from_main_method": [
+    "EVENT_FACTORIZED_FULL_GRAPH",
+    "source-specific gripper timing",
+    "skill_completed claim",
+    "handoff completion claim"
+  ],
+  "full_graph_policy": {
+    "task5_completed_ablation_read_only": true,
+    "new_task_full_graph_runs": 0,
+    "formal_full_graph_reruns": 0
+  },
+  "equal_budget_contract": {
+    "parents_per_task": 4,
+    "candidates_per_family": 8,
+    "repeats_per_parent_candidate": 3,
+    "same_parent_snapshot": true,
+    "same_maximum_intervention_duration": true,
+    "same_controller_limits": true,
+    "same_terminal_success_definition": true,
+    "same_frozen_pi05_continuation": true,
+    "outcome_guided_tuning": false
+  },
+  "forbidden_counts": {
+    "critic_training": 0,
+    "selector_training": 0,
+    "visual_student_training": 0,
+    "world_model_training": 0,
+    "generator_outcome_guided_tuning": 0,
+    "new_family_after_result_inspection": 0
+  },
+  "frozen_evidence_sha256": {
+    "F5_TASK5_FAMILY_COMPLETION.json": "860d244f4b47843962dd2a066c5750e35c6b08e9c46f2274f62b017220a0e378",
+    "outputs/f5_task5_generator_family_evaluation/F5_TASK5_FAMILY_REPORT.json": "1cecf9e3989fa3aca5f496f451060b83a066275e8ef13b267497553b42a15b80",
+    "outputs/f5_task5_generator_family_evaluation/F5_TASK5_FAMILY_INDEPENDENT_VALIDATION.json": "5cdadb6efa68fbb9c6c92390cd8999b7af1b398a77ed9c16a93dd4e2b6353e64",
+    "outputs/f5_task5_generator_family_evaluation/F5_TASK5_FAMILY_MANIFEST.json": "46fa0d7ebc392d866cabddcf7ab787f3a52397c5a4f15908bb0db97b6537705c",
+    "outputs/f5_task5_generator_family_evaluation/family_protocol.json": "1cd01fe29402c3df2cdf5c2cc9c530689f9d42ba8bb10a31532254fb53a74a04",
+    "outputs/f5_task5_generator_family_evaluation/candidate_family_mapping.jsonl": "90a1a76c295385c5238e6c298875b4b2bbd2983ca2e046aa71c232550f98ac60",
+    "protocols/F4_TASK5_GENERATOR_GO_NO_GO_PROTOCOL.json": "b935590f89fc1f40982db8c51931e2bec8ef8d79f84eabb64a20f3f4ac975b03",
+    "protocols/F3_EQUAL_BUDGET_TEMPORAL_RESIDUAL_K8.json": "1261d47a775aa2c443f1b51d68c1023bf23a46a163f34c94124eb69cd614e86c",
+    "outputs/f4_a1c_sparse_object_centric_skill_bank/source_graph_row0.json": "ea066ee221d398d93bfc364ce9b29767dfc1b2641a8984dc412f53a361bedaab",
+    "outputs/f4_a1c_sparse_object_centric_skill_bank/source_graph_row4.json": "983b5f9d5bf4a5c5964d90560a0dd80afda9c74e9521ab8098e18b5cffb1bb1a"
+  }
+}

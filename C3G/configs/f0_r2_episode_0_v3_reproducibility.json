@@ -1,0 +1,20 @@
+{
+  "candidate_generation": false,
+  "critic": false,
+  "device": "cpu",
+  "environment_seed": 20260720,
+  "episode_index": 0,
+  "execution_prefix": 10,
+  "max_steps": 400,
+  "observation_size": 64,
+  "output_dir": "outputs/f0_r2_episode_0_v3_reproducibility",
+  "policy_seed": 0,
+  "renderer_offsamples": 0,
+  "repeats": 3,
+  "required_policy_protocol_version": "c3g_frozen_policy_v3",
+  "required_service_identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+  "service_config": "configs/external_policy_identity.json",
+  "settle_steps": 10,
+  "suite": "libero_spatial",
+  "task_id": 0
+}

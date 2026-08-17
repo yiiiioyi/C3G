@@ -1,0 +1,158 @@
+{
+  "gap_closure_reject_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier leaf demonstrates harm-sensitive prospective discrimination when the positive comparative event is rarer than the adverse event (3 rescues versus 7 harms) and static plus zero-step internal signals have already failed; existing leaves target parameter error, exploration safety, reconstruction, or adapted-policy robustness rather than this rare paired-outcome ordering — stakes: conventional average predictive accuracy can reward always choosing C1 or hide concentrated harmful switches, blocking a defensible decision rule and a transferable theory of small-sample recovery selection.",
+        "main_pattern": "controlled_diagnostic_design",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_failure_mode_quoted": "Papers attempting this tactic fail most often when the constructed instrument isolates the confound only inside an artificial regime and never demonstrates that the isolated signal transfers to real deployment conditions — the synthetic-to-real gap is asserted rather than shown. A second recurring shape is circularity: the diagnostic is validated against the same definition, assumption, or system population it was built to interrogate (using the evaluated models as their own oracle, or hardcoding a contested definition of the target property), so it cannot independently confirm what it claims.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "A diagnostic that only re-confirms a shortcut already known in advance, surfacing no previously unmeasurable failure, is read as confirmatory rather than as a contribution.",
+            "candidate_match": "no",
+            "reasoning": "The candidate tests a previously unmeasured prospective association between sealed pre-outcome R and paired frozen-controller outcomes, rather than re-confirming a documented shortcut."
+          },
+          {
+            "lesson_quoted": "Validating a synthetic-ground-truth instrument only on synthetic data, without demonstrating that the controlled finding transfers to real-world instances, leaves ecological validity unestablished and undermines the central claim.",
+            "candidate_match": "no",
+            "reasoning": "The candidate explicitly limits its central claim to simulator-pilot feasibility and disclaims real-robot or deployment transfer."
+          },
+          {
+            "lesson_quoted": "Building the instrument around one contested definition of the target property means it cannot independently confirm that the definition is correct, and reviewers flag the resulting circularity.",
+            "candidate_match": "no",
+            "reasoning": "The target labels are independently generated terminal outcome differences Delta=Y(C6)-Y(C1), not a definition inferred from R itself."
+          },
+          {
+            "lesson_quoted": "Resting an unsupervised evaluation on the unverified premise that the systems under test can reliably judge one another stakes the entire method on an assumption that collapses under scrutiny.",
+            "candidate_match": "no",
+            "reasoning": "Neither frozen controller judges the other; terminal outcome labels and the exact label-permutation oracle are external to the probe statistic."
+          },
+          {
+            "lesson_quoted": "Pairing a single-task or small-sample instrument with broad capability claims triggers a scope-mismatch rejection, and assembling retrieval or engineering blocks without an isolating scientific insight reads as application rather than research.",
+            "candidate_match": "no",
+            "reasoning": "The stated conclusion is narrowly restricted to a 48-parent simulator feasibility pilot and explicitly excludes deployment and real-robot claims."
+          }
+        ],
+        "verdict": "clear"
+      },
+      {
+        "gap": "No retrieved frontier leaf establishes whether any bounded pre-decision physical response can carry enough parent-local information to predict the sign of the downstream difference between two frozen recovery candidates after the parent is restored, without observing either candidate's continuation; this is the shared residual of parameter-oriented active identification in user_ref:arxiv_id:2404.12308 and online planning-and-learning in user_ref:arxiv_id:2210.12806 — stakes: always choosing C1 discards all 3 observed rescues, while an uncalibrated switch rule can realize the 7 observed harms, and the field lacks an identifiability account connecting local physical evidence to comparative recovery utility.",
+        "main_pattern": "reframe_as_solvable_object",
+        "sub_pattern": "C00 (Reframe as a Solvable Object)",
+        "tactical_failure_mode_quoted": "The signature failure is treating the reframing as a mechanical wrapper: taking an established attribution, decomposition, or estimation tool and pointing it at a new input granularity, a new architecture, or a new domain without re-deriving why the resulting scores are faithful to the model. These papers supply the computation but not the justification — no causal validation that the identified components actually drive behavior (only correlation), no axiomatic or soundness argument for why the proposed definition is the 'real' importance, and no confound control, so a reviewer can point to a methodological artifact (a computation-granularity difference, a degenerate zero baseline, an off-manifold perturbation) that explains the result instead.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "Pointing an off-the-shelf decomposition at a coarser input granularity without showing the coarser units preserve the signal reads as a wrapper, not a contribution.",
+            "candidate_match": "no",
+            "reasoning": "The mechanism defines a fixed frequency-domain scalar directly from the full synchronized force trace rather than aggregating an existing decomposition over newly coarsened units."
+          },
+          {
+            "lesson_quoted": "Porting a known attribution technique to a new architecture or domain while ignoring that technique's documented failure modes — and omitting comparisons to alternatives — leaves reviewers unable to see any unique benefit.",
+            "candidate_match": "no",
+            "reasoning": "The proposed object is a nonlinear-response statistic rather than an attribution technique, and it names an injected-band baseline and linear-band reconstruction control."
+          },
+          {
+            "lesson_quoted": "Proposing a new attribution definition without an axiomatic or causal argument for why it should count as ground-truth collapses the moment a reviewer asks why this is the real importance.",
+            "candidate_match": "no",
+            "reasoning": "R is presented as a pre-outcome measurement rather than ground-truth attribution, while the independent terminal difference Delta supplies the outcome oracle."
+          },
+          {
+            "lesson_quoted": "Conflating a methodological artifact — a computation-granularity difference, a degenerate zero baseline — with genuine signal undermines the entire premise once the confound is identified.",
+            "candidate_match": "yes",
+            "reasoning": "The core_mechanism treats reserved-bin energy as absent under the LTI null, but its own 2 s, 20 Hz Hann evaluation produces deterministic leakage R=0.000397549327946 from a purely linear trace, so the claimed nonlinear witness is confounded by an estimator artifact."
+          },
+          {
+            "lesson_quoted": "Building a suppression or privacy method without formalizing the threat model leaves the central guarantee unverifiable regardless of strong empirical numbers.",
+            "candidate_match": "no",
+            "reasoning": "The candidate is neither a suppression nor privacy method and makes no such guarantee."
+          },
+          {
+            "lesson_quoted": "Surveying or recombining fragmented methods without a unifying axis or a decisive controlled experiment yields a contribution reviewers dismiss as anecdotal.",
+            "candidate_match": "no",
+            "reasoning": "The proposal specifies one fixed measurement object and a decisive paired-outcome pilot rather than a survey or loose method collection."
+          }
+        ],
+        "verdict": "triggered"
+      }
+    ],
+    "verdict": "triggered",
+    "reasoning": "The reframe_as_solvable_object gap drives the aggregate verdict because the quoted C00 lesson on conflating a methodological artifact with genuine signal matches the candidate's false zero-energy LTI null. The controlled_diagnostic_design entry is otherwise scope-bounded and does not match its cited Reject lessons."
+  },
+  "recipe_application_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier leaf demonstrates harm-sensitive prospective discrimination when the positive comparative event is rarer than the adverse event (3 rescues versus 7 harms) and static plus zero-step internal signals have already failed; existing leaves target parameter error, exploration safety, reconstruction, or adapted-policy robustness rather than this rare paired-outcome ordering — stakes: conventional average predictive accuracy can reward always choosing C1 or hide concentrated harmful switches, blocking a defensible decision rule and a transferable theory of small-sample recovery selection.",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_pattern_quoted": "The shared move is to construct a controlled set of evaluation instances in which exactly one named confound is either structurally blocked or independently varied, then report the divergence between apparent and de-confounded performance as the primary result rather than an aggregate leaderboard score. The load-bearing artifact is always the controlled instance set paired with an oracle independent of the system under test.",
+        "instantiation_in_core_mechanism": "Steps 8-10 provide an independent paired-outcome oracle and exact conditional test, but no step names one confound and constructs matched instances that block or independently vary it; conditioning on rescue/harm counts is not a confound intervention, and the headline AUC is not an apparent-versus-de-confounded performance divergence.",
+        "verdict": "bypassed"
+      },
+      {
+        "gap": "No retrieved frontier leaf establishes whether any bounded pre-decision physical response can carry enough parent-local information to predict the sign of the downstream difference between two frozen recovery candidates after the parent is restored, without observing either candidate's continuation; this is the shared residual of parameter-oriented active identification in user_ref:arxiv_id:2404.12308 and online planning-and-learning in user_ref:arxiv_id:2210.12806 — stakes: always choosing C1 discards all 3 observed rescues, while an uncalibrated switch rule can realize the 7 observed harms, and the field lacks an identifiability account connecting local physical evidence to comparative recovery utility.",
+        "sub_pattern": "C00 (Reframe as a Solvable Object)",
+        "tactical_pattern_quoted": "The decisive move is choosing the right unit of analysis and the right faithfulness constraint so the resulting scores reflect the model's actual computation rather than an off-distribution or post-hoc artifact. Tractability is bought with a single compression trick, and fidelity is certified either by causal intervention or by a soundness/optimality proof.",
+        "instantiation_in_core_mechanism": "Steps 5-6 concretize the opaque parent-local evidence question as the scalar R over reserved spectral evaluations, use a fixed ratio as compression, and propose an LTI null plus reconstruction control as fidelity checks; this executes the abstract C00 measurement-object recipe under the declared thin-corpus exception, although the executed evidence shows its stated null is invalid.",
+        "verdict": "applied"
+      }
+    ],
+    "verdict": "bypassed",
+    "reasoning": "The C02 entry drives the aggregate: the core mechanism supplies an oracle and exact test but never constructs controlled instances that independently vary or block one named confound, so the cluster's signature diagnostic move is absent."
+  },
+  "anti_pattern_check": {
+    "composition_set": [
+      "controlled_diagnostic_design",
+      "reframe_as_solvable_object"
+    ],
+    "matched_pattern_id": null,
+    "required_mitigation_quoted": null,
+    "mitigation_substantively_delivered": "n/a",
+    "reasoning": "The composition contains no heterogeneous_decomposition component and therefore matches none of the three reject-favored pairs."
+  },
+  "paper_pointed_threat": {
+    "threat_paper_id": "user_ref:arxiv_id:2404.12308",
+    "threat_source": "lit_table",
+    "threat_channel": null,
+    "subsumption_argument": "ASID is the closest retrieved competitor because it already selects informative manipulation actions to recover task-level physical information, so the candidate's contribution would collapse if its two-tone statistic were merely another parameter-identification probe. The candidate still stands in principle because it claims neither parameter recovery nor policy adaptation: it seals a candidate-independent statistic before separately restored C1/C6 outcomes and tests comparative recovery ordering.",
+    "addressable_via": "not_needed",
+    "parametric_family_concern": "Nonlinear system identification via multisine excitation, best-linear-approximation residuals, and nonlinear distortion detection; scoop-check the phrases 'multisine nonlinear distortion detection' and 'best linear approximation intermodulation'."
+  },
+  "falsification_structure_check": {
+    "minimal_experiment_named": "yes",
+    "outcome_metric_named": "yes",
+    "load_bearing_variable": "R",
+    "negative_control_target": "outcome_metric",
+    "verdict": "sound",
+    "reasoning": "The 48-parent, 144-branch comparison names rescue-harm rank AUC and its required upward direction, identifies R as the single load-bearing variable, and predicts that injected-band reconstruction returns downstream AUC toward 0.5."
+  },
+  "blocking_findings_disposition": [
+    {
+      "finding_ref": "The analytic zero-energy LTI null is false for the written 2 s, 20 Hz Hann-window procedure",
+      "status": "upheld",
+      "basis": "The quoted estimator uses N=40, so 0.5 Hz spacing makes both injected tones off-bin; the reported energies and R division are arithmetically consistent, invalidating the load-bearing zero-energy null and requiring estimator redesign."
+    },
+    {
+      "finding_ref": "No produced causal dependency connects geometric parent variation governing downstream recovery to the target-local contact dynamics consumed",
+      "status": "upheld",
+      "basis": "The constructed parents preserve every producer input and the entire force trace while changing an unstated-but-admitted goal-support variable that flips Delta, so no premise or arithmetic flaw refutes the demonstrated equivalence to a naive local poke."
+    },
+    {
+      "finding_ref": "The protocol simultaneously requires exactly 48*3=144 executed physical branches and permits acquisition or restoration failures",
+      "status": "upheld",
+      "basis": "The allowed acquisition- and restoration-failure paths execute 140 and 142 branches respectively, directly contradicting the locked exact-144 claim; neither count contains an arithmetic error."
+    },
+    {
+      "finding_ref": "Fieldwise byte equality and SHA256 equality of the registered snapshot do not establish exact restoration of the full",
+      "status": "upheld",
+      "basis": "Hash equality proves equality only of serialized registered fields, and the candidate states no inventory-completeness premise or proof that excludes the demonstrated omitted transition state."
+    },
+    {
+      "finding_ref": "The target-first mj_ray test does not produce the claimed collision-checked robot approach: a nearest point-ray intersection",
+      "status": "upheld",
+      "basis": "The quoted step consumes a point-ray result as a finite-robot path certificate, but that result contains no swept-volume geometry; an off-center obstacle is a legal counterexample and fixing it changes the acquisition mechanism."
+    }
+  ],
+  "verdict": "abandon",
+  "verdict_layer": "hard_floor",
+  "verdict_rationale": "gap_closure_reject_check.entries[1].reject_lessons_evaluated[3].lesson_quoted is triggered because Hann leakage makes the proposed zero-energy null a methodological artifact, independently forcing the hard floor. Moreover, all five executed blocking findings are upheld: the probe lacks a causal dependency to recovery geometry, its exact branch budget and restoration certificate fail on allowed paths, and mj_ray cannot certify swept-volume clearance; each requires redesign rather than a Phase 3.3 field edit.",
+  "revision_targets": []
+}

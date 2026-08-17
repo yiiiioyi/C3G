@@ -1,0 +1,354 @@
+[
+ {
+  "title": "RACER: Rich Language-Guided Failure Recovery Policies for Imitation Learning",
+  "title_norm": "racer rich language guided failure recovery policies for imitation learning",
+  "abstract": "Developing robust and correctable visuomotor policies for robotic manipulation is challenging due to the lack of self-recovery mechanisms from failures and the limitations of simple language instructions in guiding robot actions. To address these issues, we propose a scalable data generation pipeline that automatically augments expert demonstrations with failure recovery trajectories and fine-grained language annotations for training. We then introduce Rich languAge-guided failure reCovERy (RACER), a supervisor-actor frame-work, which combines failure recovery data with rich language descriptions to enhance robot control. RACER features a vision-language model (VLM) that acts as an online supervisor, providing detailed language guidance for error correction and task execution, and a language-conditioned visuomotor policy as an actor to predict the next actions. Our experimental results show that RACER outperforms the state-of-the-art Robotic View Transformer (RVT) on RLbench across various evaluation settings, including standard long-horizon tasks, dynamic goal-change tasks and zero-shot unseen tasks, achieving superior performance in both simulated and real world environments. Videos and code are available at: https://rich-language-failure-recovery.github.io.",
+  "tldr": "This work proposes a scalable data generation pipeline that automatically augments expert demonstrations with failure recovery trajectories and fine-grained language annotations for training, and introduces Rich languAge-guided failure reCovERy (RACER), a supervisor-actor frame-work, which combines failure recovery data with rich language descriptions to enhance robot control.",
+  "year": 2024,
+  "venue": "IEEE International Conference on Robotics and Automation",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Yinpei Dai",
+   "Jayjun Lee",
+   "Nima Fazeli",
+   "Joyce Chai"
+  ],
+  "citations": 49,
+  "source": "semanticscholar",
+  "source_id": "8a340822717cb795e448631529d2fefbc588809c",
+  "paper_id": "dblp:conf/icra/DaiLFC25",
+  "doi": "10.1109/ICRA55743.2025.11127799",
+  "arxiv_id": "2409.14674",
+  "dblp_key": "conf/icra/DaiLFC25",
+  "paper_url": "https://www.semanticscholar.org/paper/8a340822717cb795e448631529d2fefbc588809c",
+  "published_iso": "2024-09-23"
+ },
+ {
+  "title": "RecoveryChaining: Learning Local Recovery Policies for Robust Manipulation",
+  "title_norm": "recoverychaining learning local recovery policies for robust manipulation",
+  "abstract": "Model-based planners and controllers are commonly used to solve complex manipulation problems as they can efficiently optimize diverse objectives and generalize to long horizon tasks. However, they often fail during deployment due to noisy actuation, partial observability and imperfect models. To enable a robot to recover from such failures, we propose to use hierarchical reinforcement learning to learn a recovery policy. The recovery policy is triggered when a failure is detected based on sensory observations and seeks to take the robot to a state from which it can complete the task using the nominal model-based controllers. Our approach, called RecoveryChaining, uses a hybrid action space, where the model-based controllers are provided as additional nominal options which allows the recovery policy to decide how to recover, when to switch to a nominal controller and which controller to switch to even with sparse rewards. We evaluate our approach in three multi-step manipulation tasks with sparse rewards, where it learns significantly more robust recovery policies than those learned by baselines. We successfully transfer recovery policies learned in simulation to a physical robot to demonstrate the feasibility of sim-to-real transfer with our method.",
+  "tldr": "This work uses hierarchical reinforcement learning to use hierarchical reinforcement learning to learn a recovery policy and successfully transfers recovery policies learned in simulation to a physical robot to demonstrate the feasibility of sim-to-real transfer with this method.",
+  "year": 2024,
+  "venue": "IEEE/RJS International Conference on Intelligent RObots and Systems",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Shivam Vats",
+   "Devesh K. Jha",
+   "Maxim Likhachev",
+   "Oliver Kroemer",
+   "Diego Romeres"
+  ],
+  "citations": 10,
+  "source": "semanticscholar",
+  "source_id": "4c590291dbbefa850d56864639a8fa4d2ada7b8b",
+  "paper_id": "dblp:journals/corr/abs-2410-13979",
+  "doi": "10.1109/IROS60139.2025.11245856",
+  "arxiv_id": "2410.13979",
+  "dblp_key": "journals/corr/abs-2410-13979",
+  "paper_url": "https://www.semanticscholar.org/paper/4c590291dbbefa850d56864639a8fa4d2ada7b8b",
+  "published_iso": "2024-10-17"
+ },
+ {
+  "title": "Closed-Loop Open-Vocabulary Mobile Manipulation with GPT-4V",
+  "title_norm": "closed loop open vocabulary mobile manipulation with gpt 4v",
+  "abstract": "Autonomous robot navigation and manipulation in open environments require reasoning and replanning with closed-loop feedback. In this work, we present COME-robot, the first closed-loop robotic system utilizing the GPT-4V vision-language foundation model for open-ended reasoning and adaptive planning in real-world scenarios. COME-robot incorporates two key innovative modules: (i) a multi-level open-vocabulary perception and situated reasoning module that enables effective exploration of the 3D environment and target object identification using commonsense knowledge and situated information, and (ii) an iterative closed-loop feedback and restoration mechanism that verifies task feasibility, monitors execution success, and traces failure causes across different modules for robust failure recovery. Through comprehensive experiments involving 8 challenging real-world mobile and tabletop manipulation tasks, COME-robot demonstrates a significant improvement in task success rate ($\\sim 35 \\%$) compared to state-of-the-art methods. We further conduct comprehensive analyses to elucidate how COME-robot's design facilitates failure recovery, free-form instruction following, and long-horizon task planning.",
+  "tldr": "ComE-robot is presented, the first closed-loop robotic system utilizing the GPT-4V vision-language foundation model for open-ended reasoning and adaptive planning in real-world scenarios and demonstrates a significant improvement in task success rate compared to state-of-the-art methods.",
+  "year": 2024,
+  "venue": "IEEE International Conference on Robotics and Automation",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Peiyuan Zhi",
+   "Zhiyuan Zhang",
+   "Muzhi Han",
+   "Zeyu Zhang",
+   "Zhitian Li",
+   "Ziyuan Jiao"
+  ],
+  "citations": 66,
+  "source": "semanticscholar",
+  "source_id": "bb9d1e2de8d4a982b5c8d0e407abadfe11432246",
+  "paper_id": "dblp:journals/corr/abs-2404-10220",
+  "doi": "10.1109/ICRA55743.2025.11127975",
+  "arxiv_id": "2404.10220",
+  "dblp_key": "journals/corr/abs-2404-10220",
+  "paper_url": "https://www.semanticscholar.org/paper/bb9d1e2de8d4a982b5c8d0e407abadfe11432246",
+  "published_iso": "2024-04-16"
+ },
+ {
+  "title": "MoE-DP: An MoE-Enhanced Diffusion Policy for Robust Long-Horizon Robotic Manipulation with Skill Decomposition and Failure Recovery",
+  "title_norm": "moe dp an moe enhanced diffusion policy for robust long horizon robotic manipula",
+  "abstract": "Diffusion policies have emerged as a powerful framework for robotic visuomotor control, yet they often lack the robustness to recover from subtask failures in long-horizon, multi-stage tasks and their learned representations of observations are often difficult to interpret. In this work, we propose the Mixture of Experts-Enhanced Diffusion Policy (MoE-DP), where the core idea is to insert a Mixture of Experts (MoE) layer between the visual encoder and the diffusion model. This layer decomposes the policy's knowledge into a set of specialized experts, which are dynamically activated to handle different phases of a task. We demonstrate through extensive experiments that MoE-DP exhibits a strong capability to recover from disturbances, significantly outperforming standard baselines in robustness. On a suite of 6 long-horizon simulation tasks, this leads to a 36% average relative improvement in success rate under disturbed conditions. This enhanced robustness is further validated in the real world, where MoE-DP also shows significant performance gains. We further show that MoE-DP learns an interpretable skill decomposition, where distinct experts correspond to semantic task primitives (e.g., approaching, grasping). This learned structure can be leveraged for inference-time control, allowing for the rearrangement of subtasks without any re-training.Our video and code are available at the https://moe-dp-website.github.io/MoE-DP-Website/.",
+  "tldr": "It is demonstrated through extensive experiments that MoE-DP exhibits a strong capability to recover from disturbances, significantly outperforming standard baselines in robustness and can be leveraged for inference-time control, allowing for the rearrangement of subtasks without any re-training.",
+  "year": 2025,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Baiye Cheng",
+   "Tianhai Liang",
+   "Suning Huang",
+   "Maanping Shao",
+   "Feihong Zhang",
+   "Botian Xu"
+  ],
+  "citations": 13,
+  "source": "semanticscholar",
+  "source_id": "256d0ee85480fbece495fa5b67501b7c9eb3ef57",
+  "paper_id": "dblp:journals/corr/abs-2511-05007",
+  "doi": "10.48550/arXiv.2511.05007",
+  "arxiv_id": "2511.05007",
+  "dblp_key": "journals/corr/abs-2511-05007",
+  "paper_url": "https://www.semanticscholar.org/paper/256d0ee85480fbece495fa5b67501b7c9eb3ef57",
+  "published_iso": "2025-11-07"
+ },
+ {
+  "title": "Phase-Conditioned Imitation Learning with Autonomous Failure Recovery for Robust Deformable Object Manipulation",
+  "title_norm": "phase conditioned imitation learning with autonomous failure recovery for robust",
+  "abstract": "This paper presents a phase-conditioned, force-aware framework for robust deformable object manipulation. Standard imitation learning policies such as Action Chunking with Transformers (ACT) rely on a Markovian assumption at inference, causing state aliasing when visually similar observations require contradictory actions and preventing autonomous recovery from execution failures. We address this with a closed-loop hierarchical architecture. A FiLM-conditioned ACT encoder modulates feature extraction based on the current task phase, enabling a single unified policy to produce phase-specific behaviors while sharing action dynamics across phases. A multi-modal phase predictor fusing visual, force, and pose feedback estimates the phase in real time, detecting contact failures that are invisible to vision alone and autonomously triggering recovery trajectories. The system is completed by a hybrid impedance controller for compliant execution and a haptic teleoperation interface for force-aware data collection. Ablation studies show that FiLM-based modulation significantly outperforms both unconditioned and token-level conditioned baselines, and t-SNE analysis confirms that FiLM induces well-separated, phase-specific feature representations. Validated on hanging and removing a T-shirt with dual arms, the closed-loop system improves the hanging success rate from 56\\% to 87\\% through autonomous error recovery. Code and videos: https://leledeyuan00.github.io/phaser/",
+  "tldr": "A phase-conditioned, force-aware framework for robust deformable object manipulation that improves the hanging success rate from 56\\% to 87\\% through autonomous error recovery and ablation studies show that FiLM-based modulation significantly outperforms both unconditioned and token-level conditioned baselines.",
+  "year": 2026,
+  "venue": "IEEE/ASME transactions on mechatronics",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Dayuan Chen",
+   "Kai Tang",
+   "Yukuan Zhang",
+   "Kazuhiro Kosuge",
+   "Y. Hirata"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "adf2864e8e4d29599ed69022994d4e58d4b0b5e9",
+  "paper_id": "dblp:journals/corr/abs-2605-29407",
+  "doi": "10.1109/tmech.2026.3698472",
+  "arxiv_id": "2605.29407",
+  "dblp_key": "journals/corr/abs-2605-29407",
+  "paper_url": "https://www.semanticscholar.org/paper/adf2864e8e4d29599ed69022994d4e58d4b0b5e9",
+  "published_iso": "2026-05-28"
+ },
+ {
+  "title": "RoboDexVLM: Visual Language Model-Enabled Task Planning and Motion Control for Dexterous Robot Manipulation",
+  "title_norm": "robodexvlm visual language model enabled task planning and motion control for de",
+  "abstract": "This paper introduces RoboDexVLM, an innovative framework for robot task planning and grasp detection tailored for a collaborative manipulator equipped with a dexterous hand. Previous methods focus on simplified and limited manipulation tasks, which often neglect the complexities associated with grasping a diverse array of objects in a long-horizon manner. In contrast, our proposed framework utilizes a dexterous hand capable of grasping objects of varying shapes and sizes while executing tasks based on natural language commands. The proposed approach has the following core components: First, a robust task planner with a task-level recovery mechanism that leverages vision-language models (VLMs) is designed, which enables the system to interpret and execute open-vocabulary commands for long sequence tasks. Second, a language-guided dexterous grasp perception algorithm is presented based on robot kinematics and formal methods, tailored for zero-shot dexterous manipulation with diverse objects and commands. Comprehensive experimental results validate the effectiveness, adaptability, and robustness of RoboDexVLM in handling long-horizon scenarios and performing dexterous grasping. These results highlight the framework’s ability to operate in complex environments, showcasing its potential for open-vocabulary dexterous manipulation. Our open-source project page can be found at https://henryhcliu.github.io/robodexvlm.",
+  "tldr": "Detailed experimental results validate the effectiveness, adaptability, and robustness of RoboDexVLM in handling long-horizon scenarios and performing dexterous grasping, and highlight the framework’s ability to operate in complex environments, showcasing its potential for open-vocabulary dexterous manipulation.",
+  "year": 2025,
+  "venue": "IEEE/RJS International Conference on Intelligent RObots and Systems",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Haichao Liu",
+   "Sikai Guo",
+   "P. Mai",
+   "Jiahang Cao",
+   "Haoang Li",
+   "Jun Ma"
+  ],
+  "citations": 24,
+  "source": "semanticscholar",
+  "source_id": "d5a979c7c93b28c111387baae9efc652abcafb4e",
+  "paper_id": "dblp:conf/iros/LiuGMCLM25",
+  "doi": "10.1109/IROS60139.2025.11247714",
+  "arxiv_id": "2503.01616",
+  "dblp_key": "conf/iros/LiuGMCLM25",
+  "paper_url": "https://www.semanticscholar.org/paper/d5a979c7c93b28c111387baae9efc652abcafb4e",
+  "published_iso": "2025-03-03"
+ },
+ {
+  "title": "Toward Robust Task Execution through Telerobotic Failure Recovery in Space Operations",
+  "title_norm": "toward robust task execution through telerobotic failure recovery in space opera",
+  "abstract": "Robotics will continue to be essential for future space missions, supporting exploration, construction, and mainte-nance on distant celestial bodies. However, instructing these systems from Earth is challenging because of communication de-lays and environmental uncertainties. A more suitable approach involves commanding robots from orbit. This setup reduces the time delay between operator and robot allowing for more detailed robot commands up the way to direct teleoperation. The Surface Avatar experiment explores mission scenarios of human-robot team collaboration, where communication time delays are under several seconds. This allows for significantly more complex tasks with human-in-the-Ioop execution. In our mission design, a team of heterogeneous robots on Earth is controlled from the International Space Station (ISS) using Scal-able Autonomy, balancing autonomous execution with human intervention. In this paper, we propose a recovery method where robots autonomously detect issues and request astronaut or ground control support to address task failures. This frees the astronaut from constant supervision. One way to use the newly gained time is to switch focus on commanding another robot. Our framework is validated in a Martian surface mock-up environment during an ISS-to-earth experiment session, demonstrating its effectiveness for future missions.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "IEEE Aerospace Conference",
+  "publication_types": [
+   "Conference"
+  ],
+  "authors": [
+   "Anne Kopken",
+   "Nesrine Batti",
+   "A. Bauer",
+   "Jorg ButterfaB",
+   "Tristan Ehlert",
+   "Werner Friedl"
+  ],
+  "citations": 4,
+  "source": "semanticscholar",
+  "source_id": "1bd3567a7f06d553d70e5343bbe6e5237f6a6c8c",
+  "paper_id": "doi:10.1109/AERO63441.2025.11068192",
+  "doi": "10.1109/AERO63441.2025.11068192",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/1bd3567a7f06d553d70e5343bbe6e5237f6a6c8c",
+  "published_iso": "2025-03-01"
+ },
+ {
+  "title": "Enhancing Humanoid Robot functionality through vision-based navigation with fall recovery and object manipulation",
+  "title_norm": "enhancing humanoid robot functionality through vision based navigation with fall",
+  "abstract": "The robotics sector struggles to integrate vision-based navigation on a bipedal humanoid robot capable of performing human-like tasks. Although the use of ultrasonic sensors and infrared sensors is a traditional method for object detection, it has significant drawbacks such as low range, high cost and sensitivity to the environment. “Enhancing Humanoid Robot Functionality Through Vision-Based Navigation with Fall Recovery and Object Manipulation” proposes to give vision to the robot, making it capable of transporting objects from one location to another. The two ESP32-CAMs are used as a stereo camera for image capturing, employing the use of YOLOv11 for object detection, and the principle of the stereo camera for depth calculation. With the use of one of the most robust and accurate object detection algorithms available, the project aims to enhance object transportation within the visual range of the robot. The final robot can navigate intelligently and grab objects using image processing. The developed humanoid robot encompasses the feature of automatic fall recovery in simulation and natural human movement patterns through kinematical calculations, showcasing potential applications in hazardous environments, industrial automation and interplanetary exploration.",
+  "tldr": "The developed humanoid robot encompasses the feature of automatic fall recovery in simulation and natural human movement patterns through kinematical calculations, showcasing potential applications in hazardous environments, industrial automation and interplanetary exploration.",
+  "year": 2025,
+  "venue": "Journal of Innovations in Engineering Education",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Bal Krishna Shah",
+   "Sabin Acharya",
+   "Safal Karki",
+   "Aayush Pathak",
+   "Saroj Shakya"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "a3512cf0141a4a88c98ac6e3d88ae09a28f667c4",
+  "paper_id": "doi:10.3126/jiee.v8i1.82571",
+  "doi": "10.3126/jiee.v8i1.82571",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.nepjol.info/index.php/jiee/article/download/82571/67484",
+  "published_iso": "2025-12-31"
+ },
+ {
+  "title": "A GP-based Robust Motion Planning Framework for Agile Autonomous Robot Navigation and Recovery in Unknown Environments",
+  "title_norm": "a gp based robust motion planning framework for agile autonomous robot navigatio",
+  "abstract": "For autonomous mobile robots, uncertainties in the environment and system model can lead to failure in the motion planning pipeline, resulting in potential collisions. In order to achieve a high level of robust autonomy, these robots should be able to proactively predict and recover from such failures. To this end, we propose a Gaussian Process (GP) based model for proactively detecting the risk of future motion planning failure. When this risk exceeds a certain threshold, a recovery behavior is triggered that leverages the same GP model to find a safe state from which the robot may continue towards the goal. The proposed approach is trained in simulation only and can generalize to real world environments on different robotic platforms. Simulations and physical experiments demonstrate that our framework is capable of both predicting planner failures and recovering the robot to states where planner success is likely, all while producing agile motion.",
+  "tldr": "Simulations and physical experiments demonstrate that the proposed Gaussian Process based model for proactively detecting the risk of future motion planning failure and recovering the robot to states where planner success is likely, all while producing agile motion.",
+  "year": 2024,
+  "venue": "IEEE International Conference on Robotics and Automation",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Nicholas Mohammad",
+   "Jacob Higgins",
+   "N. Bezzo"
+  ],
+  "citations": 6,
+  "source": "semanticscholar",
+  "source_id": "59c25145f4bb33176f7a1f4c37918fd12cdc85cd",
+  "paper_id": "dblp:conf/icra/MohammadHB24",
+  "doi": "10.1109/ICRA57147.2024.10610382",
+  "arxiv_id": "2402.01617",
+  "dblp_key": "conf/icra/MohammadHB24",
+  "paper_url": "https://www.semanticscholar.org/paper/59c25145f4bb33176f7a1f4c37918fd12cdc85cd",
+  "published_iso": "2024-02-02"
+ },
+ {
+  "title": "TCoT: Trajectory Chain-of-Thoughts for Robotic Manipulation with Failure Recovery in Vision-Language-Action Model",
+  "title_norm": "tcot trajectory chain of thoughts for robotic manipulation with failure recovery",
+  "abstract": "Recent advances in vision-language-action (VLA) models\nhave demonstrated impressive generalization for robotic manipulation.\nHowever, these models often operate by directly mapping visual and linguistic inputs to subsequent actions, lacking intermediate task planning, along with failure detection and recovery ability.\nThese limitations prevent them from effectively decomposing complex tasks, recognizing problems, and correcting erroneous actions, ultimately resulting in complete task failure. This significantly hinders their ability to perform long-horizon tasks and generalization ability.\nTo this end, we introduce TCoT: Trajectory Chain-of-Thought, a unified VLA framework that enhances this direct mapping with trajectory planning as well as failure detection and recovery.\nTCoT leverages hierarchy trajectories as a precise and compact representation of CoT reasoning for manipulation: global planning provides a high-level, goal-oriented trajectory to guide the robot toward its task objective, while local planning focuses on real-time adjustments to address dynamic changes.\nMoreover, we designed the Global-Local Switching Recovery algorithm that detects and effectively recovers from failures. \nExperimental results reveal that TCoT surpasses the state-of-the-art methods across both real and simulated scenarios and exhibits superior generalization capabilities.",
+  "tldr": "Experimental results reveal that TCoT surpasses the state-of-the-art methods across both real and simulated scenarios and exhibits superior generalization capabilities.",
+  "year": 2026,
+  "venue": "AAAI Conference on Artificial Intelligence",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Xiang Li",
+   "Yalin Li",
+   "Yuan Wang",
+   "Huaqiang Wang",
+   "Shen Wang"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "3e70433fec5209000598761c3d246acf4d82dc15",
+  "paper_id": "dblp:conf/aaai/LiLWWW26",
+  "doi": "10.1609/aaai.v40i8.37577",
+  "arxiv_id": "",
+  "dblp_key": "conf/aaai/LiLWWW26",
+  "paper_url": "https://doi.org/10.1609/aaai.v40i8.37577",
+  "published_iso": "2026-03-14"
+ },
+ {
+  "title": "STAR: A Foundation Model-driven Framework for Robust Task Planning and Failure Recovery in Robotic Systems",
+  "title_norm": "star a foundation model driven framework for robust task planning and failure re",
+  "abstract": "Modern robotic systems, deployed across domains from industrial automation to domestic assistance, face a critical challenge: executing tasks with precision and adaptability in dynamic, unpredictable environments. To address this, we propose STAR (Smart Task Adaptation and Recovery), a novel framework that synergizes Foundation Models (FMs) with dynamically expanding Knowledge Graphs (KGs) to enable resilient task planning and autonomous failure recovery. While FMs offer remarkable generalization and contextual reasoning, their limitations, including computational inefficiency, hallucinations, and output inconsistencies hinder reliable deployment. STAR mitigates these issues by embedding learned knowledge into structured, reusable KGs, which streamline information retrieval, reduce redundant FM computations, and provide precise, scenario-specific insights. The framework leverages FM-driven reasoning to diagnose failures, generate context-aware recovery strategies, and execute corrective actions without human intervention or system restarts. Unlike conventional approaches that rely on rigid protocols, STAR dynamically expands its KG with experiential knowledge, ensuring continuous adaptation to novel scenarios. To evaluate the effectiveness of this approach, we developed a comprehensive dataset that includes various robotic tasks and failure scenarios. Through extensive experimentation, STAR demonstrated an 86% task planning accuracy and 78% recovery success rate, showing significant improvements over baseline methods. The framework’s ability to continuously learn from experience while maintaining structured knowledge representation makes it particularly suitable for long-term deployment in real-world applications.",
+  "tldr": "STAR (Smart Task Adaptation and Recovery), a novel framework that synergizes Foundation Models with dynamically expanding Knowledge Graphs to enable resilient task planning and autonomous failure recovery, is proposed.",
+  "year": 2025,
+  "venue": "Int. J. Artif. Intell. Robotics Res.",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "M. Sakib",
+   "Yu Sun"
+  ],
+  "citations": 2,
+  "source": "semanticscholar",
+  "source_id": "251fad87fe4f627535ba32a29eae343803fa5605",
+  "paper_id": "dblp:journals/corr/abs-2503-06060",
+  "doi": "10.48550/arXiv.2503.06060",
+  "arxiv_id": "2503.06060",
+  "dblp_key": "journals/corr/abs-2503-06060",
+  "paper_url": "https://www.semanticscholar.org/paper/251fad87fe4f627535ba32a29eae343803fa5605",
+  "published_iso": "2025-03-08"
+ },
+ {
+  "title": "Robust and Resilient Soft Robotic Object Insertion with Compliance-Enabled Contact Formation and Failure Recovery",
+  "title_norm": "robust and resilient soft robotic object insertion with compliance enabled conta",
+  "abstract": "Object insertion tasks are prone to failure under pose uncertainty and environmental variation, often requiring manual fine-tuning or controller retraining. We present a novel approach for robust and resilient object insertion using a passively compliant soft wrist that enables safe contact absorption through large deformations, without high-frequency control or force sensing. Our method structures insertion as compliance-enabled contact formations, sequential contact states that progressively constrain degrees of freedom, and integrates automated failure recovery strategies. Our key insight is that wrist compliance permits safe, repeated recovery attempts; hence, we refer to it as compliance-enabled failure recovery. We employ a pre-trained vision-language model (VLM) that assesses each skill execution from terminal poses and images, identifies failure modes, and proposes recovery actions by selecting skills and updating goals. In simulation, our method achieved an 83% success rate, recovering from failures induced by randomized conditions, including grasp misalignments up to 5 degrees, hole-pose errors up to 20 mm, fivefold increases in friction, and unseen square/rectangular pegs, and we further validated the approach on a real robot. Project page is available at https://omron-sinicx.github.io/compliance-enabled-failure-recovery/.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Mimo Shirasaka",
+   "C. C. Beltran-Hernandez",
+   "Masashi Hamaya",
+   "Yoshitaka Ushiku"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "a84ad57caea4d15879bafc4e17dbe20f0ed38354",
+  "paper_id": "dblp:journals/corr/abs-2509-17666",
+  "doi": "10.48550/arXiv.2509.17666",
+  "arxiv_id": "2509.17666",
+  "dblp_key": "journals/corr/abs-2509-17666",
+  "paper_url": "https://www.semanticscholar.org/paper/a84ad57caea4d15879bafc4e17dbe20f0ed38354",
+  "published_iso": "2025-09-22"
+ },
+ {
+  "title": "Robust Slip Detection Using Magnetic Tactile Sensors During Dynamic Robotic Manipulation via Stray Magnetic Fields Compensation",
+  "title_norm": "robust slip detection using magnetic tactile sensors during dynamic robotic mani",
+  "abstract": "Stable object grasping is essential in robot manipulation, but unexpected slippage is a major cause of task failure. Magnetic tactile sensors are promising for slip detection due to their high sensitivity, but their susceptibility to stray magnetic fields (SMFs) has limited their application in practical robotic environments. In this article, a novel slip detection framework is proposed to address this issue by utilizing a reference magnetic sensor to measure and compensate for SMFs in real time. The proposed system integrates a custom-developed magnetic tactile sensor array with the reference sensor, effectively eliminating the influence of SMFs generated by dynamic robot movements and changes in the surrounding environment. This allows for the extraction of pure tactile information, improving the accuracy and robustness of slip detection. Furthermore, a Transformer-based time-series analysis model is employed to effectively learn and classify subtle slip signals. In this study, experiments were conducted on Yale-CMU-Berkeley (YCB) objects with various shapes and weights under two control modes, teleoperation and path planning, demonstrating that the proposed system effectively detects various types of slip, including rotational slip caused by gravity and slip caused by external forces. The experimental results show that the proposed SMF compensation technique significantly improves the $F1$ -slip detection result even in dynamic environments with substantial SMF interference and exhibits high generalization performance to unseen objects. This work is significant because it establishes a practical foundation for robust slip detection in complex and dynamic real-world robotic applications, ensuring the reliability of magnetic tactile sensors through SMF compensation.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "IEEE Sensors Journal",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Kang-Il Yoon",
+   "Jung-Hwan Yang",
+   "Soo-Chul Lim"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "c2ab190c67a63734ad93e41d36972219a722084c",
+  "paper_id": "doi:10.1109/JSEN.2025.3598269",
+  "doi": "10.1109/JSEN.2025.3598269",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/c2ab190c67a63734ad93e41d36972219a722084c",
+  "published_iso": "2025-10-01"
+ }
+]

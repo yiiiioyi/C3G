@@ -1,0 +1,35 @@
+{
+  "title_zh": "观测等价物理双生体揭示恢复 Selector 的能力边界",
+  "plain_motivation_en": "A recovery system may have several short action paths available, but it must choose one from the information visible before acting. If two physical states provide exactly the same visible input yet need different paths, no larger classifier can solve the problem: it must make the same decision on both.\n\nEarlier work learns risk estimators, recovery policies, or latent dynamics models. Those methods improve prediction, but they do not first test whether the input given to the predictor contains enough information. OETA (Observation-Equivalent Twin Audit) tests that missing premise directly. It creates two simulator states with identical policy-visible bytes and different hidden object friction, executes the same frozen eight-arm library on both, and measures the value lost because an observation-only Selector cannot tell the twins apart.\n\nExact simulator restoration, frozen VLA services, atomic branch evidence, and repeat validation make this controlled test possible now. A positive gap means that the current interface is missing necessary physical information and further capacity-only Selector searches are unjustified. A zero gap rejects hidden friction as the explanation and leaves task-semantic or learned routing open without claiming that every hidden variable is irrelevant.",
+  "plain_motivation_zh": "恢复系统可能拥有多条短动作路径，但它必须只根据执行前可见的信息选择其中一条。如果两个物理状态给出的可见输入完全相同，却需要不同的路径，那么再大的分类器也无法解决问题，因为它在两个状态上只能作出相同决策。\n\n已有工作通常学习风险估计器、恢复策略或隐空间动力学模型。这些方法改善的是预测，却没有先验证预测器得到的输入是否包含足够信息。OETA（Observation-Equivalent Twin Audit）直接检验这一前提：构造 policy 可见字节完全一致、但隐藏物体摩擦不同的两个 simulator 状态，在两侧执行同一个冻结 K8 候选库，并测量仅依赖 observation 的 Selector 因无法区分双生体而必然损失的价值。\n\n精确 simulator 恢复、冻结 VLA 服务、原子化 branch 证据和 repeat 验证，使这个受控实验现在可以执行。若混叠差距为正，说明当前接口缺少必要的物理信息，不应继续只靠扩大 Selector 容量；若差距为零，则排除隐藏摩擦这一解释，同时仍允许继续检验任务语义或学习式路由，但不能据此声称所有隐藏变量都无关。",
+  "plain_method_steps_en": [
+    {"step_id":"S1","what_to_do":"Freeze the exact visible-input schema O, 18 fresh pair coordinates, three control coordinates, target geometry identifiers, friction multipliers, and all hashes before reading outcomes.","why_this_makes_sense":"This defines what the Selector may use and prevents the experiment from choosing twins after seeing which candidates work."},
+    {"step_id":"S2","what_to_do":"Restore each base snapshot twice and change only geom_friction[target_geom,0] to 0.5 μ or 1.5 μ before refreshing observables.","why_this_makes_sense":"The two states then differ in one hidden contact parameter while their kinematic state and intended policy input remain fixed."},
+    {"step_id":"S3","what_to_do":"Compare qpos, qvel, controller closure, instruction, candidate contracts, and O bytes exactly; reject the pair if any additional field differs.","why_this_makes_sense":"The Selector bound is valid only when the two inputs are genuinely indistinguishable."},
+    {"step_id":"S4","what_to_do":"Run three 60-step passive repeats on both sides and admit only pairs that pass the same frozen stability and contact gates.","why_this_makes_sense":"This prevents an invalid or drifting parent from being counted as evidence about Selector information."},
+    {"step_id":"S5","what_to_do":"Execute both twin sides with all eight frozen arms and three matched repeats, using atomic branch publication and infrastructure hard stops.","why_this_makes_sense":"The complete paired K8 table supplies every counterfactual value needed by the bound without training a new model."},
+    {"step_id":"S6","what_to_do":"Collapse stable repeats and compute V_obs, V_full, A, best-arm-set overlap, and task-stratified summaries for every pair.","why_this_makes_sense":"V_obs is the best value available when both twins must receive the same decision; the difference from V_full is the exact information-loss floor."},
+    {"step_id":"S7","what_to_do":"Repeat the calculation on canonical/canonical twins with identical physics and matched seeds; invalidate the instrument if any stable control has A > 0.","why_this_makes_sense":"The control checks that nondeterminism or duplicate execution is not creating a false aliasing gap."},
+    {"step_id":"S8","what_to_do":"Independently recompute the one-field differences, identity gates, branch coordinates, bounds, intervals, and final route without importing the builder.","why_this_makes_sense":"Independent reconstruction makes the negative or positive scientific conclusion auditable and fail-closed."}
+  ],
+  "plain_method_steps_zh": [
+    {"step_id":"S1","what_to_do":"在读取 outcome 之前，冻结可见输入 O 的精确 schema、18 个新实验 pair、3 个 control pair、target geometry 标识、摩擦倍数和全部 hash。","why_this_makes_sense":"这一步明确 Selector 可以使用哪些信息，并阻止根据 Candidate 结果挑选双生体。"},
+    {"step_id":"S2","what_to_do":"将每个 base snapshot 分别恢复两次，只把 geom_friction[target_geom,0] 改成 0.5 μ 或 1.5 μ，然后刷新 observable。","why_this_makes_sense":"两个状态只在一个隐藏接触参数上不同，而运动学状态和预期 policy 输入保持不变。"},
+    {"step_id":"S3","what_to_do":"精确比较 qpos、qvel、controller closure、instruction、Candidate contracts 和 O bytes；任何额外字段不同都拒绝该 pair。","why_this_makes_sense":"只有两个输入确实不可区分时，Selector 的数学上界才成立。"},
+    {"step_id":"S4","what_to_do":"在双生体两侧各执行 3 次、每次 60 steps 的 passive 检查，仅接纳同时通过冻结稳定性和接触 gate 的 pair。","why_this_makes_sense":"这样可以避免把无效或漂移的 parent 错当成 Selector 信息不足的证据。"},
+    {"step_id":"S5","what_to_do":"对双生体两侧执行全部 8 个冻结 arms 和 3 个匹配 repeats，并使用原子 branch 发布及基础设施 hard stop。","why_this_makes_sense":"完整的成对 K8 表提供计算上界所需的全部反事实价值，不需要训练新模型。"},
+    {"step_id":"S6","what_to_do":"合并稳定 repeats，逐 pair 计算 V_obs、V_full、A、最佳 arm 集合重叠和 task 分层汇总。","why_this_makes_sense":"V_obs 是两个 twin 必须采用同一决策时的最佳价值；它与 V_full 的差就是精确的信息损失下界。"},
+    {"step_id":"S7","what_to_do":"用物理完全相同且 seed 匹配的 canonical/canonical twins 重复计算；若任何稳定 control 出现 A > 0，则判定工具无效。","why_this_makes_sense":"该 control 用来排除 simulator 非确定性或重复执行噪声造成的假混叠差距。"},
+    {"step_id":"S8","what_to_do":"独立重算单字段差异、identity gates、branch 坐标、数学上界、区间和最终 route，且不导入 builder。","why_this_makes_sense":"独立复算使正负科学结论都可审计，并保持 fail-closed。"}
+  ],
+  "plain_method_modules_en": [
+    {"module_id":"M1-TwinConstruction","purpose_oneline":"Construct and validate physically different but policy-input-identical parent pairs.","step_ids":["S1","S2","S3","S4"]},
+    {"module_id":"M2-SelectorCeiling","purpose_oneline":"Enumerate K8 and convert paired outcomes into the exact observation-only value ceiling.","step_ids":["S5","S6"]},
+    {"module_id":"M3-ValidityAudit","purpose_oneline":"Use identical-physics controls and independent recomputation to validate the scientific route.","step_ids":["S7","S8"]}
+  ],
+  "plain_method_modules_zh": [
+    {"module_id":"M1-TwinConstruction","purpose_oneline":"构造并验证物理属性不同、但 policy 输入完全一致的 parent pairs。","step_ids":["S1","S2","S3","S4"]},
+    {"module_id":"M2-SelectorCeiling","purpose_oneline":"执行 K8，并把成对 outcome 转换为精确的 observation-only 价值上界。","step_ids":["S5","S6"]},
+    {"module_id":"M3-ValidityAudit","purpose_oneline":"通过 identical-physics controls 和独立复算验证科学 route。","step_ids":["S7","S8"]}
+  ]
+}

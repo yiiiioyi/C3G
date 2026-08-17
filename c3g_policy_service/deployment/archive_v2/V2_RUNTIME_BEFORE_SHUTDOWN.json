@@ -1,0 +1,19 @@
+{
+  "archive_created_at": "2026-07-14T21:58:25+08:00",
+  "endpoint": "http://127.0.0.1:8765",
+  "frozen_identity_path": "deployment/FROZEN_POLICY_DEPLOYMENT_IDENTITY.json",
+  "frozen_identity_sha256": "45ef75b50fa2a127b2c9942340f940075619572f722209fede9c3ad88f30a8b3",
+  "gpu_index": 2,
+  "gpu_uuid": "GPU-eb22e795-17aa-d14d-4ed6-dff343fbaaeb",
+  "live_health_raw_response_sha256": "83583c6a2c592680f79dde4c801cef6d2eb37ed76a958fdf928c630c46c90c1a",
+  "live_identity_raw_response_sha256": "067ebcf7869a5a3a2af77a84fe182023bef61f090fe6072e117239f0f5ebc945",
+  "log_path": "/home/yixiuhong/c3g_policy_service/logs/policy_service_v2_8765.log",
+  "log_sha256_before_shutdown": "15eb4cbc18919b11fc158855d9571edf555cee5296b8a3c68e0c72a4129d7b5d",
+  "log_size_bytes_before_shutdown": 11592,
+  "policy_protocol_version": "c3g_frozen_policy_v2",
+  "service_pid": 3302281,
+  "service_process_count": 1,
+  "start_command": "cd /home/yixiuhong/c3g_policy_service && export CUDA_VISIBLE_DEVICES=2 C3G_DEVICE=cpu OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 && exec /home/yixiuhong/.conda/envs/lerobotpi0/bin/python -u server.py --config deployment/runtime_service_config.json --identity deployment/FROZEN_POLICY_DEPLOYMENT_IDENTITY.json >> logs/policy_service_v2_8765.log 2>&1",
+  "tmux_session": "c3g_pi05_service_8765",
+  "tcp_listener_count": 1
+}

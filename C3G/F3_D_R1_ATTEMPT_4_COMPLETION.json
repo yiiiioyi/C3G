@@ -1,0 +1,39 @@
+{
+  "schema_version": "c3g_f3_d_r1_attempt_4_completion_v1",
+  "status": "F3_D_R1_ATTEMPT_4_COMPLETE_INDEPENDENTLY_VALIDATED",
+  "execution_protocol_sha256": "fd55af5b9e19acb83fbea02b932c7c3ab3a4f953abdc108089c534ae718ff31e",
+  "collector_git_commit": "1deaa0310c778a4800b4aded97ef541f9d189403",
+  "original_immutable_branches": 45,
+  "completed_recovery_branches": 51,
+  "total_completed_branches": 96,
+  "stable_candidate_pairs": 32,
+  "nondeterministic_pairs": 0,
+  "independent_validation": "F3_D_R1_INDEPENDENT_VALIDATION_PASS",
+  "final_route": "STOP_CANDIDATE_ROUTE_LOW_OPPORTUNITY",
+  "automatic_retry": false,
+  "partial_outcomes_used_for_tuning": false,
+  "critic_trained": false,
+  "f3_e_executed": false,
+  "service_identity_drift": false,
+  "infrastructure_failure_count": 0,
+  "post_terminal_environment_steps": 0,
+  "post_terminal_provider_requests": 0,
+  "outer_wrapper_exit": {
+    "exit_code": 1,
+    "message": "/usr/bin/xvfb-run: line 186: kill: process no longer existed",
+    "phase": "after Python printed final route and independent validation PASS",
+    "classification": "POST_VALIDATION_XVFB_CLEANUP_ANOMALY_NO_SCIENTIFIC_EFFECT",
+    "retry_executed": false
+  },
+  "artifact_file_sha256": {
+    "outputs/f3_d_candidate_truth_pilot/F3_D_MANIFEST.json": "c4df2b8a4c2f137c86091787d68b0c6642e3663c319fbb39cd3c33aba5a80da1",
+    "outputs/f3_d_candidate_truth_recovery_r1/F3_D_R1_MANIFEST.json": "b702d9fe88da7e1fe85ba1d82584676766e25c74ff3563f1120f711a9089eb84",
+    "outputs/f3_d_candidate_truth_complete/F3_D_MANIFEST.json": "5edfed67f41a6868adbedd8f587836a19e7b05ce50dc5137e603391577fb2aca",
+    "outputs/f3_d_candidate_truth_complete/F3_D_INDEPENDENT_VALIDATION.json": "c2b43dedb2b1efe5b0c7101c6293fbc72acdf777f18ed984f8122a27ac838d20"
+  },
+  "canonical_manifest_sha256": {
+    "original": "30b2fc13b497c2401a225f7ead2371b73f6cfe1ae39b005db7ebbe891c9ff5a5",
+    "recovery": "99fc3c531bad2dc1f58e8dc207badcf9d2e8052d015bf213bba3bbbf0a45a760",
+    "complete": "ebedccab943c1ed9a095eade64d5acee2a890dd3ab45874451e7235cbc549f7a"
+  }
+}

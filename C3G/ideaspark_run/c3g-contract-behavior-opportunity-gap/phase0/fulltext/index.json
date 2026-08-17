@@ -1,0 +1,56 @@
+{
+  "user_ref:title:https://proceedings.mlr.press/v330/chen26a.html": {
+    "file": "fulltext/user_ref_title_https___proceedings.mlr.press_v330_chen26a.html.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:title:https://proceedings.mlr.press/v235/grillotti24a.html": {
+    "file": "fulltext/user_ref_title_https___proceedings.mlr.press_v235_grillotti24a.html.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:openreview_id:b8RqTaDyb3": {
+    "file": "fulltext/user_ref_openreview_id_b8RqTaDyb3.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:arxiv_id:2109.08522": {
+    "file": "fulltext/user_ref_arxiv_id_2109.08522.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:arxiv_id:1905.11874": {
+    "file": "fulltext/user_ref_arxiv_id_1905.11874.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:arxiv_id:2407.17515": {
+    "file": "fulltext/user_ref_arxiv_id_2407.17515.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  }
+}

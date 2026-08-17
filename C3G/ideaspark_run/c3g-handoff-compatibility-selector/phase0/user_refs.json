@@ -1,0 +1,52 @@
+[
+  {
+    "type": "title",
+    "value": "Learning Failure Prevention Skills for Safe Robot Manipulation",
+    "raw_match": "Learning Failure Prevention Skills for Safe Robot Manipulation"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "2305.02807",
+    "raw_match": "2305.02807"
+  },
+  {
+    "type": "title",
+    "value": "Safe Policy Improvement Approaches and their Limitations",
+    "raw_match": "Safe Policy Improvement Approaches and their Limitations"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "2208.00724",
+    "raw_match": "2208.00724"
+  },
+  {
+    "type": "title",
+    "value": "RecoveryChaining: Learning Local Recovery Policies for Robust Manipulation",
+    "raw_match": "RecoveryChaining: Learning Local Recovery Policies for Robust Manipulation"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "2410.13979",
+    "raw_match": "2410.13979"
+  },
+  {
+    "type": "title",
+    "value": "Rewind-IL: Learning to Recover from Failures by Rewinding",
+    "raw_match": "Rewind-IL: Learning to Recover from Failures by Rewinding"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "2604.16683",
+    "raw_match": "2604.16683"
+  },
+  {
+    "type": "title",
+    "value": "Successor Options: An Option Discovery Framework for Reinforcement Learning",
+    "raw_match": "Successor Options: An Option Discovery Framework for Reinforcement Learning"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "1905.05731",
+    "raw_match": "1905.05731"
+  }
+]

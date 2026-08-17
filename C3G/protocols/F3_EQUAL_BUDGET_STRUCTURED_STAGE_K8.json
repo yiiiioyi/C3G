@@ -1,0 +1,18 @@
+{
+  "budget": {
+    "candidate_count": 8,
+    "index_0": "frozen Base environment action",
+    "indices_1_to_7": "seven failure-stage structured candidates"
+  },
+  "execution_status": "FROZEN_NOT_RUN",
+  "failure_conditioning": {
+    "FAILED_GRASP": ["base", "gripper_close_early", "gripper_close_late", "gripper_close_hold", "pregrasp_motion_hold", "slow_contact_window", "structured_pose_slow", "structured_pose_hold"],
+    "NO_CONTACT": ["base", "approach_lateral_positive", "approach_lateral_negative", "approach_vertical_lower", "approach_slow_timewarp", "retreat_then_reapproach", "structured_approach_low", "structured_approach_high"]
+  },
+  "future_metric": "Structured Oracle@8 - max(Policy-Seed Oracle@8, Temporal-Residual Oracle@8)",
+  "identity_rule": "same canonical parent and frozen Base action; stage label development-only; no outcome-guided slot selection",
+  "mixed_pilot_substitution_for_formal_g2_pre": false,
+  "purpose": "equal-budget structured-stage baseline for future formal G2_PRE",
+  "schema_version": "c3g_f3_equal_budget_structured_stage_k8_v1",
+  "status": "F3_EQUAL_BUDGET_STRUCTURED_STAGE_K8_PROTOCOL_FROZEN_NOT_RUN"
+}

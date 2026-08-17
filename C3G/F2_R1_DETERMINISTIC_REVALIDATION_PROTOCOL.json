@@ -1,0 +1,31 @@
+{
+  "schema_version": "c3g_f2_r1_deterministic_revalidation_protocol_v1",
+  "status": "F2_R1_T5_PROTOCOL_LOCKED_NOT_EXECUTED",
+  "config_path": "configs/f2_r1_deterministic_revalidation.json",
+  "config_sha256": "26bf24ef9f22a8516407863b701f8e5de0e2a83e9e737e5c3d3b4e44cd3fdb58",
+  "source_sha256": {
+    "c3g/experiments/termination_revalidation.py": "152fda8067f455fcde01455120adc9fe9ac194ecdde214257782fbf72f9ea0b9",
+    "c3g/experiments/position_base_screen.py": "a24f6835e07b04ab2782b01170346880a0798c14c7dabff530bf35c74f26dfea",
+    "c3g/sim/libero.py": "a4cc99f20cc875f5aee709206bbf8e86907141bed41f74e2d0624a6175aa3066",
+    "scripts/run_f2_r1_deterministic_revalidation.py": "266f80de98b94031f3cf328f6adb77c5b0a1299a383f2011c5d0124ee5d6e0f1",
+    "tests/test_f2_r1_deterministic_revalidation.py": "0ae901e17d39710768958796bf79b2ce67e4a9f4573637ee4d1b461caf0b4f00",
+    "tests/test_f2_r1_termination_semantics.py": "33948ea727b3159607209307e010b06b0939c776c5fd0c58ec1702fef6b1d13c"
+  },
+  "locked_input_sha256": {
+    "configs/f2_t4_position_base_screen.json": "0531f16b6416f25a46920180275af816ecd46bab88106f52d9e6be963b99acf4",
+    "POSITION_TASK_TRANSPLANT_REPORT.json": "9456a2f0fda770bea3aed440ebc9e23e23e117ab1e1233b6571ab50fbcf1f5e9",
+    "configs/external_policy_identity.json": "9c50f2d5c785cd207ff507dfe979866224fe022b883afa9c9a3879843c41bd0a",
+    "outputs/f2_r1_episode_termination/root_cause.json": "38738c6770ef78d7c14585949ad4daacfaf2b8e1545fa91a0146785a3e3306ba"
+  },
+  "case_count": 2,
+  "repeats_per_case": 3,
+  "total_repeats": 6,
+  "success_case": "libero_spatial_swap/task0/episode0",
+  "recovered_case": "libero_spatial_swap/task1/episode0",
+  "expected_recovered_reason": "TIME_LIMIT",
+  "post_terminal_step_attempts_required": 0,
+  "provider_calls_after_terminal_required": 0,
+  "candidate_generation": false,
+  "selector": false,
+  "critic": false
+}

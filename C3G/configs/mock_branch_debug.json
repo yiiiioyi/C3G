@@ -1,0 +1,5 @@
+{
+  "candidates_per_state": 4,
+  "execution_prefix": 20,
+  "rollout_mode": "short_horizon_only"
+}

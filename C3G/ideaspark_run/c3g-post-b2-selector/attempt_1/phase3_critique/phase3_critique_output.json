@@ -1,0 +1,143 @@
+{
+  "gap_closure_reject_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier method establishes whether a recovery candidate has positive rescue value relative to its own Base when task identity and rollout seed can reverse candidate rankings and prior outcome labels are unavailable for selection — stakes: robot-learning practitioners can deploy interventions that are merely different rather than better, while pooled benchmark conclusions fail to transfer across parent failures.",
+        "main_pattern": "assumption_audit_and_pivot",
+        "sub_pattern": "C11 (Audit and Pivot an Assumption)",
+        "tactical_failure_mode_quoted": "The dominant failure is substituting one selection rule for another that performs better empirically while omitting the theorem that explains when and why it wins — reviewers read this as a straightforward engineering combination without structural insight, even when the empirical gains are real. A second shape is pivoting an assumption the community regards as a reasonable modeling choice rather than a genuine restriction (removing an anchor or a repeated-query requirement that practitioners consider natural, or predicting an unmotivated quantity), which leaves both motivation and novelty in doubt.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "Substituting one selection heuristic for another without a theorem stating when and why it wins reads as an engineering combination, not a contribution, no matter how clean the empirical gain.",
+            "candidate_match": "no",
+            "reasoning": "The core_mechanism states an order-faithfulness proposition for the parent-relative rule and explicitly identifies the reversion under which its invariance gain collapses."
+          },
+          {
+            "lesson_quoted": "Pivoting an assumption the community treats as a reasonable modeling choice — rather than first proving it a genuine restriction — leaves both motivation and novelty in doubt.",
+            "candidate_match": "no",
+            "reasoning": "The core_mechanism_reasoning names cross-parent comparability and seed-averaged ordering as the restrictions and commits to testing ranking reversals and mismatched-parent edges."
+          },
+          {
+            "lesson_quoted": "A re-derived guarantee whose binding constant is dataset-dependent and cannot be controlled by the practitioner is vacuous in the worst case and fails to convince.",
+            "candidate_match": "no",
+            "reasoning": "The decision tolerances are frozen from benchmark predicate tolerances and the action contract, while the eight-seed scope is declared rather than hidden in an uncontrolled constant."
+          },
+          {
+            "lesson_quoted": "Building the entire analysis on a regularity condition (such as continuity or a Lipschitz bound) that the selection mechanism provably violates contradicts and undermines the formal claims.",
+            "candidate_match": "no",
+            "reasoning": "The candidate invokes a stated order-faithfulness premise rather than a continuity or Lipschitz condition that its discrete selector itself violates."
+          },
+          {
+            "lesson_quoted": "Improving a bound by a marginal factor with no matching lower bound fails to demonstrate that the improvement is significant or near-optimal enough to clear the bar.",
+            "candidate_match": "no",
+            "reasoning": "The claimed contribution is a qualitative all-registered-seeds rescue-and-harm certificate and three-valued decision rule, not a marginal numerical tightening of an existing bound."
+          },
+          {
+            "lesson_quoted": "Unlocking a new capability by violating an assumption while ignoring a protective property it guarded — detectability, validity, identifiability — invites rejection on the overlooked side effect rather than the headline result.",
+            "candidate_match": "borderline",
+            "reasoning": "Outcome-blind selection preserves an observable witness order, but the supplied executed blocker shows that command-integrated states need not preserve the physical validity or harm properties of contact-realized trajectories."
+          }
+        ],
+        "verdict": "borderline"
+      },
+      {
+        "gap": "No retrieved frontier method determines when the evidence supports recovery, harmless non-intervention, or abstention while treating physical harm as a coequal outcome rather than a secondary safety screen — stakes: forced selection can turn recoverable failures into damaging actions, and the field lacks a falsifiable account of the rescue-safety tradeoff for frozen stochastic policies.",
+        "main_pattern": "assumption_audit_and_pivot",
+        "sub_pattern": "C11 (Audit and Pivot an Assumption)",
+        "tactical_failure_mode_quoted": "The dominant failure is substituting one selection rule for another that performs better empirically while omitting the theorem that explains when and why it wins — reviewers read this as a straightforward engineering combination without structural insight, even when the empirical gains are real. A second shape is pivoting an assumption the community regards as a reasonable modeling choice rather than a genuine restriction (removing an anchor or a repeated-query requirement that practitioners consider natural, or predicting an unmotivated quantity), which leaves both motivation and novelty in doubt.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "Substituting one selection heuristic for another without a theorem stating when and why it wins reads as an engineering combination, not a contribution, no matter how clean the empirical gain.",
+            "candidate_match": "no",
+            "reasoning": "The three-valued correspondence is paired with a proposition specifying when non-abstained choices certify improvement and no greater harm."
+          },
+          {
+            "lesson_quoted": "Pivoting an assumption the community treats as a reasonable modeling choice — rather than first proving it a genuine restriction — leaves both motivation and novelty in doubt.",
+            "candidate_match": "no",
+            "reasoning": "The candidate operationalizes the failure of forced maximize-then-screen decisions through incomparable, tied, ambiguous, and seed-unstable cases rather than merely asserting that scalarization is undesirable."
+          },
+          {
+            "lesson_quoted": "A re-derived guarantee whose binding constant is dataset-dependent and cannot be controlled by the practitioner is vacuous in the worst case and fails to convince.",
+            "candidate_match": "no",
+            "reasoning": "Its thresholds and seed count are preregistered from exposed benchmark and action-contract quantities rather than fitted as uncontrollable data-dependent constants."
+          },
+          {
+            "lesson_quoted": "Building the entire analysis on a regularity condition (such as continuity or a Lipschitz bound) that the selection mechanism provably violates contradicts and undermines the formal claims.",
+            "candidate_match": "no",
+            "reasoning": "No continuity-style regularity condition is asserted for the discrete selection correspondence."
+          },
+          {
+            "lesson_quoted": "Improving a bound by a marginal factor with no matching lower bound fails to demonstrate that the improvement is significant or near-optimal enough to clear the bar.",
+            "candidate_match": "no",
+            "reasoning": "The candidate predicts a directional rescue-safety tradeoff and abstention certificate rather than claiming a marginal bound factor."
+          },
+          {
+            "lesson_quoted": "Unlocking a new capability by violating an assumption while ignoring a protective property it guarded — detectability, validity, identifiability — invites rejection on the overlooked side effect rather than the headline result.",
+            "candidate_match": "borderline",
+            "reasoning": "The coequal harm coordinate appears protective in the rule, yet it is computed before contact dynamics and therefore may not identify the physical harm that the new recovery-selection capability must protect against."
+          }
+        ],
+        "verdict": "borderline"
+      }
+    ],
+    "verdict": "borderline",
+    "reasoning": "Both gap entries are driven to borderline by the lesson 'Unlocking a new capability by violating an assumption while ignoring a protective property it guarded — detectability, validity, identifiability — invites rejection on the overlooked side effect rather than the headline result.' The first gap's parent-relative rescue certificate and the second gap's coequal harm decision both rely on a kinematic witness that the executed blocker shows can disagree with contact-realized progress and harm."
+  },
+  "recipe_application_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier method establishes whether a recovery candidate has positive rescue value relative to its own Base when task identity and rollout seed can reverse candidate rankings and prior outcome labels are unavailable for selection — stakes: robot-learning practitioners can deploy interventions that are merely different rather than better, while pooled benchmark conclusions fail to transfer across parent failures.",
+        "sub_pattern": "C11 (Audit and Pivot an Assumption)",
+        "tactical_pattern_quoted": "The pivot takes one of two concrete forms: relax the structural crutch to a weaker condition and re-prove the guarantee (randomize the count, drop the anchor, admit under-converged or biased selections), or reframe the selection task as a different and more tractable problem class — selection→combination, selection→online stopping, selection→optimal control, selection→posterior sampling, selection→ensemble denoising — and import that class's machinery. The invariant deliverable is a re-derived performance certificate for the pivoted rule: a regret bound, competitive ratio, generalization error, approximation ratio, or privacy/resource budget, shown to match or strictly beat the pre-pivot baseline.",
+        "instantiation_in_core_mechanism": "Steps 6-7 replace globally pooled scalar selection with same-parent, same-seed typed edges and a robust three-valued partial-order correspondence, while the proposition supplies a conditional certificate and the global-pooling/mismatched-Base reversion states where the gain collapses.",
+        "verdict": "applied"
+      },
+      {
+        "gap": "No retrieved frontier method determines when the evidence supports recovery, harmless non-intervention, or abstention while treating physical harm as a coequal outcome rather than a secondary safety screen — stakes: forced selection can turn recoverable failures into damaging actions, and the field lacks a falsifiable account of the rescue-safety tradeoff for frozen stochastic policies.",
+        "sub_pattern": "C11 (Audit and Pivot an Assumption)",
+        "tactical_pattern_quoted": "The pivot takes one of two concrete forms: relax the structural crutch to a weaker condition and re-prove the guarantee (randomize the count, drop the anchor, admit under-converged or biased selections), or reframe the selection task as a different and more tractable problem class — selection→combination, selection→online stopping, selection→optimal control, selection→posterior sampling, selection→ensemble denoising — and import that class's machinery. The invariant deliverable is a re-derived performance certificate for the pivoted rule: a regret bound, competitive ratio, generalization error, approximation ratio, or privacy/resource budget, shown to match or strictly beat the pre-pivot baseline.",
+        "instantiation_in_core_mechanism": "Step 7 pivots maximize-then-screen into a set-valued partial-order decision that returns RECOVER, BASE, or ABSTAIN from separate robust progress and harm coordinates, and the proposition states the conditional non-abstained certificate.",
+        "verdict": "applied"
+      }
+    ],
+    "verdict": "applied",
+    "reasoning": "Both entries perform C11's distinctive move by changing the budgeted choice rule's problem class and attaching a conditional certificate; the failure exposed elsewhere concerns the witness model, not bypass of the C11 recipe."
+  },
+  "anti_pattern_check": {
+    "composition_set": [
+      "assumption_audit_and_pivot",
+      "structural_prior_encoding"
+    ],
+    "matched_pattern_id": null,
+    "required_mitigation_quoted": null,
+    "mitigation_substantively_delivered": "n/a",
+    "reasoning": "The composition contains no heterogeneous_decomposition component and therefore matches none of the three documented reject-favored pairs."
+  },
+  "paper_pointed_threat": {
+    "threat_paper_id": "no_threat_found",
+    "threat_source": "n/a",
+    "threat_channel": null,
+    "subsumption_argument": null,
+    "addressable_via": null,
+    "parametric_family_concern": null
+  },
+  "falsification_structure_check": {
+    "minimal_experiment_named": "yes",
+    "outcome_metric_named": "yes",
+    "load_bearing_variable": "Rminus_pc, the worst-seed same-parent progress edge",
+    "negative_control_target": "outcome_metric",
+    "verdict": "sound",
+    "reasoning": "The paragraph specifies a fresh 54-parent cohort, three concrete baselines, and directional rescue-precision, excess-harm, net-rescue, and coverage outcomes. Its mismatched-parent intervention changes Rminus_pc and predicts downstream net rescue falls toward zero or excess harm rises."
+  },
+  "blocking_findings_disposition": [
+    {
+      "finding_ref": "The load-bearing progress/harm witness is not a prediction of the trajectory that the normal controller",
+      "status": "upheld",
+      "basis": "The executed instance satisfies the candidate's supplied-command integration procedure and shows P_kinematic=8 versus P_actual=2 and geometry harm=-0.5 versus realized harm=3.0, so the selector can emit RECOVER before the contact-realized state invalidates both witnesses; repairing this requires replacing the defining kinematic witness rather than a field-level clarification."
+    }
+  ],
+  "verdict": "abandon",
+  "verdict_layer": "soft_judgment",
+  "verdict_rationale": "gap_closure_reject_check.entries[0].reject_lessons_evaluated[5].lesson_quoted is borderline because the outcome-blind pivot can lose physical-state validity, while recipe_application_check.entries[0].verdict remains applied and no paper-pointed exact overlap was found. The upheld executed blocker is decisive: command-integrated mj_forward witnesses can certify RECOVER despite contact-realized progress collapsing and harm rising, and its supplied why_not_repaired shows that confronting this obstacle requires redesigning what the mechanism is rather than revising a candidate field.",
+  "revision_targets": []
+}

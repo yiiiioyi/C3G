@@ -1,0 +1,163 @@
+{
+  "gap_closure_reject_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier leaf establishes whether any bounded pre-decision physical response can carry enough parent-local information to predict the sign of the downstream difference between two frozen recovery candidates after the parent is restored, without observing either candidate's continuation; this is the shared residual of parameter-oriented active identification in user_ref:arxiv_id:2404.12308 and online planning-and-learning in user_ref:arxiv_id:2210.12806 — stakes: always choosing C1 discards all 3 observed rescues, while an uncalibrated switch rule can realize the 7 observed harms, and the field lacks an identifiability account connecting local physical evidence to comparative recovery utility.",
+        "main_pattern": "controlled_diagnostic_design",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_failure_mode_quoted": "Papers attempting this tactic fail most often when the constructed instrument isolates the confound only inside an artificial regime and never demonstrates that the isolated signal transfers to real deployment conditions — the synthetic-to-real gap is asserted rather than shown. A second recurring shape is circularity: the diagnostic is validated against the same definition, assumption, or system population it was built to interrogate (using the evaluated models as their own oracle, or hardcoding a contested definition of the target property), so it cannot independently confirm what it claims.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "A diagnostic that only re-confirms a shortcut already known in advance, surfacing no previously unmeasurable failure, is read as confirmatory rather than as a contribution.",
+            "candidate_match": "no",
+            "reasoning": "The candidate asks whether a previously unmeasured pre-choice contact-loop signal predicts paired C6-over-C1 outcomes rather than merely reconfirming an established shortcut."
+          },
+          {
+            "lesson_quoted": "Validating a synthetic-ground-truth instrument only on synthetic data, without demonstrating that the controlled finding transfers to real-world instances, leaves ecological validity unestablished and undermines the central claim.",
+            "candidate_match": "yes",
+            "reasoning": "The sole confirmatory evidence is 48 simulator parents with exact-restored oracle branches, yet Step 8 promotes the resulting score to deployment without any outside-controlled-regime or independent post-fit deployment evidence."
+          },
+          {
+            "lesson_quoted": "Building the instrument around one contested definition of the target property means it cannot independently confirm that the definition is correct, and reviewers flag the resulting circularity.",
+            "candidate_match": "no",
+            "reasoning": "The paired event C6 succeeds/C1 fails is obtained from separate terminal outcome branches and is not defined by the proposed probe score."
+          },
+          {
+            "lesson_quoted": "Resting an unsupervised evaluation on the unverified premise that the systems under test can reliably judge one another stakes the entire method on an assumption that collapses under scrutiny.",
+            "candidate_match": "no",
+            "reasoning": "Neither frozen controller judges the other; the label is formed from their separately restored terminal outcomes."
+          },
+          {
+            "lesson_quoted": "Pairing a single-task or small-sample instrument with broad capability claims triggers a scope-mismatch rejection, and assembling retrieval or engineering blocks without an isolating scientific insight reads as application rather than research.",
+            "candidate_match": "borderline",
+            "reasoning": "The experiment has only 48 parents and an expected 2.667 positive rescues, while the framing reaches from C3G S2 feasibility to a deployable prospective identifiability selector, although most wording remains domain-scoped."
+          }
+        ],
+        "verdict": "triggered"
+      },
+      {
+        "gap": "No retrieved frontier leaf establishes that a pre-decision contact-derived statistic remains stable under exact parent restoration yet varies with the latent interaction property that changes comparative recovery outcome, rather than with nuisance differences introduced by the diagnostic interaction itself; the retrieved safe-exploration methods constrain trajectories (user_ref:arxiv_id:2410.09486; user_ref:arxiv_id:2008.11700) but do not supply this one-decision invariance — stakes: a probe-corrupted or nuisance-driven score can appear predictive in at most 144 pilot episodes while changing the state it purports to diagnose, producing unsafe switches and invalidating claims that the selector is outcome-blind.",
+        "main_pattern": "assumption_audit_and_pivot",
+        "sub_pattern": "C01 (Audit and Pivot an Assumption)",
+        "tactical_failure_mode_quoted": "The recurring failure is a successful relocation that is demonstrated but not adversarially closed: the paper shows its new-locus attack or defense beats a fixed, non-adaptive baseline, yet never stress-tests against an informed adversary who also operates at the new locus, so stealthiness, evasion, or robustness claims are asserted rather than proven. A second shape is a novelty-boundary collapse — the \"new\" locus turns out to be one a prior paper already used (normalization statistics, activation-similarity alignment, pre-encoded semantic concepts), and the work fails to quantify what is genuinely different.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "Claiming a relocated signal is 'stealthier' or 'harder to remove' without defeating an adaptive defender who searches the same new locus leaves the central claim unverified.",
+            "candidate_match": "no",
+            "reasoning": "The candidate makes neither a stealth claim nor an adaptive-adversary claim."
+          },
+          {
+            "lesson_quoted": "Relocating to a locus already exploited by published work — normalization statistics, activation-similarity losses, semantic concept triggers — collapses the novelty boundary unless the difference is made explicit and measured.",
+            "candidate_match": "no",
+            "reasoning": "Neither the supplied literature table nor the empty collision pool identifies prior use of the same round-trip residual locus for frozen-controller recovery selection."
+          },
+          {
+            "lesson_quoted": "A defense whose relocation silently depends on a clean reference model or a known anomaly distribution reintroduces precisely the strong assumption the move was supposed to eliminate.",
+            "candidate_match": "borderline",
+            "reasoning": "The method explicitly replaces deployment restore with V, but V silently treats a partial observed residual vector as sufficient for full parent-state return, reintroducing a strong observability assumption at the new locus."
+          },
+          {
+            "lesson_quoted": "Demonstrating the new locus only on fixed, non-adaptive or outdated baselines while omitting any account of why it works reads as a stacked pipeline of existing components rather than a principled shift.",
+            "candidate_match": "borderline",
+            "reasoning": "P3 merely declares the H-to-comparative-outcome relation an untested falsification target, so the candidate supplies an experiment but no mechanistic account of why the relocated contact-loop locus carries the decision signal."
+          },
+          {
+            "lesson_quoted": "Wiring off-the-shelf generators or tools into a new attack setting without a structural reason for the locus change gets judged as engineering integration, not insight.",
+            "candidate_match": "no",
+            "reasoning": "The mechanism is not an attack assembled from off-the-shelf generators, and it gives a structural motivation for measuring a return-gated physical loop."
+          }
+        ],
+        "verdict": "borderline"
+      }
+    ],
+    "verdict": "triggered",
+    "reasoning": "The controlled_diagnostic_design gap drives the aggregate because the lesson 'Validating a synthetic-ground-truth instrument only on synthetic data, without demonstrating that the controlled finding transfers to real-world instances, leaves ecological validity unestablished and undermines the central claim.' matches the simulator-only gate followed by immediate deployment. The assumption_audit_and_pivot entry is additionally borderline because the partial V proxy lacks a mechanistic sufficiency account."
+  },
+  "recipe_application_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier leaf establishes whether any bounded pre-decision physical response can carry enough parent-local information to predict the sign of the downstream difference between two frozen recovery candidates after the parent is restored, without observing either candidate's continuation; this is the shared residual of parameter-oriented active identification in user_ref:arxiv_id:2404.12308 and online planning-and-learning in user_ref:arxiv_id:2210.12806 — stakes: always choosing C1 discards all 3 observed rescues, while an uncalibrated switch rule can realize the 7 observed harms, and the field lacks an identifiability account connecting local physical evidence to comparative recovery utility.",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_pattern_quoted": "The shared move is to construct a controlled set of evaluation instances in which exactly one named confound is either structurally blocked or independently varied, then report the divergence between apparent and de-confounded performance as the primary result rather than an aggregate leaderboard score.",
+        "instantiation_in_core_mechanism": "Steps 3-6 structurally block candidate-continuation leakage by acquiring a candidate-independent probe before choice and creating separately restored C1/C6 oracle branches, while Step 7 makes the discrimination divergence against static-only and free-space controls the primary result.",
+        "verdict": "applied"
+      },
+      {
+        "gap": "No retrieved frontier leaf establishes that a pre-decision contact-derived statistic remains stable under exact parent restoration yet varies with the latent interaction property that changes comparative recovery outcome, rather than with nuisance differences introduced by the diagnostic interaction itself; the retrieved safe-exploration methods constrain trajectories (user_ref:arxiv_id:2410.09486; user_ref:arxiv_id:2008.11700) but do not supply this one-decision invariance — stakes: a probe-corrupted or nuisance-driven score can appear predictive in at most 144 pilot episodes while changing the state it purports to diagnose, producing unsafe switches and invalidating claims that the selector is outcome-blind.",
+        "sub_pattern": "C01 (Audit and Pivot an Assumption)",
+        "tactical_pattern_quoted": "The unifying verbs are \"relocate the signal,\" \"re-anchor enforcement,\" and \"demonstrate exploitability/robustness at the new locus.\"",
+        "instantiation_in_core_mechanism": "Steps 4-5 relocate the validity condition from simulator-only exact restoration to the deployment-observable terminal residual locus V, and Step 6 retains exact restore only for development oracle branches.",
+        "verdict": "applied"
+      }
+    ],
+    "verdict": "applied",
+    "reasoning": "The anchor performs C02's controlled branch construction and independent oracle move, while the sibling performs C01's locus relocation from exact restore to observable terminal residuals. Their execution is defective according to the blocking evidence, but the cited tactical operations are present."
+  },
+  "anti_pattern_check": {
+    "composition_set": [
+      "controlled_diagnostic_design",
+      "assumption_audit_and_pivot"
+    ],
+    "matched_pattern_id": null,
+    "required_mitigation_quoted": null,
+    "mitigation_substantively_delivered": "n/a",
+    "reasoning": "The composition contains no heterogeneous_decomposition component and therefore matches none of the three reject-favored pairs."
+  },
+  "paper_pointed_threat": {
+    "threat_paper_id": "user_ref:arxiv_id:2404.12308",
+    "threat_source": "lit_table",
+    "threat_channel": null,
+    "subsumption_argument": "ASID is the closest competing result because it already uses active manipulation interactions to identify task-level physical properties with little data; the candidate's novelty therefore stands or falls on showing that a fixed, return-certified, candidate-independent local trace predicts paired frozen-controller advantage rather than merely recovering another physical parameter. The supplied row does not show ASID testing that comparative-outcome estimand, and the candidate explicitly separates itself by its fixed palindrome, paired restored outcome oracle, and non-parameter target, so the present pool does not establish exact-mechanism overlap.",
+    "addressable_via": "not_needed",
+    "parametric_family_concern": "Reversible probing / dual control and tactile impedance-identification families; scoop-check vocabulary: 'reversible active sensing frozen policy selection' and 'small perturbation impedance probe controller switching'."
+  },
+  "falsification_structure_check": {
+    "minimal_experiment_named": "yes",
+    "outcome_metric_named": "yes",
+    "load_bearing_variable": "loop hysteresis H",
+    "negative_control_target": "outcome_metric",
+    "verdict": "sound",
+    "reasoning": "The paragraph names a 48-parent three-branch comparison, advantage AUPRC plus harmful-switch/coverage directions, and H as the load-bearing variable. Permuting H predicts loss of AUPRC gain and worsening of the downstream harmful-switch/coverage frontier, so the control targets outcomes rather than H itself."
+  },
+  "blocking_findings_disposition": [
+    {
+      "finding_ref": "The neutral approach ray is not executable as a task-object contact producer",
+      "status": "upheld",
+      "basis": "The admissible wall-first instance follows the quoted nearest-target ray step and shows that the producer does not guarantee task-object contact; repairing it requires redesigning contact acquisition rather than clarifying arithmetic."
+    },
+    {
+      "finding_ref": "The procedure consumes synchronized wrench samples without naming or producing an actual wrench channel",
+      "status": "upheld",
+      "basis": "The quoted step consumes q(t) but no candidate field names a sensor or conversion that produces it, leaving H, K, and R without executable inputs."
+    },
+    {
+      "finding_ref": "V is not a return certificate: it checks a partial observed vector",
+      "status": "upheld",
+      "basis": "The constructed state satisfies every stated V check while retaining nonzero omitted object velocity, directly disproving V's claimed full-parent-return implication."
+    },
+    {
+      "finding_ref": "The 48-parent confirmatory experiment is underpowered for its declared rare advantage event",
+      "status": "upheld",
+      "basis": "The binomial arithmetic is correct at p=3/54 and shows a 49.71% chance of at most two positives, so the locked experiment cannot support its advertised ranking and calibration claim."
+    },
+    {
+      "finding_ref": "Outcome-blind registration is not executable: the text says the three scores are preregistered",
+      "status": "upheld",
+      "basis": "No step produces the score functions, coverage, threshold, or tie rule that Step 7 consumes, so its decision is not uniquely computable without injecting new design choices."
+    },
+    {
+      "finding_ref": "The exact 144-branch accounting omits the deliberately pre-contact free-space-wiggle control",
+      "status": "upheld",
+      "basis": "The stated three branches already total 144, while a separately restored wiggle control needs 48 more; no existing branch or step produces that control."
+    },
+    {
+      "finding_ref": "The same 48 parents are used first to decide whether the prospective gate passes",
+      "status": "upheld",
+      "basis": "The gate and final fit use the identical 48 parents, leaving zero untouched post-fit cases and no independent evidence for the deployment transition."
+    }
+  ],
+  "verdict": "abandon",
+  "verdict_layer": "hard_floor",
+  "verdict_rationale": "gap_closure_reject_check.entries[0].reject_lessons_evaluated[1].lesson_quoted is triggered because the simulator-only controlled diagnostic is promoted to deployment without transfer or independent post-fit evidence, activating the hard floor. Independently, all seven blocking_findings_disposition entries are upheld: the wall-first ray and partial V certificate require redesigning what the producer and validity mechanism are, while the underpowered, branch-deficient locked experiment cannot be repaired through Phase 3.3.",
+  "revision_targets": []
+}

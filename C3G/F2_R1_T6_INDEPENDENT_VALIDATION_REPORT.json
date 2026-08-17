@@ -1,0 +1,20 @@
+{
+  "candidate_generation_used": false,
+  "created_at_utc": "2026-07-15T14:41:20.621873+00:00",
+  "episode_bundles_valid": 72,
+  "episodes_valid": 72,
+  "f2_t5_started": false,
+  "formal_status": "F2_T4_BASE_SCREEN_PASS",
+  "infrastructure_failure_count": 0,
+  "manifest_sha256": "2a4ba0958e838a5ae7b357d7eddab4063bf22a700219a63bc41ffdee068b4ec7",
+  "opportunity_run": false,
+  "policy_action_rejection_count": 0,
+  "post_terminal_step_attempts": 0,
+  "provider_requests_after_terminal": 0,
+  "registered_identity_set_exact": true,
+  "route_status": "F2_T4_BASE_SCREEN_PASS",
+  "schema_version": "c3g_f2_r1_t6_independent_validation_v1",
+  "selector_or_critic_trained": false,
+  "service_identity_drift": false,
+  "status": "F2_R1_T6_INDEPENDENT_VALIDATION_PASS"
+}

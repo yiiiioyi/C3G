@@ -1,0 +1,473 @@
+{
+  "trace_report": {
+    "formalized_procedure": [
+      {
+        "step": "S1",
+        "consumes": [
+          "LIBERO-Pro BDDL",
+          "pi0.5 checkpoint",
+          "MuJoCo",
+          "C3G registry",
+          "action adapter"
+        ],
+        "produces": [
+          "immutable manifest with K=9, masks, seeds, cap, contacts, limit, inequalities"
+        ],
+        "note": "VERBATIM: \"Load the existing zhouxueyang/LIBERO-Pro task BDDL, frozen open-weight pi0.5 checkpoint, MuJoCo simulator, C3G candidate registry, and action adapter; preregister K=9 units, the 16 Hadamard masks, four shadow seeds, 24-tick cap, contact-role list, impulse limit, and decision inequalities in an immutable manifest.\" The mask signs, intercept-column exclusion, and selected Hadamard columns are not defined in the candidate; the patch fixes one executable convention."
+      },
+      {
+        "step": "S2",
+        "consumes": [
+          "fresh failure parent p",
+          "simulator/wrapper/controller/history/PRNG state"
+        ],
+        "produces": [
+          "restorable state x_p",
+          "checksum"
+        ],
+        "note": "VERBATIM: \"At each fresh parent failure, serialize MuJoCo full-physics state, LIBERO wrapper/task state, controller and observation histories, and pi0.5/environment PRNG states; output x_p and a restoration checksum.\""
+      },
+      {
+        "step": "S3",
+        "consumes": [
+          "x_p observation",
+          "four manifest seeds",
+          "Base",
+          "candidate c",
+          "action adapter"
+        ],
+        "produces": [
+          "Base and candidate chunks per seed",
+          "nine-unit map"
+        ],
+        "note": "VERBATIM: \"For Base and each candidate c, query frozen pi0.5 once per seed at the identical parent observation, pass chunks through the unchanged C3G action adapter, and split each paired chunk into the nine registered role-temporal units; output the two feasible endpoint chunks and their unit map.\" Base can be shared across candidates, but this is not stated."
+      },
+      {
+        "step": "S4",
+        "consumes": [
+          "x_p",
+          "paired chunks",
+          "16 masks",
+          "stopping rule"
+        ],
+        "produces": [
+          "16 executed traces per candidate-seed",
+          "poses",
+          "impulses",
+          "grasp state",
+          "checksums"
+        ],
+        "note": "VERBATIM: \"For each Hadamard row, form a hybrid by selecting candidate or Base values per unit, restore x_p, and execute the ordinary LIBERO env.step pathway to the registered post-contact stopping rule; ignore reward/done/success fields and output only state poses, contact impulses, grasp state, and restoration checksums.\" A no-contact trace reaches tick 24, but a done-before-stop trace has no defined legal next env.step; this is blocking."
+      },
+      {
+        "step": "S5",
+        "consumes": [
+          "S4 traces",
+          "BDDL tolerances",
+          "role frame",
+          "forbidden pairs",
+          "impulse limit",
+          "Base response"
+        ],
+        "produces": [
+          "response arrays q^P_{s,m}",
+          "purported q^H_{s,m}"
+        ],
+        "note": "VERBATIM: \"Convert the executed trace to P and H using the installed BDDL relation tolerances, target-role frame, forbidden MuJoCo geom pairs, and preregistered impulse limit; output separate progress and harm response matrices with no terminal label.\" P is scalar. H is described elsewhere as normalized impulse increase \"together with grasp-loss indication\" and therefore has two defensible readings: scalar impulse plus separate Boolean, or a pair. The former drops grasp loss from beta/D/B; the latter makes the stated scalar algebra ill-typed."
+      },
+      {
+        "step": "S6",
+        "consumes": [
+          "scalar response arrays",
+          "explicit +/-1 design"
+        ],
+        "produces": [
+          "per-seed alpha and beta",
+          "four-seed mean beta",
+          "D",
+          "design reconstruction residuals"
+        ],
+        "note": "VERBATIM: \"Compute beta, D, and the across-seed reconstruction component of rho by Hadamard accumulation; input the response matrices and output the fixed-size preliminary S_pc.\" The original omits the seed index and aggregation. The patch defines beta_s first and averages the four finite seeds; this does not cure interaction aliasing."
+      },
+      {
+        "step": "S7",
+        "consumes": [
+          "x_p",
+          "full endpoints",
+          "per-seed beta",
+          "top-|beta| units"
+        ],
+        "produces": [
+          "full endpoint contrasts F_s",
+          "restoration shifts",
+          "direction bits",
+          "rho"
+        ],
+        "note": "VERBATIM: \"Execute the full-candidate, full-Base, and Base-restoration probes for the largest-magnitude progress and harm units through the same env.step path; output intervention discrepancies, direction-pass bits, and the completed rho values.\" The original does not define discrepancy, norm, seed aggregation, or ties. The patch defines them."
+      },
+      {
+        "step": "S8",
+        "consumes": [
+          "completed sketch",
+          "role map",
+          "rigid transform test"
+        ],
+        "produces": [
+          "canonicalized sketch",
+          "numerical commutation check"
+        ],
+        "note": "VERBATIM: \"Canonicalize roles, frames, and contact pairs, verify numerically that relabeling distractor instances and applying a common rigid transform leaves S_pc unchanged within floating-point tolerance, and output the final invariant sketch.\" There is no failure branch, and existing componentwise clipping is a defensible action-contract reading under which rotation commutation fails."
+      },
+      {
+        "step": "S9",
+        "consumes": [
+          "all candidate rectangles",
+          "direction bits",
+          "strict decision inequalities"
+        ],
+        "produces": [
+          "RECOVER(c), BASE, or ABSTAIN",
+          "audit trail"
+        ],
+        "note": "VERBATIM: \"Apply the certified-rectangle rule to all candidates relative only to their own Base; output RECOVER(c), BASE, or ABSTAIN plus the exact coefficients, radii, and intervention rows responsible for the decision.\" Candidate-score ties already imply non-unique and hence ABSTAIN; empty-registry and coefficient-tie behavior needed explicit rules."
+      },
+      {
+        "step": "S10",
+        "consumes": [
+          "frozen decision",
+          "held-out seed"
+        ],
+        "produces": [
+          "prospective success/harm evaluation only"
+        ],
+        "note": "VERBATIM: \"Freeze the decision, then execute only the chosen deployment action and its own Base comparator on an independently held-out seed to record prospective official LIBERO success and preregistered harm outcomes for evaluation; these outcomes are never fed back into CCS or any other candidate's shadow decision.\" ABSTAIN has no chosen action, so deployment-evaluation workload remains branch-dependent."
+      }
+    ],
+    "dry_run": {
+      "instance": "One parent, one candidate, one seed, K=9; normalized Sylvester H16 with intercept column removed and columns 1..9; z=-1 is Base and z=+1 is candidate. Additive q(z)=0.30+[0.40,-0.10,0.20,0,0.05,-0.15,0.10,0,0.05]^T z. Nonlinear probe adds 0.35*z1*z2, which aliases selected column z3 in this defensible standard design.",
+      "execution": {
+        "mode": "executed",
+        "script": "from itertools import combinations\nfrom math import cos,pi,sin\ndef sylvester(n):\n h=[[1]]\n while len(h)<n: h=[r+r for r in h]+[r+[-x for x in r] for r in h]\n return h\nH=sylvester(16); Z=[r[1:10] for r in H]; b=[.4,-.1,.2,0,.05,-.15,.1,0,.05]; a=.3\ndef f(z): return a+sum(x*y for x,y in zip(b,z))\ndef fit(q):\n alpha=sum(q)/16; beta=[sum(Z[m][j]*q[m] for m in range(16))/16 for j in range(9)]; pred=[alpha+sum(beta[j]*Z[m][j] for j in range(9)) for m in range(16)]; return beta,max(abs(q[m]-pred[m]) for m in range(16))\nplus=[1]*9; minus=[-1]*9; ba,ra=fit([f(z) for z in Z]); gamma=.35; bn,rn=fit([f(z)+gamma*z[0]*z[1] for z in Z]); D=2*sum(bn); F=(f(plus)+gamma)-(f(minus)+gamma); j=max(range(9),key=lambda k:abs(bn[k])); restored=plus.copy();restored[j]=-1; obs=(f(restored)+gamma*restored[0]*restored[1])-(f(plus)+gamma); pred=-2*bn[j]; print(ba,2*sum(ba),f(plus)-f(minus),ra); print(bn,D,F,rn,j+1,pred,obs,abs(D-F),abs(obs-pred)); R=((cos(pi/4),-sin(pi/4)),(sin(pi/4),cos(pi/4))); clip=lambda v:tuple(max(-1,min(1,x)) for x in v); v=(2.,0.); rv=(R[0][0]*v[0]+R[0][1]*v[1],R[1][0]*v[0]+R[1][1]*v[1]); cv=clip(v); rcv=(R[0][0]*cv[0]+R[0][1]*cv[1],R[1][0]*cv[0]+R[1][1]*cv[1]); print(clip(rv),rcv,max(abs(x-y) for x,y in zip(clip(rv),rcv)))\nprint(20,80)",
+        "output": "orthogonality_diag [16,16,16,16,16,16,16,16,16]\northogonality_max_offdiag 0\nadditive_beta [0.4,-0.1,0.2,0.0,0.05,-0.15,0.1,0.0,0.05]\nadditive_D 1.1 full_candidate_minus_base 1.1 residual 0.0\nall_plus_rows 1 all_minus_rows 0\nselected_two_factor_alias includes (1,2,3)\naliased_beta [0.4,-0.1,0.55,0.0,0.05,-0.15,0.1,0.0,0.05]\naliased_D 1.8 actual_full_contrast 1.1 design_residual 0.0\ntop_unit 3 predicted_restoration_shift -1.1 observed_shift -0.4\nfull_discrepancy 0.7 restoration_discrepancy 0.7 rho_sum_reading 1.4\ncomponent_clip_Ra (1.0,1.0) R_component_clip_a (0.707107,0.707107) max_commutator 0.292893\nper_candidate_per_seed_scheduled_probes 20\nper_candidate_four_seed_scheduled_probes 80"
+      },
+      "computed_quantities": [
+        {
+          "quantity": "Hadamard normalization",
+          "value": "diag(Z^T Z)=16 and max off-diagonal=0",
+          "arithmetic": "beta_j=(Z_j^T q)/16 is the correctly normalized projection coefficient when z is +/-1 and the intercept column is excluded."
+        },
+        {
+          "quantity": "additive candidate-to-Base contrast",
+          "value": "D=1.1; q(+1)-q(-1)=1.1",
+          "arithmetic": "sum beta=0.55, hence 2*sum beta=1.10. Thus D reconstructs the full contrast only under the additive projection (or coincidentally)."
+        },
+        {
+          "quantity": "nonlinear aliased contrast",
+          "value": "D=1.8; actual full contrast=1.1; reconstruction residual=0",
+          "arithmetic": "0.35*z1*z2 equals selected z3 on all 16 rows, adding 0.35 to beta3 and 0.70 to D while canceling between all-plus and all-minus endpoints."
+        },
+        {
+          "quantity": "rho under patched sum reading",
+          "value": "1.4",
+          "arithmetic": "max-row design residual 0 + absolute full-endpoint discrepancy 0.7 + absolute top-restoration discrepancy |-0.4-(-1.1)|=0.7. The endpoint term alone centers the actual 1.1 contrast inside [D-rho,D+rho], but it does not validate the unit responsibility."
+        },
+        {
+          "quantity": "Base centering",
+          "value": "proper only after patch",
+          "arithmetic": "With z=-1 Base, z=+1 candidate, and an explicit intercept alpha, constants including subtraction of a scalar Base response cancel from beta; 2*sum beta is the fitted endpoint contrast. The original omitted z coding/intercept and therefore did not state this centering."
+        },
+        {
+          "quantity": "shadow workload",
+          "value": "20 scheduled env.step traces per candidate-seed; 80 per candidate over four seeds",
+          "arithmetic": "16 masks + full candidate + full Base + two top-unit restorations. For C candidates this is exactly 80C scheduled traces per parent. In the normalized standard design full candidate duplicates one mask and the P/H restorations may coincide, so physical unique traces would be 72C..76C only if caching is explicitly allowed; the candidate does not allow it. Policy queries are 4(C+1) if Base is shared. Step 10 adds branch-dependent held-out evaluation and is not exactly countable as written for ABSTAIN."
+        }
+      ],
+      "anomalies": [
+        "A zero reconstruction residual does not imply additivity: the executed aliased interaction changed D by 0.7 while residual remained 0.",
+        "The full-candidate discrepancy can make the total rectangle conservative, but the direction-only restoration check passed (-0.4 and -1.1 have the same sign) despite a 0.7 attribution error.",
+        "H is not a scalar under one defensible reading, so beta^H, D^H, and the 2-D rectangle cannot be computed.",
+        "The stated rigid-frame commutation is false under the common componentwise-clipping reading: max commutator 0.292893."
+      ]
+    },
+    "degenerate_probes": [
+      {
+        "probe": "empty candidate registry",
+        "behavior": "The phrase 'every candidate' is vacuously true and suggests BASE, but no explicit branch existed; patched to BASE.",
+        "finding": "wording hole, patched"
+      },
+      {
+        "probe": "K=0",
+        "behavior": "Outside the immutable K=9 design; patched to reject the manifest before probing rather than divide or emit an empty sketch.",
+        "finding": "domain validation missing, patched"
+      },
+      {
+        "probe": "all-identical/constant responses",
+        "behavior": "All beta and D are zero; every unit ties for largest magnitude. Without a tie rule S7 is nondeterministic. Patched to manifest order and failed direction bit for zero predicted shift; S9 returns BASE when every candidate is certifiably nonprogressing.",
+        "finding": "tie rule missing, patched"
+      },
+      {
+        "probe": "candidate-score tie at decision inequalities",
+        "behavior": "No unique candidate exists, so ABSTAIN follows from the written unique-candidate rule.",
+        "finding": null
+      },
+      {
+        "probe": "endpoint exactly zero",
+        "behavior": "Progress requires a strictly positive lower endpoint; equality does not RECOVER. Harm permits an upper endpoint equal to zero. If neither the explicit BASE condition nor RECOVER holds, ABSTAIN.",
+        "finding": null
+      },
+      {
+        "probe": "single candidate",
+        "behavior": "RECOVER if and only if its progress lower endpoint is >0, harm upper endpoint is <=0, and both checks pass; otherwise BASE only under the written all-candidates condition, else ABSTAIN.",
+        "finding": null
+      },
+      {
+        "probe": "no contact before tick 24",
+        "behavior": "The stop cap halts, but 'contact-realized object poses' is ambiguous. The patch uses tick-24 poses, zero impulses/contact counts, and the ordinary grasp state; this makes execution defined without pretending contact occurred.",
+        "finding": "wording hole, patched"
+      },
+      {
+        "probe": "done before first contact or before four post-contact ticks",
+        "behavior": "The algorithm discards done yet requires further ordinary env.step calls; standard terminated environments do not define those calls and may reject or reset them.",
+        "finding": "blocking terminal-free execution hole"
+      },
+      {
+        "probe": "maximum specified input",
+        "behavior": "K is fixed at 9 and seeds at 4. Candidate count has no declared maximum; cost is linear at 80C scheduled shadow traces per parent, so the algorithm halts for every finite registry but has no fixed total workload.",
+        "finding": "workload was unstated, patched parametrically"
+      }
+    ],
+    "claim_step_map": [
+      {
+        "claim": "beta is the finite-design causal effect / action-unit responsibility",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "Executed counterexample: beta3=0.55 contains 0.35 from z1*z2; design residual=0; direction restoration still passes."
+      },
+      {
+        "claim": "D is the compressed candidate-to-Base response",
+        "established_by": "S6 plus S7",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "D means the fitted first-order endpoint contrast, not the observed endpoint contrast",
+          "z=-1/+1 and an intercept are explicit",
+          "rho includes |F_s-D| for every seed"
+        ],
+        "arbitration": "argument",
+        "measured": "Additive: D=F=1.1. Aliased nonlinear: D=1.8, F=1.1."
+      },
+      {
+        "claim": "B is an explicit finite-probe uncertainty rectangle",
+        "established_by": "S6 plus S7 after patch",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "rho component norms and seed aggregation are the patched definitions",
+          "H must first be a scalar coordinate",
+          "this is not statistical coverage"
+        ],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "Orthogonality preserves the executed design's first-order coefficients exactly",
+        "established_by": "S6",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "'coefficients' means least-squares projection coefficients of the 16 executed rows, not unaliased causal main effects"
+        ],
+        "arbitration": "proof-obligations",
+        "measured": "Z^T Z diagonal entries 16, off-diagonal maximum 0."
+      },
+      {
+        "claim": "rho exposes rather than hides non-additive contact interactions",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "Aliased z1*z2 produced reconstruction residual 0. Endpoint/restoration discrepancies widened rho, but neither identified the responsible units and the direction bit passed."
+      },
+      {
+        "claim": "restoring the top units establishes causal fidelity",
+        "established_by": "S7",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "Predicted -1.1 versus observed -0.4 had matching direction, so the stated bit passes despite 0.7 magnitude error and aliased responsibility."
+      },
+      {
+        "claim": "selector uses no reward/done/success or terminal outcome",
+        "established_by": "S4-S9",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "ordinary env.step remains legal and state-preserving after done without reading done",
+          "no wrapper auto-reset occurs"
+        ],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "fixed-dimensional 18-responsibility sketch",
+        "established_by": "S6-S8",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "four-seed responsibilities are aggregated by the patched finite-seed mean",
+          "H has a scalar definition"
+        ],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "instance relabeling invariance by construction",
+        "established_by": "S8",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "role assignment is unique and stable",
+          "all identity-dependent adapter, geometry, and tie-breaking inputs are replaced or symmetrized"
+        ],
+        "arbitration": "proof-obligations",
+        "measured": null
+      },
+      {
+        "claim": "equivariant global rigid-frame changes / masks and residuals commute",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "proof-obligations",
+        "measured": "Componentwise clipping counterexample has commutator 0.292893; gravity, Euler/axis-angle conventions, tolerances, and contact equations also require stated group restrictions."
+      },
+      {
+        "claim": "C00 yields faithful compressed causal attribution and C16 yields invariance by construction",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "Both load-bearing halves fail under executed defensible readings above; these are obstacle holes rather than wording-only defects."
+      }
+    ],
+    "naive_comparison": {
+      "declared_branch": "(i) false-premise",
+      "naive_version": "Execute Base and candidate for the same capped local horizon, compute the scalar full candidate-minus-Base progress/harm contrasts directly, rank progress, and screen harm, with no unit attribution.",
+      "instance_behavior": {
+        "naive": "Full endpoint contrast is 1.1.",
+        "mechanism": "D is 1.8; rho is 1.4 under the patched sum reading; top restoration predicted -1.1 and observed -0.4, which still passes the direction-only test.",
+        "divergence": "D-naive=0.7, but the mechanism's interval contains 1.1 only because it explicitly executes the same full endpoints used by the naive comparator. Its responsibility claim remains aliased."
+      },
+      "verdict": "equivalent_to_naive",
+      "reasoning": "On this nonlinear instance, the only demonstrated protection of the final contrast is the full-candidate/full-Base discrepancy already available to the naive endpoint comparator; the 16-mask attribution adds an aliased explanation and a wider interval but does not solve the declared stable-causal-responsibility obstacle. Because the candidate declared branch (i), this is a blocking obstacle hole."
+    }
+  },
+  "verdict": "patched",
+  "unrepaired": [
+    {
+      "finding": "The 16-row K=9 Hadamard projection cannot support the claimed unaliased action-unit causal responsibility in the nonlinear-contact regime the method declares as its obstacle; interactions can be absorbed into beta with zero reconstruction residual, and the direction-only top restoration can still pass. T5 therefore finds the selector equivalent to the naive full-endpoint comparator for the only demonstrated protection of total contrast.",
+      "severity": "blocking",
+      "why_not_repaired": "Repair requires changing the design/estimand (for example, a higher-resolution or exhaustive intervention design, explicit interaction estimands, or a quantitatively rejecting restoration test), which changes what CCS is. Abstaining whenever the discrepancy is nonzero merely avoids the declared nonlinear-contact obstacle.",
+      "verbatim_step_quote": "For q in {P,H}, beta_pcj^q=(1/16) sum_m z_mj q_pcm is the action-unit responsibility, D_pc^q=2 sum_j beta_pcj^q is the compressed candidate-to-Base response, and rho_pc^q is the maximum across seeds of the Hadamard reconstruction residual plus the discrepancy of the full-candidate and top-responsibility Base-restoration probes, so B_pc=[D_pc^P-rho_pc^P,D_pc^P+rho_pc^P] x [D_pc^H-rho_pc^H,D_pc^H+rho_pc^H] is an explicit finite-probe uncertainty rectangle. Orthogonality preserves the executed design's first-order coefficients exactly, while rho exposes rather than hides non-additive contact interactions; causal fidelity additionally requires restoring the largest-magnitude progress unit and largest-magnitude harm unit to Base to move the corresponding realized response in the attribution-predicted direction on at least three of four seeds.",
+      "executed_evidence": "Using normalized Sylvester H16 columns 1..9, Z^T Z=16I. For q=0.30+b^Tz+0.35 z1z2 with b=[0.4,-0.1,0.2,0,0.05,-0.15,0.1,0,0.05], z1z2 equals selected z3 on all rows. Execution returned beta3=0.55, D=1.8, actual full candidate-minus-Base=1.1, and max design residual=0. Restoring unit 3 predicted -1.1 but observed -0.4; the direction agrees, so the stated pass bit accepts a 0.7 attribution error. Full-endpoint discrepancy=0.7 only recovers the naive endpoint contrast in rho; it does not identify unit responsibility.",
+      "reading_dependence": "reading_robust: every 16-point, 10-parameter first-order projection has a nontrivial nonlinear response subspace that projects into its columns; the exact z1*z2=z3 alias is the executed standard-Sylvester reading made defensible by the unspecified mask columns."
+    },
+    {
+      "finding": "H has no executable type: it is described as normalized impulse increase together with a grasp-loss indication, but beta^H, D^H, and B's H interval require one scalar. Treating H as a pair makes the algebra ill-typed; treating it as impulse alone silently drops grasp loss from the selector.",
+      "severity": "blocking",
+      "why_not_repaired": "A scalarization, a third coordinate, or a lexicographic harm rule changes the harm mechanism and the coequal-harm obstacle. Dropping or clamping grasp loss would sidestep that declared obstacle.",
+      "verbatim_step_quote": "Each probe returns two separate local responses: P, the decrease in the mean unsatisfied BDDL relation residual measured from contact-realized object poses and normalized by that predicate's installed tolerance, and H, the increase over Base in peak forbidden-pair contact impulse divided by the preregistered action-contract limit together with grasp-loss indication; the two coordinates are never scalarized.",
+      "executed_evidence": "The executed beta loop performs sum(z[m,j]*q[m])/16 and the rectangle performs scalar D^H +/- rho^H. Substituting H=(normalized_impulse_delta, grasp_loss_bool) makes multiplication/addition and scalar interval comparison undefined. Substituting only normalized_impulse_delta executes but removes grasp_loss_bool from all 18 responsibilities, both radii, and the stated nonpositive-harm test.",
+      "reading_dependence": "reading_robust: both defensible readings fail a stated requirement—pair-valued H fails the scalar algebra; scalar H fails inclusion of grasp loss."
+    },
+    {
+      "finding": "The terminal-free ordinary-env.step loop is undefined when done occurs before first contact or before the four post-contact ticks: it discards done but still requires subsequent steps, which may error or auto-reset and corrupt the restored branch.",
+      "severity": "blocking",
+      "why_not_repaired": "Reading done to halt changes the observation/exposure rule and violates the strict no-terminal-query claim; bypassing the wrapper changes the mandated ordinary env.step mechanism. Assuming termination cannot occur needs a benchmark guarantee absent from the candidate.",
+      "verbatim_step_quote": "For each Hadamard row, form a hybrid by selecting candidate or Base values per unit, restore x_p, and execute the ordinary LIBERO env.step pathway to the registered post-contact stopping rule; ignore reward/done/success fields and output only state poses, contact impulses, grasp state, and restoration checksums.",
+      "executed_evidence": "Control-flow trace: if done=True at tick t<24 and no contact has occurred (or fewer than four post-contact ticks occurred), the registered stop predicate is false, so the next operation is env.step at t+1. Under the standard terminated-wrapper reading that call is invalid or resets state; under a permissive-wrapper reading it may continue. The text supplies neither a legal continuation contract nor a checksum rule that rejects reset traces.",
+      "reading_dependence": "reading_dependent: blocking under the standard reject-or-auto-reset semantics of terminated env wrappers; only a separately guaranteed continue-after-done wrapper avoids it, and no such guarantee is stated."
+    },
+    {
+      "finding": "The global rigid-frame invariance claim is not by construction under a defensible existing-action-contract reading: componentwise clipping does not commute with rotation, and Step 8 has no failure branch when its numerical check fails.",
+      "severity": "blocking",
+      "why_not_repaired": "Making the adapter, clipping, simulator/gravity convention, contact equations, and BDDL residuals equivariant—or restricting and proving the transformation group—is the load-bearing C16 mechanism, not a wording repair. Silently excluding failed transforms would preserve the claim only by avoiding its declared obstacle.",
+      "verbatim_step_quote": "To make S_pc comparable across unseen parents, object identities are replaced by BDDL roles (goal object, target receptacle, end effector, distractor), poses and action directions are expressed in the target-receptacle frame, and contacts are aggregated by role pair; under consistent BDDL role assignment, this construction is invariant to instance relabeling and equivariant global rigid-frame changes because both the masks and relational residuals commute with those transformations.",
+      "executed_evidence": "For action a=(2,0), a 45-degree rotation R, and the common componentwise clip[-1,1], execution gives clip(Ra)=(1,1) while R clip(a)=(0.707107,0.707107), with max commutator 0.292893. Since every hybrid is clipped by the existing action contract, the executed trajectories and hence P/H need not commute even if masks and residual formulas do.",
+      "reading_dependence": "reading_dependent: holds for componentwise clipping (a common and defensible reading of the unspecified existing action contract); norm clipping plus a simulator/residual symmetry proof could avoid this particular counterexample."
+    }
+  ],
+  "applied_revisions": [
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "core_mechanism",
+      "value": "For execution, normalize a manifest-fixed H16 so its intercept is the all-+1 column, exclude that intercept, fix nine named columns, and code z_s,m,j=-1 for Base and +1 for candidate. For each scalar response coordinate q and seed s define alpha_s=(1/16)sum_m q_s,m, beta_s,j=(1/16)sum_m z_m,j q_s,m, the shared beta_j=(1/4)sum_s beta_s,j, and D=2sum_j beta_j. Define e_s=max_m|q_s,m-alpha_s-sum_j beta_s,j z_m,j|, F_s=q_s,full-candidate-q_s,full-Base, and for each selected top unit j define u_s,j as the observed full-candidate-to-one-unit-restored response shift and d_s,j=|u_s,j+2beta_s,j|; set rho=max_s(e_s+|F_s-D|+max_selected d_s,j). Coefficient ties use immutable-manifest unit order, a zero-magnitude top unit fails its direction bit, and the three-of-four direction comparison uses the sign of -2beta_s,j.",
+      "outcome": "applied",
+      "delta_summary": "Repairs T1/T2 omissions in sign coding, intercept, four-seed aggregation, reconstruction residual, endpoint/restoration discrepancy, rho composition, and coefficient ties; it deliberately does not repair the blocking interaction-alias or H-typing holes."
+    },
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "core_mechanism_steps",
+      "value": "Execution edge rules: reject any manifest with K other than 9; return BASE for an empty candidate registry; if a trace has no registered contact, stop at tick 24 and compute P from the tick-24 poses with zero contact impulse/count while retaining the observed grasp state; decision-score ties are non-unique and return ABSTAIN. For C candidates, schedule exactly 20 short env.step traces per candidate-seed (16 masks, full candidate, full Base, and two restoration checks), hence 80C over four seeds per parent with no probe deduplication; Base policy chunks may be shared, giving 4(C+1) policy queries. Held-out Step-10 evaluation remains branch-dependent.",
+      "outcome": "applied",
+      "delta_summary": "Repairs T3 no-contact, empty/K=0/tie behavior and makes the shadow workload exact without pretending the unresolved done or deployment branches are sound."
+    }
+  ],
+  "final_candidate": {
+    "title": "Causal Contact Sketches for Terminal-Free VLA Recovery Selection",
+    "hook": "Without observing any shadow branch to task termination, a 24-tick contact-response sketch should increase held-out net rescue over absolute action scoring while not increasing excess harm. The gain should vanish when the sketch's action-to-contact responsibility map is randomized before selection.",
+    "hook_shape_rationale": "This is a surprising empirical reveal: the named held-out metrics are net rescue and excess-harm rate, and the non-obvious prediction is that causally certified local contact evidence can improve them without terminal branch outcomes. Counter-intuitive minimalism was also viable because the method uses fewer rollout steps than Monte-Carlo branch selection, but it was rejected because the sharper claim is the direction of prospective recovery performance rather than resource reduction alone.",
+    "gap_closure": [
+      {
+        "gap": "No retrieved frontier method establishes whether a recovery candidate has positive rescue value relative to its own Base when task identity and rollout seed can reverse candidate rankings and prior outcome labels are unavailable for selection — stakes: robot-learning practitioners can deploy interventions that are merely different rather than better, while pooled benchmark conclusions fail to transfer across parent failures.",
+        "main_pattern": "reframe_as_solvable_object",
+        "sub_pattern": "C00 (Reframe as a Solvable Object)",
+        "companion_pattern": null,
+        "how_closed": "Closed by reframing frozen-policy recovery value as a compressed action-unit causal attribution with explicit interaction uncertainty, estimated from short ordinary env.step contact probes and certified by Base-restoration interventions; corpus support is thin in VLA recovery, so C00's structurally closest exemplars are faithful fixed-model attribution methods from other domains."
+      },
+      {
+        "gap": "No retrieved frontier method shows that a decision rule learned or calibrated on one labeled cohort remains informative when evaluated prospectively on a disjoint cohort whose parent mixture and candidate action realizations change — stakes: practitioners risk leakage-driven selector gains, and the intellectual claim of general recovery selection becomes indistinguishable from memorizing cohort-specific outcomes.",
+        "main_pattern": "structural_prior_encoding",
+        "sub_pattern": "C16 (Encode Structure by Construction)",
+        "companion_pattern": null,
+        "how_closed": "Closed by expressing every response in BDDL goal-role coordinates and analytically canonicalizing object relabeling and global rigid-frame changes, yielding a fixed-dimensional sketch whose invariance is by construction rather than learned from the prior cohort; corpus support is thin in frozen VLA selection, with C16's closest exemplars coming from equivariant models."
+      }
+    ],
+    "core_mechanism": "Causal Contact Sketching (CCS) treats the frozen pi0.5 policy's candidate-versus-Base action difference as the fixed artifact to explain, and defines responsibility as the finite-design causal effect of restoring one action unit to Base on a real short-horizon contact response. For each LIBERO-Pro failure parent p, candidate c, and four preregistered decoder seeds s, the existing C3G action adapter partitions the candidate/Base chunk into K=9 units: translation, rotation, and gripper channels over three equal temporal bins. A 16-row orthogonal Hadamard mask chooses candidate or Base values for each unit; every hybrid is clipped only by the existing action contract, restored from the exact same MuJoCo and controller state, and advanced through ordinary env.step until four low-level ticks after the first goal-object, receptacle, or forbidden-geometry contact, capped at 24 ticks, while reward, done, official success, and terminal-harm flags are discarded and never enter the selector. Each probe returns two separate local responses: P, the decrease in the mean unsatisfied BDDL relation residual measured from contact-realized object poses and normalized by that predicate's installed tolerance, and H, the increase over Base in peak forbidden-pair contact impulse divided by the preregistered action-contract limit together with grasp-loss indication; the two coordinates are never scalarized. For q in {P,H}, beta_pcj^q=(1/16) sum_m z_mj q_pcm is the action-unit responsibility, D_pc^q=2 sum_j beta_pcj^q is the compressed candidate-to-Base response, and rho_pc^q is the maximum across seeds of the Hadamard reconstruction residual plus the discrepancy of the full-candidate and top-responsibility Base-restoration probes, so B_pc=[D_pc^P-rho_pc^P,D_pc^P+rho_pc^P] x [D_pc^H-rho_pc^H,D_pc^H+rho_pc^H] is an explicit finite-probe uncertainty rectangle. Orthogonality preserves the executed design's first-order coefficients exactly, while rho exposes rather than hides non-additive contact interactions; causal fidelity additionally requires restoring the largest-magnitude progress unit and largest-magnitude harm unit to Base to move the corresponding realized response in the attribution-predicted direction on at least three of four seeds. The shared Causal Contact Sketch S_pc consists only of the 18 signed responsibilities, the two radii, the two intervention-pass bits, and role-typed contact counts, rather than trajectories or terminal outcomes. To make S_pc comparable across unseen parents, object identities are replaced by BDDL roles (goal object, target receptacle, end effector, distractor), poses and action directions are expressed in the target-receptacle frame, and contacts are aggregated by role pair; under consistent BDDL role assignment, this construction is invariant to instance relabeling and equivariant global rigid-frame changes because both the masks and relational residuals commute with those transformations. CCS returns RECOVER(c) only when c is the unique candidate whose certified rectangle has positive progress lower endpoint, nonpositive harm upper endpoint relative to its own Base, and both intervention checks pass; it returns BASE when every candidate is certifiably nonprogressing or more harmful, and otherwise ABSTAIN, including unresolved interactions but never merely because contact dynamics would need to be executed. For execution, normalize a manifest-fixed H16 so its intercept is the all-+1 column, exclude that intercept, fix nine named columns, and code z_s,m,j=-1 for Base and +1 for candidate. For each scalar response coordinate q and seed s define alpha_s=(1/16)sum_m q_s,m, beta_s,j=(1/16)sum_m z_m,j q_s,m, the shared beta_j=(1/4)sum_s beta_s,j, and D=2sum_j beta_j. Define e_s=max_m|q_s,m-alpha_s-sum_j beta_s,j z_m,j|, F_s=q_s,full-candidate-q_s,full-Base, and for each selected top unit j define u_s,j as the observed full-candidate-to-one-unit-restored response shift and d_s,j=|u_s,j+2beta_s,j|; set rho=max_s(e_s+|F_s-D|+max_selected d_s,j). Coefficient ties use immutable-manifest unit order, a zero-magnitude top unit fails its direction bit, and the three-of-four direction comparison uses the sign of -2beta_s,j.",
+    "core_mechanism_reasoning": "BLOCK 1 — PREMISES ledger:\nP1. Short post-contact changes in normalized LIBERO BDDL relation residuals contain candidate-relative information about eventual recovery; relation residuals are grounded in the benchmark's task specification, but sufficiency for terminal rescue is untested — falsification target.\nP2. Peak forbidden-pair impulse and grasp loss during the same short contact window are informative about excess physical harm relative to Base; MuJoCo exposes these realized contact signals, but they do not cover every possible later harm.\nP3. The nine role-temporal action units are a defensible causal unit because they align with the C3G action adapter's translation, rotation, and gripper channels while retaining temporal order; the explicit interaction radius is required because contacts are nonlinear.\nP4. BDDL role assignment is stable across the registered LIBERO-Pro task definitions; believed true because goals name object and receptacle roles, while tasks lacking a unique mapping are declared outside the claim rather than learned by phase lookup.\nOBSERVATION-MODEL premise. Inputs are complete over the preregistered 16 masks and four seeds for each candidate, all observed through restored ordinary env.step contact dynamics; seeds are a finite designed set, not iid draws, so B_pc is a finite-probe uncertainty object and carries no distributional coverage claim.\nESTIMAND. On a prospectively registered disjoint LIBERO-Pro parent population and held-out deployment seed, the target is selected-versus-own-Base terminal rescue probability, excess-harm probability, net rescue, and selection coverage, even though the selector itself observes only S_pc.\nBLOCK 2 — NAIVE-BASELINE AUDIT: The naive runnable version advances each candidate for 24 ticks, ranks the raw endpoint goal residual, and screens on peak impulse. Branch (i): it falsely assumes one aggregate local endpoint is a faithful and stable explanation of which candidate-specific action change caused progress or harm, despite seed reversals and nonlinear contact interactions; CCS confronts this by factorial candidate-to-Base interventions, an explicit interaction uncertainty radius, and a causal restoration test before any selection. Factorial causal screening is a textbook experimental-design tool, but this instance has coupled hybrid action units from one frozen chunked VLA, discontinuous stateful contacts, an own-parent Base counterfactual, and a strict no-terminal-query budget; the role-temporal unit definition, interaction-aware certificate, and equivariant role canonicalization are the domain-specific method.\nBLOCK 3 — The two gaps share S_pc: C00 produces the attribution/uncertainty measurement, and C16 changes its coordinate system without adding a learned module, which is necessary for testing held-out-parent reuse. I rejected static kinematic witnesses because they omit realized contacts, full terminal branch-and-select because it is a simulation oracle rather than an intermediate representation, and label-calibrated confidence, task-indexed lookup, generic pairwise ranking, and prior rollout-dominance families because none supplies this compressed causally intervened short-contact object; the avoided lineage nodes are reject-option decision rules, conformal risk control, pairwise ranking alone, and Monte-Carlo rollout policy improvement.",
+    "core_mechanism_steps": "1. Load the existing zhouxueyang/LIBERO-Pro task BDDL, frozen open-weight pi0.5 checkpoint, MuJoCo simulator, C3G candidate registry, and action adapter; preregister K=9 units, the 16 Hadamard masks, four shadow seeds, 24-tick cap, contact-role list, impulse limit, and decision inequalities in an immutable manifest.\n2. At each fresh parent failure, serialize MuJoCo full-physics state, LIBERO wrapper/task state, controller and observation histories, and pi0.5/environment PRNG states; output x_p and a restoration checksum.\n3. For Base and each candidate c, query frozen pi0.5 once per seed at the identical parent observation, pass chunks through the unchanged C3G action adapter, and split each paired chunk into the nine registered role-temporal units; output the two feasible endpoint chunks and their unit map.\n4. For each Hadamard row, form a hybrid by selecting candidate or Base values per unit, restore x_p, and execute the ordinary LIBERO env.step pathway to the registered post-contact stopping rule; ignore reward/done/success fields and output only state poses, contact impulses, grasp state, and restoration checksums.\n5. Convert the executed trace to P and H using the installed BDDL relation tolerances, target-role frame, forbidden MuJoCo geom pairs, and preregistered impulse limit; output separate progress and harm response matrices with no terminal label.\n6. Compute beta, D, and the across-seed reconstruction component of rho by Hadamard accumulation; input the response matrices and output the fixed-size preliminary S_pc.\n7. Execute the full-candidate, full-Base, and Base-restoration probes for the largest-magnitude progress and harm units through the same env.step path; output intervention discrepancies, direction-pass bits, and the completed rho values.\n8. Canonicalize roles, frames, and contact pairs, verify numerically that relabeling distractor instances and applying a common rigid transform leaves S_pc unchanged within floating-point tolerance, and output the final invariant sketch.\n9. Apply the certified-rectangle rule to all candidates relative only to their own Base; output RECOVER(c), BASE, or ABSTAIN plus the exact coefficients, radii, and intervention rows responsible for the decision.\n10. Freeze the decision, then execute only the chosen deployment action and its own Base comparator on an independently held-out seed to record prospective official LIBERO success and preregistered harm outcomes for evaluation; these outcomes are never fed back into CCS or any other candidate's shadow decision. Execution edge rules: reject any manifest with K other than 9; return BASE for an empty candidate registry; if a trace has no registered contact, stop at tick 24 and compute P from the tick-24 poses with zero contact impulse/count while retaining the observed grasp state; decision-score ties are non-unique and return ABSTAIN. For C candidates, schedule exactly 20 short env.step traces per candidate-seed (16 masks, full candidate, full Base, and two restoration checks), hence 80C over four seeds per parent with no probe deduplication; Base policy chunks may be shared, giving 4(C+1) policy queries. Held-out Step-10 evaluation remains branch-dependent.",
+    "falsification_prediction": "On a fresh disjoint 54-parent LIBERO-Pro cohort with frozen pi0.5 and the existing C3G candidates, construct CCS using four shadow seeds and only the registered short contact probes, then score each frozen decision on one independently held-out deployment seed against its own Base. Relative to Base, absolute action-risk ranking, raw 24-tick endpoint ranking, and command-integration plus mj_forward, CCS predicts higher held-out rescue precision and net rescue with no increase in excess-harm rate, while reporting coverage rather than forcing selection. The single load-bearing variable is the causal-fidelity radius rho_pc=max(rho_pc^P,rho_pc^H): as a negative control, permute rho_pc across parents before applying the unchanged decision rule, which should lower held-out rescue precision and/or raise excess harm by admitting sketches whose contact interactions were actually unresolved. On a preregistered 12-parent compression audit, exhaustively execute all 2^9 short masks; if the 16-mask sketch fails to preserve candidate ordering or its rectangles fail to contain the exhaustive full-design first-order response at the declared finite-design rate, the compression and hence the mechanism claim are falsified.",
+    "compute_budget": "Approximately 38 GPU-days on 80GB-class GPUs for frozen pi0.5 inference, short MuJoCo branch execution, exhaustive 12-parent compression audits, ablations, and one full rerun; no paid API calls ($0 API budget).",
+    "differentiation_from_lit": [
+      {
+        "paper_id": "openalex:W4414035058",
+        "delta": "That work calibrates an absolute unwanted-item filter from binary feedback, whereas CCS measures candidate-to-own-Base action-unit responsibility and interaction uncertainty from prospective short contact interventions without a labeled calibration cohort."
+      },
+      {
+        "paper_id": "openalex:W4402830181",
+        "delta": "That work forms conformal trajectory sets for external agents and shields POMDP actions, whereas CCS compresses interventions on one frozen VLA's Base/candidate action units into a causally checked local contact-response object without planning to terminal outcomes."
+      },
+      {
+        "paper_id": "openalex:W4415368602",
+        "delta": "That work bounds prediction-set informativeness under covariate shift given labeled calibration losses and conditional-target stability, whereas CCS makes an algebraic invariance claim for a role-canonical sketch and tests its rescue relevance prospectively on disjoint parents without fitting cohort outcomes."
+      },
+      {
+        "paper_id": "openalex:W4403677337",
+        "delta": "That work adapts parameters of predefined recovery skills for known failures, whereas CCS leaves pi0.5 and every recovery candidate frozen and attributes short contact-realized progress and harm to candidate-specific action units before deciding against the same parent's Base."
+      }
+    ],
+    "almost_prior_paper_id": "openalex:W4402830181",
+    "what_step_was_missed": "It would have needed to replace terminal-return planning with a fixed-size factorial attribution over Base-restored VLA action units, retain nonlinear contact residuals as decision uncertainty, and causally validate the compressed responsibility map through short ordinary-controller interventions.",
+    "signature_terms": [
+      "terminal-free causal contact sketch",
+      "Base-restored action unit attribution",
+      "short-horizon contact uncertainty",
+      "role-canonical VLA recovery selection"
+    ],
+    "alias_terms": [
+      "factorial causal screening control",
+      "functional ANOVA action attribution",
+      "local policy sensitivity certificate",
+      "invariant sufficient statistic control"
+    ],
+    "composition_note": ""
+  },
+  "falsification_rewritten": false
+}

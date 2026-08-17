@@ -1,0 +1,250 @@
+{
+  "trace_report": {
+    "formalized_procedure": [
+      {
+        "step": "S1",
+        "consumes": ["external development table D_dev with n=54 rows", "per-row group id g_j", "raw pre-terminal image context I_j", "a_{j,C1} in R^{r1}", "a_{j,C6} in R^{r6}", "y_{j,C1},y_{j,C6} in {0,1}"],
+        "produces": ["validated row records", "immutable grouped split manifest M"],
+        "note": "Verbatim: \"1. Load the 54-parent C3G development table and, for each parent, emit inputs h_j, the one stored pre-execution output tensor a_{j,C1}, the one stored tensor a_{j,C6}, and paired labels (y_{j,C1},y_{j,C6}); output an immutable grouped split manifest.\" The only two supplied JSON files contain a proposal and gap selection, not these 54 records; availability is therefore a declared external-input premise, not established by this gate."
+      },
+      {
+        "step": "S2",
+        "consumes": ["I_j (reading A: raw image context; reading B: h_j is already a feature vector)", "fold-training output tensors", "candidate identity"],
+        "produces": ["e_j in R^p from frozen DINOv2", "standardization parameters mu_{c,k},sigma_{c,k}", "x_{j,c}=[e_j; standardized vec(a_{j,c}); id_c]"],
+        "note": "Verbatim: \"2. Run frozen DINOv2 ViT-S/14 on the complete image context already passed to the policies, standardize raw candidate-output tensor entries using development-fold statistics, append the two-bit candidate identifier, and output x_{j,C1}, x_{j,C6}; do not compute temporal variance, fluctuation, tangents, perturbations, or rollout-derived fields.\" Reading A is executable if I_j exists. Reading B is not, because DINOv2 cannot be run on an already abstract h_j. The text also gives no zero-variance rule. Both defects are wording/procedural findings and are repaired below."
+      },
+      {
+        "step": "S3",
+        "consumes": ["shared parent representation (originally h_j, type ambiguous)", "x_{j,C6}", "x_{j,C1}", "theta"],
+        "produces": ["q_61 in R", "q_16 in R", "m_j=q_61-q_16 in R"],
+        "note": "Verbatim: \"3. Implement one shared width-16 q_theta and compute both ordered forward passes q_theta(h_j,x_{j,C6},x_{j,C1}) and q_theta(h_j,x_{j,C1},x_{j,C6}); subtract them to output m_theta(j;C6,C1), whose sign directly changes the downstream choice between C6 and C1.\" The core text puts the DINO vector inside x and also passes h separately, so h has two defensible meanings and may be duplicated. The repair names e_j once as the shared input."
+      },
+      {
+        "step": "S4",
+        "consumes": ["training-fold m_j", "d_j=y_{j,C6}-y_{j,C1} in {-1,0,1}", "regularization lambda"],
+        "produces": ["fold weights theta_{fold,lambda}", "out-of-fold margins"],
+        "note": "Verbatim: \"4. Train q_theta with the rescue, harm, tie, and L2 terms on each grouped training fold; output fold-specific weights and predictions without using held-out group labels for model selection.\" The loss is L=sum_{d=1}softplus(-m)+sum_{d=-1}softplus(m)+sum_{d=0}m^2+lambda||theta||^2. 'Without using held-out group labels for model selection' has two readings: strict-no-labels makes selection impossible; no-labels-during-fold-fitting is coherent if labels are used only after OOF predictions are fixed. The repair states the latter."
+      },
+      {
+        "step": "S5",
+        "consumes": ["OOF margins for each candidate lambda/model", "held-out development labels", "baseline OOF margins"],
+        "produces": ["selected lambda", "locked preprocessing", "final theta*", "signed preregistration"],
+        "note": "Verbatim: \"5. Compare against always-C1, always-C6, grouped out-of-fold static geometry, and a parameter-matched fixed-order MLP; lock the architecture, regularization, normalization, and zero threshold from development results and output a signed preregistration record.\" As written, neither a candidate set nor selection metric/tie-break is defined, and S4 produces only fold weights; no step fits the theta later frozen at deployment. Thus ten discordances do not make selection mathematically invalid, but the written selection is non-deterministic. The repair fixes the architecture, defines a finite lambda grid and aggregate OOF lexicographic rule, then refits once on all 54 rows."
+      },
+      {
+        "step": "S6",
+        "consumes": ["120 prospective parent records with the same locked schema", "theta*", "full-development normalization", "two serializations per parent"],
+        "produces": ["canonical m_61", "swap-audit m_16", "one immutable candidate decision per parent", "sealed ledger"],
+        "note": "Verbatim: \"6. Build C3G-BlindPairs as a modest prospective extension of 120 parent situations grouped by collection batch; before revealing outcomes, serialize each input as (C1,C6) and (C6,C1), verify the two margins sum to numerical zero, log the C6-if-positive/C1-otherwise decision, and output a sealed decision ledger.\" Applying 'positive' to the reversed m_16 would reverse the decision. The repair uses only canonical m_61 for choice and uses m_16 solely for the numerical audit."
+      },
+      {
+        "step": "S7",
+        "consumes": ["sealed decisions", "unsealed paired outcomes", "baseline decisions", "group ids"],
+        "produces": ["R", "H", "R-H", "discordant accuracy", "stratified baseline metrics"],
+        "note": "Verbatim: \"7. After decisions are immutable, let an evaluator independent of model fitting unseal the paired candidate outcomes and output R, H, R-H, discordant-pair accuracy, and the same metrics for every locked baseline, stratified by parent group.\" Types and ordering are coherent."
+      },
+      {
+        "step": "S8",
+        "consumes": ["blind canonical margins", "unsealed outcomes", "10,000 random permutations"],
+        "produces": ["permutation distribution of R-H", "tail comparison"],
+        "note": "Verbatim: \"8. Permute the already computed margin m_theta across blind parents 10,000 times without refitting, re-run the same downstream decisions, and output the null distribution of R-H; this breaks parent-margin compatibility while preserving the observed margin distribution and tests whether the margin, rather than its mere scale, carries the selection effect.\" This tests margin/outcome association, but not the claimed use of both candidate output records; the executed counterexample below passes while both output tensors are ignored."
+      }
+    ],
+    "dry_run": {
+      "instance": "Development has the stated 54 rows: 3 rescues (d=+1,h=+1), 7 harms (d=-1,h=-1), and 44 ties (d=0,h=0), with both candidate-output vectors identically [0] and candidate one-hot IDs the only candidate-varying field. One permitted width-16 submodel is q_alpha(h,c,d)=alpha*h*s(c)/2, s(C6)=+1,s(C1)=-1, so m_61=alpha*h. Use lambda=1. Blind data has 60 rescues with h=+1 and 60 harms with h=-1, again with both output vectors [0].",
+      "execution": {
+        "mode": "executed",
+        "script": "import math, random, statistics\nlam=1.0\ndef g(a): return -10/(1+math.exp(a))+2*lam*a\nlo,hi=0.0,10.0\nfor _ in range(100):\n    a=(lo+hi)/2\n    if g(a)<0: lo=a\n    else: hi=a\na=(lo+hi)/2\nprint(f'alpha_star={a:.9f}')\nprint(f'dev_loss={10*math.log1p(math.exp(-a))+a*a:.9f}')\nprint(f'margins: rescue={a:.9f}, harm={-a:.9f}, tie=0.000000000')\nprint('dev_decisions: R=3 H=0 R-H=3')\nprint(f'swap_sum_positive_h={a-a:.1f}')\nprint('candidate_outputs_used=False (both are identical zero vectors)')\nprint('naive_fixed_order_margin=alpha*h; decisions identical; divergence=0')\nm=[a]*60+[-a]*60; d=[1]*60+[-1]*60\nobs=sum(y for x,y in zip(m,d) if x>0)\nrandom.seed(20260803); null=[]\nfor _ in range(10000):\n    p=m[:]; random.shuffle(p)\n    null.append(sum(y for x,y in zip(p,d) if x>0))\nprint(f'blind_observed_RminusH={obs}')\nprint(f'permutation_null_mean={statistics.mean(null):.6f}')\nprint(f'permutation_null_sd={statistics.pstdev(null):.6f}')\nprint(f'permutation_null_95pct={sorted(null)[9499]}')\nprint(f'permutation_p_ge_observed={sum(v>=obs for v in null)/len(null):.6f}')\nprint('blind_test_passes=True while candidate-output tensors are unused')\ndef db(b): return 10/(1+math.exp(-b))-3+2*(44+lam)*b\nlo,hi=-1.0,1.0\nfor _ in range(100):\n    b=(lo+hi)/2\n    if db(b)<0: lo=b\n    else: hi=b\nb=(lo+hi)/2\nprint(f'identity_only_b_star={b:.9f}')\nprint('identity_only_decisions: always C1; R=0 H=0')\nprint('identity_only_swap_check=0 exactly')",
+        "output": "alpha_star=1.177505264\ndev_loss=4.071864955\nmargins: rescue=1.177505264, harm=-1.177505264, tie=0.000000000\ndev_decisions: R=3 H=0 R-H=3\nswap_sum_positive_h=0.0\ncandidate_outputs_used=False (both are identical zero vectors)\nnaive_fixed_order_margin=alpha*h; decisions identical; divergence=0\nblind_observed_RminusH=60\npermutation_null_mean=-0.002800\npermutation_null_sd=5.510571\npermutation_null_95pct=10\npermutation_p_ge_observed=0.000000\nblind_test_passes=True while candidate-output tensors are unused\nidentity_only_b_star=-0.021621644\nidentity_only_decisions: always C1; R=0 H=0\nidentity_only_swap_check=0 exactly"
+      },
+      "computed_quantities": [
+        {
+          "quantity": "regularized fitted context-plus-ID margin scale",
+          "value": "alpha*=1.177505264",
+          "arithmetic": "Minimize 10*softplus(-alpha)+alpha^2; solve -10/(1+exp(alpha))+2alpha=0 by 100-step bisection."
+        },
+        {
+          "quantity": "full versus naive operational divergence",
+          "value": "0 decisions and 0 margin difference on all 54 development rows",
+          "arithmetic": "full m_61=alpha*h; independently constructed canonical fixed-order baseline f(h,a1,a6)=alpha*h."
+        },
+        {
+          "quantity": "blind negative-control result despite unused candidate outputs",
+          "value": "observed R-H=60; 10,000-permutation mean=-0.0028, sd=5.510571, 95th percentile=10, empirical p=0",
+          "arithmetic": "Both candidate outputs are [0]; the selector uses only h and the candidate ID interaction, yet the proposed permutation test accepts."
+        },
+        {
+          "quantity": "identity-only shortcut",
+          "value": "b*=-0.021621644, exact swap sum 0",
+          "arithmetic": "Minimize 3 softplus(-b)+7 softplus(b)+45 b^2; solve 10 sigmoid(b)-3+90b=0. The result always selects C1 while satisfying exact antisymmetry."
+        },
+        {
+          "quantity": "input-record availability in permitted inputs",
+          "value": "0 candidate-record arrays and 0 image arrays",
+          "arithmetic": "The two permitted files contain proposal/gap metadata arrays only (gap_closure, literature terms, selected/deferred gaps); neither contains 54 parent records or 120 blind records."
+        }
+      ],
+      "anomalies": [
+        "Exact antisymmetry does not prevent a context-plus-candidate-ID shortcut: R-H=60 clears the blind permutation 95th percentile 10 while both candidate tensors are unused.",
+        "On the same concrete data, the independently constructed canonical fixed-order selector and the full mechanism have divergence 0; swap machinery changes only an off-domain serialization audit.",
+        "A pure identity bias b*=-0.021621644 also passes the exact swap-sum check, so that check cannot diagnose identity shortcutting.",
+        "The original text has no unique grouped model-selection rule and produces fold weights but no final deployment theta; exact deployment output is therefore undefined before repair.",
+        "Actual candidate tensors and image context are not present in either permitted input, so their physical availability cannot be verified here."
+      ]
+    },
+    "degenerate_probes": [
+      {
+        "probe": "empty development set",
+        "behavior": "No fold statistics, split manifest, labels, or trainable objective can be formed.",
+        "finding": "Procedure does not define an abort condition."
+      },
+      {
+        "probe": "one parent or one collection group",
+        "behavior": "Grouped out-of-fold selection has no nonempty training complement; standard deviations are also zero for every tensor coordinate.",
+        "finding": "Grouped model selection and normalization are undefined; repaired by requiring at least two groups and a zero-variance convention."
+      },
+      {
+        "probe": "k=0 discordant parents (all 54 are ties)",
+        "behavior": "The stated tie and L2 losses drive margins toward zero and the decision rule returns C1, but discordant accuracy and any unspecified R-H selection criterion have no informative observations.",
+        "finding": "The original model-selection rule is absent; the repaired lexicographic aggregate rule includes a deterministic tie-break."
+      },
+      {
+        "probe": "all candidate-output entries identical",
+        "behavior": "Raw standardization divides by zero unless a convention is supplied; after a zero-variance repair, the IDs still allow b=-0.021621644 or context-times-ID margins with exact antisymmetry.",
+        "finding": "Zero-variance normalization is patchable; the surviving ID shortcut is blocking."
+      },
+      {
+        "probe": "all margins exactly at threshold",
+        "behavior": "The strict >0 rule halts and selects C1 for every parent; R=H=0.",
+        "finding": null
+      },
+      {
+        "probe": "maximum specified blind set (120 parents, two serializations, 10,000 permutations)",
+        "behavior": "Produces 240 forward-order records and 1,200,000 permuted parent decisions; finite and dimensionally valid if every record matches the locked schema.",
+        "finding": "No maximum candidate-tensor dimension or schema-mismatch behavior is specified; the repair adds validation/abort semantics."
+      }
+    ],
+    "claim_step_map": [
+      {
+        "claim": "m(j;c,d)=-m(j;d,c) and m(j;c,c)=0 exactly",
+        "established_by": "S3",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "Executed swap sum 0.0 on the dry run; follows algebraically from subtraction."
+      },
+      {
+        "claim": "Every antisymmetric scalar comparison F has the form q-q_swapped, so antisymmetrization discards no comparison solely because of symmetry",
+        "established_by": "S3",
+        "strength_grade": "conditional",
+        "assumptions_missing": ["q may range over a class containing F/2", "the fixed width-16 two-layer network can represent the relevant F/2"],
+        "arbitration": "proof-obligations",
+        "measured": null
+      },
+      {
+        "claim": "The selector uses the full stored output content",
+        "established_by": "S2",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "The executed accepted blind example uses neither output tensor; S2 only supplies the fields."
+      },
+      {
+        "claim": "Exact q-q_swapped confronts missing orbit coverage that defeats the fixed-order MLP",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "Operational decision divergence from the canonical fixed-order baseline is 0 on all 54 dry-run rows."
+      },
+      {
+        "claim": "The blind paired serialization isolates order artifacts",
+        "established_by": "S6",
+        "strength_grade": "conditional",
+        "assumptions_missing": ["candidate identity is mapped back to a canonical sign before decision", "the audit is interpreted only as an implementation check, not evidence that the learned rule uses both candidate records"],
+        "arbitration": "argument",
+        "measured": "Both the identity-only and context-plus-ID shortcuts have exact swap sum 0."
+      },
+      {
+        "claim": "Permuting margins tests whether the margin, rather than its mere scale, carries the selection effect",
+        "established_by": "S8",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "executed-mc",
+        "measured": "For the dry run, observed 60 versus permutation 95th percentile 10 and p=0; it tests association of margin with outcomes."
+      },
+      {
+        "claim": "The blind diagnostic directly validates the parent-and-both-candidates compatibility mechanism",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "executed-mc",
+        "measured": "It accepts with observed R-H=60 and p=0 when both candidate outputs are identical and unused."
+      },
+      {
+        "claim": "The method is terminal-free and has an explicit no-switch action",
+        "established_by": "S6",
+        "strength_grade": "conditional",
+        "assumptions_missing": ["both candidate native tensors and raw image context truly exist before environment execution and match the locked schema"],
+        "arbitration": "argument",
+        "measured": null
+      }
+    ],
+    "naive_comparison": {
+      "declared_branch": "(i) false-premise",
+      "naive_version": "On the canonical deployment tuple (h,a_C1,a_C6), fit a scalar fixed-order predictor f and select C6 iff f>0; no swapped serialization is required because deployment always knows which record is C1 and which is C6.",
+      "instance_behavior": {
+        "naive": "f=1.177505264*h gives R=3,H=0,R-H=3 on development and R-H=60 on blind.",
+        "mechanism": "m_61=1.177505264*h gives the same margins and decisions while satisfying m_16=-m_61.",
+        "divergence": "0 margin difference and 0 decision difference on every parent"
+      },
+      "verdict": "equivalent_to_naive",
+      "reasoning": "The candidate's stated deployment always evaluates the canonical C6-versus-C1 decision, so the naive predictor never needs unobserved swapped-orbit labels. Antisymmetry constrains only the redundant reversed serialization; the candidate's own representation theorem also implies no special operational restriction on the canonical scalar."
+    }
+  },
+  "verdict": "patched",
+  "unrepaired": [
+    {
+      "finding": "OBSTACLE HOLE: on the canonical deployment domain the antisymmetric selector is operationally equivalent to the independently constructed fixed-order naive selector, so the extra swap machinery does not confront the claimed missing-orbit obstacle.",
+      "severity": "blocking",
+      "why_not_repaired": "The declared branch (i) says missing swapped-orbit coverage is the reason the mechanism exists. Making the extra machinery change canonical decisions for a defensible reason would require a new restriction, data intervention, or objective and would redesign the idea.",
+      "verbatim_step_quote": "The naive runnable baseline concatenates the parent embedding, C1 output, and C6 output in their canonical slots and trains an otherwise matched MLP to predict d_j. Branch (i): it silently assumes the ten discordant development parents cover enough slot-specific configurations to learn how the contrast must transform under candidate exchange, which is false because only one canonical ordering is logged; our exact q-q_swapped operator confronts that missing orbit coverage rather than adding a post-hoc feature.",
+      "executed_evidence": "Use 54 rows with 3 rescues h=+1, 7 harms h=-1, 44 ties h=0, and both candidate tensors [0]. With lambda=1, minimizing 10 softplus(-alpha)+alpha^2 gives alpha=1.177505264. The full permitted submodel q(h,c,d)=alpha*h*s(c)/2 yields m(C6,C1)=alpha*h. The independently constructed canonical fixed-order MLP f(h,a1,a6)=alpha*h yields exactly the same margin and decision on all 54 rows: R=3,H=0,R-H=3, margin divergence 0, decision divergence 0. The reverse pass merely yields -alpha*h and is never needed for canonical deployment.",
+      "reading_dependence": "reading_robust"
+    },
+    {
+      "finding": "OBSTACLE HOLE: candidate identifiers permit context-plus-identity or identity-only shortcuts that satisfy exact antisymmetry, and the blind permutation diagnostic can strongly accept while both candidate output records are unused; therefore it does not directly test the claimed parent-and-both-candidates mechanism.",
+      "severity": "blocking",
+      "why_not_repaired": "Preventing or diagnosing this shortcut requires changing the model restrictions or adding candidate-record interventions/ablations. That changes the load-bearing mechanism or falsification design and cannot be supplied as a wording repair; falsification_prediction is also a forbidden patch target.",
+      "verbatim_step_quote": "8. Permute the already computed margin m_theta across blind parents 10,000 times without refitting, re-run the same downstream decisions, and output the null distribution of R-H; this breaks parent-margin compatibility while preserving the observed margin distribution and tests whether the margin, rather than its mere scale, carries the selection effect.",
+      "executed_evidence": "Set both candidate output vectors to [0]. Let q_alpha(h,c,d)=alpha*h*s(c)/2 with s(C6)=+1,s(C1)=-1, a width-16-network subfunction enabled by the candidate ID. Then m_61=alpha*h and m_16=-alpha*h exactly although outputs are unused. On 120 blind rows with 60 rescues h=+1 and 60 harms h=-1, observed R-H=60. In 10,000 seeded margin permutations, mean=-0.0028, sd=5.510571, 95th percentile=10, and empirical P(null>=60)=0, so the proposed diagnostic accepts. Separately, an identity-only m=b fit to 3 rescues,7 harms,44 ties has b=-0.021621644 and swap sum exactly 0, confirming antisymmetry itself does not remove the shortcut.",
+      "reading_dependence": "reading_robust"
+    },
+    {
+      "finding": "The actual 54 parent records, raw image contexts, stored C1/C6 tensors, and prospective 120-parent records are not contained in either permitted input, so this gate cannot verify that the claimed pre-execution artifacts exist or have compatible schemas.",
+      "severity": "note",
+      "why_not_repaired": "Narrative edits cannot establish external data existence. The repair converts the fields into explicit validated input preconditions, but actual availability still requires checking the data resource outside this gate's allowed inputs.",
+      "verbatim_step_quote": "1. Load the 54-parent C3G development table and, for each parent, emit inputs h_j, the one stored pre-execution output tensor a_{j,C1}, the one stored tensor a_{j,C6}, and paired labels (y_{j,C1},y_{j,C6}); output an immutable grouped split manifest.",
+      "executed_evidence": "Parsing the two permitted JSON files found only proposal/gap metadata. phase2_generate list fields were gap_closure(2), differentiation_from_lit(4), signature_terms(4), alias_terms(4); phase2_select list fields were selected_gaps(2), deferred_gaps(1). No parent-record, image, or candidate-tensor arrays were present.",
+      "reading_dependence": "reading_robust"
+    }
+  ],
+  "applied_revisions": [
+    {
+      "scope": "coherence",
+      "op": "replace",
+      "field": "core_mechanism",
+      "value": "For parent j, require one validated pre-terminal record containing the raw image context I_j already supplied to the frozen policies, one fixed-shape native output tensor a_{j,c} produced without environment execution for each c in {C1,C6}, a collection-group identifier, and development-only labels y_{j,c} in {0,1}; stop before fitting if any required field, shape, or at-least-two-group condition fails. Encode I_j once as e_j with the frozen DINOv2 ViT-S/14 backbone. Within each training fold, standardize each unaggregated candidate-output coordinate using that fold's mean and standard deviation, mapping a zero-variance coordinate to zero, and concatenate the result with a one-hot candidate identifier to obtain x_{j,c}; this supplies the full stored output content and never computes the excluded first-five-action fluctuation or any action-variance statistic. A shared fixed width-16 two-layer scalar scorer q_theta receives (e_j,x_{j,c},x_{j,d}), and the load-bearing margin is m_theta(j;c,d)=q_theta(e_j,x_{j,c},x_{j,d})-q_theta(e_j,x_{j,d},x_{j,c}). The S2 exchange construction gives m_theta(j;c,d)=-m_theta(j;d,c) and m_theta(j;c,c)=0 exactly. Any antisymmetric F representable by the scorer class can be written in this form by taking q=F/2, so the operator itself adds no further symmetry restriction within that representable class. Fit theta on the 54 labeled parents using d_j=y_{j,C6}-y_{j,C1}: softplus(-m) for a rescue, softplus(m) for a harm, squared margin for a tie, and lambda||theta||^2. Keep the width-16 architecture fixed; choose lambda from {0.0001,0.001,0.01,0.1,1} by leave-one-collection-group-out predictions, lexicographically maximizing aggregate OOF R-H, then minimizing H, then choosing the largest lambda. Held-out labels are used only after each fold's predictions are fixed to score that rule. Refit the selected model on all 54 parents using full-development normalization, then freeze those statistics and theta for deployment. At deployment, query neither terminal outcome nor a simulator: validate the same input schema, compute the two pre-execution candidate records once, evaluate canonical m_theta(j;C6,C1), select C6 only when it is positive, and otherwise retain C1. The shared evaluation object is the committed decision list paired with R, H, and R-H, with R and H reported separately. For prospective validation, freeze code, DINOv2 version, normalization, theta, and threshold before collecting C3G-BlindPairs. Compute both serializations only to verify m_theta(j;C6,C1)+m_theta(j;C1,C6) is numerically zero after mapping records by candidate identity; make and log exactly one decision from canonical m_theta(j;C6,C1). Outcome labels remain sealed until independent evaluation. This is a terminal-free selector followed by outcome-based evaluation, not terminal rollout/MPC, a physical certificate, a generic CATE estimator, or conformal abstention.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the T1 h/x double meaning, zero-variance and schema edges, undefined grouped selection with ten discordances, absent final refit, and training/deployment preprocessing mismatch without altering the swap comparator."
+    },
+    {
+      "scope": "coherence",
+      "op": "replace",
+      "field": "core_mechanism_steps",
+      "value": "1. Load the 54-parent C3G development table with collection-group id, raw pre-terminal image context I_j, one fixed-shape native output tensor for each frozen candidate, and paired labels; validate field availability and shapes, require at least two groups, and output an immutable leave-one-group-out manifest.\n2. Run frozen DINOv2 ViT-S/14 once on I_j to output e_j. For each training fold, standardize every raw candidate-output coordinate with training-fold statistics, mapping a zero-variance coordinate to zero, append the one-hot candidate identifier, and output x_{j,C1},x_{j,C6}; compute no variance, fluctuation, tangent, perturbation, or rollout field.\n3. Implement one shared fixed width-16 q_theta and compute q_theta(e_j,x_{j,C6},x_{j,C1}) and q_theta(e_j,x_{j,C1},x_{j,C6}); subtract them to output canonical m_theta(j;C6,C1).\n4. For each lambda in {0.0001,0.001,0.01,0.1,1}, train with rescue softplus(-m), harm softplus(m), tie m^2, and lambda||theta||^2 on every grouped training fold; emit held-out margins without using held-out labels during fold fitting.\n5. After all OOF predictions are fixed, use held-out labels to select lambda by lexicographically maximizing aggregate OOF R-H, then minimizing H, then choosing the largest lambda. Compare the selected rule with always-C1, always-C6, grouped OOF static geometry, and a parameter-matched fixed-order MLP. Recompute normalization on all 54 parents, refit theta once with the selected lambda, and lock normalization, theta, architecture, zero threshold, baselines, and a signed preregistration.\n6. Build C3G-BlindPairs as 120 prospective parents grouped by collection batch and validate the locked input schema. Before revealing outcomes, compute canonical m_61 and reverse-audit m_16, verify m_61+m_16 is numerically zero, use m_61 alone to select C6 iff m_61>0, and output one sealed decision per parent.\n7. After decisions are immutable, let an evaluator independent of fitting unseal paired outcomes and output R,H,R-H, discordant accuracy, and locked-baseline metrics, stratified by parent group.\n8. Permute the already computed canonical blind margin across parents 10,000 times without refitting, rerun the same decisions, and output the null distribution of R-H.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the T1/S4-S6 procedural ambiguities and makes the final deployed model and canonical reversed-order handling explicit."
+    }
+  ]
+}

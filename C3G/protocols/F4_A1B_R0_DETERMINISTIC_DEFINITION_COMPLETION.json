@@ -1,0 +1,887 @@
+{
+  "access_contract": {
+    "a1a_manifest_and_file_inventory_read": true,
+    "a1a_numerical_member_opened": false,
+    "calibration_threshold_evaluator_invoked": false,
+    "trajectory_loader_present": false
+  },
+  "action_quanta": {
+    "derivation": "(output_max[i]-output_min[i])/(input_max-input_min)",
+    "meaning": "maximum full-scale per-step physical delta for one normalized action unit",
+    "rotation_rad": 0.5,
+    "translation_m": 0.05
+  },
+  "alignment_formula_contract": {
+    "alignment_vertical_threshold": "max(source_vertical_error_m)+translation_action_quantum(0.05 m)",
+    "anchor": "last open-gripper and no-bowl-contact timestep before first object-attributed bowl contact among the exact argmin of absolute bowl-frame vertical error",
+    "approach_axis": "normalize(R_bowl_eef @ [0,0,1])",
+    "approach_axis_error_rad": "acos(clip(dot(axis[t],axis[contact]),-1,1))",
+    "approach_axis_error_semantics": "angle of the minimum SO(3) rotation carrying the anchor EEF approach axis to the source contact approach axis; roll about the axis is intentionally not part of this axis-only error",
+    "approach_axis_threshold": "max(source_axis_error_rad)+rotation_action_quantum(0.5 rad)",
+    "argmin_tie_break": "latest timestep",
+    "contact_target": "T_bowl_eef at first object-attributed bowl contact",
+    "vertical_error_m": "abs((T_bowl_eef[t].translation - T_bowl_eef[contact].translation)[2])"
+  },
+  "authority_audit": {
+    "a1a_manifest_inventory_only": {
+      "numerical_member_opened": false,
+      "path": "outputs/f4_a1a_raw_success_collection/F4_A1A_MANIFEST.json",
+      "registered_file_count": 657,
+      "sha256": "9e074663e2aa7a9ad31353c96a7fa1930984e7a8aa703b2466facdcbe1dacbc0"
+    },
+    "c3g_action_adapter": {
+      "path": "c3g/action/adapter.py",
+      "sha256": "dcb66b7983040e6fb168b04a953719391fc54078e35f34803b4058db25b7f845"
+    },
+    "controller_scaling": {
+      "path": "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/base_controller.py",
+      "sha256": "61f99a2daeb4eb6e39bfb996d94c5a5689ef3bc771d030d070193ea56d6a8332"
+    },
+    "osc_pose_config": {
+      "input_max": 1,
+      "input_min": -1,
+      "orientation_limits": null,
+      "output_max": [
+        0.05,
+        0.05,
+        0.05,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "output_min": [
+        -0.05,
+        -0.05,
+        -0.05,
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "path": "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/config/osc_pose.json",
+      "position_limits": null,
+      "sha256": "07f3a8b41d3eecc8a36700a85bd8207ee3fbc36eb73f6a2248340c96770d1e45"
+    },
+    "panda_robot_xml": {
+      "path": "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/robot.xml",
+      "sha256": "51e3a4a6d54bcaf77e9d36a27372b871728590eedf53d4fd0e195525950eb988"
+    },
+    "r0_skill_budget_authority": {
+      "corrective_skill_budget_source_text": "maximum actual S0-through-S5 action duration across accepted source templates + 20 actions",
+      "derivation": "parse the literal '+ 20 actions' in the frozen corrective_skill_budget authority; never infer from A1a outcomes",
+      "derived_skill_safety_margin_actions": 20,
+      "path": "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#skill_budget_algorithm",
+      "per_segment_timeout_source_text": "maximum actual duration for that segment across accepted source templates + 5 actions",
+      "pi05_continuation_reserve_actions": 100,
+      "source_sha256": "2744d7b053b9af3e7a1ccba8bc3d1f900fef92b2e625f37212aeadefcad9102e"
+    },
+    "task_bddl": {
+      "path": "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate.bddl",
+      "sha256": "10239815a9d18ad53e09365d453a362ee54d29ca276e04eef411cf1db8d72940"
+    }
+  },
+  "authority_gap_count": 16,
+  "control_frequency_hz": 20,
+  "event_tie_break_contract": {
+    "decision_boundary": "boundary b is immediately before the next policy decision; a complete prefix occupies (b,b+10]",
+    "global_priority_high_to_low": [
+      "drop_slip",
+      "terminal",
+      "release",
+      "stable_lift_endpoint",
+      "initial_lift",
+      "stable_grasp",
+      "contact",
+      "close_onset",
+      "pregrasp",
+      "alignment"
+    ],
+    "interval_convention": "landmarks are post-env-step integer indices; intervals are closed; stage duration is max(0,end-start)",
+    "same_timestep_rule": "retain every event; order by priority; allow zero-duration stages; never move an event to another timestep",
+    "stable_lift_A_to_E_tie_break": [
+      "E_drop_slip",
+      "C_terminal_success",
+      "D_release_open",
+      "A_vertical_stagnation",
+      "B_transport_onset"
+    ]
+  },
+  "execution_prefix_steps": 10,
+  "extra_invented_gap_replacement_count": 0,
+  "gap_id_derivation": "immutable 1-based order in the authority JSON because that preserved JSON contains no explicit gap_id field",
+  "gap_ids": [
+    "F4-A1B-GAP-01",
+    "F4-A1B-GAP-02",
+    "F4-A1B-GAP-03",
+    "F4-A1B-GAP-04",
+    "F4-A1B-GAP-05",
+    "F4-A1B-GAP-06",
+    "F4-A1B-GAP-07",
+    "F4-A1B-GAP-08",
+    "F4-A1B-GAP-09",
+    "F4-A1B-GAP-10",
+    "F4-A1B-GAP-11",
+    "F4-A1B-GAP-12",
+    "F4-A1B-GAP-13",
+    "F4-A1B-GAP-14",
+    "F4-A1B-GAP-15",
+    "F4-A1B-GAP-16"
+  ],
+  "historical_blocked_state_preserved": {
+    "resolved_thresholds": 0,
+    "simulator_provider_candidate_f4_a2_critic": 0,
+    "sources_calibrated": "0/2",
+    "status": "F4_A1B_BLOCKED_PROTOCOL_INCOMPLETE"
+  },
+  "next": "F4_A1B_CALIBRATION_ATTEMPT_2_AUTHORIZED_NOT_RUN",
+  "old_protocol_disposition": [
+    "PRESERVED",
+    "NOT_EXECUTED_FOR_CALIBRATION",
+    "SUPERSEDED_AFTER_PROTOCOL_INCOMPLETE_GATE"
+  ],
+  "preserved_evidence_sha256": {
+    "F4_A1B_BLOCKED_RESULT.json": "a910ddd8c722dc3490d9689aa3b385bd4b049a40c77173010646b1765894799c",
+    "F4_A1B_PROTOCOL_INCOMPLETE.json": "c40e3cef79e033568039baef23d3d8cb815def981dac226a6e55ffc2ef9e3678",
+    "outputs/f4_a1b_threshold_calibration/F4_A1B_INDEPENDENT_VALIDATION.json": "7450a6dfcff77fb541f1d2b0795c4bdc6664d77419bcfd9079289f74d3162491",
+    "outputs/f4_a1b_threshold_calibration/F4_A1B_MANIFEST.json": "58e911612693f045ee30aefa3d2febaa1f55f84abfc93a6654c00431f6911fb7",
+    "outputs/f4_a1b_threshold_calibration/F4_A1B_REPORT.json": "cb4636b110105ec9696989e485d07324656dbd7d7dc4f8176f59d3cb9c0684d9",
+    "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json": "2744d7b053b9af3e7a1ccba8bc3d1f900fef92b2e625f37212aeadefcad9102e"
+  },
+  "relative_transform_jitter_contract": {
+    "channels_separate": true,
+    "interval": "first stable-grasp timestep through stable-lift endpoint inclusive; later provisional stable runs are not pooled",
+    "reference": "T_eef_bowl at the first stable-grasp timestep",
+    "rotation_jitter_rad": "acos(clip((trace(R_reference.T @ R_current)-1)/2,-1,1))",
+    "translation_jitter_m": "norm(t_current-t_reference)"
+  },
+  "resolved_gap_count": 16,
+  "resolved_gap_definitions": [
+    {
+      "authority_source": [
+        "authorization attachment sha256:f596eb26379777d26d92d4ba888ecfb518cbb7d2cef89bfcc49b0fa6452c5e36",
+        "F4_A1B_PROTOCOL_INCOMPLETE.json#incomplete_definitions",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#fixed_preregistered_constants",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#calibration_algorithms",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#skill_budget_algorithm",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/config/osc_pose.json",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/base_controller.py#scale_action",
+        "c3g/action/adapter.py#EEFDeltaAdapter"
+      ],
+      "deterministic_formula": "min qualifying decision boundary after 10/10 true prefix steps",
+      "edge_case_behavior": "partial/terminal-short prefixes never qualify",
+      "failure_state": "F4_A1B_BLOCKED_HANDOFF_BOUNDARY",
+      "gap_id": "F4-A1B-GAP-01",
+      "original_missing_definition": {
+        "issue": "no event rule or decision-boundary mapping is defined",
+        "required_output": "handoff-eligible decision boundary"
+      },
+      "required_input_fields": [
+        "decision_boundary",
+        "stable_grasp",
+        "bowl_ramekin_contact",
+        "stable_initial_lift",
+        "drop_slip",
+        "executed_gripper_command"
+      ],
+      "resolved_semantic_definition": "first policy decision boundary after the endpoint at which stable grasp, no bowl-ramekin contact, stable initial-lift, no drop/slip, and close/hold remain true for all 10 executed prefix steps",
+      "test_cases": [
+        "mid-prefix rejected",
+        "earliest complete prefix selected",
+        "drop/open rejected"
+      ],
+      "units": "environment step"
+    },
+    {
+      "authority_source": [
+        "authorization attachment sha256:f596eb26379777d26d92d4ba888ecfb518cbb7d2cef89bfcc49b0fa6452c5e36",
+        "F4_A1B_PROTOCOL_INCOMPLETE.json#incomplete_definitions",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#fixed_preregistered_constants",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#calibration_algorithms",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#skill_budget_algorithm",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/config/osc_pose.json",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/base_controller.py#scale_action",
+        "c3g/action/adapter.py#EEFDeltaAdapter"
+      ],
+      "deterministic_formula": "max(source_vertical_error_m)+translation_action_quantum(0.05 m)",
+      "edge_case_behavior": "latest exact argmin; finite source values required",
+      "failure_state": "F4_A1B_BLOCKED_ALIGNMENT_CALIBRATION",
+      "gap_id": "F4-A1B-GAP-02",
+      "original_missing_definition": {
+        "issue": "no vertical-error definition, quantile source, or final formula exists",
+        "required_output": "alignment_vertical_threshold"
+      },
+      "required_input_fields": [
+        "T_bowl_eef",
+        "executed_gripper_command",
+        "object_contact"
+      ],
+      "resolved_semantic_definition": "last open-gripper and no-bowl-contact timestep before first object-attributed bowl contact among the exact argmin of absolute bowl-frame vertical error",
+      "test_cases": [
+        "latest tie wins",
+        "quantum added once"
+      ],
+      "units": "meter"
+    },
+    {
+      "authority_source": [
+        "authorization attachment sha256:f596eb26379777d26d92d4ba888ecfb518cbb7d2cef89bfcc49b0fa6452c5e36",
+        "F4_A1B_PROTOCOL_INCOMPLETE.json#incomplete_definitions",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#fixed_preregistered_constants",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#calibration_algorithms",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#skill_budget_algorithm",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/config/osc_pose.json",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/base_controller.py#scale_action",
+        "c3g/action/adapter.py#EEFDeltaAdapter"
+      ],
+      "deterministic_formula": "max(source_axis_error_rad)+rotation_action_quantum(0.5 rad)",
+      "edge_case_behavior": "dot is clipped to [-1,1]; zero-norm axis fails",
+      "failure_state": "F4_A1B_BLOCKED_ALIGNMENT_CALIBRATION",
+      "gap_id": "F4-A1B-GAP-03",
+      "original_missing_definition": {
+        "issue": "no approach-axis vector, error definition, or final formula exists",
+        "required_output": "approach_axis_threshold"
+      },
+      "required_input_fields": [
+        "R_bowl_eef",
+        "contact_target_rotation"
+      ],
+      "resolved_semantic_definition": "approach-axis S2 geodesic at the same alignment anchor",
+      "test_cases": [
+        "identity gives zero",
+        "pi rotation bounded"
+      ],
+      "units": "radian"
+    },
+    {
+      "authority_source": [
+        "authorization attachment sha256:f596eb26379777d26d92d4ba888ecfb518cbb7d2cef89bfcc49b0fa6452c5e36",
+        "F4_A1B_PROTOCOL_INCOMPLETE.json#incomplete_definitions",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#fixed_preregistered_constants",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#calibration_algorithms",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#skill_budget_algorithm",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/config/osc_pose.json",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/base_controller.py#scale_action",
+        "c3g/action/adapter.py#EEFDeltaAdapter"
+      ],
+      "deterministic_formula": "norm(t_current-t_reference)",
+      "edge_case_behavior": "no posterior center and no pooling of later runs",
+      "failure_state": "F4_A1B_BLOCKED_STABLE_GRASP_CALIBRATION",
+      "gap_id": "F4-A1B-GAP-04",
+      "original_missing_definition": {
+        "issue": "jitter reference is unspecified: previous step, interval anchor, center, or another authority",
+        "required_output": "relative translation jitter"
+      },
+      "required_input_fields": [
+        "T_eef_bowl",
+        "first_stable_grasp",
+        "stable_lift_endpoint"
+      ],
+      "resolved_semantic_definition": "T_eef_bowl at the first stable-grasp timestep",
+      "test_cases": [
+        "reference jitter zero",
+        "translation norm"
+      ],
+      "units": "meter"
+    },
+    {
+      "authority_source": [
+        "authorization attachment sha256:f596eb26379777d26d92d4ba888ecfb518cbb7d2cef89bfcc49b0fa6452c5e36",
+        "F4_A1B_PROTOCOL_INCOMPLETE.json#incomplete_definitions",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#fixed_preregistered_constants",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#calibration_algorithms",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#skill_budget_algorithm",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/config/osc_pose.json",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/base_controller.py#scale_action",
+        "c3g/action/adapter.py#EEFDeltaAdapter"
+      ],
+      "deterministic_formula": "acos(clip((trace(R_reference.T @ R_current)-1)/2,-1,1))",
+      "edge_case_behavior": "clip acos input; quaternion elements never differenced",
+      "failure_state": "F4_A1B_BLOCKED_STABLE_GRASP_CALIBRATION",
+      "gap_id": "F4-A1B-GAP-05",
+      "original_missing_definition": {
+        "issue": "geodesic reference within a stable interval is unspecified",
+        "required_output": "relative rotation jitter"
+      },
+      "required_input_fields": [
+        "T_eef_bowl",
+        "first_stable_grasp",
+        "stable_lift_endpoint"
+      ],
+      "resolved_semantic_definition": "T_eef_bowl at the first stable-grasp timestep",
+      "test_cases": [
+        "sign-invariant SO3",
+        "reference jitter zero"
+      ],
+      "units": "radian"
+    },
+    {
+      "authority_source": [
+        "authorization attachment sha256:f596eb26379777d26d92d4ba888ecfb518cbb7d2cef89bfcc49b0fa6452c5e36",
+        "F4_A1B_PROTOCOL_INCOMPLETE.json#incomplete_definitions",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#fixed_preregistered_constants",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#calibration_algorithms",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#skill_budget_algorithm",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/config/osc_pose.json",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/base_controller.py#scale_action",
+        "c3g/action/adapter.py#EEFDeltaAdapter"
+      ],
+      "deterministic_formula": "earliest qualifying maximal run; landmark=run_start+4",
+      "edge_case_behavior": "later runs ignored; broken run restarts count",
+      "failure_state": "F4_A1B_BLOCKED_STABLE_GRASP_CALIBRATION",
+      "gap_id": "F4-A1B-GAP-06",
+      "original_missing_definition": {
+        "issue": "multiple provisional intervals have no deterministic selection or pooling rule",
+        "required_output": "stable grasp interval selection"
+      },
+      "required_input_fields": [
+        "executed_gripper_command",
+        "bilateral_contact",
+        "raw_drop_slip"
+      ],
+      "resolved_semantic_definition": "earliest fifth consecutive executed step in the earliest maximal close+bilateral-contact+no-raw-drop run of length >=5",
+      "test_cases": [
+        "four steps fail",
+        "five steps pass",
+        "earliest run wins"
+      ],
+      "units": "environment step"
+    },
+    {
+      "authority_source": [
+        "authorization attachment sha256:f596eb26379777d26d92d4ba888ecfb518cbb7d2cef89bfcc49b0fa6452c5e36",
+        "F4_A1B_PROTOCOL_INCOMPLETE.json#incomplete_definitions",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#fixed_preregistered_constants",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#calibration_algorithms",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#skill_budget_algorithm",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/config/osc_pose.json",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/base_controller.py#scale_action",
+        "c3g/action/adapter.py#EEFDeltaAdapter"
+      ],
+      "deterministic_formula": "minimum candidate timestep; if tied use event_tie_break_contract.stable_lift_A_to_E_tie_break",
+      "edge_case_behavior": "A/B require complete prefix; tie contract applies",
+      "failure_state": "F4_A1B_BLOCKED_UNSTABLE_LIFT_CALIBRATION",
+      "gap_id": "F4-A1B-GAP-07",
+      "original_missing_definition": {
+        "issue": "persistence onset is defined but the interval end is not",
+        "required_output": "stable initial-lift interval"
+      },
+      "required_input_fields": [
+        "bowl_z",
+        "bowl_plate_distance",
+        "terminal",
+        "executed_gripper_command",
+        "drop_slip"
+      ],
+      "resolved_semantic_definition": "closed interval from initial-lift onset to the unique A-E endpoint",
+      "test_cases": [
+        "A-E earliest",
+        "tie priority",
+        "short prefix rejected"
+      ],
+      "units": "environment step"
+    },
+    {
+      "authority_source": [
+        "authorization attachment sha256:f596eb26379777d26d92d4ba888ecfb518cbb7d2cef89bfcc49b0fa6452c5e36",
+        "F4_A1B_PROTOCOL_INCOMPLETE.json#incomplete_definitions",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#fixed_preregistered_constants",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#calibration_algorithms",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#skill_budget_algorithm",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/config/osc_pose.json",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/base_controller.py#scale_action",
+        "c3g/action/adapter.py#EEFDeltaAdapter"
+      ],
+      "deterministic_formula": "min(source_lift_progress_m)-0.05",
+      "edge_case_behavior": "must be finite and >0",
+      "failure_state": "F4_A1B_BLOCKED_UNSTABLE_LIFT_CALIBRATION",
+      "gap_id": "F4-A1B-GAP-08",
+      "original_missing_definition": {
+        "issue": "no velocity/progress statistic, quantile, margin, or formula exists",
+        "required_output": "minimum_lift_velocity_or_progress"
+      },
+      "required_input_fields": [
+        "bowl_z_at_endpoint",
+        "bowl_z_at_initial_lift_onset"
+      ],
+      "resolved_semantic_definition": "minimum positive source lift progress with one-quantum safety subtraction",
+      "test_cases": [
+        "min of two sources",
+        "nonpositive blocks"
+      ],
+      "units": "meter"
+    },
+    {
+      "authority_source": [
+        "authorization attachment sha256:f596eb26379777d26d92d4ba888ecfb518cbb7d2cef89bfcc49b0fa6452c5e36",
+        "F4_A1B_PROTOCOL_INCOMPLETE.json#incomplete_definitions",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#fixed_preregistered_constants",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#calibration_algorithms",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#skill_budget_algorithm",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/config/osc_pose.json",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/base_controller.py#scale_action",
+        "c3g/action/adapter.py#EEFDeltaAdapter"
+      ],
+      "deterministic_formula": "min(source_handoff_clearance_m)-0.05",
+      "edge_case_behavior": "must be finite and >0; failure-parent geometry forbidden",
+      "failure_state": "F4_A1B_BLOCKED_HANDOFF_CLEARANCE",
+      "gap_id": "F4-A1B-GAP-09",
+      "original_missing_definition": {
+        "issue": "no source statistic, margin, or formula exists",
+        "required_output": "handoff_lift_clearance"
+      },
+      "required_input_fields": [
+        "bowl_z_at_endpoint",
+        "ramekin_z_at_endpoint"
+      ],
+      "resolved_semantic_definition": "bowl-relative-to-ramekin vertical clearance at endpoint",
+      "test_cases": [
+        "min of two sources",
+        "nonfinite blocks"
+      ],
+      "units": "meter"
+    },
+    {
+      "authority_source": [
+        "authorization attachment sha256:f596eb26379777d26d92d4ba888ecfb518cbb7d2cef89bfcc49b0fa6452c5e36",
+        "F4_A1B_PROTOCOL_INCOMPLETE.json#incomplete_definitions",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#fixed_preregistered_constants",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#calibration_algorithms",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#skill_budget_algorithm",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/config/osc_pose.json",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/base_controller.py#scale_action",
+        "c3g/action/adapter.py#EEFDeltaAdapter"
+      ],
+      "deterministic_formula": "intersection if hard workspace exists, else expanded source AABB",
+      "edge_case_behavior": "empty intersection blocks; fallback carries both labels",
+      "failure_state": "F4_A1B_BLOCKED_WORKSPACE_CALIBRATION",
+      "gap_id": "F4-A1B-GAP-10",
+      "original_missing_definition": {
+        "issue": "intersection priority is stated but robot reachability and BDDL/table regions have no deterministic numeric extraction mapping",
+        "required_output": "workspace_min_xyz/workspace_max_xyz"
+      },
+      "required_input_fields": [
+        "hard_workspace_optional",
+        "successful_source_eef_positions"
+      ],
+      "resolved_semantic_definition": "hard_workspace intersection expanded_successful_AABB when hard authority exists; otherwise expanded_successful_AABB",
+      "test_cases": [
+        "fallback label",
+        "intersection",
+        "finite ordered bounds"
+      ],
+      "units": "meter"
+    },
+    {
+      "authority_source": [
+        "authorization attachment sha256:f596eb26379777d26d92d4ba888ecfb518cbb7d2cef89bfcc49b0fa6452c5e36",
+        "F4_A1B_PROTOCOL_INCOMPLETE.json#incomplete_definitions",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#fixed_preregistered_constants",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#calibration_algorithms",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#skill_budget_algorithm",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/config/osc_pose.json",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/base_controller.py#scale_action",
+        "c3g/action/adapter.py#EEFDeltaAdapter"
+      ],
+      "deterministic_formula": "translation=min(authority,max_demo_translation); rotation=min(authority,max_demo_SO3)",
+      "edge_case_behavior": "increments must be finite and >0",
+      "failure_state": "F4_A1B_BLOCKED_CONNECTOR_CALIBRATION",
+      "gap_id": "F4-A1B-GAP-11",
+      "original_missing_definition": {
+        "issue": "no definition or formula exists",
+        "required_output": "maximum connector velocity"
+      },
+      "required_input_fields": [
+        "executed_eef_pose",
+        "controller_action_scale"
+      ],
+      "resolved_semantic_definition": "separate translation and rotation connector increments",
+      "test_cases": [
+        "controller cap",
+        "SO3 not quaternion diff"
+      ],
+      "units": "meter/step and radian/step"
+    },
+    {
+      "authority_source": [
+        "authorization attachment sha256:f596eb26379777d26d92d4ba888ecfb518cbb7d2cef89bfcc49b0fa6452c5e36",
+        "F4_A1B_PROTOCOL_INCOMPLETE.json#incomplete_definitions",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#fixed_preregistered_constants",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#calibration_algorithms",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#skill_budget_algorithm",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/config/osc_pose.json",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/base_controller.py#scale_action",
+        "c3g/action/adapter.py#EEFDeltaAdapter"
+      ],
+      "deterministic_formula": "each boundary is a frozen landmark; duration=max(0,end-start)",
+      "edge_case_behavior": "zero duration allowed; monotonic end ordering mandatory",
+      "failure_state": "F4_A1B_BLOCKED_STAGE_BOUNDARY",
+      "gap_id": "F4-A1B-GAP-12",
+      "original_missing_definition": {
+        "issue": "skill-budget formula references stages without mapping the A1b landmarks to stage start/end timesteps",
+        "required_output": "S0-through-S5 stage boundaries"
+      },
+      "required_input_fields": [
+        "decision_boundaries",
+        "pregrasp",
+        "alignment",
+        "contact",
+        "close",
+        "stable_grasp",
+        "initial_lift",
+        "handoff"
+      ],
+      "resolved_semantic_definition": "exact S0-S5 boundaries in stage_boundary_contract",
+      "test_cases": [
+        "all inequalities",
+        "zero S4"
+      ],
+      "units": "environment step"
+    },
+    {
+      "authority_source": [
+        "authorization attachment sha256:f596eb26379777d26d92d4ba888ecfb518cbb7d2cef89bfcc49b0fa6452c5e36",
+        "F4_A1B_PROTOCOL_INCOMPLETE.json#incomplete_definitions",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#fixed_preregistered_constants",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#calibration_algorithms",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#skill_budget_algorithm",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/config/osc_pose.json",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/base_controller.py#scale_action",
+        "c3g/action/adapter.py#EEFDeltaAdapter"
+      ],
+      "deterministic_formula": "max_duration[S_i]=max(source0_duration[S_i],source1_duration[S_i])",
+      "edge_case_behavior": "negative duration blocks; zero allowed",
+      "failure_state": "F4_A1B_BLOCKED_STAGE_DURATION",
+      "gap_id": "F4-A1B-GAP-13",
+      "original_missing_definition": {
+        "issue": "cannot be resolved without the missing stage-boundary mapping",
+        "required_output": "maximum per-stage duration"
+      },
+      "required_input_fields": [
+        "source_stage_boundaries"
+      ],
+      "resolved_semantic_definition": "per named stage maximum across exactly two canonical sources",
+      "test_cases": [
+        "source max",
+        "nonnegative"
+      ],
+      "units": "actions"
+    },
+    {
+      "authority_source": [
+        "authorization attachment sha256:f596eb26379777d26d92d4ba888ecfb518cbb7d2cef89bfcc49b0fa6452c5e36",
+        "F4_A1B_PROTOCOL_INCOMPLETE.json#incomplete_definitions",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#fixed_preregistered_constants",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#calibration_algorithms",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#skill_budget_algorithm",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/config/osc_pose.json",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/base_controller.py#scale_action",
+        "c3g/action/adapter.py#EEFDeltaAdapter"
+      ],
+      "deterministic_formula": "connector_steps+sum(maximum_per_stage_duration[S1:S5])",
+      "edge_case_behavior": "no A1c template or remaining horizon input",
+      "failure_state": "F4_A1B_R0_CIRCULAR_DEPENDENCY_UNRESOLVED",
+      "gap_id": "F4-A1B-GAP-14",
+      "original_missing_definition": {
+        "issue": "formula references accepted source templates, but template construction is an A1c operation after A1b",
+        "required_output": "maximum corrective skill duration"
+      },
+      "required_input_fields": [
+        "connector_steps",
+        "maximum_per_stage_duration_S1_S5"
+      ],
+      "resolved_semantic_definition": "A1c-independent corrective budget from connector and S1-S5 maxima",
+      "test_cases": [
+        "DAG acyclic",
+        "S0 excluded"
+      ],
+      "units": "actions"
+    },
+    {
+      "authority_source": [
+        "authorization attachment sha256:f596eb26379777d26d92d4ba888ecfb518cbb7d2cef89bfcc49b0fa6452c5e36",
+        "F4_A1B_PROTOCOL_INCOMPLETE.json#incomplete_definitions",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#fixed_preregistered_constants",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#calibration_algorithms",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#skill_budget_algorithm",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/config/osc_pose.json",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/base_controller.py#scale_action",
+        "c3g/action/adapter.py#EEFDeltaAdapter"
+      ],
+      "deterministic_formula": "maximum_per_stage_duration[segment]+5",
+      "edge_case_behavior": "fixed +5; never outcome-adapted",
+      "failure_state": "F4_A1B_BLOCKED_SEGMENT_DURATION",
+      "gap_id": "F4-A1B-GAP-15",
+      "original_missing_definition": {
+        "issue": "per-segment timeout margin is given but segment identity and interval endpoints are not frozen",
+        "required_output": "maximum segment duration"
+      },
+      "required_input_fields": [
+        "maximum_per_stage_duration"
+      ],
+      "resolved_semantic_definition": "segment identity is each named S0-S5 stage",
+      "test_cases": [
+        "each of six stages",
+        "margin exactly five"
+      ],
+      "units": "actions"
+    },
+    {
+      "authority_source": [
+        "authorization attachment sha256:f596eb26379777d26d92d4ba888ecfb518cbb7d2cef89bfcc49b0fa6452c5e36",
+        "F4_A1B_PROTOCOL_INCOMPLETE.json#incomplete_definitions",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#fixed_preregistered_constants",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#calibration_algorithms",
+        "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#skill_budget_algorithm",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/config/osc_pose.json",
+        "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/base_controller.py#scale_action",
+        "c3g/action/adapter.py#EEFDeltaAdapter"
+      ],
+      "deterministic_formula": "all canonical source intervals must remain non-triggering under final tolerances; no threshold or endpoint is recomputed",
+      "edge_case_behavior": "any self-trigger blocks; contact loss shorter than 3 steps does not trigger; feedback into endpoint selection is forbidden",
+      "failure_state": "F4_A1B_BLOCKED_SELF_CONTRADICTION",
+      "gap_id": "F4-A1B-GAP-16",
+      "original_missing_definition": {
+        "issue": "drop/slip tolerance baseline and stable-interval end are insufficiently specified for deterministic replay",
+        "required_output": "calibration self-contradiction evaluation"
+      },
+      "required_input_fields": [
+        "bilateral_contact",
+        "T_eef_bowl",
+        "bowl_z",
+        "raw_drop_slip_signals",
+        "first_stable_grasp",
+        "handoff"
+      ],
+      "resolved_semantic_definition": "after provisional raw-event endpoint selection and tolerance calculation, replay the final calibrated drop/slip rule from first stable grasp through handoff without moving any landmark",
+      "test_cases": [
+        "baseline unique",
+        "endpoint unique",
+        "three-step loss triggers",
+        "no endpoint feedback"
+      ],
+      "units": "boolean"
+    }
+  ],
+  "runtime_counters": {
+    "a1a_numerical_trajectory_rows_read": 0,
+    "a1c_template_built": 0,
+    "candidate_branch": 0,
+    "critic_training": 0,
+    "env_step": 0,
+    "f4_a2_branch": 0,
+    "failure_parent_access": 0,
+    "policy_inference": 0,
+    "provider_request": 0,
+    "simulator_reset": 0,
+    "threshold_calculated": 0
+  },
+  "schema_version": "c3g_f4_a1b_r0_definition_completion_v1",
+  "skill_budget_contract": {
+    "connector_steps": "max(translation_connector_steps,rotation_connector_steps)",
+    "corrective_skill_steps": "connector_steps+sum(maximum_per_stage_duration[S1:S5])",
+    "evaluation_order": [
+      "raw_event_landmarks",
+      "S0_S5_boundaries",
+      "source_stage_durations",
+      "maximum_per_stage_durations",
+      "connector_upper_bound",
+      "corrective_skill_steps",
+      "skill_safety_margin",
+      "pi05_continuation_reserve",
+      "required_remaining_horizon"
+    ],
+    "forbidden_dependencies": [
+      "remaining_horizon->stage_boundary",
+      "failure_parent->skill_duration",
+      "skill_budget->handoff_boundary",
+      "A1c_template->corrective_skill_steps"
+    ],
+    "maximum_per_stage_duration": "max(duration for that named stage across the two canonical sources)",
+    "maximum_segment_duration": "maximum_per_stage_duration[segment]+5",
+    "pi05_continuation_reserve_actions": 100,
+    "required_remaining_horizon": "corrective_skill_steps+20+100",
+    "rotation_connector_steps": "ceil(pi/maximum_connector_rotation_increment)",
+    "skill_safety_margin_actions": 20,
+    "translation_connector_steps": "ceil(workspace_diagonal/maximum_connector_translation_increment)"
+  },
+  "skill_budget_dependency_graph": {
+    "acyclic_by_construction": true,
+    "edges": [
+      [
+        "raw_event_landmarks",
+        "S0_S5_boundaries"
+      ],
+      [
+        "S0_S5_boundaries",
+        "source_stage_durations"
+      ],
+      [
+        "source_stage_durations",
+        "maximum_per_stage_durations"
+      ],
+      [
+        "workspace_bounds",
+        "workspace_diagonal"
+      ],
+      [
+        "workspace_diagonal",
+        "translation_connector_steps"
+      ],
+      [
+        "maximum_connector_translation_increment",
+        "translation_connector_steps"
+      ],
+      [
+        "maximum_connector_rotation_increment",
+        "rotation_connector_steps"
+      ],
+      [
+        "translation_connector_steps",
+        "connector_steps"
+      ],
+      [
+        "rotation_connector_steps",
+        "connector_steps"
+      ],
+      [
+        "connector_steps",
+        "corrective_skill_steps"
+      ],
+      [
+        "maximum_per_stage_durations",
+        "corrective_skill_steps"
+      ],
+      [
+        "corrective_skill_steps",
+        "required_remaining_horizon"
+      ],
+      [
+        "r0_skill_safety_margin",
+        "required_remaining_horizon"
+      ],
+      [
+        "pi05_continuation_reserve",
+        "required_remaining_horizon"
+      ]
+    ],
+    "forbidden_edges": [
+      [
+        "required_remaining_horizon",
+        "S0_S5_boundaries"
+      ],
+      [
+        "failure_parent_remaining_horizon",
+        "corrective_skill_steps"
+      ],
+      [
+        "corrective_skill_steps",
+        "raw_event_landmarks"
+      ],
+      [
+        "A1c_template",
+        "corrective_skill_steps"
+      ]
+    ],
+    "nodes": [
+      "raw_event_landmarks",
+      "S0_S5_boundaries",
+      "source_stage_durations",
+      "maximum_per_stage_durations",
+      "workspace_bounds",
+      "workspace_diagonal",
+      "maximum_connector_translation_increment",
+      "maximum_connector_rotation_increment",
+      "translation_connector_steps",
+      "rotation_connector_steps",
+      "connector_steps",
+      "corrective_skill_steps",
+      "r0_skill_safety_margin",
+      "pi05_continuation_reserve",
+      "required_remaining_horizon"
+    ]
+  },
+  "stable_lift_contract": {
+    "anti_cycle_rule": "endpoint E consumes only frozen raw_drop_slip_signals; final calibrated transform/contact-loss drop/slip is evaluated later by the self-contradiction gate and never feeds back to move the endpoint",
+    "endpoint": "minimum candidate timestep; if tied use event_tie_break_contract.stable_lift_A_to_E_tie_break",
+    "endpoint_candidates": {
+      "A_vertical_stagnation": "first step ending a complete 10-step prefix after lift onset whose net bowl-z progress from the boundary baseline is <=translation_action_quantum; any raw drop/slip in that prefix is candidate E and has higher priority",
+      "B_transport_onset": "first step ending a complete 10-step prefix with strictly decreasing bowl-to-plate Euclidean distance at all 10 transitions while stable grasp remains active",
+      "C_terminal_success": "first terminal-success step",
+      "D_release_open": "first executed gripper command <=0 after close/hold",
+      "E_drop_slip": "first raw drop/slip onset from the frozen A1a drop_slip_raw_signals channel; this raw channel is used for endpoint selection so the endpoint cannot depend on the later calibrated jitter tolerance"
+    },
+    "handoff": "first policy decision boundary after the endpoint at which stable grasp, no bowl-ramekin contact, stable initial-lift, no drop/slip, and close/hold remain true for all 10 executed prefix steps",
+    "handoff_clearance_m": "min(source_handoff_clearance_m)-0.05",
+    "initial_lift_onset": "first step of the earliest four-step run with stable grasp active, bowl-ramekin contact false after true-to-false transition, positive bowl-z displacement, and no drop/release",
+    "invalid_endpoint": "release, raw drop/slip, or non-success terminal before a qualifying A/B/C endpoint blocks that source",
+    "minimum_lift_progress_m": "min(source_lift_progress_m)-0.05",
+    "source_handoff_clearance_m": "bowl_z[endpoint]-ramekin_z[endpoint]",
+    "source_lift_progress_m": "bowl_z[endpoint]-bowl_z[initial_lift_onset]",
+    "stable_grasp": "earliest fifth consecutive executed step in the earliest maximal close+bilateral-contact+no-raw-drop run of length >=5"
+  },
+  "stage_boundary_contract": {
+    "S0_MOVE_TO_PREGRASP": {
+      "duration": "end-start",
+      "end": "frozen pregrasp anchor",
+      "start": "earliest policy decision boundary b such that every one-step EEF-to-bowl distance increase on (b,pregrasp_anchor] is <= translation_action_quantum"
+    },
+    "S1_ALIGN_WITH_BOWL": {
+      "duration": "end-start",
+      "end": "alignment anchor",
+      "start": "S0.end"
+    },
+    "S2_DESCEND_TO_CONTACT": {
+      "duration": "end-start",
+      "end": "first object-attributed EEF/finger-to-bowl contact",
+      "start": "S1.end"
+    },
+    "S3_CLOSE_AND_HOLD": {
+      "duration": "end-start",
+      "end": "first stable-grasp timestep",
+      "start": "min(first executed gripper-close onset,S2.end)",
+      "unexecuted_policy_tail_forbidden": true
+    },
+    "S4_VERIFY_GRASP": {
+      "duration": "end-start",
+      "end": "initial-lift onset",
+      "invariant": "stable grasp remains active throughout",
+      "start": "S3.end",
+      "zero_duration_allowed": true
+    },
+    "S5_INITIAL_LIFT": {
+      "duration": "end-start",
+      "end": "unique handoff-eligible decision boundary",
+      "start": "initial-lift onset"
+    },
+    "monotonic_invariants": [
+      "S0.start<=S0.end",
+      "S0.end<=S1.end",
+      "S1.end<=S2.end",
+      "S2.end<=S3.end",
+      "S3.end<=S4.end",
+      "S4.end<=S5.end"
+    ]
+  },
+  "status": "F4_A1B_R0_DETERMINISTIC_DEFINITION_COMPLETION_PASS",
+  "task_id": "F4-A1b-R0",
+  "unresolved_gap_count": 0,
+  "workspace_connector_contract": {
+    "authority_audit": {
+      "authoritative_hard_workspace_present": false,
+      "osc_pose.orientation_limits": null,
+      "osc_pose.position_limits": null,
+      "panda_robot_xml_explicit_cartesian_workspace": false,
+      "selected_resolution_mode": "successful-source AABB expanded by one translation action quantum",
+      "task_bddl_explicit_robot_reachability_bounds": false
+    },
+    "claim_exclusion": "NOT A ROBOT_GLOBAL_WORKSPACE CLAIM",
+    "controller_rotation_increment_limit_rad": 0.5,
+    "controller_translation_increment_limit_m": 0.05,
+    "fallback_label": "DEVELOPMENT_TEACHER_WORKSPACE_ONLY",
+    "hard_workspace_priority": "explicit finite controller/robot Cartesian hard workspace, if present",
+    "maximum_connector_rotation_increment": "min(controller_rotation_increment_limit,maximum demonstrated per-step SO(3) geodesic increment across both canonical sources)",
+    "maximum_connector_translation_increment": "min(controller_translation_increment_limit,maximum demonstrated per-step translation norm across both canonical sources)",
+    "quaternion_element_difference_forbidden": true,
+    "resolved_workspace": "hard_workspace intersection expanded_successful_AABB when hard authority exists; otherwise expanded_successful_AABB",
+    "successful_AABB": "componentwise min/max over both canonical-success EEF positions from pregrasp through handoff inclusive, expanded on each face by translation_action_quantum"
+  }
+}

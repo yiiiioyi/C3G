@@ -1,0 +1,357 @@
+{
+  "trace_report": {
+    "formalized_procedure": [
+      {
+        "step": "S1",
+        "consumes": [
+          "LIBERO BDDL file"
+        ],
+        "produces": [
+          "goal predicates",
+          "protected predicates",
+          "contract C"
+        ],
+        "note": "Quote: \"Parse each preregistered LIBERO BDDL task into goal predicates and protected predicates; input is the existing BDDL file and output is contract C.\" Goal predicates have a named BDDL producer, but protected predicates do not: the text supplies neither a BDDL field nor a deterministic rule selecting invariants from initial predicates."
+      },
+      {
+        "step": "S2",
+        "consumes": [
+          "registered MuJoCo model/data",
+          "actual recovery-call schema"
+        ],
+        "produces": [
+          "geometry X",
+          "runtime schema R"
+        ],
+        "note": "Quote: \"At a preregistered recovery checkpoint, read the LIBERO MuJoCo model/data and the existing recovery-call schema; input is simulator state plus runtime types and output is geometry X and schema R, with no frozen-policy forward call.\" The concrete interface in the dry-run accepts a Cartesian scripted prefix followed by the frozen policy."
+      },
+      {
+        "step": "S3",
+        "consumes": [
+          "contract C",
+          "fixed grammar"
+        ],
+        "produces": [
+          "ordered stream of acyclic 1--5-node symbolic event graphs"
+        ],
+        "note": "Quote: \"Enumerate acyclic event graphs of one to five nodes from {unload, release, free-space transit, reacquire, reassert-contract}; input is C and a fixed grammar, and output is an outcome-unscored stream ordered by graph length and canonical token order.\" The grammar, event pre/postconditions, and checkpoint-valid token set are not defined."
+      },
+      {
+        "step": "S4",
+        "consumes": [
+          "symbolic graph G",
+          "geometry X",
+          "runtime schema R"
+        ],
+        "produces": [
+          "witness tuple w or static rejection"
+        ],
+        "note": "Quote: \"Ground every node and edge using robosuite/MuJoCo collision queries, robot kinematics, contact-set feasibility, and runtime type checking; input is a graph, X, and R, and output is either its witness tuple w or a static rejection.\" Contact-set feasibility, symbolic predicate deltas, and lowering to runtime calls have no producer or algorithm."
+      },
+      {
+        "step": "S5",
+        "consumes": [
+          "G",
+          "w",
+          "actual Cartesian scripted-prefix interface"
+        ],
+        "produces": [
+          "claimed executable guarded recovery program"
+        ],
+        "note": "Quote: \"Compile each witnessed graph into the same frozen-policy recovery-program interface used by EQCRG; input is G and w, and output is an executable guarded program whose events update the policy's subgoal/constraint input and thereby change its downstream action sequence when the branch is later run.\" Dual reading A (literal symbolic calls): the actual interface rejects all five event calls and exposes no policy subgoal/constraint input. Dual reading B (offline lowering): no event-to-Cartesian compiler, trajectory samples, guard-lowering rules, or event semantics are produced by S1--S4."
+      },
+      {
+        "step": "S6",
+        "consumes": [
+          "compiled program",
+          "witnesses",
+          "contact changes",
+          "BDDL deltas",
+          "3D corridor homotopy words",
+          "runtime-call types"
+        ],
+        "produces": [
+          "bisimulation-minimized canonical quotient key tau(G)"
+        ],
+        "note": "Quote: \"Compute tau(G) by labeling contact changes, BDDL predicate deltas, corridor homotopy words, and runtime-call types, then bisimulation-minimizing and canonically serializing the graph; input is the compiled program and witnesses, and output is a quotient key.\" The transition semantics and label-equivalence relation required for bisimulation are absent; in 3D, two sampled collision-free routes do not by themselves yield homotopy words."
+      },
+      {
+        "step": "S7",
+        "consumes": [
+          "ordered (G, tau(G)) stream"
+        ],
+        "produces": [
+          "four-entry frozen portfolio"
+        ],
+        "note": "Quote: \"Emit the first canonical representative for each unseen tau until four representatives are frozen, padding with an explicit null branch if needed; input is the ordered stream and output is one four-entry portfolio with no scoring, ranking, or outcome feedback.\" The original text leaves null-class accounting ambiguous; the proposed patch fixes the realized-class numerator convention while retaining denominator four."
+      },
+      {
+        "step": "S8",
+        "consumes": [
+          "four fresh branches per generator at each of 18 checkpoints"
+        ],
+        "produces": [
+          "effective-class fraction",
+          "portfolio recovery success"
+        ],
+        "note": "Quote: \"Execute the frozen portfolio only in the preregistered fresh pilot, log action/contact traces and task success separately, and apply the preregistered realized-trace quotient solely for evaluation; input is four fresh branches and output is effective-class fraction and portfolio recovery success, neither of which feeds generation.\" The main EQCG/EQCRG comparison already consumes 18*(4+4)=144 branches; the separately recompiled four-per-checkpoint control has no remaining branches."
+      }
+    ],
+    "dry_run": {
+      "instance": "One checkpoint T0/reset0/cp0; a minimal BDDL-like task with initial predicates On(mug,table), Open(drawer) and goal In(mug,drawer); a maximal five-event graph [unload, release, free-space transit, reacquire, reassert-contract]; actual accepted runtime type {cartesian_scripted_prefix}; two sampled collision-free 3D detours around one axis-aligned box; 18 checkpoints with four EQCG and four EQCRG branches each.",
+      "execution": {
+        "mode": "executed",
+        "script": "phase2_coherence/dry_run.py (stdlib-only; loads only phase2_generate_output.json and phase2_select_output.json). Key operations: actual_runtime_calls={'cartesian_scripted_prefix'}; test five policy_subgoal:<event> calls; test existence of event_to_cartesian_compiler; read minimal_bddl.get('protected'); sample two 3D paths for collision; require all tau label fields non-None; compute 18*(4+4), 18*(4+4+4), null-padding fractions, and independent naive-prefix acceptance.",
+        "output": "INTERFACE accepted_types=['cartesian_scripted_prefix']; LITERAL_SYMBOLIC accepted=0/5; OFFLINE_PREFIX compiler_defined=False compiled_prefix=None; BDDL goals=['In(mug,drawer)'] protected=None; EVENT_PRECONDITIONS defined=0/5; CORRIDORS collision_free={'above': True, 'below': True} homotopy_words={'above': None, 'below': None}; TAU node_label={'contact_set_change': None, 'bddl_predicate_delta': None, 'corridor_homotopy_word': None, 'runtime_call_type': None} tau_defined=False; BRANCHES main=144 additional_control=216 replacement_main_eqcg=0; PADDING inflation=0.25 for valid_classes 0,1,2,3 under included-null reading; REGISTRY explicit=0 unique=0 required=18; NAIVE accepted=4/4 EQCG_literal=0/5 EQCG_offline_prefix=None."
+      },
+      "computed_quantities": [
+        {
+          "quantity": "literal EQCG runtime acceptance",
+          "value": "0/5",
+          "arithmetic": "None of the five policy_subgoal:<event> call types equals the sole accepted type cartesian_scripted_prefix."
+        },
+        {
+          "quantity": "offline-lowered EQCG prefixes",
+          "value": "0",
+          "arithmetic": "event_to_cartesian_compiler is absent, hence compiled_prefix=None."
+        },
+        {
+          "quantity": "automatically produced protected predicates",
+          "value": "0 fields / None",
+          "arithmetic": "minimal_bddl contains initial and goal only; minimal_bddl.get('protected') returns None."
+        },
+        {
+          "quantity": "executable homotopy labels and tau",
+          "value": "0/2 homotopy words; tau_defined=False",
+          "arithmetic": "Both paths pass 101 samples per segment without box intersection, but no homotopy-word producer exists; all four required node-label fields remain None, so all(v is not None)=False."
+        },
+        {
+          "quantity": "branch allocation",
+          "value": "144 main; 216 with additional control; 0 main EQCG if control replaces EQCG",
+          "arithmetic": "18*(4 EQCG+4 EQCRG)=144; adding 4 controls gives 18*12=216; replacing the four EQCG arms leaves zero executions of the claimed EQCG condition."
+        },
+        {
+          "quantity": "null-padding metric inflation",
+          "value": "+0.25 effective-class fraction",
+          "arithmetic": "If repeated nulls form one counted class, (k+1)/4-k/4=1/4 for k=0,1,2,3."
+        }
+      ],
+      "anomalies": [
+        "The literal reading produces 0/5 accepted event calls; the offline-compiler reading produces no prefix, so no EQCG branch is executable.",
+        "Protected predicates are None, so edge-preservation admission cannot execute.",
+        "Two collision-free 3D paths receive 0/2 homotopy words and tau_defined=False.",
+        "The negative control requires 216 total branches if additional, 50% beyond 144; if substitutive it deletes the main EQCG sample.",
+        "Counting a null class inflates the fixed-denominator metric by exactly 0.25."
+      ]
+    },
+    "degenerate_probes": [
+      {
+        "probe": "empty enumerated graph stream / k=0 valid classes",
+        "behavior": "S7 pads all four entries with nulls; before patch, counting the repeated null as a realized class yields 1/4 although no recovery program exists.",
+        "finding": "Patch the evaluation convention to exclude null branches from the numerator while retaining denominator four."
+      },
+      {
+        "probe": "single valid class plus three nulls",
+        "behavior": "Before patch the included-null reading reports 2/4 rather than 1/4, a +0.25 artifact.",
+        "finding": "Same null-accounting wording defect."
+      },
+      {
+        "probe": "all candidate events invalid at the initial perturbation checkpoint",
+        "behavior": "Literal interface acceptance is 0/5 and the alternative compiler reading produces no Cartesian prefix; enumeration can reject every graph and only emit nulls.",
+        "finding": "Blocking obstacle hole: event production and lowering require redesign."
+      },
+      {
+        "probe": "all-identical tau values / ties at every quotient key",
+        "behavior": "If tau existed, S7 deterministically keeps the lexicographically first and pads three nulls; termination is defined, but the unpatched metric gains one null class.",
+        "finding": "Local null-accounting patch suffices only for the metric; tau itself remains undefined."
+      },
+      {
+        "probe": "maximum five-node graph",
+        "behavior": "Five symbolic event calls yield 0 accepted calls and zero event preconditions are defined; no executable guarded program is produced.",
+        "finding": "Blocking under both defensible compilation readings."
+      },
+      {
+        "probe": "all 18 checkpoints with main and negative-control conditions",
+        "behavior": "Main comparison uses all 144 branches; a full four-control portfolio at each checkpoint raises the count to 216.",
+        "finding": "Blocking fixed-budget inconsistency in the locked falsification protocol."
+      }
+    ],
+    "claim_step_map": [
+      {
+        "claim": "Every admitted graph has accepted runtime calls and compiles into an executable guarded program that updates policy subgoals/constraints.",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "0/5 literal event calls accepted; no offline compiler or policy subgoal/constraint interface exists."
+      },
+      {
+        "claim": "Every edge preserves protected predicates parsed from LIBERO BDDL.",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "protected=None in the minimal BDDL-like input; no selection rule is constructed."
+      },
+      {
+        "claim": "tau(G) canonically identifies pre-execution equivalence by bisimulation over contact, predicate, homotopy, and runtime labels.",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "a defined transition system",
+          "a label-equivalence relation",
+          "a sound 3D corridor-homotopy classifier",
+          "defined event/contact and BDDL-delta semantics",
+          "successful runtime lowering"
+        ],
+        "arbitration": "proof-obligations",
+        "measured": "0/2 homotopy words and tau_defined=False."
+      },
+      {
+        "claim": "Generation is outcome-blind.",
+        "established_by": "S1--S7",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "The pilot uses exactly 144 branches while also evaluating the recompiled negative control.",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "144 branches cover only main EQCG+EQCRG; additional controls require 216."
+      },
+      {
+        "claim": "Different minimized event/contact/homotopy signatures often induce different frozen-policy behaviors.",
+        "established_by": "S8 (future experiment only)",
+        "strength_grade": "empirical",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      }
+    ],
+    "naive_comparison": {
+      "declared_branch": "(i) false-premise",
+      "naive_version": "Submit the four existing nominal/depth/yaw/lateral Cartesian scripted prefixes through the actual recovery interface and then invoke the same frozen-policy suffix.",
+      "instance_behavior": {
+        "naive": "4/4 Cartesian scripted prefixes are type-accepted.",
+        "mechanism": "Literal EQCG accepts 0/5 symbolic event calls; the alternative offline-lowering reading produces compiled_prefix=None.",
+        "divergence": "naive minus EQCG interface acceptance is 4 executable prefixes; EQCG produces zero executable prefixes."
+      },
+      "verdict": "equivalent_to_naive",
+      "reasoning": "The declared obstacle is controller-facing non-equivalence under the actual interface, but the candidate's additional event/contact/homotopy machinery never reaches that interface under either defensible reading. It therefore cannot demonstrate its promised fix; the only executable mechanism on the instance is the naive Cartesian-prefix baseline."
+    }
+  },
+  "verdict": "patched",
+  "unrepaired": [
+    {
+      "finding": "The actual EQCRG consumer accepts a Cartesian scripted prefix followed by the frozen policy; it exposes neither symbolic recovery-program calls nor a policy subgoal/constraint input. Under the literal reading, all five EQCG event calls are rejected; under the offline-compiler reading, no event-to-Cartesian compiler or guard-lowering producer exists. This is the candidate's own interface-executability obstacle and requires redesign.",
+      "severity": "blocking",
+      "why_not_repaired": "Adding a symbolic policy interface or designing an event-to-Cartesian motion compiler changes what the mechanism is; abstaining or falling back to nominal arms would sidestep the declared obstacle.",
+      "verbatim_step_quote": "5. Compile each witnessed graph into the same frozen-policy recovery-program interface used by EQCRG; input is G and w, and output is an executable guarded program whose events update the policy's subgoal/constraint input and thereby change its downstream action sequence when the branch is later run.",
+      "executed_evidence": "dry_run.py sets actual_runtime_calls={'cartesian_scripted_prefix'}, constructs five policy_subgoal:<event> calls, and checks their types; stdout: INTERFACE accepted_types=['cartesian_scripted_prefix']; LITERAL_SYMBOLIC accepted=0/5 results=[False, False, False, False, False]. It then checks for candidate field event_to_cartesian_compiler; stdout: OFFLINE_PREFIX compiler_defined=False compiled_prefix=None. Thus both defensible readings produce zero executable EQCG prefixes, while NAIVE accepted=4/4.",
+      "reading_dependence": "reading_robust"
+    },
+    {
+      "finding": "The event tokens unload, release, free-space transit, reacquire, and reassert-contract have no produced preconditions, effects, checkpoint-validity rule, or accepted runtime representation. At an initial perturbation checkpoint all five may be invalid, leaving only null padding; enumerating token strings is not an executable recovery grammar.",
+      "severity": "blocking",
+      "why_not_repaired": "Defining event semantics and a checkpoint-conditioned event producer is a new planning model, not a wording correction, and skipping invalid event regimes would evade the mechanism's generative redesign.",
+      "verbatim_step_quote": "3. Enumerate acyclic event graphs of one to five nodes from {unload, release, free-space transit, reacquire, reassert-contract}; input is C and a fixed grammar, and output is an outcome-unscored stream ordered by graph length and canonical token order.",
+      "executed_evidence": "dry_run.py instantiates exactly the five specified tokens at T0/reset0/cp0. Stdout: EVENT_PRECONDITIONS defined=0/5; LITERAL_SYMBOLIC accepted=0/5; OFFLINE_PREFIX compiler_defined=False compiled_prefix=None. The maximum-size graph consequently has zero defined event preconditions and zero accepted/lowered calls.",
+      "reading_dependence": "reading_robust"
+    },
+    {
+      "finding": "Step 1 assumes protected predicates can be parsed from an existing LIBERO BDDL task, but no automatic producer or deterministic selection rule is specified. Goal predicates alone do not identify which initial relations must remain invariant, so the protected-edge admission test is undefined.",
+      "severity": "blocking",
+      "why_not_repaired": "Choosing protected invariants from BDDL initial facts requires a new task-semantics rule, annotations, or a conservative invariant-analysis design; none is a patch-only clarification.",
+      "verbatim_step_quote": "1. Parse each preregistered LIBERO BDDL task into goal predicates and protected predicates; input is the existing BDDL file and output is contract C.",
+      "executed_evidence": "dry_run.py creates a minimal BDDL-like object with initial=['On(mug,table)','Open(drawer)'] and goal=['In(mug,drawer)'], then evaluates minimal_bddl.get('protected'). Stdout: BDDL goals=['In(mug,drawer)'] protected=None. Therefore the protected-predicate count is zero/undefined and edge preservation cannot be evaluated.",
+      "reading_dependence": "reading_robust"
+    },
+    {
+      "finding": "The 3D corridor homotopy word and the labeled-transition/bisimulation semantics are underdefined. Collision-free sampled corridors do not produce homotopy labels, and without those labels plus event effects the canonical quotient tau(G) cannot be computed.",
+      "severity": "blocking",
+      "why_not_repaired": "A sound 3D path-equivalence construction (obstacle decomposition/cuts or another explicit topological invariant), event transition semantics, and label equivalence are load-bearing new algorithmic components.",
+      "verbatim_step_quote": "6. Compute tau(G) by labeling contact changes, BDDL predicate deltas, corridor homotopy words, and runtime-call types, then bisimulation-minimizing and canonically serializing the graph; input is the compiled program and witnesses, and output is a quotient key.",
+      "executed_evidence": "dry_run.py samples 101 points per segment for two detours around a 3D box. Stdout: CORRIDORS collision_free={'above': True, 'below': True} homotopy_words={'above': None, 'below': None}. It assembles the four required node-label fields, all None; stdout: TAU node_label={'contact_set_change': None, 'bddl_predicate_delta': None,'corridor_homotopy_word': None,'runtime_call_type': None} tau_defined=False.",
+      "reading_dependence": "reading_robust"
+    },
+    {
+      "finding": "The negative control requires recompiled collapsed-topology EQCG candidates but the 18*(4 EQCG+4 EQCRG)=144 main branches already exhaust the declared allocation. Running four controls per checkpoint requires 216 branches; substituting them for the four EQCG branches leaves zero main EQCG observations, so the claimed comparison and control cannot coexist within 144.",
+      "severity": "blocking",
+      "why_not_repaired": "The falsification_prediction and compute_budget are locked fields. Repair requires changing the experimental allocation or control design, which this coherence gate is forbidden to patch.",
+      "verbatim_step_quote": "Preregister 18 LIBERO task/reset/checkpoint triples, freeze four EQCG programs and the four nominal/depth/yaw/lateral EQCRG arms at each checkpoint, then execute four fresh branches per generator across matched replicas for exactly 18×8=144 recovery branches; no old rollout or pilot outcome is available to either generator. The single load-bearing variable is tau(G), the canonical event/contact/homotopy signature: as a negative control, collapse every EQCG candidate to the same nominal event topology while preserving its terminal geometric target and recompile it within the same branch allocation.",
+      "executed_evidence": "dry_run.py computes declared_main_branches=18*(4+4)=144 and with_additional_control=18*(4+4+4)=216; stdout: BRANCHES main=144 additional_control=216 replacement_main_eqcg=0. The extra condition costs 72 branches (+50%); replacement yields zero main EQCG branches.",
+      "reading_dependence": "reading_robust"
+    }
+  ],
+  "applied_revisions": [
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "core_mechanism",
+      "value": "For realized-trace evaluation, explicit null branches are excluded from the equivalence-class numerator while the preregistered denominator remains four.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the T3 null-padding ambiguity that otherwise inflates effective-class fraction by exactly 0.25 whenever fewer than four valid classes exist."
+    }
+  ],
+  "final_candidate": {
+    "title": "Event-Quotiented Contract Graphs for Outcome-Blind Recovery Generation",
+    "hook": "Four recovery descriptions can become one behavior under a frozen policy, while four contract-distinct event graphs can remain distinct without the generator ever reading task success. In a 144-branch LIBERO pilot, we predict a higher post-execution effective-class fraction than nominal/depth/yaw/lateral EQCRG arms.",
+    "hook_shape_rationale": "This is shape (a): the named non-obvious metric is post-execution effective-class fraction, predicted to increase even though generation uses no candidate success or reward. Shape (c) was viable because parameter and training-data counts do not increase, but it was rejected because the central claim is the regime split between nominal and event-topological diversity, not resource minimalism.",
+    "gap_closure": [
+      {
+        "gap": "The retrieved leaves do not jointly account for interface executability, behavioral non-equivalence, and limited-sample complementarity as properties of the same candidate portfolio, so satisfying one can silently destroy another under a fixed branch budget — stakes: researchers can report diverse but unusable portfolios or executable but redundant ones, wasting scarce fresh rollouts and obscuring which failure prevents deployment.",
+        "main_pattern": "generative_process_redesign",
+        "sub_pattern": "C15 (Liberate a Fixed Generative Component)",
+        "companion_pattern": "structural_prior_encoding",
+        "how_closed": "Corpus support is thin for frozen-policy recovery; the C15 move replaces the inherited scalar pose-offset substrate with event-and-contact contract graphs, while structural_prior_encoding compiles and quotients them using LIBERO task contracts, MuJoCo geometry, and runtime-interface witnesses before any candidate outcome is observed."
+      }
+    ],
+    "core_mechanism": "Event-Quotiented Contract Graph Generation (EQCG) replaces the nominal/depth/yaw/lateral arm alphabet with a finite recovery grammar whose program G=(V,E) contains typed events from {unload, release, free-space transit, reacquire, reassert-contract}, guarded handoffs, and an acyclic precedence relation. The input contract C is the conjunction of goal and protected predicates parsed from the existing LIBERO BDDL task, geometry X is the object, fixture, and robot state exposed by the LIBERO MuJoCo scene at the recovery checkpoint, and runtime schema R is the set of event types, arguments, and guard values accepted by the same frozen-policy recovery interface used by EQCRG; neither policy outputs nor rewards enter generation. The grammar enumerates event topologies of at most five events and grounds each event with a witness w=(predicate precondition, collision-free swept-volume corridor, kinematic reachability certificate, accepted runtime call), using robosuite/MuJoCo collision and kinematics queries without stepping a recovery branch. A graph is admitted only when every edge preserves protected predicates in C, every node has a witness, and the graph terminates in a state description satisfying the goal predicate syntactically; these are feasibility claims under the simulator model, not success guarantees. Its load-bearing object is the canonical signature tau(G): minimize the graph as a labeled transition system under bisimulation, with each node labeled by its contact-set change, BDDL predicate delta, free-space corridor homotopy word, and runtime-call type, then serialize the minimized graph in lexicographic topological order. Programs with identical tau are one pre-execution equivalence class, so the generator emits only the lexicographically first grounded representative per class and enumerates classes by graph length then canonical serialization, never by a predicted or observed outcome. For the pilot it freezes exactly four representatives per checkpoint, padding with an explicit null branch when fewer than four classes exist; after all four execute, a separate evaluator quotients realized action/contact traces and reports that post-execution class count, but those traces never alter the frozen portfolio. Thus the method changes event order, contact-mode transitions, and free-space route topology rather than extending the existing nominal/depth/yaw/lateral scalar arms, and it makes static duplicate removal and honest realized-duplicate accounting parts of one bounded generator protocol. For realized-trace evaluation, explicit null branches are excluded from the equivalence-class numerator while the preregistered denominator remains four.",
+    "core_mechanism_reasoning": "BLOCK 1 — PREMISES\nP1: LIBERO BDDL predicates expose the task relations that a recovery must re-establish and the protected relations it must not violate; this is believed because LIBERO tasks are distributed with machine-readable BDDL specifications.\nP2: MuJoCo scene geometry and robosuite kinematics are sufficient to reject many interface-infeasible programs before task execution, but not to guarantee closed-loop success; this is standard simulator instrumentation.\nP3: Different minimized event/contact/homotopy signatures often induce different frozen-policy behaviors — untested — falsification target; the pilot tests whether tau(G) predicts realized non-equivalence better than scalar arm identity.\nOBSERVATION-MODEL: generation observes one registered recovery checkpoint through LIBERO simulator state, BDDL, and deterministic runtime validation; it observes no candidate action trace, reward, success flag, or historical outcome, so its evidence is complete only with respect to the simulator contract and geometry, not the policy's unknown closed-loop response.\nESTIMAND: for a four-candidate portfolio frozen at a checkpoint, the effective-class fraction is the number of equivalence classes under the preregistered realized action/contact-trace relation divided by four, averaged over the 18 preregistered checkpoints.\nBLOCK 2 — NAIVE-BASELINE AUDIT\nNaive version: enumerate more depth, yaw, and lateral offsets, discard syntactically invalid calls, and treat each remaining label as a distinct recovery. Branch (i): this silently assumes scalar label difference survives the frozen controller and runtime, which is false whenever several offsets compile to the same contact/event pathway; EQCG confronts that failure by generating in event/contact/homotopy space and quotienting bisimilar programs before execution. The quotient is a standard formal-methods tool, but the domain-specific obstacle is that graph labels must couple symbolic BDDL predicate changes, continuous MuJoCo corridor homotopy, contact transitions, and the frozen policy's restricted runtime calls under a four-branch-per-checkpoint budget; a plain automata minimizer does not construct or validate those coupled witnesses.\nBLOCK 3 — DESIGN RATIONALE\nThe anchor stays one deep leg because executability, non-equivalence, and bounded breadth all read from the same witnessed contract graph; separate modules would create inconsistent identities across filters. We rejected outcome-trained proposal models, novelty search over realized traces, quality-diversity archives, latent-skill discovery, pose-only multi-hypothesis optimization, DMP templates, behavior-tree libraries, and selection over the existing EQCRG arms because each either consumes outcomes, regresses to an occupied lineage node, or preserves nominal rather than controller-facing structure. We also rejected learning a trace predictor because 144 branches cannot support a defensible learned model and would leak old outcomes into generation.",
+    "core_mechanism_steps": "1. Parse each preregistered LIBERO BDDL task into goal predicates and protected predicates; input is the existing BDDL file and output is contract C.\n2. At a preregistered recovery checkpoint, read the LIBERO MuJoCo model/data and the existing recovery-call schema; input is simulator state plus runtime types and output is geometry X and schema R, with no frozen-policy forward call.\n3. Enumerate acyclic event graphs of one to five nodes from {unload, release, free-space transit, reacquire, reassert-contract}; input is C and a fixed grammar, and output is an outcome-unscored stream ordered by graph length and canonical token order.\n4. Ground every node and edge using robosuite/MuJoCo collision queries, robot kinematics, contact-set feasibility, and runtime type checking; input is a graph, X, and R, and output is either its witness tuple w or a static rejection.\n5. Compile each witnessed graph into the same frozen-policy recovery-program interface used by EQCRG; input is G and w, and output is an executable guarded program whose events update the policy's subgoal/constraint input and thereby change its downstream action sequence when the branch is later run.\n6. Compute tau(G) by labeling contact changes, BDDL predicate deltas, corridor homotopy words, and runtime-call types, then bisimulation-minimizing and canonically serializing the graph; input is the compiled program and witnesses, and output is a quotient key.\n7. Emit the first canonical representative for each unseen tau until four representatives are frozen, padding with an explicit null branch if needed; input is the ordered stream and output is one four-entry portfolio with no scoring, ranking, or outcome feedback.\n8. Execute the frozen portfolio only in the preregistered fresh pilot, log action/contact traces and task success separately, and apply the preregistered realized-trace quotient solely for evaluation; input is four fresh branches and output is effective-class fraction and portfolio recovery success, neither of which feeds generation.",
+    "falsification_prediction": "Preregister 18 LIBERO task/reset/checkpoint triples, freeze four EQCG programs and the four nominal/depth/yaw/lateral EQCRG arms at each checkpoint, then execute four fresh branches per generator across matched replicas for exactly 18×8=144 recovery branches; no old rollout or pilot outcome is available to either generator. If EQCG works, its mean post-execution effective-class fraction and the fraction of checkpoints with at least two realized classes will be higher than EQCRG's, while static runtime-acceptance rate is reported to expose any feasibility tradeoff. The single load-bearing variable is tau(G), the canonical event/contact/homotopy signature: as a negative control, collapse every EQCG candidate to the same nominal event topology while preserving its terminal geometric target and recompile it within the same branch allocation; the downstream effective-class fraction and portfolio-level recovery-success union should fall toward the EQCRG arm values. Failure to improve effective-class fraction, or improvement that disappears after matching runtime acceptance, falsifies the claim that contract-graph identity is a better outcome-blind generator coordinate than nominal arm identity.",
+    "compute_budget": "At most 0.5 80GB-GPU-day plus CPU simulator time for the complete 144-branch LIBERO pilot; $0 inference/API cost. The four-branch portfolios, negative-control identities, checkpoints, quotient thresholds, and stopping rules are preregistered, with no follow-up branch expansion.",
+    "differentiation_from_lit": [
+      {
+        "paper_id": "user_ref:arxiv_id:2407.17515",
+        "delta": "Abstract-only inference: the QD critique identifies superficial position-indexed diversity, whereas EQCG constructs a witnessed event/contact/homotopy quotient for programs consumed by a frozen policy and reports post-execution effective classes without outcome-guided generation."
+      },
+      {
+        "paper_id": "user_ref:arxiv_id:2410.04855",
+        "delta": "Abstract-only inference: automatic task generation uses outcomes to learn composable skills, whereas EQCG freezes a four-program recovery portfolio from BDDL, geometry, and runtime witnesses without learning or reading candidate outcomes."
+      },
+      {
+        "paper_id": "user_ref:arxiv_id:2410.01702",
+        "delta": "Abstract-only inference: D(R,O) represents diverse grasp hypotheses, whereas EQCG constructs and canonically quotients multi-event recovery programs by contact transitions, predicate deltas, and route topology under an immutable consumer."
+      },
+      {
+        "paper_id": "user_ref:arxiv_id:2509.22149",
+        "delta": "Abstract-only inference: DemoGrasp outcome-optimizes pose and joint edits, whereas EQCG enumerates structurally different guarded event graphs and admits them solely by contract, geometry, and runtime evidence."
+      },
+      {
+        "paper_id": "user_ref:arxiv_id:2408.00776",
+        "delta": "Abstract-only inference: contact-conditioned locomotion trains one controller to express requested contact sequences, whereas EQCG generates witnessed contact-transition programs for an already frozen manipulation policy and quotients controller-facing duplicates."
+      }
+    ],
+    "almost_prior_paper_id": "user_ref:arxiv_id:2407.17515",
+    "what_step_was_missed": "It would have needed to compile recovery descriptions into contract-witnessed event/contact/homotopy graphs, minimize those graphs under controller-facing bisimulation before execution, and compare that quotient with a post-execution trace quotient under a frozen policy.",
+    "signature_terms": [
+      "event quotiented recovery generation",
+      "contract graph frozen policy",
+      "outcome blind behavioral classes",
+      "runtime witnessed recovery programs"
+    ],
+    "alias_terms": [
+      "bisimulation reduced option library",
+      "symbolic motion program synthesis",
+      "contact mode automata generation",
+      "homotopy distinct plan enumeration"
+    ],
+    "composition_note": ""
+  },
+  "falsification_rewritten": false
+}

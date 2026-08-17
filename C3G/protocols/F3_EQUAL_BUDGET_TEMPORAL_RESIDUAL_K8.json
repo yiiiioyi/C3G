@@ -1,0 +1,23 @@
+{
+  "budget": {
+    "candidate_count": 8,
+    "index_0": "frozen Base environment action",
+    "indices_1_to_7": "frozen-seed smooth temporal residuals",
+    "provider_requests_in_f3_c": 0
+  },
+  "execution_status": "FROZEN_NOT_RUN",
+  "identity_rule": "same canonical parent, same Base action, unique candidate_id and action hash",
+  "purpose": "equal-budget blind temporal baseline for future G2_PRE",
+  "schema_version": "c3g_f3_equal_budget_temporal_residual_k8_v1",
+  "slots": [
+    {"amplitude": 0.0, "family": "base", "index": 0, "seed": 0, "source": "frozen_base"},
+    {"amplitude": 0.025, "basis": "rbf_endpoint_zero", "family": "temporal_residual", "index": 1, "seed": 101},
+    {"amplitude": 0.025, "basis": "rbf_endpoint_zero", "family": "temporal_residual", "index": 2, "seed": 102},
+    {"amplitude": 0.025, "basis": "rbf_endpoint_zero", "family": "temporal_residual", "index": 3, "seed": 103},
+    {"amplitude": 0.05, "basis": "rbf_endpoint_zero", "family": "temporal_residual", "index": 4, "seed": 104},
+    {"amplitude": 0.05, "basis": "rbf_endpoint_zero", "family": "temporal_residual", "index": 5, "seed": 105},
+    {"amplitude": 0.05, "basis": "rbf_endpoint_zero", "family": "temporal_residual", "index": 6, "seed": 106},
+    {"amplitude": 0.05, "basis": "rbf_endpoint_zero", "family": "temporal_residual", "index": 7, "seed": 107}
+  ],
+  "status": "F3_EQUAL_BUDGET_TEMPORAL_RESIDUAL_K8_PROTOCOL_FROZEN_NOT_RUN"
+}

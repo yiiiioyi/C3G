@@ -1,0 +1,59 @@
+{
+  "schema_version": "c3g_f3_d_r1_authorized_execution_protocol_v1",
+  "status": "F3_D_R1_ATTEMPT_4_AUTHORIZED_NOT_RUN",
+  "authorization": "AUTHORIZED_F3_D_R1_ATTEMPT_4",
+  "authorization_scope": "single execution of exact remaining 51 registered branches",
+  "source_lock_commit": "ca5df429868c87a6ad3d0fb678054bb01d22a892",
+  "r0_resume_protocol_path": "outputs/f3_d_timeout_recovery/F3_D_R1_RESUME_PROTOCOL.json",
+  "r0_resume_protocol_sha256": "bd6375077a67781f86e2ae9b4e6e86074a118be55402a59137c8454013926d2f",
+  "original_execution_protocol_sha256": "fe0cbc7913b3ed4d38349bc4c17da4be7ccef0a31ac88a64ffc172d3efebf283",
+  "scientific_protocol_path": "protocols/F3_D_MIXED_K8_CANDIDATE_TRUTH_PROTOCOL.json",
+  "scientific_protocol_sha256": "18499173338e545165403fa1d8c55425f8524845f6b5a38d964371c43fe761de",
+  "original_output_dir": "outputs/f3_d_candidate_truth_pilot",
+  "recovery_output_dir": "outputs/f3_d_candidate_truth_recovery_r1",
+  "complete_output_dir": "outputs/f3_d_candidate_truth_complete",
+  "work_dir": "work/f3_d_candidate_truth_recovery_r1",
+  "original_completed_branch_count": 45,
+  "recovery_branch_count": 51,
+  "total_branch_count": 96,
+  "resume_from_coordinate": {"parent_row": 2, "candidate_index": 7, "repeat_index": 0},
+  "source_sha256": {
+    "c3g/experiments/f3_d_r1_recovery.py": "fddc992be92bbf4313a13e787b579d5490cd7e53a2f09c5fab46dd318500cba1",
+    "c3g/experiments/f3_d_r1_validation.py": "90df2afe03d9913480939ddf4886c43a915766de536278d7ebd55f862411247b",
+    "scripts/run_f3_d_r1_recovery.py": "454f2a6ddb8dbbc20bcbbfe710b3add92316a4a9a68813d4ed2f98e5ac553a50",
+    "scripts/validate_f3_d_r1_recovery.py": "03e6bc5043ab904d79bac838bf13bff5043a286a91c9a8eaecb828f7515ef4e6",
+    "tests/test_f3_d_r1_recovery.py": "8a12f285a92eaa78c627c0a70f68fc845af05659b116c617ee933b683eef1f22"
+  },
+  "execution_order": {
+    "parent_rows": [1, 2, 3, 5],
+    "candidate_indices": [0, 1, 2, 3, 4, 5, 6, 7],
+    "repeat_indices": [0, 1, 2],
+    "resume_suffix_start_index": 45
+  },
+  "runtime": {
+    "candidate_execution_prefix": 10,
+    "continuation_execution_prefix": 10,
+    "max_environment_timestep": 400,
+    "policy_seed": 0
+  },
+  "client_timeout_seconds": 120.0,
+  "exact_collection_command": "C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MUJOCO_GL=glx PYOPENGL_PLATFORM=glx LIBGL_ALWAYS_SOFTWARE=1 MESA_LOADER_DRIVER_OVERRIDE=llvmpipe xvfb-run -a /home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f3_d_r1_recovery.py",
+  "runtime_environment": {
+    "C3G_DEVICE": "cpu",
+    "CUDA_VISIBLE_DEVICES": "",
+    "OMP_NUM_THREADS": "4",
+    "MKL_NUM_THREADS": "4",
+    "MUJOCO_GL": "glx",
+    "PYOPENGL_PLATFORM": "glx",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "MESA_LOADER_DRIVER_OVERRIDE": "llvmpipe"
+  },
+  "automatic_retry": false,
+  "original_completed_branches_read_only": true,
+  "original_failure_evidence_preserve": true,
+  "partial_outcomes_used_for_tuning": false,
+  "critic_training_authorized": false,
+  "formal_held_out_authorized": false,
+  "f3_e_authorized_for_execution": false,
+  "forbidden_critic_checkpoint_globs": ["**/*critic*.pt", "**/*critic*.pth", "**/*critic*.ckpt"]
+}

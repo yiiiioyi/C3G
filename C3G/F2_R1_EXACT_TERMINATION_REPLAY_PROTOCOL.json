@@ -1,0 +1,39 @@
+{
+  "schema_version": "c3g_f2_r1_exact_termination_replay_protocol_v1",
+  "status": "F2_R1_T1_PROTOCOL_LOCKED_NOT_EXECUTED",
+  "config_path": "configs/f2_r1_termination_recovery.json",
+  "config_sha256": "04e5c14f509207e6ca7cb1a47ca50ab05f5ce71f3975e234a05f0cca6ac6fcf7",
+  "source_sha256": {
+    "c3g/experiments/episode_termination_recovery.py": "e09f7f8a3912dee8366571f24b39a581a92b3a4aae0f7ea5067f1cd2e656509a",
+    "c3g/experiments/position_policy_contract.py": "2cc4dd2e615ca66ebbab71ad4553cae218ef6e4b0fb52f8341ddf00fa3f7e51a",
+    "c3g/sim/libero_pro_task_transplant.py": "f4a5adad31e8271d209e37346b31ba0a529514c8b3b2dc7070648b6425e492a4",
+    "scripts/run_f2_r1_exact_termination_replay.py": "7564cd5dabe8301002a65e350a49039a416528bb070a169e1a4b81ede33dab00",
+    "tests/test_f2_r1_termination_recovery.py": "39bef835c83e6bde20088e2d2e019e6156c89001d5b80ed42bb7a3062d8283c1"
+  },
+  "canonical_runtime_source_sha256": {
+    "libero/libero/envs/bddl_base_domain.py": "4f4da47dd241ac6590d66c7559d76e44b68669924207f53143ca3a4962921f24",
+    "libero/libero/envs/env_wrapper.py": "a782fb76c9792268d28979474fe72849e1e98ada49c8e997a65359a8d6b6acd0",
+    "robosuite/environments/base.py": "3d55a1d8b0350478b7e7e8d1c7a1250c8f173b69a67016ecb9e65c6965e741f6"
+  },
+  "evidence_lock_report_sha256": "9b93691544b5154d6036c43e9e3e905ec34cbe5e4462aa27e6e881d1a590dc92",
+  "evidence_lock_manifest_file_sha256": "56410ae18eee6daeb786a372901cf15913aebc24ab2947094bdadeb22e057fa6",
+  "episode": {
+    "suite": "libero_spatial_swap",
+    "task_id": 1,
+    "episode_index": 0,
+    "environment_seed": 20260815,
+    "execution_prefix": 10,
+    "max_steps": 400,
+    "policy_seed": 0
+  },
+  "replay_count": 1,
+  "stop_after_first_post_terminal_exception": true,
+  "modify_base_runner": false,
+  "modify_adapter": false,
+  "candidate_generation": false,
+  "selector": false,
+  "critic": false,
+  "task_selection_authorized": false,
+  "paper_result_authorized": false,
+  "service_restart_or_modification": false
+}

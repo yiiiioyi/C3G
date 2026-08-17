@@ -1,0 +1,377 @@
+{
+  "trace_report": {
+    "formalized_procedure": [
+      {
+        "step": "S1",
+        "consumes": [
+          "existing controller executables k in {1,2,5}",
+          "frozen pi_0.5 checkpoint",
+          "safe-stop routine",
+          "telemetry schema"
+        ],
+        "produces": [
+          "signed registry: controller ID -> executable entry point and checksum"
+        ],
+        "note": "Verbatim: \"1. Export the existing C3G controller IDs 1, 2, and 5, frozen pi_0.5 checkpoint, safe-stop routine, and robot telemetry schema; output a signed intervention registry mapping each ID to its executable entry point and checksum.\""
+      },
+      {
+        "step": "S2",
+        "consumes": [
+          "outcome-free commissioning telemetry",
+          "sensor tolerances",
+          "S1 registry"
+        ],
+        "produces": [
+          "frozen preregistration containing theta=(t_min,t_max,w,delta_pose,delta_force), K*, strata, reset tolerance, outcome rubric, alpha, epsilon, lambda, randomization seed"
+        ],
+        "note": "Verbatim: \"2. Using only outcome-free C3G commissioning telemetry plus robot sensor tolerances, set theta=(t_min,t_max,w,delta_pose,delta_force) for g_theta, unit-test the predicate on telemetry streams, and output a preregistration file containing theta, K*, strata, reset tolerance, outcomes, alpha, epsilon, lambda, and the randomization seed before collecting paired labels.\" theta and the physical window are therefore frozen before Y/H labels. Original wording does not define the simultaneous-inference family or the signature-test statistic; both are patched."
+      },
+      {
+        "step": "S3",
+        "consumes": [
+          "registered controller k",
+          "live telemetry stream z_t",
+          "frozen theta/window",
+          "frozen pi_0.5",
+          "safe-stop"
+        ],
+        "produces": [
+          "one exact composite rollout I_k^theta",
+          "Y:boolean",
+          "H:boolean",
+          "dispatch checksum",
+          "event time or expiry",
+          "signature"
+        ],
+        "note": "Verbatim: \"3. Implement one wrapper shared by all arms: input controller k and live z_t, run k until g_theta first fires inside the frozen window, pass that observation to frozen pi_0.5 for the remaining task, or invoke safe-stop if the window expires; output Y, H, dispatch checksum, event time, and action/event signature.\""
+      },
+      {
+        "step": "S4",
+        "consumes": [
+          "registered strata",
+          "reset tolerance",
+          "randomization schedule",
+          "S3 wrapper for each k"
+        ],
+        "produces": [
+          "n_s complete matched records per stratum, each containing observed outcomes for I_1^theta, I_2^theta, I_5^theta",
+          "failed-reset block exclusions"
+        ],
+        "note": "Verbatim: \"4. Construct the modest C3G Gate-First Matched Blocks resource by sampling registered S4-style perturbation strata, resetting within the preregistered tolerance, and executing I_1^theta, I_2^theta, and I_5^theta in randomized order; output paired development records and exclude an entire block when any reset fails tolerance.\" This collects labels for the same complete composites used later, not fixed-0.50 prefixes. The original estimand failed to state the complete-valid-block conditioning induced by exclusion; patched."
+      },
+      {
+        "step": "S5",
+        "consumes": [
+          "S4 complete matched records",
+          "alpha/J",
+          "epsilon",
+          "lambda"
+        ],
+        "produces": [
+          "per (s,k): rescue count sum 1[Y_k=1,Y_2=0], regression count sum 1[Y_k=0,Y_2=1], excess-harm count sum 1[H_k=1,H_2=0]",
+          "one-sided CP Lr,Uq,Uh",
+          "M=Lr-lambda*Uq",
+          "risk eligibility bit 1[M>0 and Uh<=epsilon]"
+        ],
+        "note": "Verbatim: \"5. For each registered stratum-candidate cell, compute paired rescue, regression, and excess-harm counts plus simultaneous one-sided Clopper-Pearson bounds; output M_sk and an eligibility bit requiring M_sk>0 and U(h_sk)<=epsilon.\" Bonferroni family/allocation and n=0 behavior were undefined; patched."
+      },
+      {
+        "step": "S6",
+        "consumes": [
+          "paired signatures from S4",
+          "preregistered distance d, threshold tau_d, prevalence threshold rho",
+          "alpha/J"
+        ],
+        "produces": [
+          "D=1[d(signature_k,signature_2)>tau_d] per valid block",
+          "CP lower bound L(p_D)",
+          "empirical-distinct iff L(p_D)>rho; otherwise pooled/unsupported"
+        ],
+        "note": "Verbatim: \"6. Compare each candidate's logged action/event signature with Candidate 2 using the preregistered distance and simultaneous lower bound; output empirical-distinct, pooled, or unsupported status, never a global structural-equivalence claim.\" The original did not name the bounded quantity or decision threshold; patched formalization selects the explicit binary-rate reading. Other readings of \"simultaneous lower bound\" (for example a lower confidence bound on mean continuous distance) are defensible, so the ambiguity itself is a reading-dependent wording finding now repaired."
+      },
+      {
+        "step": "S7",
+        "consumes": [
+          "pre-intervention stratum s",
+          "S5 eligibility and margin",
+          "S6 distinctness"
+        ],
+        "produces": [
+          "frozen outcome-blind routing table selecting argmax eligible-and-distinct M, else k=2"
+        ],
+        "note": "Verbatim: \"7. Compile the frozen routing table: input pre-intervention stratum s, choose the eligible empirically distinct candidate with largest M_sk, and otherwise return Candidate 2; output a versioned router that cannot inspect task outcome or future event time.\" A tie for largest positive M requires a preregistered deterministic tie-break; the patch places it in S2."
+      },
+      {
+        "step": "S8",
+        "consumes": [
+          "frozen S7 router",
+          "new randomized matched blocks",
+          "fixed k=2 and phase-only baselines",
+          "same S3 wrapper and frozen theta"
+        ],
+        "produces": [
+          "held-out task success, rescue, regression, unsafe-handoff rate, gate coverage, abstention coverage by method"
+        ],
+        "note": "Verbatim: \"8. Freeze the router and run new randomized matched evaluation blocks against fixed Candidate 2, the existing phase-only selector, and the oracle analysis; every method executes the same wrapper and frozen theta, and outputs task success, rescue, regression, unsafe-handoff rate, gate coverage, and abstention coverage.\""
+      },
+      {
+        "step": "S9",
+        "consumes": [
+          "frozen evaluation records from S8",
+          "phase labels",
+          "candidate-specific M"
+        ],
+        "produces": [
+          "phase-stratified margin-permutation negative-control result",
+          "full-information oracle positive-control result"
+        ],
+        "note": "Verbatim: \"9. Run the phase-stratified margin-permutation negative control and a full-information oracle positive control on the frozen evaluation records; output whether candidate-specific M_sk, rather than phase or gate coverage alone, accounts for downstream success.\""
+      }
+    ],
+    "dry_run": {
+      "instance": "One registered stratum; K*={1,2,5}; n=40 complete matched development blocks; alpha=.05; J=8 preregistered one-sided bounds (r,q,h,distinctness for k=1,5); lambda=1; epsilon=.25; binary distinctness threshold rho=.5. Counts k1=(r20,q1,h0,d36), k5=(r7,q7,h2,d26). The independently collected old fixed-0.50 surrogate gives k1=(r2,q10). A 20-block evaluation gives successes router=16, fixed k2=12, phase-only=13, negative control=13, oracle=18.",
+      "execution": {
+        "mode": "executed",
+        "script": "import math\nimport random\n\ndef binom_cdf(k, n, p):\n    return sum(math.comb(n, j) * p**j * (1-p)**(n-j) for j in range(k+1))\n\ndef cp_lower(x, n, a):\n    if x == 0: return 0.0\n    lo, hi = 0.0, 1.0\n    for _ in range(70):\n        mid=(lo+hi)/2; tail=1-binom_cdf(x-1,n,mid)\n        if tail<a: lo=mid\n        else: hi=mid\n    return (lo+hi)/2\n\ndef cp_upper(x, n, a):\n    if x == n: return 1.0\n    lo, hi = 0.0, 1.0\n    for _ in range(70):\n        mid=(lo+hi)/2\n        if binom_cdf(x,n,mid)>a: lo=mid\n        else: hi=mid\n    return (lo+hi)/2\n\nn,alpha,J,lam,epsilon=40,.05,8,1.,.25; a=alpha/J\ncells={1:(20,1,0,36),5:(7,7,2,26)}\nprint(f'n={n} alpha={alpha} J={J} alpha_cell={a:.6f} lambda={lam} epsilon={epsilon}')\nfor k,(r,q,h,d) in cells.items():\n    lr,uq,uh,ld=cp_lower(r,n,a),cp_upper(q,n,a),cp_upper(h,n,a),cp_lower(d,n,a)\n    m=lr-lam*uq; eligible=m>0 and uh<=epsilon and ld>.5\n    print(f'k={k} counts(r,q,h,d)=({r},{q},{h},{d}) Lr={lr:.4f} Uq={uq:.4f} Uh={uh:.4f} M={m:.4f} Ld={ld:.4f} eligible={eligible}')\nr,q=2,10; print(f'naive_fixed050_k1 counts(r,q)=({r},{q}) M={cp_lower(r,n,a)-cp_upper(q,n,a):.4f} selected=2')\nprint('full_exact_composite selected=1; selection_divergence=1_vs_2')\ne={'router':16,'candidate2':12,'phase':13}; print(f'evaluation_successes={e}; router_minus_phase={e[\"router\"]-e[\"phase\"]}')\nprint('negative_control_successes=13; positive_oracle_successes=18')\nrandom.seed(20260802); reps=10000\ntruth=[(.40,'L'),(.05,'U'),(.02,'U'),(.15,'L'),(.15,'U'),(.05,'U'),(.80,'L'),(.65,'L')]\ncovered=0\nfor _ in range(reps):\n    ok=True\n    for p,side in truth:\n        x=sum(random.random()<p for _ in range(n)); b=cp_lower(x,n,a) if side=='L' else cp_upper(x,n,a)\n        ok &= b<=p if side=='L' else b>=p\n    covered += ok\nprint(f'mc_joint_coverage={covered/reps:.4f} ({covered}/{reps}); nominal_at_least={1-alpha:.2f}')",
+        "output": "n=40 alpha=0.05 J=8 alpha_cell=0.006250 lambda=1.0 epsilon=0.25\nk=1 counts(r,q,h,d)=(20,1,0,36) Lr=0.3000 Uq=0.1662 Uh=0.1192 M=0.1338 Ld=0.7234 eligible=True\nk=5 counts(r,q,h,d)=(7,7,2,26) Lr=0.0559 Uq=0.3701 Uh=0.2061 M=-0.3141 Ld=0.4410 eligible=False\nnaive_fixed050_k1 counts(r,q)=(2,10) M=-0.4520 selected=2\nfull_exact_composite selected=1; selection_divergence=1_vs_2\nevaluation_successes={'router': 16, 'candidate2': 12, 'phase': 13}; router_minus_phase=3\nnegative_control_successes=13; positive_oracle_successes=18\nmc_joint_coverage=0.9904 (9904/10000); nominal_at_least=0.95"
+      },
+      "computed_quantities": [
+        {
+          "quantity": "Bonferroni per-bound error",
+          "value": "0.00625",
+          "arithmetic": "0.05/8=0.00625"
+        },
+        {
+          "quantity": "k1 margin and decision",
+          "value": "M=0.1338, eligible",
+          "arithmetic": "0.3000-1*0.1662=0.1338>0; 0.1192<=0.25; 0.7234>0.5"
+        },
+        {
+          "quantity": "k5 margin and decision",
+          "value": "M=-0.3141, ineligible",
+          "arithmetic": "0.0559-1*0.3701=-0.3141"
+        },
+        {
+          "quantity": "held-out advantage",
+          "value": "+3 successes over phase-only",
+          "arithmetic": "16-13=3 of 20 blocks"
+        },
+        {
+          "quantity": "joint-coverage Monte Carlo",
+          "value": "0.9904",
+          "arithmetic": "9904/10000 simulated independent experiments; conservative relative to nominal >=0.95"
+        }
+      ],
+      "anomalies": [
+        "Without an explicit J, the phrase simultaneous CP bounds has no executable alpha allocation; on this instance alpha/J is 0.00625 and materially determines M=0.1338.",
+        "The original signature step cannot compute its claimed lower bound because the bounded random variable and threshold are absent; the explicit binary reading yields Ld=0.7234 for k1 and 0.4410 for k5.",
+        "At n=0 valid complete blocks, CP bounds and M are undefined; the procedure needs an unsupported-cell fallback."
+      ]
+    },
+    "degenerate_probes": [
+      {
+        "probe": "empty registered stratum or all blocks excluded by reset tolerance (n_s=0)",
+        "behavior": "Original S5 attempts undefined binomial bounds; patched rule marks the cell unsupported and S7 returns Candidate 2.",
+        "finding": "T3 wording/procedure finding, reading_robust; repaired."
+      },
+      {
+        "probe": "k=0",
+        "behavior": "Not an admissible input because frozen K*={1,2,5}; registry validation rejects it before execution.",
+        "finding": null
+      },
+      {
+        "probe": "all candidate signatures identical to Candidate 2",
+        "behavior": "Every D observation is 0, L(p_D)=0, so nonbaseline candidates are pooled/unsupported and router returns Candidate 2.",
+        "finding": null
+      },
+      {
+        "probe": "ties at thresholds M=0, Uh=epsilon, or Ld=rho",
+        "behavior": "Strict M>0 fails; Uh=epsilon passes; patched strict Ld>rho fails. A tie among largest eligible M values uses the preregistered ID-order tie-break.",
+        "finding": null
+      },
+      {
+        "probe": "single valid complete block",
+        "behavior": "Bounds exist but are extremely wide; no unsafe candidate clears both gates, hence fallback.",
+        "finding": null
+      },
+      {
+        "probe": "physical gate never fires",
+        "behavior": "S3 halts at t_max and safe-stops, emitting Y/H and an expiry event rather than forcing pi_0.5 handoff.",
+        "finding": null
+      },
+      {
+        "probe": "maximum allowed input",
+        "behavior": "K* is fixed at three; no maximum number of strata/blocks is declared, but every finite preregistered table terminates and J scales with its finite cell count.",
+        "finding": null
+      }
+    ],
+    "claim_step_map": [
+      {
+        "claim": "Every development label estimates the exact frozen candidate-gate-pi_0.5 composite later deployed.",
+        "established_by": "S2-S4,S7-S8",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "The gate/window is frozen before paired final-outcome labels.",
+        "established_by": "S2 before S3-S4",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "The CP intervals jointly cover the stated probabilities with probability at least 1-alpha.",
+        "established_by": "S5 after patch",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "independent identically distributed valid complete blocks within each registered cell",
+          "fixed preregistered finite Bonferroni family and alpha/J allocation",
+          "binary outcomes measured without rubric changes"
+        ],
+        "arbitration": "executed-mc",
+        "measured": "joint coverage 0.9904 (9904/10000) in the n=40 eight-bound dry run; this supports arithmetic only, while the theorem remains conditional on the listed assumptions"
+      },
+      {
+        "claim": "Randomized arm order removes systematic order bias.",
+        "established_by": "S4 plus observation-model premise",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "reset error, wear, and sensor drift remain exchangeable with respect to randomized order within stratum"
+        ],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "The semantic contract guarantees executable identity through dispatch ID and checksum.",
+        "established_by": "S1,S3",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "Candidates are called behaviorally distinct only with a positive simultaneous lower bound.",
+        "established_by": "S6 after patch",
+        "strength_grade": "empirical",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "dry run Ld(k1)=0.7234 and Ld(k5)=0.4410 against rho=0.5"
+      },
+      {
+        "claim": "The router cannot inspect task outcome or future event time.",
+        "established_by": "S7",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "Held-out task success will exceed phase-only at matched or lower unsafe-handoff rate.",
+        "established_by": "S8",
+        "strength_grade": "empirical",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "toy execution gives 16 versus 13 successes; real truth remains the stated experiment's target"
+      }
+    ],
+    "naive_comparison": {
+      "declared_branch": "(i) false-premise",
+      "naive_version": "Independently, train the candidate selector from matched labels gathered after each candidate runs to the old fixed-0.50 handoff, then attach the physical event gate only when deploying the chosen candidate.",
+      "instance_behavior": {
+        "naive": "For k1, fixed-0.50 counts r=2,q=10 give corrected M=-0.4520, so it falls back to k2.",
+        "mechanism": "For the exact frozen composite, k1 counts r=20,q=1,h=0,d=36 give M=0.1338, Uh=0.1192, Ld=0.7234, so it selects k1.",
+        "divergence": "selected candidate 2 versus 1; the rescue/regression evidence changes from (2,10) to (20,1) under the intervention actually deployed"
+      },
+      "verdict": "confronts_obstacle",
+      "reasoning": "The naive selector estimates a different intervention and rejects k1, while freezing the physical gate first and labeling the exact composite makes k1 eligible. The selection divergence is caused by the gate-first same-estimand machinery, not a cosmetic change."
+    }
+  },
+  "verdict": "patched",
+  "unrepaired": [],
+  "applied_revisions": [
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "core_mechanism_steps",
+      "value": "In Step 2, also preregister the finite simultaneous-inference family: for every registered nonbaseline (s,k) cell include the one-sided rescue, regression, excess-harm, and distinctness bounds, let J be its total bound count, allocate alpha/J to each bound, define a deterministic controller-ID tie-break, and require any cell with zero valid complete blocks to be unsupported.",
+      "outcome": "applied",
+      "delta_summary": "Repairs T1/T3 findings that simultaneous alpha allocation, routing ties, and zero-valid-block behavior were undefined."
+    },
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "core_mechanism_steps",
+      "value": "For Step 6, preregister a signature distance d, distance threshold tau_d, and prevalence threshold rho; on each valid paired block define D_sk=1{d(signature_k,signature_2)>tau_d}, compute the one-sided Clopper-Pearson lower bound for p_Dsk=P(D_sk=1), and assign empirical-distinct status exactly when that lower bound exceeds rho.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the T1 reading-dependent ambiguity and missing statistic/threshold in the empirical-distinctness construction."
+    },
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "core_mechanism",
+      "value": "For the joint-coverage statement, the Bonferroni family and alpha/J allocation are frozen before labels, and valid complete blocks are assumed independent and identically distributed within registered cells; exchangeability alone is not sufficient for the binomial Clopper-Pearson guarantee.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the T4 conditional statistical overstatement by stating the assumptions required for simultaneous CP coverage."
+    },
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "core_mechanism_reasoning",
+      "value": "ESTIMAND CLARIFICATION: the stated development-population probabilities condition on a registered block completing every arm within the preregistered reset tolerance; the method makes no effect claim for failed-reset blocks.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the T1 estimand mismatch created by complete-block exclusion in Step 4."
+    }
+  ],
+  "final_candidate": {
+    "title": "Gate-First Paired Risk Routing for Frozen-Policy Robot Recovery",
+    "hook": "A phase-only selector captures just one additional S4 success over fixed Candidate 2 even though Candidates 1, 2, and 5 contain nine further recoverable cases. We predict that routing on candidate-specific paired rescue evidence collected only after freezing the physical handoff gate will increase held-out task success at matched unsafe-handoff rate.",
+    "hook_shape_rationale": "This is shape (a): the named surprise is the direction of held-out task success at matched unsafe-handoff rate, motivated by the large internal gap between phase-only selection and candidate opportunity. Shape (c) was viable because the router leaves the downstream policy frozen, but it was rejected because parameter minimalism is less diagnostic than whether gate-consistent candidate evidence explains the missing recoveries.",
+    "gap_closure": [
+      {
+        "gap": "No reviewed method jointly provides: (1) a semantic contract proving that every declared recovery option is executable and behaviorally distinct, (2) an observable physical-event termination rule for handoff to a frozen policy, (3) safe abstention when the certificate is unsupported, and (4) a falsifiable harm/coverage guarantee without tuning on the evaluated candidate outcomes.",
+        "main_pattern": "assumption_audit_and_pivot",
+        "sub_pattern": "C11 (Audit and Pivot an Assumption)",
+        "companion_pattern": "controlled_diagnostic_design",
+        "how_closed": "C11 replaces separately chosen candidate and handoff heuristics with a gate-first stopping-and-routing rule carrying simultaneous paired-risk bounds, while the companion matched-block trial estimates those bounds using the exact frozen candidate-gate-policy composites later deployed; executable identity is logged by dispatch ID, behavioral distinction is reported only as an empirical confidence statement, and unsupported cells abstain to Candidate 2."
+      }
+    ],
+    "core_mechanism": "Define the deployed composite intervention I_k^theta as: dispatch existing C3G controller k, stop it at the first time in the fixed window [t_min,t_max] when the frozen predicate g_theta(z_{t-w:t})=1, hand the resulting observation to frozen pi_0.5, and otherwise enter the existing safe-stop routine without handing off. Here z_t is the existing C3G robot telemetry tuple of gripper contact, wrist force, relative object-gripper pose drift, and pi_0.5 action-chunk feasibility; theta=(t_min,t_max,w,delta_pose,delta_force) is chosen from sensor tolerances and outcome-free commissioning telemetry, then versioned and cryptographically hashed before any paired final-outcome labels are collected. Freeze the eligible set K*={1,2,5}, the perturbation strata, reset tolerance, randomization schedule, predicate, and outcome rubric, and collect randomized matched development blocks in which every arm executes its exact I_k^theta rather than a fixed-0.50 surrogate. For stratum s, define rescue r_sk=P(Y_k=1,Y_2=0|S=s), regression q_sk=P(Y_k=0,Y_2=1|S=s), and excess unsafe-handoff h_sk=P(H_k=1,H_2=0|S=s), where Y is final task success and H is a preregistered collision, drop, or post-handoff instability indicator on the development-block population. Compute simultaneous one-sided Clopper-Pearson bounds L(r_sk), U(q_sk), and U(h_sk), and route to k only when M_sk=L(r_sk)-lambda U(q_sk)>0 and U(h_sk)<=epsilon; under frozen theta, exchangeable matched blocks within registered strata, and Bonferroni coverage across cells, these intervals jointly cover their stated development-population probabilities with probability at least 1-alpha, while no distribution-shift guarantee is claimed. If no candidate clears both tests, route to Candidate 2, and if g_theta never fires, safe-stop rather than forcing a downstream handoff. The semantic contract guarantees only executable identity through a unique controller dispatch ID and logged code-path checksum; it calls candidates behaviorally distinct only when a preregistered action/event-signature test has a positive simultaneous lower bound, otherwise pooling or disabling them rather than asserting a structural guarantee from graph wiring or finite replay. After fitting, freeze the routing table and evaluate it on new matched blocks using the identical I_k^theta, so the collected labels, estimated causal contrasts, and deployed intervention share one sequence and one estimand. For the joint-coverage statement, the Bonferroni family and alpha/J allocation are frozen before labels, and valid complete blocks are assumed independent and identically distributed within registered cells; exchangeability alone is not sufficient for the binomial Clopper-Pearson guarantee.",
+    "core_mechanism_reasoning": "BLOCK 1 — PREMISES ledger:\nP1. The S4 pattern indicates candidate-specific rescue information beyond phase: fixed Candidate 2 gives 43/54 successes, phase-only gives 44/54, Candidate-{1,2,5} opportunity gives 52/54, and the oracle gives 54/54; these are internal diagnostic facts, not literature evidence.\nP2. Existing C3G telemetry can instantiate contact, pose-stability, force, and downstream-feasibility predicates without reading final task outcomes; believed because these signals are already emitted by the robot and frozen pi_0.5 stack.\nP3. Matched resets are exchangeable within each preregistered perturbation stratum up to the stated reset tolerance — untested — falsification target.\nP4. A candidate's advantage is an effect of the complete candidate-plus-gate-plus-pi_0.5 intervention, not of its prefix in isolation — believed because both stopping state and downstream rollout causally determine final success.\nObservation-model premise: randomized arm order within matched physical-reset blocks removes systematic order bias only if reset error and wear remain exchangeable within stratum; block order, reset residual, and sensor drift are therefore logged, and failed reset tolerances invalidate rather than silently enter a pair.\nESTIMAND: for a fresh block drawn from registered stratum s, r_sk, q_sk, and h_sk are the paired rescue, regression, and excess-unsafe-handoff probabilities comparing I_k^theta with I_2^theta under the same frozen theta and frozen pi_0.5.\nBLOCK 2 — NAIVE-BASELINE AUDIT: The naive version learns candidate rescue labels under the old fixed-0.50 prefix and then attaches an event gate at deployment; branch (i), it silently assumes stopping time does not alter candidate outcomes, which is false because the handoff state is part of the intervention, so this design freezes theta first and collects every label under the exact deployed composite. Paired exact intervals and randomized blocks are textbook experimental-design tools, but this instance couples a candidate choice to a censored physical stopping event, sparse robot resets, and a frozen downstream controller; that coupled intervention definition and abstaining router are the method contribution, while the confidence arithmetic itself is not claimed novel.\nBLOCK 3 — The sole gap needs one pipeline because semantic admission, event stopping, harm control, and abstention all refer to the same composite intervention; separate modules would recreate the estimand mismatch. We rejected graph reachability and finite replay equivalence because neither warrants global behavioral identity, and rejected a learned event detector because its label collection would add a second sequencing problem and exceed the sparse-data regime. ESTIMAND CLARIFICATION: the stated development-population probabilities condition on a registered block completing every arm within the preregistered reset tolerance; the method makes no effect claim for failed-reset blocks.",
+    "core_mechanism_steps": "1. Export the existing C3G controller IDs 1, 2, and 5, frozen pi_0.5 checkpoint, safe-stop routine, and robot telemetry schema; output a signed intervention registry mapping each ID to its executable entry point and checksum.\n2. Using only outcome-free C3G commissioning telemetry plus robot sensor tolerances, set theta=(t_min,t_max,w,delta_pose,delta_force) for g_theta, unit-test the predicate on telemetry streams, and output a preregistration file containing theta, K*, strata, reset tolerance, outcomes, alpha, epsilon, lambda, and the randomization seed before collecting paired labels.\n3. Implement one wrapper shared by all arms: input controller k and live z_t, run k until g_theta first fires inside the frozen window, pass that observation to frozen pi_0.5 for the remaining task, or invoke safe-stop if the window expires; output Y, H, dispatch checksum, event time, and action/event signature.\n4. Construct the modest C3G Gate-First Matched Blocks resource by sampling registered S4-style perturbation strata, resetting within the preregistered tolerance, and executing I_1^theta, I_2^theta, and I_5^theta in randomized order; output paired development records and exclude an entire block when any reset fails tolerance.\n5. For each registered stratum-candidate cell, compute paired rescue, regression, and excess-harm counts plus simultaneous one-sided Clopper-Pearson bounds; output M_sk and an eligibility bit requiring M_sk>0 and U(h_sk)<=epsilon.\n6. Compare each candidate's logged action/event signature with Candidate 2 using the preregistered distance and simultaneous lower bound; output empirical-distinct, pooled, or unsupported status, never a global structural-equivalence claim.\n7. Compile the frozen routing table: input pre-intervention stratum s, choose the eligible empirically distinct candidate with largest M_sk, and otherwise return Candidate 2; output a versioned router that cannot inspect task outcome or future event time.\n8. Freeze the router and run new randomized matched evaluation blocks against fixed Candidate 2, the existing phase-only selector, and the oracle analysis; every method executes the same wrapper and frozen theta, and outputs task success, rescue, regression, unsafe-handoff rate, gate coverage, and abstention coverage.\n9. Run the phase-stratified margin-permutation negative control and a full-information oracle positive control on the frozen evaluation records; output whether candidate-specific M_sk, rather than phase or gate coverage alone, accounts for downstream success. In Step 2, also preregister the finite simultaneous-inference family: for every registered nonbaseline (s,k) cell include the one-sided rescue, regression, excess-harm, and distinctness bounds, let J be its total bound count, allocate alpha/J to each bound, define a deterministic controller-ID tie-break, and require any cell with zero valid complete blocks to be unsupported. For Step 6, preregister a signature distance d, distance threshold tau_d, and prevalence threshold rho; on each valid paired block define D_sk=1{d(signature_k,signature_2)>tau_d}, compute the one-sided Clopper-Pearson lower bound for p_Dsk=P(D_sk=1), and assign empirical-distinct status exactly when that lower bound exceeds rho.",
+    "falsification_prediction": "Freeze g_theta and the routing table, then run 54 new randomized matched C3G S4-style blocks with Candidates 1, 2, and 5, frozen pi_0.5, and the fixed-0.50 and phase-only baselines, measuring final task success, unsafe-handoff rate, rescue, regression, gate coverage, and abstention coverage. If the mechanism works, held-out task success should exceed the phase-only selector at matched or lower unsafe-handoff rate, with gains concentrated in registered cells where the load-bearing variable M_sk=L(r_sk)-lambda U(q_sk) is positive. As the negative control, permute M_sk across candidates within phase while preserving gate firings and acceptance coverage; downstream task success should fall toward the phase-only result, not merely change the margins themselves. As a positive control, an oracle that selects among the same completed I_k^theta outcomes should recover most of the remaining opportunity; failure of that oracle would falsify the premise that candidate choice, rather than the frozen gate, is the bottleneck.",
+    "compute_budget": "Approximately 0.5 GPU-day on one 80GB-class GPU for telemetry processing and frozen-policy inference, 216 physical robot rollouts for 54 four-arm matched evaluation blocks plus a comparable development campaign, and $0 API cost; the new matched-block records are a modest self-built resource and robot time, reset checking, and safety supervision are the dominant costs.",
+    "differentiation_from_lit": [
+      {
+        "paper_id": "semanticscholar:4c590291dbbefa850d56864639a8fa4d2ada7b8b",
+        "delta": "RecoveryChaining learns a recovery policy and its terminal switch through simulation reward, whereas this candidate freezes an observable physical gate before data collection and estimates harm-vetoed candidate routing from paired outcomes of the identical frozen-policy composite intervention."
+      },
+      {
+        "paper_id": "semanticscholar:31aa1da03b31cf1e83af874c98d68d6888bd105f",
+        "delta": "Rewind-IL conformally calibrates failure detection on successful action-consistency traces and respawns a stored checkpoint, whereas this candidate prospectively bounds rescue, regression, and unsafe handoff for exact corrective-controller-plus-event-gate interventions without state respawning."
+      },
+      {
+        "paper_id": "semanticscholar:8a340822717cb795e448631529d2fefbc588809c",
+        "delta": "RACER trains a VLM-supervised recovery actor from augmented recovery trajectories, whereas this candidate leaves all policies frozen and changes only the preregistered intervention protocol and statistically abstaining candidate router."
+      }
+    ],
+    "almost_prior_paper_id": "semanticscholar:4c590291dbbefa850d56864639a8fa4d2ada7b8b",
+    "what_step_was_missed": "It would have needed to freeze an observable handoff predicate first, execute each candidate and nominal suffix under that same predicate in randomized matched physical blocks, and derive a simultaneous rescue-regression-harm routing rule that abstains before prospective deployment.",
+    "signature_terms": [
+      "precommitted event-gated recovery routing",
+      "paired composite-intervention risk bounds",
+      "frozen-policy candidate harm veto",
+      "outcome-blind physical handoff certificate"
+    ],
+    "alias_terms": [
+      "dynamic treatment regime trial",
+      "policy-embedded randomized experiment",
+      "selective prediction with abstention",
+      "risk-limiting sequential decision rule"
+    ],
+    "composition_note": ""
+  },
+  "falsification_rewritten": false
+}

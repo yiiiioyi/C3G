@@ -1,0 +1,157 @@
+{
+  "deterministic_seed": 0,
+  "endpoint": "http://127.0.0.1:8765",
+  "environment_was_stepped": false,
+  "exact_hashes": {
+    "environment_action_bytes_sha256": true,
+    "environment_action_hash": true,
+    "identity_sha256": true,
+    "observation_hash": true,
+    "postprocessed_action_bytes_sha256": true,
+    "postprocessed_action_hash": true,
+    "raw_action_bytes_sha256": true,
+    "raw_action_hash": true
+  },
+  "finished_at": "2026-07-14T19:13:31+08:00",
+  "fresh_lineage_or_experiment": false,
+  "identity": {
+    "action_space": "eef_delta",
+    "chunk_size": 50,
+    "environment_action_transform_hash": "4e4252a6e99f822c5221f57c6ad9cfe42126e04033135556fa692f9f8801fabe",
+    "environment_action_transform_id": "libero_panda_gripper_sign_v1",
+    "normalization_id": "lerobot-quantiles-sha256:e2007a17900c64a3992f8a3af45169815466131f6fcace8281e15db30cc22b37",
+    "policy_checkpoint_hash": "279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c",
+    "policy_checkpoint_revision": "model.safetensors@sha256:279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c",
+    "policy_protocol_version": "c3g_frozen_policy_v2",
+    "postprocessor_hash": "7a52cdcfbc09b2cd62f44988216c04da56b85ffccaea5534ac34c778c6c75a43",
+    "preprocessor_hash": "f686c160c2004c981c09ef38e85cd2eb84fe9d1f7270d7931b7c85576595dd6f",
+    "response_schema_version": "c3g_frozen_policy_response_v2",
+    "server_code_commit": "4520fe787178c47fa8797c76e95c90ce350f56e9",
+    "server_config_hash": "bd8da6de58db23483939334dc9e06104e05f5a088cad4a317ea4a9bc5cf4f6b7"
+  },
+  "identity_sha256": "067ebcf7869a5a3a2af77a84fe182023bef61f090fe6072e117239f0f5ebc945",
+  "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+  "local_policy_loaded": false,
+  "observation_byte_count": 37371,
+  "observation_sha256": "12c931947359467107f3e496460fa10fb1f408a627849f244557bdac4442beae",
+  "repeat_count": 3,
+  "requests": [
+    {
+      "environment_action_all_finite": true,
+      "environment_action_bytes_sha256": "a7bab9d0b26816e77d2fc2e34e9fc2176c859506d5b78cd41a0fac28a53fb01a",
+      "environment_action_dtype": "float64",
+      "environment_action_hash": "ac832320905231d19e01028fcf8d9fb6aae1388f554e223e9b6d408a0a1e1747",
+      "environment_action_in_valid_range": true,
+      "environment_action_normalization_applied": false,
+      "environment_action_shape": [
+        50,
+        7
+      ],
+      "environment_action_transform_hash": "4e4252a6e99f822c5221f57c6ad9cfe42126e04033135556fa692f9f8801fabe",
+      "environment_action_transform_id": "libero_panda_gripper_sign_v1",
+      "environment_gripper_exact_sign_transform": true,
+      "environment_pose_exact_postprocessed_pose": true,
+      "identity_sha256": "067ebcf7869a5a3a2af77a84fe182023bef61f090fe6072e117239f0f5ebc945",
+      "observation_hash": "12c931947359467107f3e496460fa10fb1f408a627849f244557bdac4442beae",
+      "postprocessed_action_all_finite": true,
+      "postprocessed_action_bytes_sha256": "393debae6c5565602b3c8f4980fa3476c13902f103bc5999e8feed4c7afb9865",
+      "postprocessed_action_dtype": "float64",
+      "postprocessed_action_hash": "a0b0bf70fb1db13bca6ed71a1aca55ffda8a5a0304a98a6379762e36c5fd2f1c",
+      "postprocessed_action_shape": [
+        50,
+        7
+      ],
+      "raw_action_all_finite": true,
+      "raw_action_bytes_sha256": "d42ccb19f9ac2f0019a401064655ff19f252081b2b5ed5af7bdd3c6381fa0b96",
+      "raw_action_dtype": "float64",
+      "raw_action_hash": "c85746e9eca74df524b54e4a39421fc524c6d1c69dfe4ce1dae31ac382d56c49",
+      "raw_action_shape": [
+        50,
+        7
+      ],
+      "repeat_index": 0,
+      "request_id": "c3g-v2-deployment-validation-0",
+      "request_sha256": "b99e6eccc5457ae6419dd74ba4ee74f01871ba3789c2158136387e295bda4fe3"
+    },
+    {
+      "environment_action_all_finite": true,
+      "environment_action_bytes_sha256": "a7bab9d0b26816e77d2fc2e34e9fc2176c859506d5b78cd41a0fac28a53fb01a",
+      "environment_action_dtype": "float64",
+      "environment_action_hash": "ac832320905231d19e01028fcf8d9fb6aae1388f554e223e9b6d408a0a1e1747",
+      "environment_action_in_valid_range": true,
+      "environment_action_normalization_applied": false,
+      "environment_action_shape": [
+        50,
+        7
+      ],
+      "environment_action_transform_hash": "4e4252a6e99f822c5221f57c6ad9cfe42126e04033135556fa692f9f8801fabe",
+      "environment_action_transform_id": "libero_panda_gripper_sign_v1",
+      "environment_gripper_exact_sign_transform": true,
+      "environment_pose_exact_postprocessed_pose": true,
+      "identity_sha256": "067ebcf7869a5a3a2af77a84fe182023bef61f090fe6072e117239f0f5ebc945",
+      "observation_hash": "12c931947359467107f3e496460fa10fb1f408a627849f244557bdac4442beae",
+      "postprocessed_action_all_finite": true,
+      "postprocessed_action_bytes_sha256": "393debae6c5565602b3c8f4980fa3476c13902f103bc5999e8feed4c7afb9865",
+      "postprocessed_action_dtype": "float64",
+      "postprocessed_action_hash": "a0b0bf70fb1db13bca6ed71a1aca55ffda8a5a0304a98a6379762e36c5fd2f1c",
+      "postprocessed_action_shape": [
+        50,
+        7
+      ],
+      "raw_action_all_finite": true,
+      "raw_action_bytes_sha256": "d42ccb19f9ac2f0019a401064655ff19f252081b2b5ed5af7bdd3c6381fa0b96",
+      "raw_action_dtype": "float64",
+      "raw_action_hash": "c85746e9eca74df524b54e4a39421fc524c6d1c69dfe4ce1dae31ac382d56c49",
+      "raw_action_shape": [
+        50,
+        7
+      ],
+      "repeat_index": 1,
+      "request_id": "c3g-v2-deployment-validation-1",
+      "request_sha256": "0312f07dbf0ca0acbcf78ae8c9df686e7a7f93d4870d40f1feb0afe214c4ef63"
+    },
+    {
+      "environment_action_all_finite": true,
+      "environment_action_bytes_sha256": "a7bab9d0b26816e77d2fc2e34e9fc2176c859506d5b78cd41a0fac28a53fb01a",
+      "environment_action_dtype": "float64",
+      "environment_action_hash": "ac832320905231d19e01028fcf8d9fb6aae1388f554e223e9b6d408a0a1e1747",
+      "environment_action_in_valid_range": true,
+      "environment_action_normalization_applied": false,
+      "environment_action_shape": [
+        50,
+        7
+      ],
+      "environment_action_transform_hash": "4e4252a6e99f822c5221f57c6ad9cfe42126e04033135556fa692f9f8801fabe",
+      "environment_action_transform_id": "libero_panda_gripper_sign_v1",
+      "environment_gripper_exact_sign_transform": true,
+      "environment_pose_exact_postprocessed_pose": true,
+      "identity_sha256": "067ebcf7869a5a3a2af77a84fe182023bef61f090fe6072e117239f0f5ebc945",
+      "observation_hash": "12c931947359467107f3e496460fa10fb1f408a627849f244557bdac4442beae",
+      "postprocessed_action_all_finite": true,
+      "postprocessed_action_bytes_sha256": "393debae6c5565602b3c8f4980fa3476c13902f103bc5999e8feed4c7afb9865",
+      "postprocessed_action_dtype": "float64",
+      "postprocessed_action_hash": "a0b0bf70fb1db13bca6ed71a1aca55ffda8a5a0304a98a6379762e36c5fd2f1c",
+      "postprocessed_action_shape": [
+        50,
+        7
+      ],
+      "raw_action_all_finite": true,
+      "raw_action_bytes_sha256": "d42ccb19f9ac2f0019a401064655ff19f252081b2b5ed5af7bdd3c6381fa0b96",
+      "raw_action_dtype": "float64",
+      "raw_action_hash": "c85746e9eca74df524b54e4a39421fc524c6d1c69dfe4ce1dae31ac382d56c49",
+      "raw_action_shape": [
+        50,
+        7
+      ],
+      "repeat_index": 2,
+      "request_id": "c3g-v2-deployment-validation-2",
+      "request_sha256": "6e7a581aac6728ada701020d27fdd18f9057d06a30faa7b443e60da9c3471895"
+    }
+  ],
+  "service_started_by_client": false,
+  "shape_dtype_finite_pass": true,
+  "started_at": "2026-07-14T19:11:14+08:00",
+  "status": "POLICY_SERVICE_V2_ACTION_VALIDATION_PASS",
+  "three_action_layers_have_independent_hashes": true,
+  "transform_exact_pass": true
+}

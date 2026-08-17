@@ -1,0 +1,34 @@
+{
+  "candidate_count": 4,
+  "base_policy_seed": 0,
+  "candidate_generation_seed": 0,
+  "candidate_families": [
+    "base",
+    "temporal_residual",
+    "structured_probe",
+    "gripper_timing"
+  ],
+  "device": "cpu",
+  "environment_seeds": [20260713, 20260714],
+  "episode_indices": [0, 1],
+  "execution_prefix": 20,
+  "observation_size": 64,
+  "first_round_generator": {
+    "gripper_shift_steps": -2,
+    "pose_scale": 0.03,
+    "temporal_scale": 0.04
+  },
+  "output_dir": "outputs/real_fresh_lineage_smoke_v2",
+  "parent_count": 2,
+  "renderer_offsamples": 0,
+  "required_restore_manifest_sha256": "59c21e992c502ef1ab9e451d85bef50c4073c94af47f721240efb8a056296029",
+  "restore_manifest": "outputs/real_libero_restore_smoke_retry1/REAL_LIBERO_RESTORE_MANIFEST.json",
+  "restore_report": "outputs/real_libero_restore_smoke_retry1/REAL_LIBERO_RESTORE_REPORT.json",
+  "resume": false,
+  "service_config": "configs/external_policy_identity.json",
+  "service_determinism_report": "outputs/external_policy_real_determinism_v2_final.json",
+  "service_preflight_report": "outputs/external_policy_real_preflight_v2_final.json",
+  "settle_steps": 10,
+  "suite": "libero_spatial",
+  "task_id": 0
+}

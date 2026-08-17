@@ -1,0 +1,127 @@
+{
+  "gap_closure_reject_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier leaf yields an outcome-level diagnosis that separately identifies attrition at semantic executability, realized behavioral separation, and marginal recovery complementarity when the first two appear high and the last is near zero — stakes: practitioners can deploy large but useless recovery libraries, while researchers can mistake distinct trajectories for evidence that repertoire diversity transfers to recovery value.",
+        "main_pattern": "controlled_diagnostic_design",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_failure_mode_quoted": "Papers attempting this tactic fail most often when the constructed instrument isolates the confound only inside an artificial regime and never demonstrates that the isolated signal transfers to real deployment conditions — the synthetic-to-real gap is asserted rather than shown. A second recurring shape is circularity: the diagnostic is validated against the same definition, assumption, or system population it was built to interrogate (using the evaluated models as their own oracle, or hardcoding a contested definition of the target property), so it cannot independently confirm what it claims.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "A diagnostic that only re-confirms a shortcut already known in advance, surfacing no previously unmeasurable failure, is read as confirmatory rather than as a contribution.",
+            "candidate_match": "yes",
+            "reasoning": "The pilot already supplies the near-zero virtual-best/strongest-fixed oracle gap, while the ledger mainly renames its conjuncts E, D, and W and predicts the same near-zero opportunity result rather than isolating a new confound by intervention."
+          },
+          {
+            "lesson_quoted": "Validating a synthetic-ground-truth instrument only on synthetic data, without demonstrating that the controlled finding transfers to real-world instances, leaves ecological validity unestablished and undermines the central claim.",
+            "candidate_match": "borderline",
+            "reasoning": "All evidence is simulator checkpoint data, although the candidate partly limits the estimand to the declared C3G parent generator rather than explicitly claiming real-world transfer."
+          },
+          {
+            "lesson_quoted": "Building the instrument around one contested definition of the target property means it cannot independently confirm that the definition is correct, and reviewers flag the resulting circularity.",
+            "candidate_match": "yes",
+            "reasoning": "The claimed first-breakpoint localization is defined by the ordered predicates E, D, and W; observing which predicate first fails does not identify that stage as a causal source of attrition, and D itself is fixed by a development-derived DTW threshold."
+          },
+          {
+            "lesson_quoted": "Resting an unsupervised evaluation on the unverified premise that the systems under test can reliably judge one another stakes the entire method on an assumption that collapses under scrutiny.",
+            "candidate_match": "no",
+            "reasoning": "Success comes from the existing task evaluator rather than peer judgment by the candidate policies."
+          },
+          {
+            "lesson_quoted": "Pairing a single-task or small-sample instrument with broad capability claims triggers a scope-mismatch rejection, and assembling retrieval or engineering blocks without an isolating scientific insight reads as application rather than research.",
+            "candidate_match": "yes",
+            "reasoning": "Three tasks with 20 parents each cannot support the general frozen-recovery-library framing, and the proposed 1440-branch logging-and-ledger campaign is an unapproved experiment expansion whose isolating scientific contrast is not specified."
+          }
+        ],
+        "verdict": "triggered"
+      },
+      {
+        "gap": "No retrieved frontier leaf determines whether a near-zero oracle gap under only two parents per task is a structural absence of complementary wins or an unresolved finite-sample quantity — stakes: practitioners may discard useful candidates or retain dead weight, while the pilot cannot support a transferable conclusion about the diversity-opportunity relationship.",
+        "main_pattern": "controlled_diagnostic_design",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_failure_mode_quoted": "A third is the confirmatory benchmark — the instrument re-derives an already-documented limitation and surfaces nothing that was not knowable in advance, leaving reviewers without an actionable new finding. Finally, scope-claim mismatch (a single-task or small-N instrument carrying broad capability claims) and pure engineering assembly (stacking retrieval/knowledge-base/pipeline blocks with no isolating insight) both read as insufficient contribution.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "A diagnostic that only re-confirms a shortcut already known in advance, surfacing no previously unmeasurable failure, is read as confirmatory rather than as a contribution.",
+            "candidate_match": "yes",
+            "reasoning": "Adding a Bernoulli confidence sequence to the already-observed oracle gap is standard uncertainty quantification, not a new diagnostic contrast, and the stated 20-parent cap cannot produce the proposed utility-redundant certificate."
+          },
+          {
+            "lesson_quoted": "Validating a synthetic-ground-truth instrument only on synthetic data, without demonstrating that the controlled finding transfers to real-world instances, leaves ecological validity unestablished and undermines the central claim.",
+            "candidate_match": "borderline",
+            "reasoning": "The certificate is tested only on simulated C3G parents, with no external parent generator or deployment regime, though the formal estimand is scoped to that generator."
+          },
+          {
+            "lesson_quoted": "Building the instrument around one contested definition of the target property means it cannot independently confirm that the definition is correct, and reviewers flag the resulting circularity.",
+            "candidate_match": "borderline",
+            "reasoning": "The 0.10 cutoff is predeclared but scientifically unmotivated, so the certificate can only establish redundancy relative to a chosen convention rather than structural absence of complementarity."
+          },
+          {
+            "lesson_quoted": "Resting an unsupervised evaluation on the unverified premise that the systems under test can reliably judge one another stakes the entire method on an assumption that collapses under scrutiny.",
+            "candidate_match": "no",
+            "reasoning": "The Bernoulli outcome is produced by an external task success evaluator rather than policy self-evaluation."
+          },
+          {
+            "lesson_quoted": "Pairing a single-task or small-sample instrument with broad capability claims triggers a scope-mismatch rejection, and assembling retrieval or engineering blocks without an isolating scientific insight reads as application rather than research.",
+            "candidate_match": "yes",
+            "reasoning": "With alpha_t=0.05/3 and s=0 of n=20, the stated mixture-likelihood confidence set has U approximately 0.265, so even the most favorable data cannot distinguish q<0.10 from unresolved; approximately 65 all-zero parents are required."
+          }
+        ],
+        "verdict": "triggered"
+      }
+    ],
+    "verdict": "triggered",
+    "reasoning": "Both gap entries trigger C02's confirmatory-diagnostic lesson: the method is a staged relabeling of the virtual-best/strongest-fixed oracle gap plus a confidence sequence, not a controlled intervention that identifies a confound. The second entry also fails on its own arithmetic—20 parents cannot certify U<0.10—while the first entry's E→D→W ordering makes stage localization definition-dependent rather than observationally identified."
+  },
+  "recipe_application_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier leaf yields an outcome-level diagnosis that separately identifies attrition at semantic executability, realized behavioral separation, and marginal recovery complementarity when the first two appear high and the last is near zero — stakes: practitioners can deploy large but useless recovery libraries, while researchers can mistake distinct trajectories for evidence that repertoire diversity transfers to recovery value.",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_pattern_quoted": "The shared move is to construct a controlled set of evaluation instances in which exactly one named confound is either structurally blocked or independently varied, then report the divergence between apparent and de-confounded performance as the primary result rather than an aggregate leaderboard score. The headline finding is the measured gap itself, used to overturn a face-value reading of an existing measurement.",
+        "instantiation_in_core_mechanism": "Steps 4–7 measure E, D, and W on matched parent/arm rollouts, but no step blocks or independently varies one named confound while holding the others fixed; it categorizes observed failures according to a predeclared logical funnel. The independent success oracle is useful, but it does not supply C02's distinctive controlled-instance intervention.",
+        "verdict": "bypassed"
+      },
+      {
+        "gap": "No retrieved frontier leaf determines whether a near-zero oracle gap under only two parents per task is a structural absence of complementary wins or an unresolved finite-sample quantity — stakes: practitioners may discard useful candidates or retain dead weight, while the pilot cannot support a transferable conclusion about the diversity-opportunity relationship.",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_pattern_quoted": "The shared move is to construct a controlled set of evaluation instances in which exactly one named confound is either structurally blocked or independently varied, then report the divergence between apparent and de-confounded performance as the primary result rather than an aggregate leaderboard score. The load-bearing artifact is always the controlled instance set paired with an oracle independent of the system under test.",
+        "instantiation_in_core_mechanism": "Steps 2 and 8 enlarge n and invert a standard Bernoulli mixture likelihood; varying accumulated sample size is not a controlled instance construction, and it does not isolate structural redundancy from sampling uncertainty at the declared cap because U remains above 0.10 even for 0/20 wins.",
+        "verdict": "bypassed"
+      }
+    ],
+    "verdict": "bypassed",
+    "reasoning": "Both entries bypass C02's signature operation: neither independently varies or blocks a named confound. The first merely decomposes an oracle event into observed predicates, and the second adds an underpowered confidence sequence."
+  },
+  "anti_pattern_check": {
+    "composition_set": [
+      "controlled_diagnostic_design",
+      "heterogeneous_decomposition"
+    ],
+    "matched_pattern_id": null,
+    "required_mitigation_quoted": null,
+    "mitigation_substantively_delivered": "n/a",
+    "reasoning": "The full composition includes the companion heterogeneous_decomposition, but controlled_diagnostic_design plus heterogeneous_decomposition is not one of the three documented reject-favored pairs."
+  },
+  "paper_pointed_threat": {
+    "threat_paper_id": "arxiv:2407.17515",
+    "threat_source": "lit_table",
+    "threat_channel": null,
+    "subsumption_argument": "At the available abstract/table evidence level, arxiv:2407.17515 already establishes that superficially diverse bounded QD archives can contain redundant policies and generalize poorly. The candidate can only stand as a primary method contribution if matched E/D/W observations and its certificate identify something beyond that known diversity-versus-utility failure; as written, W is the familiar virtual-best marginal win event and the ordered ledger is a definitional decomposition. This is an addressable incremental-overlap threat, not proven exact-mechanism subsumption, because full text is unavailable for all six retrieved papers and collision retrieval returned zero hits from only three of four connectors.",
+    "addressable_via": "Rework core_mechanism around a genuinely manipulated confound with an independently testable stage-localization contrast, rather than relabeling the virtual-best marginal rescue event and attaching a confidence sequence.",
+    "parametric_family_concern": "Virtual-best/oracle portfolio evaluation and anytime-valid Bernoulli confidence sequences; scoop-check 'virtual best portfolio complementarity' and 'paired marginal rescue confidence sequence'."
+  },
+  "falsification_structure_check": {
+    "minimal_experiment_named": "yes",
+    "outcome_metric_named": "yes",
+    "load_bearing_variable": "the matched opportunity witness W_tpc",
+    "negative_control_target": "tautological",
+    "verdict": "deficient",
+    "reasoning": "The unpaired-product control is scored against held-out Y, but Y=max_c E_tpc D_tpc W_tpc is analytically defined from W; worse Brier loss therefore tests checkpoint dependence/predictive calibration, not whether contract→behavior→opportunity is the causal mechanism or whether the stage label is valid. A single held-out split also cannot test interval coverage, and failure of this control would not falsify the observed oracle gap itself."
+  },
+  "blocking_findings_disposition": [],
+  "verdict": "abandon",
+  "verdict_layer": "hard_floor",
+  "verdict_rationale": "Hard floor: gap_closure_reject_check.entries[0].reject_lessons_evaluated[0] matches the quoted confirmatory-diagnostic failure, and entries[0].reject_lessons_evaluated[2] shows that stage localization is circularly defined by E/D/W rather than identified; recipe_application_check.entries[0].verdict is bypassed. Independently, entries[1].reject_lessons_evaluated[4] shows the 20-parent CS cannot ever certify q<0.10, while paper_pointed_threat.subsumption_argument finds only an abstract-level incremental distinction and the collision/full-text failures cannot support novelty. The strongest-fixed tie rule avoids expanded-outcome selection leakage but does not create a unique strongest arm, reuse of held-out Y for sequential stopping compromises the claimed held-out role, the 1440-branch campaign requires new authorization, and the negative control does not falsify the proposed stage mechanism; no reviewer-defensible primary method contribution remains without redesign.",
+  "revision_targets": []
+}

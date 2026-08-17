@@ -1,0 +1,76 @@
+{
+  "schema_version": "c3g_f4_a1_r0_protocol_repair_v1",
+  "task_id": "F4-A1-R0",
+  "status": "FROZEN_PENDING_INDEPENDENT_VALIDATION",
+  "purpose": "repair the correctly blocked monolithic F4-A1 protocol by splitting raw collection, offline calibration, and skill-bank build",
+  "historical_block_preserved": {
+    "statuses": [
+      "F4_A1_BLOCKED_PROTOCOL_INCOMPLETE",
+      "F4_A1_BLOCKED_INPUT_OR_PROTOCOL_DRIFT"
+    ],
+    "artifact": "F4_A1_PROTOCOL_PREFLIGHT.json",
+    "artifact_sha256": "bdb793c76bf6f3b753ef300cf19391566353ebc00a84bd2a1544f27c2c47197d",
+    "commit": "7a924d7a1bb3fa2b4eee443487813f35e8f4ad54",
+    "interpretation": "protocol incompleteness; not OCS-C3G method failure"
+  },
+  "legacy_protocol_marker": {
+    "path": "protocols/F4_A1_SUCCESS_SKILL_COLLECTION_PROTOCOL.json",
+    "sha256": "8c8af4558a508bd7b1da2c567c40855034b4c29e40e22cfef08830a511db8edd",
+    "markers": [
+      "SUPERSEDED_AFTER_BLOCKED_PREFLIGHT",
+      "NOT_EXECUTED",
+      "PRESERVED"
+    ],
+    "in_place_modified": false,
+    "reason": "preserve the F4-A0 manifest and historical hash while recording supersession in this versioned repair"
+  },
+  "three_stage_order": [
+    "F4-A1a_RAW_SUCCESS_TRAJECTORY_COLLECTION",
+    "F4-A1b_OFFLINE_THRESHOLD_CALIBRATION",
+    "F4-A1c_OBJECT_CENTRIC_SKILL_BANK_BUILD"
+  ],
+  "gates": {
+    "A1a_to_A1b": "F4_A1A_RAW_SUCCESS_COLLECTION_PASS_AND_INDEPENDENT_VALIDATION_PASS",
+    "A1b_to_A1c": "F4_A1B_THRESHOLD_CALIBRATION_PASS_AND_INDEPENDENT_VALIDATION_PASS",
+    "A1c_to_A2": "F4_A1C_OBJECT_CENTRIC_SKILL_BANK_PASS_AND_INDEPENDENT_VALIDATION_PASS"
+  },
+  "stage_enum": [
+    "S0_MOVE_TO_PREGRASP",
+    "S1_ALIGN_WITH_BOWL",
+    "S2_DESCEND_TO_CONTACT",
+    "S3_CLOSE_AND_HOLD",
+    "S4_VERIFY_GRASP",
+    "S5_INITIAL_LIFT",
+    "S6_HANDOFF_TO_PI05"
+  ],
+  "s6_contract": {
+    "enum": "S6_HANDOFF_TO_PI05",
+    "semantic_role": "HANDOFF_CONTINUATION",
+    "start": "first policy decision boundary after stable initial-lift completion",
+    "corrective_skill_actions_after_start": 0,
+    "continuation": "frozen pi0.5 resumes from the real current observation until SUCCESS or TIME_LIMIT",
+    "legacy_aliases_are_distinct_stages": false
+  },
+  "execution_boundaries": {
+    "simulator_resets": 0,
+    "environment_steps": 0,
+    "provider_requests": 0,
+    "successful_rollouts": 0,
+    "candidate_branches": 0,
+    "f4_a2_branches": 0,
+    "critic_training_runs": 0
+  },
+  "forbidden": [
+    "simulator",
+    "environment_reset",
+    "env.step",
+    "provider_inference",
+    "successful_rollout",
+    "candidate_experiment",
+    "F4-A2",
+    "Critic"
+  ],
+  "successful_final_route": "F4_A1_R0_PROTOCOL_REPAIR_PASS",
+  "next_status": "F4_A1A_RAW_SUCCESS_COLLECTION_AUTHORIZED_NOT_RUN",
+  "automatic_next_stage_execution": false
+}

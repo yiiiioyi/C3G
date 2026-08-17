@@ -1,0 +1,33 @@
+{
+  "artifact_sha256": {
+    "C3G_OCBS_CLAIM_BOUNDARY.json": "9a712ca068f77827cfdefa04e875891092d110f688dd11c0048e684380343c11",
+    "C3G_OCBS_METHOD_LOCK.json": "462ff5f21e07312abf12f241ba13b620dcfe9cca6d67698ea89ae075298fbd65",
+    "C3G_OCBS_METHOD_LOCK.md": "cd917d97efe4dc7e1f7041b46c3adbeead380f5a05e28690f26e264fcaee1d17"
+  },
+  "checks": {
+    "all_checks_pass": true,
+    "baseline_families_exact": true,
+    "bounded_connector_and_continuation_exact": true,
+    "claim_text_exact": true,
+    "equal_budget_contract_exact": true,
+    "event_graph_and_source_timing_removed": true,
+    "f5_route_independently_validated": true,
+    "forbidden_counts_zero": true,
+    "frozen_evidence_hashes_exact": true,
+    "full_graph_read_only_no_new_runs": true,
+    "method_name_and_main_family_exact": true,
+    "multitask_claim_hard_gated": true,
+    "object_centric_equation_and_privilege_exact": true,
+    "sparse_landmarks_exact": true,
+    "task5_boundary_metrics_exact": true,
+    "whole_task_and_training_claims_forbidden": true
+  },
+  "material_passport": {
+    "origin_mode": "validate",
+    "origin_skill": "academic-research-suite/experiment-agent",
+    "verification_status": "VERIFIED"
+  },
+  "schema_version": "c3g_f6_a_independent_validation_v1",
+  "status": "F6_A_METHOD_LOCK_PASS",
+  "validation_pass": true
+}

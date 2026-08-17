@@ -1,0 +1,43 @@
+{
+  "schema_version": "c3g_f2_t3_position_policy_contract_protocol_v1",
+  "status": "F2_T3_PROTOCOL_LOCKED_NOT_EXECUTED",
+  "formal_run_count": 0,
+  "config_path": "configs/f2_t3_position_policy_contract.json",
+  "config_sha256": "8d27f4651bc71fb2d12be69b88265b868b9b9df9a6ee2156d92ef1ba1892cd36",
+  "source_sha256": {
+    "POSITION_TASK_CANONICAL_RESTORE_REPORT.json": "2ecf8e5c485ec9974ac7c66f337cf8a5d0b2a8f0f6019057e1be8eebc9a9594c",
+    "c3g/experiments/position_policy_contract.py": "2cc4dd2e615ca66ebbab71ad4553cae218ef6e4b0fb52f8341ddf00fa3f7e51a",
+    "c3g/policy/service_preflight.py": "547e9ca855743d7ddc5dd7c569b5cbe9ab2f5048e2a83a6c13092edcae66324b",
+    "c3g/sim/libero_pro_task_transplant.py": "f4a5adad31e8271d209e37346b31ba0a529514c8b3b2dc7070648b6425e492a4",
+    "c3g/sim/libero_state.py": "33aea13c92abe9033cb59d491888057d1f1263e34b0e73aa3cb20ceb8fb32df1",
+    "configs/external_policy_identity.json": "9c50f2d5c785cd207ff507dfe979866224fe022b883afa9c9a3879843c41bd0a",
+    "scripts/run_f2_t3_position_policy_contract.py": "d158df1cd2db86bf7055812950dce87d385114c8fc37efd1caf2257be7f7ecde"
+  },
+  "registered_gate": {
+    "suite": "libero_spatial_swap",
+    "task_id": 0,
+    "episode_index": 0,
+    "environment_seed": 20260715,
+    "policy_seed": 0,
+    "execution_prefix": 10,
+    "max_steps": 400,
+    "repeats": 3
+  },
+  "live_preflight": {
+    "health_status": "healthy",
+    "health_pid_runtime_only": 656874,
+    "policy_loaded": true,
+    "policy_protocol": "c3g_frozen_policy_v3",
+    "service_identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+    "identity_exact": true,
+    "inference_called": false,
+    "service_started_or_restarted_by_collector": false
+  },
+  "pass_status": "POSITION_TASK_POLICY_CONTRACT_PASS",
+  "fail_status": "POSITION_TASK_POLICY_CONTRACT_FAIL",
+  "f2_t4_requires_pass": true,
+  "candidate_generated": false,
+  "selector_or_critic_trained": false,
+  "local_policy_loaded": false,
+  "legacy_cache_used": false
+}

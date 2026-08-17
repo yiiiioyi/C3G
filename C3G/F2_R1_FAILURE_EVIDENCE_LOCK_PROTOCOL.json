@@ -1,0 +1,26 @@
+{
+  "schema_version": "c3g_f2_r1_failure_evidence_lock_protocol_v1",
+  "status": "F2_R1_T0_PROTOCOL_LOCKED_NOT_EXECUTED",
+  "config_path": "configs/f2_r1_termination_recovery.json",
+  "config_sha256": "04e5c14f509207e6ca7cb1a47ca50ab05f5ce71f3975e234a05f0cca6ac6fcf7",
+  "source_sha256": {
+    "c3g/experiments/episode_termination_recovery.py": "5be151dbe608629fe457abdeae9446d455fc16919af0976827c452000bbd3fc2",
+    "scripts/lock_f2_r1_failure_evidence.py": "a972be9df5ae45f9765d01044642a582f2064c8e392429f1ec48f91bebd39b9d",
+    "tests/test_f2_r1_termination_recovery.py": "c67b1618ec1dac53c10b6bd4e2517b16405a60f604e228b04b27c2b9b00ffc0b"
+  },
+  "locked_inputs_sha256": {
+    "configs/f2_t4_position_base_screen.json": "0531f16b6416f25a46920180275af816ecd46bab88106f52d9e6be963b99acf4",
+    "F2_T4_POSITION_BASE_SCREEN_PROTOCOL.json": "9039a21502772548809eeab0546b2c5c7806ae09d55a997058ec08b938a367b2",
+    "POSITION_BASE_DIFFICULTY_SCREEN_FAILURE.json": "9af49780e63a3136177bea0489b42be91b377a7ad0f0397f91a2ff48cdce4f22",
+    "F2_T4_EXECUTION.log": "fad696a7f3b8734aaa2fe8943a73084eaebda0aa1984d54f254b5d4b424e61ff"
+  },
+  "collector_git_commit": "62988fd9d3307d5b6f848f281dc9d3517829bb7b",
+  "expected_completed_episode_bundles": 6,
+  "old_episode_contents_may_be_modified": false,
+  "task_selection_authorized": false,
+  "paper_result_authorized": false,
+  "candidate_generation": false,
+  "selector": false,
+  "critic": false,
+  "service_restart_or_modification": false
+}

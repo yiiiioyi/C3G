@@ -1,0 +1,32 @@
+[
+  {
+    "type": "arxiv_id",
+    "value": "2407.17515",
+    "raw_match": "2407.17515"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "1905.11874",
+    "raw_match": "1905.11874"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "2109.08522",
+    "raw_match": "2109.08522"
+  },
+  {
+    "type": "title",
+    "value": "https://proceedings.mlr.press/v235/grillotti24a.html",
+    "raw_match": "unrecognized id format; stored as title"
+  },
+  {
+    "type": "title",
+    "value": "https://proceedings.mlr.press/v330/chen26a.html",
+    "raw_match": "unrecognized id format; stored as title"
+  },
+  {
+    "type": "openreview_id",
+    "value": "b8RqTaDyb3",
+    "raw_match": "https://openreview.net/forum?id=b8RqTaDyb3"
+  }
+]

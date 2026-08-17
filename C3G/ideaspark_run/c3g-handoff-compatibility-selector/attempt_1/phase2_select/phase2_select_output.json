@@ -1,0 +1,41 @@
+{
+  "selected_gaps": [
+    {
+      "gap": "No retrieved frontier leaf establishes when a fixed candidate that is worse in aggregate is nevertheless better for a particular parent using only evidence available before either candidate terminates, while controlling the larger observed class of harmful switches; this is the shared residual of terminal-option verification in user_ref:arxiv_id:2410.13979 and risk-indexed arbitration in user_ref:arxiv_id:2305.02807 — stakes: a robot operator either forfeits all three observed rescue opportunities by always choosing C1 or exposes deployments to the seven observed harms, while the field lacks a principled account of identifiable local recovery advantage under terminal-free evidence.",
+      "chosen_pattern_id": "structural_prior_encoding",
+      "anchor_alternates": [],
+      "companion_pattern": null,
+      "companion_rationale": "",
+      "selection_rationale": "This is the load-bearing method gap because it demands a runnable parent-specific comparator from pre-terminal evidence while explicitly accounting for asymmetric harm. Encoding candidate exchange as an exact antisymmetry in the comparator directly constructs a relative compatibility score without regressing to generic reject-option confidence, aggregate safe-policy improvement, offline value estimation, option initiation-set learning, terminal rollout, or action-fluctuation heuristics."
+    },
+    {
+      "gap": "No retrieved frontier leaf demonstrates that a recovery selector learned from only a few discordant parent outcomes retains its harm ordering prospectively on unseen parent groups while retaining an explicit option to make no switch; safe-policy guarantees in user_ref:arxiv_id:2208.00724 do not supply this candidate-level evidence and Rewind-IL's conformal threshold in user_ref:arxiv_id:2604.16683 calibrates failure detection rather than comparative recovery utility — stakes: an apparently accurate development selector can concentrate errors exactly on rare safety-critical parents, blocking deployment and making small-sample recovery claims non-transferable.",
+      "chosen_pattern_id": "controlled_diagnostic_design",
+      "anchor_alternates": [],
+      "companion_pattern": null,
+      "companion_rationale": "",
+      "selection_rationale": "This sibling shares the anchor's evaluation object: the same candidate-relative decisions are scored as rescued switches and harmful switches on prospectively held-out parent groups. It passes the removal test because without a locked blind-group diagnostic the sparse-label comparator's central claim is unverifiable and the obvious post-hoc selection objection remains open; the diagnostic move isolates generalization from development-set feature search."
+    }
+  ],
+  "coherence_thread_type": "shared_evaluation",
+  "deliverable_coverage": "method — anchor gap → structural_prior_encoding yields the runnable candidate-exchange-equivariant compatibility comparator; controlled_diagnostic_design supplies its necessary prospective blind validation rather than a second selector module.",
+  "composition_note": "",
+  "pattern_saturation": {
+    "structural_prior_encoding": {
+      "share": 0.17,
+      "saturation_band": "mid_frequency",
+      "selection_note": ""
+    },
+    "controlled_diagnostic_design": {
+      "share": 0.0,
+      "saturation_band": "untested",
+      "selection_note": "untested lane — differentiation_from_lit must substantively defend the choice"
+    }
+  },
+  "deferred_gaps": [
+    {
+      "gap": "No retrieved frontier leaf tests whether recovery identity must be supplied by an external semantic witness—an enumerated risk, an executed nominal suffix, or a demonstration checkpoint—rather than treating that requirement itself as an assumption; this assumption is inherited across user_ref:arxiv_id:2305.02807, user_ref:arxiv_id:2410.13979, and user_ref:arxiv_id:2604.16683 — stakes: systems cannot extend safely to fixed libraries whose useful interventions lack hand-authored meanings, and published conclusions about recovery selection may reflect the supplied witness rather than recoverability itself.",
+      "reason": "fails removal test — the anchor stands without a separate semantic-witness audit because its comparator consumes candidate outputs without hand-authored candidate meanings; explicitly establishing witness necessity would require separate counterfactual machinery"
+    }
+  ]
+}

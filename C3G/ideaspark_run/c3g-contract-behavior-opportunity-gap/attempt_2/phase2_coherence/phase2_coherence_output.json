@@ -1,0 +1,388 @@
+{
+  "trace_report": {
+    "formalized_procedure": [
+      {
+        "step": "S1",
+        "consumes": [
+          "eight frozen policies",
+          "three task specifications",
+          "parent generator",
+          "state-reset API",
+          "collision checker",
+          "binary success evaluator"
+        ],
+        "produces": [
+          "versioned audit manifest"
+        ],
+        "note": "VERBATIM: \"1. Freeze the existing eight-member C3G recovery library and register the three existing C3G manipulation task specifications, parent generator, simulator state-reset API, collision checker, and binary task-success evaluator as read-only inputs; output a versioned audit manifest.\" Types are policy[8], task_spec[3], simulator APIs, and one manifest. The manifest names no concrete affordance-certification or nominal-failure predicate."
+      },
+      {
+        "step": "S2",
+        "consumes": [
+          "predeclared fresh generator seeds",
+          "parent state",
+          "task specification"
+        ],
+        "produces": [
+          "nominal failure checkpoint p"
+        ],
+        "note": "VERBATIM: \"2. Draw fresh parent checkpoints from predeclared generator seeds, excluding all B2 and B4-O1 pilot checkpoints; input a parent state and task specification, and output an unedited nominal failure checkpoint.\" A failure-checkpoint producer is asserted but its candidate-independent failure predicate is not defined."
+      },
+      {
+        "step": "S3",
+        "consumes": [
+          "task geometry",
+          "task specification"
+        ],
+        "produces": [
+          "typed affordance pair (A,B)",
+          "simulator-validity record"
+        ],
+        "note": "VERBATIM: \"3. Enumerate task-valid affordance pairs from task geometry, such as two collision-free approach corridors or two grasp-side clearances, without rolling out any recovery candidate; output a typed pair (A,B) and its simulator-validity record.\" 'Task-valid affordance' has at least two defensible readings: candidate-independent geometric reachability, or demonstrated policy-usable recovery opportunity. The former does not establish usability; the latter requires candidate execution and conflicts with candidate-blind construction."
+      },
+      {
+        "step": "S4",
+        "consumes": [
+          "checkpoint p",
+          "(A,B)",
+          "state edit template",
+          "collision/kinematic checks"
+        ],
+        "produces": [
+          "targeted states x_p(+1), x_p(-1)",
+          "accepted targeted pair"
+        ],
+        "note": "VERBATIM: \"4. Instantiate z=+1 and z=-1 by enabling A/blocking B and blocking A/enabling B with equal-magnitude state edits, retaining only pairs whose start, goal predicate, nominal failure status, and candidate-independent collision/kinematic checks match; output one targeted twin pair.\" No prior step produces an affordance-availability predicate, an edit template, or a candidate-independent nominal-failure certifier."
+      },
+      {
+        "step": "S5",
+        "consumes": [
+          "checkpoint p",
+          "edit magnitude",
+          "task-relevant swept-volume set"
+        ],
+        "produces": [
+          "matched sham states",
+          "mechanism-control pair"
+        ],
+        "note": "VERBATIM: \"5. Instantiate a sham twin pair with the identical edit magnitude and randomization schedule but place the edit outside all task-relevant swept volumes so both A and B remain available; output the mechanism-control pair.\" The swept-volume set is undefined and unproduced. If it means the eight candidates' nominal swept volumes, it is only produced by S6, creating a backward dependency and violating the stated candidate-blind builder; if it means a task-level envelope, no algorithm or artifact is named."
+      },
+      {
+        "step": "S6",
+        "consumes": [
+          "frozen candidate c",
+          "unedited checkpoint p",
+          "affordance regions A and B"
+        ],
+        "produces": [
+          "nominal contact/swept-volume trace",
+          "affinity a_pc in {-1,0,+1}"
+        ],
+        "note": "VERBATIM: \"6. Run each frozen candidate once on the unedited nominal checkpoint, rasterize its contact and swept-volume trace, and assign a_pc as A-use, B-use, or neither before observing twin outcomes; output the immutable affinity table.\" This is an additional candidate execution. Raster resolution, intersection/use threshold, A-and-B overlap handling, and trace-label producer are undefined; 'uses' admits contact-only, swept-volume-overlap, and successful-use readings."
+      },
+      {
+        "step": "S7",
+        "consumes": [
+          "policy c",
+          "four twin member states",
+          "matched simulator seed"
+        ],
+        "produces": [
+          "four binary outcomes per parent-candidate",
+          "trajectory logs"
+        ],
+        "note": "VERBATIM: \"7. Roll every candidate on both targeted twins and both sham twins in randomized order with matched simulator seeds; input frozen policy, state, and seed, and output the existing binary task-success value plus a trajectory log.\" The written procedure specifies one rollout per member, not three repeats."
+      },
+      {
+        "step": "S8",
+        "consumes": [
+          "a_pc",
+          "Y_pc(+1)",
+          "Y_pc(-1)",
+          "parent/task identifiers"
+        ],
+        "produces": [
+          "signed effects",
+          "theta",
+          "theta_sham",
+          "task-stratified estimates",
+          "parent-cluster intervals"
+        ],
+        "note": "VERBATIM: \"8. Compute per-block signed success changes a_pc(Y_pc(+1)-Y_pc(-1)), theta, theta_sham, task-stratified effects, and fixed-sample cluster-bootstrap intervals over parent checkpoints; output a selector-free intervention-response report.\" The sign is correct for a=-1: a B-user with Y(+1)=0,Y(-1)=1 has (-1)*(0-1)=+1. Joint A/B relabeling changes both a and the z contrast signs, leaving the product invariant. Parent, not candidate block, must be the resampling unit."
+      },
+      {
+        "step": "S9",
+        "consumes": [
+          "construction logs",
+          "affinity table",
+          "raw targeted and sham paired differences"
+        ],
+        "produces": [
+          "leakage/control audit"
+        ],
+        "note": "VERBATIM: \"9. Run leakage checks showing that pre-treatment affinity cannot predict sham assignment and that affinity-zero candidates have no systematic targeted effect; output a failed audit if either mechanism control changes downstream task success beyond its preregistered tolerance.\" As originally written, every candidate receives sham twins, so 'predict sham assignment' is constant and meaningless; multiplying by a=0 would also make a signed effect tautologically zero. The patch replaces these with timestamp/hash outcome-blindness checks and the raw affinity-zero contrast."
+      },
+      {
+        "step": "S10",
+        "consumes": [
+          "locked builder",
+          "accepted parent bundles",
+          "analysis plan"
+        ],
+        "produces": [
+          "360 targeted pairs",
+          "360 matched sham pairs",
+          "final audit card",
+          "workload manifest"
+        ],
+        "note": "VERBATIM: \"10. Repeat the locked builder and analysis on 120 accepted targeted and 120 sham pairs per task, reporting exclusions and all task-specific effects; output the final scoped audit card and workload manifest.\" With one targeted/sham bundle per parent and one rollout per member, twin executions are 120*2*3*8*2=11,520; S6 adds 120*3*8=2,880 nominal executions, for 14,400 total. Three repeats would instead make twin executions 34,560, but no three-repeat requirement is written."
+      }
+    ],
+    "dry_run": {
+      "instance": "One parent in one task; three candidates with a={cA:+1,cB:-1,c0:0}. Targeted outcomes are cA:(Y(+1),Y(-1))=(1,0), cB:(0,1), c0:(0,0); sham outcomes are equal within candidate. Workload arithmetic uses 3 tasks, 120 matched parent bundles/task, 8 candidates, 2 twin types, and 2 members.",
+      "execution": {
+        "mode": "executed",
+        "script": "from math import sqrt\ntasks=3; parents_per_task=120; candidates=8; twin_types=2; members=2\nsingle=parents_per_task*tasks*candidates*twin_types*members\nprint(single, single*3, parents_per_task*tasks*candidates, single+parents_per_task*tasks*candidates)\na={'cA':1,'cB':-1,'c0':0}\nt={'cA':{1:1,-1:0},'cB':{1:0,-1:1},'c0':{1:0,-1:0}}\ns={'cA':{1:1,-1:1},'cB':{1:1,-1:1},'c0':{1:0,-1:0}}\nf=lambda q,o:q*(o[1]-o[-1])\ne=[c for c in a if abs(a[c])==1]\nte={c:f(a[c],t[c]) for c in e}; se={c:f(a[c],s[c]) for c in e}\nr={c:f(-a[c],{1:t[c][-1],-1:t[c][1]}) for c in e}\nprint(te,sum(te.values())/len(te),se,sum(se.values())/len(se),r,r==te)\nprint(360,2880,sqrt(8))",
+        "output": "targeted/sham single-pass twin rollouts=11520\ntargeted/sham with 3 repeats=34560\nnominal affinity rollouts=2880\nall candidate executions, single-pass twins + one nominal per parent-candidate=14400\ntargeted signed effects={'cA': 1, 'cB': 1}; theta=1.0\nsham signed effects={'cA': 0, 'cB': 0}; theta_sham=0.0\njoint A/B relabel signed effects={'cA': 1, 'cB': 1}; invariant=True\nparents=360; candidate blocks=2880; naive-SE inflation under perfect within-parent correlation=sqrt(8)=2.828427"
+      },
+      "computed_quantities": [
+        {
+          "quantity": "single-pass targeted/sham twin-member executions",
+          "value": "11,520",
+          "arithmetic": "120 parents/task * 2 twin types * 3 tasks * 8 candidates * 2 members"
+        },
+        {
+          "quantity": "twin-member executions if three repeats were required",
+          "value": "34,560",
+          "arithmetic": "11,520 * 3; no such repeat count appears in the procedure"
+        },
+        {
+          "quantity": "nominal affinity executions",
+          "value": "2,880",
+          "arithmetic": "120 parents/task * 3 tasks * 8 candidates * 1 nominal rollout"
+        },
+        {
+          "quantity": "all candidate executions under the written single-pass design",
+          "value": "14,400",
+          "arithmetic": "11,520 twin executions + 2,880 nominal executions"
+        },
+        {
+          "quantity": "minimal targeted theta and theta_sham",
+          "value": "1.0 and 0.0",
+          "arithmetic": "mean({(+1)*(1-0),(-1)*(0-1)})=1; sham within-pair differences are zero"
+        },
+        {
+          "quantity": "pseudoreplication scale",
+          "value": "360 parents versus 2,880 parent-candidate blocks",
+          "arithmetic": "120*3 parents and 360*8 blocks; treating blocks independent can understate SE by up to sqrt(8)=2.828 under perfect within-parent dependence"
+        }
+      ],
+      "anomalies": [
+        "The advertised 11,520 is correct only for single-pass targeted/sham member rollouts; it excludes the 2,880 S6 nominal candidate executions and does not include three repeats.",
+        "The original leakage test asks affinity to predict sham assignment even though all 2,880 parent-candidate blocks receive sham twins, so the assignment variable is constant.",
+        "The numeric estimator works only after an a_pc producer exists; the written inputs do not determine a_pc for a trace intersecting both A and B or grazing either boundary."
+      ]
+    },
+    "degenerate_probes": [
+      {
+        "probe": "empty accepted-pair set",
+        "behavior": "The builder can search indefinitely or theta has a zero denominator; no exhaustion rule is written.",
+        "finding": "Blocking in conjunction with the missing task-specific twin producer: the promised fixed 120 accepted pairs/task is not constructively guaranteed."
+      },
+      {
+        "probe": "k=0 eligible candidates, i.e. every a_pc=0",
+        "behavior": "theta conditions on an empty set and is undefined.",
+        "finding": "Patch requires an explicit non-identifiable failed-audit output rather than division."
+      },
+      {
+        "probe": "all candidates have identical nominal traces",
+        "behavior": "The point estimate is still computable, but the eight candidate blocks are correlated replicas within each parent and provide no library-diversity evidence.",
+        "finding": "Inference must cluster/aggregate at parent level and scope the result to the fixed library."
+      },
+      {
+        "probe": "trace overlaps A and B equally or lies exactly on raster threshold",
+        "behavior": "No tie rule assigns +1, -1, or 0.",
+        "finding": "Blocking: the affinity-label producer is undefined at a common boundary case."
+      },
+      {
+        "probe": "single candidate",
+        "behavior": "A signed paired effect is computable, but no claim about repertoire complementarity follows.",
+        "finding": "No arithmetic failure; interpretation must remain fixed-library and candidate-specific."
+      },
+      {
+        "probe": "maximum stated workload",
+        "behavior": "360 targeted plus 360 sham pairs yield 11,520 twin executions and 2,880 nominal executions; three repeats yield 34,560 twin executions.",
+        "finding": "The workload manifest must separate twin executions, nominal executions, and any invalid-run reruns."
+      }
+    ],
+    "claim_step_map": [
+      {
+        "claim": "The builder creates A/B-mutually-exclusive twins while preserving object start, goal predicate, nominal failure, and edit magnitude.",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "Each named task exposes an outcome-blind affordance-availability predicate",
+          "A task-specific edit template exists for both directions",
+          "A candidate-independent nominal-failure certifier exists",
+          "Accepted edits preserve the object start and goal predicate by construction"
+        ],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "The collision checker and task-state success specification suffice for candidate-blind pair acceptance.",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "Affinity is pre-treatment and outcome-blind.",
+        "established_by": "S6",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "The nominal rollout logger cannot read the binary success output",
+          "The labeler and manifests are finalized before S7",
+          "No twin outcomes or manual post-outcome judgments can change affinity"
+        ],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "Positive theta with near-zero theta_sham identifies a causal affordance effect.",
+        "established_by": "S4-S8",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "Targeted twins differ only in the registered affordance switch",
+          "Shams match nuisance effects of the edit",
+          "Matched seeds and reset semantics satisfy consistency",
+          "Pair acceptance and affinity labeling are outcome-blind"
+        ],
+        "arbitration": "argument",
+        "measured": "Minimal executed instance gives theta=1.0 and theta_sham=0.0, but this does not establish the missing exchangeability/validity assumptions."
+      },
+      {
+        "claim": "The report is selector-free and performs no training or modulation.",
+        "established_by": "S1, S6-S8",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "The estimate is invariant to exchanging A/B labels across tasks.",
+        "established_by": "S8",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "Executed joint relabeling preserved both signed effects exactly: {'cA':1,'cB':1} before and after."
+      }
+    ],
+    "naive_comparison": {
+      "declared_branch": "(i) false-premise",
+      "naive_version": "Cluster nominal trajectories by geometric similarity and treat cluster separation as evidence of complementary downstream recovery value, without intervening on affordance availability.",
+      "instance_behavior": {
+        "naive": "On the minimal instance, nominal traces can distinguish cA and cB but produce no within-candidate counterfactual success contrast; the causal signed effect is unidentified from the passive trace labels alone.",
+        "mechanism": "Given valid twins and labels, cA contributes (+1)*(1-0)=1 and cB contributes (-1)*(0-1)=1, so theta=1.0 while theta_sham=0.0.",
+        "divergence": "The full mechanism supplies an intervention contrast of 1.0 versus no identified contrast for the passive baseline."
+      },
+      "verdict": "confronts_obstacle",
+      "reasoning": "Numerically, the proposed intervention would confront the passive-proxy obstacle if the twins and affinity labels were constructible. The load-bearing twin/label producers are not established, so this positive T5 result is conditional on the two blocking producer findings."
+    }
+  },
+  "verdict": "patched",
+  "unrepaired": [
+    {
+      "finding": "The three existing C3G tasks are not shown to admit an outcome-blind producer for A/B-mutually-exclusive affordance twins that simultaneously preserves object start, goal predicate, nominal failure, and edit magnitude. The manifest names a collision checker and success evaluator, but neither defines affordance availability, a bidirectional edit template, or a candidate-independent nominal-failure certificate.",
+      "severity": "blocking",
+      "why_not_repaired": "Constructing and validating task-specific affordance predicates/edit templates is the candidate's declared method contribution and requires new artifacts plus task knowledge; inventing them in a wording patch would redesign or fabricate the mechanism.",
+      "verbatim_step_quote": "3. Enumerate task-valid affordance pairs from task geometry, such as two collision-free approach corridors or two grasp-side clearances, without rolling out any recovery candidate; output a typed pair (A,B) and its simulator-validity record.\n4. Instantiate z=+1 and z=-1 by enabling A/blocking B and blocking A/enabling B with equal-magnitude state edits, retaining only pairs whose start, goal predicate, nominal failure status, and candidate-independent collision/kinematic checks match; output one targeted twin pair.",
+      "executed_evidence": "The executable dry run can compute theta only after supplying A/B labels and outcomes by hand. The declared dataflow supplies collision_check(state)->bool and success(state,trajectory)->bool, but S4 additionally consumes availability(state,A/B)->bool, edit(state,A/B,z)->state, and nominal_failure(state)->bool; no prior step produces or names these functions. Therefore the 120 accepted pairs/task count cannot be generated by the written algorithm, and the empty-acceptance probe has no halt/exhaustion rule.",
+      "reading_dependence": "reading_robust"
+    },
+    {
+      "finding": "The sham-pair rule consumes 'all task-relevant swept volumes' before any producer defines them. Reading them as candidate nominal traces creates a circular S5<-S6 dependency and makes the builder candidate-aware; reading them as a candidate-independent task envelope leaves an unnamed, unverified artifact.",
+      "severity": "blocking",
+      "why_not_repaired": "Moving S6 earlier would change the candidate-blind construction, while inventing a certified task-level swept-volume envelope would add a new mechanism component. Either is a redesign of the declared obstacle solution.",
+      "verbatim_step_quote": "5. Instantiate a sham twin pair with the identical edit magnitude and randomization schedule but place the edit outside all task-relevant swept volumes so both A and B remain available; output the mechanism-control pair.\n6. Run each frozen candidate once on the unedited nominal checkpoint, rasterize its contact and swept-volume trace, and assign a_pc as A-use, B-use, or neither before observing twin outcomes; output the immutable affinity table.",
+      "executed_evidence": "In the executed workload, each parent-candidate nominal trace is an additional S6 output (2,880 executions = 120*3*8). S5 precedes those outputs. If S5's exclusion set is their union, the required data do not exist at S5 and candidate blindness is false; if it is not their union, the input contains no task-envelope producer from which the exclusion set can be computed.",
+      "reading_dependence": "reading_dependent: both defensible readings fail differently (candidate-trace reading is circular/candidate-aware; task-envelope reading has no producer)"
+    },
+    {
+      "finding": "The pre-treatment affinity producer is not an executable function: raster resolution, A/B region representation, use threshold, contact-versus-swept-volume precedence, and the A-and-B tie case are undefined. Consequently a_pc and the conditioning set |a_pc|=1 are not reproducible or demonstrably outcome-blind.",
+      "severity": "blocking",
+      "why_not_repaired": "A deterministic trace-to-affordance classifier tied to real task geometry is a new producer, not a narrative clarification; fabricating thresholds would materially choose the estimand population and mechanism behavior.",
+      "verbatim_step_quote": "6. Run each frozen candidate once on the unedited nominal checkpoint, rasterize its contact and swept-volume trace, and assign a_pc as A-use, B-use, or neither before observing twin outcomes; output the immutable affinity table.",
+      "executed_evidence": "The executed minimal calculation used supplied labels a={cA:+1,cB:-1,c0:0} and obtained theta=1.0. For the degenerate trace that overlaps A and B equally, the written rule admits +1, -1, or 0 and therefore changes both numerator and denominator without any specified decision. No arithmetic can select among these outputs from the declared inputs.",
+      "reading_dependence": "reading_robust"
+    }
+  ],
+  "applied_revisions": [
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "core_mechanism",
+      "value": "The causal interpretation is conditional on preregistered twin-validity predicates, matched reset/seed semantics, nuisance-equivalent sham edits, and outcome-blind acceptance and affinity logs. Each jointly relabeled A/B pair leaves the signed contrast invariant. Under the written single-pass design, 11,520 targeted/sham twin-member executions are accompanied by 2,880 nominal affinity executions, for 14,400 candidate executions before explicitly logged invalid-run reruns; no three-repeat analysis is assumed.",
+      "outcome": "applied",
+      "delta_summary": "Repairs T2/T4 workload ambiguity, states the missing assumptions at the causal claim, and makes A/B relabel invariance explicit without changing the estimator."
+    },
+    {
+      "scope": "coherence",
+      "op": "replace",
+      "field": "core_mechanism_steps",
+      "value": "1. Freeze the existing eight-member C3G recovery library and register the three existing C3G manipulation task specifications, parent generator, simulator state-reset API, collision checker, and binary task-success evaluator as read-only inputs; output a versioned audit manifest.\n2. Draw fresh parent checkpoints from predeclared generator seeds, excluding all B2 and B4-O1 pilot checkpoints; input a parent state and task specification, and output an unedited nominal failure checkpoint.\n3. Enumerate task-valid affordance pairs from task geometry, such as two collision-free approach corridors or two grasp-side clearances, without rolling out any recovery candidate; assign A/B by a deterministic task-template identifier independent of candidates and outcomes, and output a typed pair (A,B) and its simulator-validity record.\n4. Instantiate z=+1 and z=-1 by enabling A/blocking B and blocking A/enabling B with equal-magnitude state edits, retaining only pairs whose start, goal predicate, nominal failure status, and candidate-independent collision/kinematic checks match; output one targeted twin pair.\n5. Instantiate a sham twin pair with the identical edit magnitude and randomization schedule but place the edit outside all task-relevant swept volumes so both A and B remain available; output the mechanism-control pair. Before any candidate execution, draw the registered 300-pair manual-inspection sample, expose only state/edit geometry and validity records to inspectors, freeze their judgments and manifest hashes, and deny access to candidate identities, affinity traces, and all success outcomes.\n6. Run each frozen candidate exactly once on the unedited nominal checkpoint, with the success-evaluator output inaccessible to the affinity labeler; rasterize its contact and swept-volume trace, assign a_pc as A-use, B-use, or neither, and freeze the affinity table before any twin outcome is evaluated.\n7. Roll every candidate exactly once on each member of both the targeted and sham twins in randomized order with one matched simulator seed per member contrast; output the existing binary task-success value plus a trajectory log. Treat an invalid simulator execution as an exclusion/rerun recorded separately, not as a planned statistical repeat.\n8. Compute each nonzero-affinity candidate's signed change a_pc(Y_pc(+1)-Y_pc(-1)); average those changes within parent first, then average over parents within task and overall, and form intervals only by resampling parent checkpoints within task. Treat the eight-member library as fixed, never as 2,880 independent candidate blocks. Verify that jointly swapping A/B, z, and the sign of a leaves every signed effect unchanged. If a parent or the whole workload has no nonzero-affinity candidate, report the corresponding estimand as non-identifiable and fail the audit rather than divide by zero. Output theta, theta_sham, candidate-level descriptive effects, task-stratified effects, and parent-cluster intervals.\n9. Audit outcome blindness by verifying that pair-acceptance, inspection, and affinity manifests were timestamped and hashed before twin outcomes and contain no candidate-outcome fields. For affinity-zero candidates, test the raw paired contrast Y_pc(+1)-Y_pc(-1), not the identically zero product a_pc(Y_pc(+1)-Y_pc(-1)); fail the audit if the raw targeted contrast or a sham mechanism control exceeds its preregistered tolerance.\n10. Use one accepted parent bundle containing one targeted pair and one matched sham pair for each of 120 parents per task. With three tasks, eight candidates, two twin types, and two members, report exactly 11,520 planned twin-member executions plus 2,880 one-per-parent-candidate nominal affinity executions, or 14,400 planned candidate executions total. No three-repeat factor is part of this analysis; separately report rejected builders and invalid-run reruns. Output the final scoped audit card and workload manifest.",
+      "outcome": "applied",
+      "delta_summary": "Repairs T1/T2/T3 ambiguities that are local to execution bookkeeping: blind inspection timing, single-pass versus three-repeat count, nominal-rollout accounting, parent-level inference, A/B label exchangeability, empty-affinity handling, and the previously constant sham-assignment leakage check."
+    }
+  ],
+  "final_candidate": {
+    "title": "Affordance-Switch Twins Test Whether Behavioral Diversity Carries Recovery Value",
+    "hook": "Frozen recovery candidates that look behaviorally distinct should exhibit candidate-specific success reversals when a recovery affordance is switched, whereas merely different trajectories need not. On a prospectively generated twin workload, the candidate-by-affordance success interaction should be positive under targeted switches and vanish under matched sham switches.",
+    "hook_shape_rationale": "Shape (a), surprising empirical reveal: the named metric is the candidate-by-affordance success interaction, and its predicted positive targeted-versus-sham separation is not implied by trajectory distance. Shape (c) was viable because no selector or retraining is added, but it was rejected because being parameter-free is less informative than the causal regime split.",
+    "gap_closure": [
+      {
+        "gap": "No retrieved frontier leaf tests whether descriptor or trajectory diversity must be treated as evidence of downstream utility complementarity at all — stakes: a field-wide inference used to justify repertoire quality may be invalid even when its coverage metrics are internally correct, blocking principled comparison of frozen recovery libraries.",
+        "main_pattern": "assumption_audit_and_pivot",
+        "sub_pattern": "C01 (Audit and Pivot an Assumption)",
+        "companion_pattern": "controlled_diagnostic_design",
+        "how_closed": "Corpus support is thin in robot recovery and the closest C01 exemplars are from safety and detection; the method relocates evidence from passive trajectory geometry to intervention-response geometry, while Affordance-Switch Twins independently manipulate one task-valid recovery affordance and expose its causal effect on downstream success."
+      }
+    ],
+    "core_mechanism": "The method audits the tacit proposition that separation in contract or trajectory space is sufficient evidence of downstream complementarity, and relocates the load-bearing signal to candidate-specific response under a controlled environment intervention. For each newly sampled failure checkpoint from the existing C3G parent generator, a candidate-blind builder uses the C3G simulator's collision checker and task-state success specification to create an Affordance-Switch Twin: state z=+1 enables task-valid recovery affordance A while blocking B, and state z=-1 enables B while blocking A, with the object start, goal predicate, nominal failure, and edit magnitude held fixed. The builder accepts a pair before any recovery candidate is run, and a matched sham pair applies the same-magnitude edit outside every task-relevant swept volume while leaving both affordances unchanged. From a separate nominal rollout, candidate c receives a pre-treatment affinity a_pc in {-1,0,+1}: +1 if its contact-and-swept-volume trace uses A, -1 if it uses B, and 0 if it uses neither; this trace label is fixed before either twin outcome is observed. Every frozen candidate is then rolled out on both members in randomized order, producing only the existing binary task-success outcome Y_pc(z); no candidate is selected, trained, or modulated. The central estimand is theta = E[a_pc * (Y_pc(+1)-Y_pc(-1)) | |a_pc|=1], averaged over prospectively sampled checkpoint-candidate blocks, and theta_sham is computed identically on sham twins; positive theta with near-zero theta_sham means the behaviorally used affordance causally changes task success rather than merely correlating with a different trajectory. Candidate-level paired effects and task-stratified theta values reveal whether complementarity is localized or absent without converting outcomes into a virtual-best score or an ordered stage label. The fixed evaluation workload contains 120 accepted targeted twin pairs per task across the three existing C3G manipulation tasks, plus 120 matched sham pairs per task, which supplies thousands of paired candidate rollouts and is sized before observing candidate outcomes. The B2 and B4-O1 audits are used only to motivate the affordance families encoded by the builder and to smoke-test implementation; none of their outcomes, cutoffs, or ties enter pair acceptance, affinity labeling, estimation, or evaluation. The causal interpretation is conditional on preregistered twin-validity predicates, matched reset/seed semantics, nuisance-equivalent sham edits, and outcome-blind acceptance and affinity logs. Each jointly relabeled A/B pair leaves the signed contrast invariant. Under the written single-pass design, 11,520 targeted/sham twin-member executions are accompanied by 2,880 nominal affinity executions, for 14,400 candidate executions before explicitly logged invalid-run reruns; no three-repeat analysis is assumed.",
+    "core_mechanism_reasoning": "BLOCK 1 — PREMISES ledger:\nP1: C3G task states admit task-valid local edits that exchange the availability of two recovery affordances while preserving the same goal predicate; reason: the existing simulator exposes state reset, collision checking, and the task success specification. This is untested — falsification target.\nP2: A candidate's nominal contact-and-swept-volume trace identifies which manipulated affordance it attempts to use without consulting its success on either twin; reason: the label is computed from pre-treatment geometry, not the evaluated outcome.\nOBSERVATION-MODEL: checkpoints are drawn from predeclared fresh seeds of the existing C3G parent generator, and pairs are accepted only by candidate-blind geometric and task-validity constraints; inference is therefore scoped to that generator and the three named C3G tasks, not to arbitrary real deployments.\nESTIMAND: theta is the mean, over the accepted-generator population and frozen candidate library conditional on nonzero pre-treatment affinity, of the signed paired change in binary task success when the affordance aligned with that affinity is enabled rather than blocked; theta_sham is the same population quantity under a task-irrelevant matched edit.\nP3: Targeted and sham edits have comparable low-level perturbation magnitude; reason: both are produced by the same edit template and matched on state-coordinate displacement and collision-check count. This is untested — falsification target.\nBLOCK 2 — NAIVE-BASELINE AUDIT: The naive version clusters nominal candidate trajectories and correlates cluster identity or distance with task success. Branch (i): it silently assumes naturally observed affordance availability is exogenous to checkpoint difficulty and candidate behavior, which is false because both the parent state and the closed-loop policy determine the trace; Affordance-Switch Twins confront this by assigning the environment switch before outcomes and comparing the same candidate across matched states. Matched-pair causal design is a textbook tool, but this instance has domain-specific post-treatment coupling: a frozen closed-loop policy changes its trajectory after the state edit, so affinity must be defined from a separate nominal trace and the intervention workload must be generated without candidate outcomes; that coupling and the candidate-blind twin construction are the method contribution.\nBLOCK 3 — The single anchor does not need a second scientific module: the locus pivot names what counts as evidence, and the controlled twin builder supplies the empirical artifact that makes the pivot testable. Alternatives based on descriptor coverage, option or successor-feature diversity, ensemble disagreement, portfolio-best aggregation, adaptive contingency selection, cumulative uncertainty monitoring, ordered attrition stages, or outcome-prediction calibration were rejected because they either remain passive proxies, train a decision rule, or fail to manipulate the claimed confound.",
+    "core_mechanism_steps": "1. Freeze the existing eight-member C3G recovery library and register the three existing C3G manipulation task specifications, parent generator, simulator state-reset API, collision checker, and binary task-success evaluator as read-only inputs; output a versioned audit manifest.\n2. Draw fresh parent checkpoints from predeclared generator seeds, excluding all B2 and B4-O1 pilot checkpoints; input a parent state and task specification, and output an unedited nominal failure checkpoint.\n3. Enumerate task-valid affordance pairs from task geometry, such as two collision-free approach corridors or two grasp-side clearances, without rolling out any recovery candidate; assign A/B by a deterministic task-template identifier independent of candidates and outcomes, and output a typed pair (A,B) and its simulator-validity record.\n4. Instantiate z=+1 and z=-1 by enabling A/blocking B and blocking A/enabling B with equal-magnitude state edits, retaining only pairs whose start, goal predicate, nominal failure status, and candidate-independent collision/kinematic checks match; output one targeted twin pair.\n5. Instantiate a sham twin pair with the identical edit magnitude and randomization schedule but place the edit outside all task-relevant swept volumes so both A and B remain available; output the mechanism-control pair. Before any candidate execution, draw the registered 300-pair manual-inspection sample, expose only state/edit geometry and validity records to inspectors, freeze their judgments and manifest hashes, and deny access to candidate identities, affinity traces, and all success outcomes.\n6. Run each frozen candidate exactly once on the unedited nominal checkpoint, with the success-evaluator output inaccessible to the affinity labeler; rasterize its contact and swept-volume trace, assign a_pc as A-use, B-use, or neither, and freeze the affinity table before any twin outcome is evaluated.\n7. Roll every candidate exactly once on each member of both the targeted and sham twins in randomized order with one matched simulator seed per member contrast; output the existing binary task-success value plus a trajectory log. Treat an invalid simulator execution as an exclusion/rerun recorded separately, not as a planned statistical repeat.\n8. Compute each nonzero-affinity candidate's signed change a_pc(Y_pc(+1)-Y_pc(-1)); average those changes within parent first, then average over parents within task and overall, and form intervals only by resampling parent checkpoints within task. Treat the eight-member library as fixed, never as 2,880 independent candidate blocks. Verify that jointly swapping A/B, z, and the sign of a leaves every signed effect unchanged. If a parent or the whole workload has no nonzero-affinity candidate, report the corresponding estimand as non-identifiable and fail the audit rather than divide by zero. Output theta, theta_sham, candidate-level descriptive effects, task-stratified effects, and parent-cluster intervals.\n9. Audit outcome blindness by verifying that pair-acceptance, inspection, and affinity manifests were timestamped and hashed before twin outcomes and contain no candidate-outcome fields. For affinity-zero candidates, test the raw paired contrast Y_pc(+1)-Y_pc(-1), not the identically zero product a_pc(Y_pc(+1)-Y_pc(-1)); fail the audit if the raw targeted contrast or a sham mechanism control exceeds its preregistered tolerance.\n10. Use one accepted parent bundle containing one targeted pair and one matched sham pair for each of 120 parents per task. With three tasks, eight candidates, two twin types, and two members, report exactly 11,520 planned twin-member executions plus 2,880 one-per-parent-candidate nominal affinity executions, or 14,400 planned candidate executions total. No three-repeat factor is part of this analysis; separately report rejected builders and invalid-run reruns. Output the final scoped audit card and workload manifest.",
+    "falsification_prediction": "Freeze the eight C3G candidates and evaluate them on 120 newly generated targeted Affordance-Switch Twin pairs and 120 matched sham pairs for each of the three existing C3G manipulation tasks, recording binary task success for both members. The downstream candidate-by-affordance success interaction theta should be positive and larger than theta_sham, with the direction reproduced in each task rather than driven by one task. The single load-bearing variable is the pre-treatment affordance affinity a_pc derived from the nominal contact-and-swept-volume trace: replacing targeted switches with matched sham switches must return the downstream signed success interaction to its zero baseline, and affinity-zero candidates must show no directional success change. If sham interactions remain comparable to targeted interactions, or targeted signs do not follow a_pc, the claimed causal link from realized behavior to recovery value is falsified.",
+    "compute_budget": "28 GPU-days on 80GB-class GPUs for fresh twin generation, approximately 11,520 targeted/sham candidate rollouts, reruns, and fixed-sample bootstrap analysis; $0 paid API cost. The modest self-built Affordance-Switch Twin workload and its geometry manifests require about 80 researcher-hours for task-template scripting and manual inspection of 300 randomly sampled pairs, within the five-month campaign.",
+    "differentiation_from_lit": [
+      {
+        "paper_id": "arxiv:2407.17515",
+        "delta": "That work identifies redundant policies and weak generalization in bounded QD archives, whereas this candidate constructs matched affordance-switch states and estimates a candidate-specific causal effect on binary recovery success without using archive coverage as evidence."
+      },
+      {
+        "paper_id": "openreview:b8RqTaDyb3",
+        "delta": "That work demonstrates downstream adaptation after real-world unsupervised skill discovery, whereas this candidate freezes every policy and independently manipulates affordance availability to test whether nominally distinct behaviors carry task-success value."
+      },
+      {
+        "paper_id": "pmlr:v330:chen26a",
+        "delta": "That work selects and modulates pretrained behaviors online, whereas this candidate trains no selector and measures within-candidate success response across candidate-blind matched environment interventions."
+      }
+    ],
+    "almost_prior_paper_id": "arxiv:2407.17515",
+    "what_step_was_missed": "It would have needed to replace passive archive-level redundancy evidence with prospectively generated matched environment twins that exchange one recovery affordance and measure the same frozen candidate's downstream success response.",
+    "signature_terms": [
+      "affordance-switch twin workload",
+      "candidate-specific success interaction",
+      "selector-free recovery audit",
+      "pre-treatment behavior affinity"
+    ],
+    "alias_terms": [
+      "treatment effect heterogeneity benchmark",
+      "matched-pair causal stress test",
+      "counterfactual environment intervention",
+      "policy environment interaction assay"
+    ],
+    "composition_note": ""
+  },
+  "falsification_rewritten": false
+}

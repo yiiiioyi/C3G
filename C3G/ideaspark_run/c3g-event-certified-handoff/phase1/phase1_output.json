@@ -1,0 +1,58 @@
+{
+  "phase": "phase1",
+  "status": "completed",
+  "intake": {
+    "research_direction": "Outcome-blind, object-centric robot manipulation recovery using a sparse candidate graph and a frozen downstream policy.",
+    "current_system": "C3G generates eight formal candidate paths, executes a fixed 0.50 prefix, and hands off to frozen pi_0.5. Existing evidence shows realized K_eff=7 because Candidate 2 and 7 are equivalent, and some declared candidate semantics are not realized by distinct executable behavior.",
+    "publication_goal": "Design for a defensible Q2 submission, with a Q1-strength extension path."
+  },
+  "core_bottleneck": {
+    "name": "semantic-execution and handoff mismatch",
+    "statement": "The central bottleneck is not candidate count. It is that declared recovery semantics are not guaranteed to induce distinct realized trajectories, while the fixed 0.50 handoff is unrelated to physical recovery events. This prevents the method from claiming either genuine semantic diversity or principled recovery-to-base transfer.",
+    "why_direct": [
+      "Candidate 2 and Candidate 7 are realized-equivalent, so formal K=8 overstates effective diversity.",
+      "Declared preclose, hold, or lift variants cannot count as innovations unless they reach distinct controller code paths and produce measurable event/action signatures.",
+      "A fixed fraction avoids outcome leakage but cannot adapt to when grasp/contact/support recovery has actually become stable."
+    ]
+  },
+  "closest_adjacent_work": [
+    {
+      "work": "RecoveryChaining",
+      "relation": "Learns how, when, and which nominal controller to switch to from a recovery policy.",
+      "gap": "The switch is reward-trained in simulation; it is not an auditable outcome-blind physical-event certificate and does not enforce semantic-execution identity."
+    },
+    {
+      "work": "Rewind-IL",
+      "relation": "Uses training-free failure detection and conformal calibration to return to safe checkpoints.",
+      "gap": "It respawns or rewinds rather than executing an exact corrective skill and certifying handoff to a frozen policy."
+    },
+    {
+      "work": "RACER and Failure-Aware RL",
+      "relation": "Use learned supervisors, recovery actors, or safety critics.",
+      "gap": "They require recovery training or policy adaptation; they do not isolate a sparse, frozen, outcome-blind recovery interface."
+    }
+  ],
+  "proposed_gap": "No reviewed method jointly provides: (1) a semantic contract proving that every declared recovery option is executable and behaviorally distinct, (2) an observable physical-event termination rule for handoff to a frozen policy, (3) safe abstention when the certificate is unsupported, and (4) a falsifiable harm/coverage guarantee without tuning on the evaluated candidate outcomes.",
+  "pattern_distribution": {
+    "n_retrieved": 25,
+    "n_on_topic": 15,
+    "counts": {
+      "decompose_and_delegate": 11,
+      "heterogeneous_decomposition": 5,
+      "structural_prior": 6,
+      "controlled_diagnostic": 4,
+      "self_supervised_signal": 3,
+      "reframe_as_known_primitive": 2
+    },
+    "interpretation": "Learned supervisor/recovery-policy decomposition is saturated. A controlled diagnostic plus structural-contract formulation is less crowded and better aligned with the existing frozen C3G evidence."
+  },
+  "decision": {
+    "proceed": true,
+    "reason": "The bottleneck is observed internally, has close but non-identical prior art, can be implemented without changing the current frozen experiment, and admits decisive falsification against fixed-fraction handoff."
+  },
+  "lineage": {
+    "source_table": "phase0/lit_table.md",
+    "fulltext_success": "7/10",
+    "retrieval_mode": "degraded_3_of_4_connectors"
+  }
+}

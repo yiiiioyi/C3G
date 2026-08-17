@@ -1,0 +1,57 @@
+{
+  "schema_version": "c3g_f3_a_stage_aware_multi_parent_protocol_v1",
+  "status": "F3_A_PROTOCOL_LOCKED_AUTHORIZED_NOT_EXECUTED",
+  "task_id": "F3-A",
+  "title": "Stage-aware Multi-parent Failure Replay",
+  "output_dir": "outputs/f3_a_stage_aware_multi_parent_replay_v1",
+  "authority": {
+    "base_protocol": "F2_R2_OBSERVABILITY_CANDIDATE_TRUTH_PROTOCOL.json",
+    "base_protocol_sha256": "5f40abb5c99f1f84962ec7f81a81124d2cc2ceb9bdc6780b9ceb72671a8939fe",
+    "observability_schema": "F2_R2_OBSERVABILITY_SCHEMA.json",
+    "observability_schema_sha256": "2dac6cbdae8bd35695cb8d527c813cc27490145be25346ce37413b873fa2d91f",
+    "accepted_attempt_2_files_sha256": {
+      "F2_R2_INSTRUMENTED_BASE_REPLAY_INDEPENDENT_VALIDATION_ATTEMPT_2.json": "dbfc1bd6be873f885654ff51044f07989a8bf55d52ff30c5b8fa52142a95e5db",
+      "outputs/f2_r2_observability_candidate_truth_v1/instrumented_base_replay_attempt_2/F2_R2_INSTRUMENTED_BASE_REPLAY_MANIFEST.json": "df7d5214e15e28d6fea7534031d9636386dc47e6df89990ab5c9a01f5d47d87c"
+    }
+  },
+  "collector_source_sha256": {
+    "c3g/experiments/f3_a_multi_parent_replay.py": "b0a328d54e7b8e7defc50b0789775283ab01e11804d57c6886d5e0d78e3d346d",
+    "scripts/run_f3_a_multi_parent_replay.py": "cb257e0a0b4ccfe84a8b212d0d25d19c5749b8fc32fa370d10be46ae90c36eb0",
+    "scripts/validate_f3_a_multi_parent_replay.py": "30b92583d6bd193fa99dc7236e3772b31145868018970688c3c13c8e29038969"
+  },
+  "rollout_plan": {
+    "failure_init_rows": [1, 2, 3, 5],
+    "repeats_per_row": 2,
+    "total_rollouts": 8
+  },
+  "capture_contract": {
+    "capture_boundary": "before every policy inference and action execution",
+    "full_snapshot_field_count": 203,
+    "save_observation_bytes": true,
+    "save_object_numeric_and_stage_evidence": true,
+    "save_contact_grasp_and_events": true,
+    "save_base_action_triplet": ["raw", "postprocessed", "environment"],
+    "save_remaining_horizon_and_terminal_info": true,
+    "atomic_parent_bundle": true,
+    "independently_restorable": true
+  },
+  "frozen_contract": {
+    "policy_seed": 0,
+    "execution_prefix": 10,
+    "configured_max_steps": 400,
+    "failure_environment_horizon": 390,
+    "candidate_generation": false,
+    "opportunity": false,
+    "critic": false,
+    "task_selection_modified": false,
+    "success_definition_modified": false,
+    "policy_modified": false
+  },
+  "validation_contract": {
+    "deterministic_rollouts": "8/8",
+    "exact_restore_all_snapshots": true,
+    "no_post_terminal_step": true,
+    "privileged_provider_or_future_critic_leakage": false,
+    "emit_all_parent_timeseries": true
+  }
+}

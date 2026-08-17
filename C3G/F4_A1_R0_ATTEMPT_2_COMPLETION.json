@@ -1,0 +1,39 @@
+{
+  "schema_version": "c3g_f4_a1_r0_attempt_2_completion_v1",
+  "task_id": "F4-A1-R0",
+  "attempt": 2,
+  "completed_at": "2026-07-18T12:42:32+08:00",
+  "status": "F4_A1_R0_PROTOCOL_REPAIR_PASS",
+  "independent_validation_status": "F4_A1_R0_INDEPENDENT_VALIDATION_PASS",
+  "next_status": "F4_A1A_RAW_SUCCESS_COLLECTION_AUTHORIZED_NOT_RUN",
+  "authorization_commit": "27dec8d8cc82459cd8f9f05b6cdc888218c126bd",
+  "formal_commands": [
+    "python scripts/run_f4_a1_r0_protocol_repair.py",
+    "python scripts/validate_f4_a1_r0_protocol_repair.py"
+  ],
+  "formal_command_exit_codes": [0, 0],
+  "automatic_retry": false,
+  "attempt_1_failure_preserved": "F4_A1_R0_ATTEMPT_1_LAUNCH_FAILURE.json",
+  "execution_counts": {
+    "simulator_resets": 0,
+    "environment_steps": 0,
+    "provider_requests": 0,
+    "successful_rollouts": 0,
+    "candidate_branches": 0,
+    "f4_a2_branches": 0,
+    "critic_training_runs": 0
+  },
+  "artifact_file_sha256": {
+    "outputs/f4_a1_r0_protocol_repair/F4_A1_R0_REPORT.json": "2b6a3d77aadf6a78f98abee65d260c2619ea4a87b0a8314440a7dc8a347b2d9c",
+    "outputs/f4_a1_r0_protocol_repair/F4_A1_R0_REPORT.md": "f44d8b59d1cf447c09d85985e073d27974a4fda69c78f3bbabcbbb8f47b4f369",
+    "outputs/f4_a1_r0_protocol_repair/F4_A1_R0_INDEPENDENT_VALIDATION.json": "1a99ebc12637305341700cb385cda02ef67d6e1d94892fc8227869cdc751f077",
+    "outputs/f4_a1_r0_protocol_repair/F4_A1_R0_MANIFEST.json": "78da93a88afa83f18930c99fc82ac53d0f84dbc6aed22189baafc4629952891b"
+  },
+  "manifest_canonical_sha256": "649fa93dc0a9a53be3b6e63c7f2b972fccc4110c9558f45ea74756a5692560c5",
+  "a1a_executed": false,
+  "a1b_executed": false,
+  "a1c_executed": false,
+  "f4_a2_executed": false,
+  "critic_trained": false,
+  "stop_confirmed": true
+}

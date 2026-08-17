@@ -1,0 +1,49 @@
+{
+  "selected_gaps": [
+    {
+      "gap": "No retrieved frontier method establishes whether a recovery candidate has positive rescue value relative to its own Base when task identity and rollout seed can reverse candidate rankings and prior outcome labels are unavailable for selection — stakes: robot-learning practitioners can deploy interventions that are merely different rather than better, while pooled benchmark conclusions fail to transfer across parent failures.",
+      "chosen_pattern_id": "controlled_diagnostic_design",
+      "anchor_alternates": [],
+      "companion_pattern": "reframe_as_solvable_object",
+      "companion_rationale": "Controlled diagnostic design produces O, a same-parent and same-seed ledger of Base-versus-candidate trajectories realized by cloned-state LIBERO env.step execution through contact; reframe_as_solvable_object consumes O as a paired counterfactual decision object and yields a runnable rescue/harm dominance selector.",
+      "selection_rationale": "This remains the load-bearing method gap because candidate value is undefined without a Base-relative comparison inside each parent. The selection is obligated to replace the failed command-integrated mj_forward witness with mandatory contact-realized env.step branches—never abstention around contact—while the controlled-pair move removes seed and parent confounding before the companion turns the resulting ledger into a selector."
+    },
+    {
+      "gap": "No retrieved frontier method determines when the evidence supports recovery, harmless non-intervention, or abstention while treating physical harm as a coequal outcome rather than a secondary safety screen — stakes: forced selection can turn recoverable failures into damaging actions, and the field lacks a falsifiable account of the rescue-safety tradeoff for frozen stochastic policies.",
+      "chosen_pattern_id": "reframe_as_solvable_object",
+      "anchor_alternates": [],
+      "companion_pattern": null,
+      "companion_rationale": "",
+      "selection_rationale": "This sibling shares the anchor's contact-realized paired branch ledger and passes the removal test: without a decision object that keeps rescue and harm as separate coordinates, a Base-relative selector can still force a physically damaging intervention. Reframing each candidate as a vector of paired contact outcomes yields a three-way dominance decision whose abstention follows only after mandatory contact execution, not in place of it."
+    },
+    {
+      "gap": "No retrieved frontier paper tests whether absolute per-action acceptability is an adequate basis for choosing among recovery candidates whose meaning is defined by improvement over a parent-specific Base — stakes: systems calibrated globally can reverse their choices across tasks, and published aggregate gains may rest on an unexamined comparison assumption.",
+      "chosen_pattern_id": "controlled_diagnostic_design",
+      "anchor_alternates": [],
+      "companion_pattern": null,
+      "companion_rationale": "",
+      "selection_rationale": "This promoted sibling uses the same branch ledger and closes the obvious reviewer objection that exact contact rollout alone, without parent pairing, would suffice; removing it leaves the anchor's claimed need for comparative structure unverified. The controlled-diagnostic move parent-shuffles already-realized Base branches while holding candidate trajectories fixed, directly measuring how absolute or mismatched-Base scoring reverses the selector's choices."
+    }
+  ],
+  "coherence_thread_type": "shared_object",
+  "deliverable_coverage": "method — controlled_diagnostic_design creates the mandatory contact-realized paired branch ledger, and companion reframe_as_solvable_object converts that ledger into the runnable Base/candidate rescue-harm dominance selector.",
+  "composition_note": "",
+  "pattern_saturation": {
+    "controlled_diagnostic_design": {
+      "share": 0.47,
+      "saturation_band": "mid_frequency",
+      "selection_note": ""
+    },
+    "reframe_as_solvable_object": {
+      "share": 0.27,
+      "saturation_band": "mid_frequency",
+      "selection_note": ""
+    }
+  },
+  "deferred_gaps": [
+    {
+      "gap": "No retrieved frontier method shows that a decision rule learned or calibrated on one labeled cohort remains informative when evaluated prospectively on a disjoint cohort whose parent mixture and candidate action realizations change — stakes: practitioners risk leakage-driven selector gains, and the intellectual claim of general recovery selection becomes indistinguishable from memorizing cohort-specific outcomes.",
+      "reason": "fails removal test — the candidate is outcome-label-free and its prospective disjoint-cohort test is required evaluation protocol, but closing this gap does not require a second selector component beyond the contact-realized paired branch mechanism"
+    }
+  ]
+}

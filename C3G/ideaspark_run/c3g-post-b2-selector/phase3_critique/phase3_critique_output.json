@@ -1,0 +1,154 @@
+{
+  "gap_closure_reject_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier method establishes whether a recovery candidate has positive rescue value relative to its own Base when task identity and rollout seed can reverse candidate rankings and prior outcome labels are unavailable for selection — stakes: robot-learning practitioners can deploy interventions that are merely different rather than better, while pooled benchmark conclusions fail to transfer across parent failures.",
+        "main_pattern": "reframe_as_solvable_object",
+        "sub_pattern": "C00 (Reframe as a Solvable Object)",
+        "tactical_failure_mode_quoted": "The signature failure is treating the reframing as a mechanical wrapper: taking an established attribution, decomposition, or estimation tool and pointing it at a new input granularity, a new architecture, or a new domain without re-deriving why the resulting scores are faithful to the model. These papers supply the computation but not the justification — no causal validation that the identified components actually drive behavior (only correlation), no axiomatic or soundness argument for why the proposed definition is the 'real' importance, and no confound control, so a reviewer can point to a methodological artifact (a computation-granularity difference, a degenerate zero baseline, an off-manifold perturbation) that explains the result instead.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "Pointing an off-the-shelf decomposition at a coarser input granularity without showing the coarser units preserve the signal reads as a wrapper, not a contribution.",
+            "candidate_match": "yes",
+            "reasoning": "The nine role-temporal units are asserted defensible, but the executed Hadamard example shows a nonlinear interaction aliases into a unit coefficient with zero reconstruction residual, so the compressed units do not preserve the claimed responsibility signal."
+          },
+          {
+            "lesson_quoted": "Porting a known attribution technique to a new architecture or domain while ignoring that technique's documented failure modes — and omitting comparisons to alternatives — leaves reviewers unable to see any unique benefit.",
+            "candidate_match": "yes",
+            "reasoning": "CCS ports a fractional-factorial/Hadamard attribution into nonlinear contact dynamics without resolving interaction aliasing, the declared failure mode, and compares only endpoint heuristics rather than higher-resolution or interaction-aware attribution alternatives."
+          },
+          {
+            "lesson_quoted": "Proposing a new attribution definition without an axiomatic or causal argument for why it should count as ground-truth collapses the moment a reviewer asks why this is the real importance.",
+            "candidate_match": "yes",
+            "reasoning": "The direction-only top-unit restoration can pass despite a 0.7 attribution error, so it does not establish that beta is causal ground-truth responsibility."
+          },
+          {
+            "lesson_quoted": "Conflating a methodological artifact — a computation-granularity difference, a degenerate zero baseline — with genuine signal undermines the entire premise once the confound is identified.",
+            "candidate_match": "yes",
+            "reasoning": "The claimed responsibility can be a Hadamard column-alias artifact of nonlinear interaction rather than genuine unit signal."
+          },
+          {
+            "lesson_quoted": "Building a suppression or privacy method without formalizing the threat model leaves the central guarantee unverifiable regardless of strong empirical numbers.",
+            "candidate_match": "no",
+            "reasoning": "The candidate is neither a suppression nor privacy method and makes no such threat-model guarantee."
+          },
+          {
+            "lesson_quoted": "Surveying or recombining fragmented methods without a unifying axis or a decisive controlled experiment yields a contribution reviewers dismiss as anecdotal.",
+            "candidate_match": "no",
+            "reasoning": "The proposal has a unifying Base-relative contact-response object and a preregistered prospective controlled experiment."
+          }
+        ],
+        "verdict": "triggered"
+      },
+      {
+        "gap": "No retrieved frontier method shows that a decision rule learned or calibrated on one labeled cohort remains informative when evaluated prospectively on a disjoint cohort whose parent mixture and candidate action realizations change — stakes: practitioners risk leakage-driven selector gains, and the intellectual claim of general recovery selection becomes indistinguishable from memorizing cohort-specific outcomes.",
+        "main_pattern": "structural_prior_encoding",
+        "sub_pattern": "C16 (Encode Structure by Construction)",
+        "tactical_failure_mode_quoted": "The most common structural flaw is presenting a symmetry construction that is a special case or simple variation of existing equivariant machinery whose operator basis is never shown to be complete — once a relaxation to a subgroup or a low-order restriction silently drops part of the admissible map space, reviewers read it as expressivity-limiting rather than novel. A fourth is the symmetry-enforcing shortcut that silently breaks a property the task depends on (smoothness/differentiability, directional signal, quantization-free coordinates) even while being faster and provably symmetric.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "A layer that relaxes a global symmetry constraint to a subgroup may gain expressivity on paper, but without a proof that the resulting operator family is complete it is dismissed as a special case of known techniques.",
+            "candidate_match": "borderline",
+            "reasoning": "The candidate claims global rigid-frame equivariance without identifying the effective subgroup compatible with action clipping, gravity, simulator contacts, and BDDL residuals or proving sufficiency."
+          },
+          {
+            "lesson_quoted": "A correct and novel group-theoretic result presented without proofs and without a developed real-world application reads as 'mathematics in search of a problem,' no matter how clean the algebra.",
+            "candidate_match": "no",
+            "reasoning": "The construction is tied to a developed LIBERO-Pro recovery application, although its claimed equivariance is not correct as written."
+          },
+          {
+            "lesson_quoted": "A unified symmetry-invariant representation that serves many tasks from a single set of parameters but fails to beat any specialized baseline on any task turns its own versatility into the decisive weakness.",
+            "candidate_match": "no",
+            "reasoning": "The proposal does not claim a single universal learned representation serving many task families."
+          },
+          {
+            "lesson_quoted": "A symmetry-enforcing shortcut that breaks a property the downstream objective silently depends on — differentiability, smoothness, directional signal — gets rejected even when it is faster and provably respects the target symmetry.",
+            "candidate_match": "yes",
+            "reasoning": "Role/frame canonicalization is claimed to commute globally, yet componentwise action clipping demonstrably fails to commute with rotation, changing executed trajectories and their directional progress/harm signals."
+          },
+          {
+            "lesson_quoted": "Symmetry-exploiting augmentation that requires bespoke per-problem symmetry analysis is read as narrow engineering rather than a transferable method, capping its perceived generality.",
+            "candidate_match": "borderline",
+            "reasoning": "The role mapping and effective transformations are LIBERO/BDDL-specific, but the proposal frames the claim on that benchmark rather than asserting broad transfer."
+          }
+        ],
+        "verdict": "triggered"
+      }
+    ],
+    "verdict": "triggered",
+    "reasoning": "The C00 gap triggers the lessons against unvalidated coarse decomposition, ignored attribution failure modes, and methodological artifacts because nonlinear interactions alias into first-order Hadamard coefficients while the causal check still passes. The C16 gap also triggers the symmetry-shortcut lesson: the existing componentwise action clip need not commute with rotation, so the asserted rigid-frame property is not by construction."
+  },
+  "recipe_application_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier method establishes whether a recovery candidate has positive rescue value relative to its own Base when task identity and rollout seed can reverse candidate rankings and prior outcome labels are unavailable for selection — stakes: robot-learning practitioners can deploy interventions that are merely different rather than better, while pooled benchmark conclusions fail to transfer across parent failures.",
+        "sub_pattern": "C00 (Reframe as a Solvable Object)",
+        "tactical_pattern_quoted": "The decisive move is choosing the right unit of analysis and the right faithfulness constraint so the resulting scores reflect the model's actual computation rather than an off-distribution or post-hoc artifact. Tractability is then bought with a single compression trick, and fidelity is finally certified either by a causal intervention that flips model behavior when the identified object is perturbed, or by a soundness/optimality proof.",
+        "instantiation_in_core_mechanism": "The mechanism explicitly defines nine action units, compresses interventions with 16 Hadamard masks, and runs top-unit Base restorations, so it performs C00's abstract move; however, the executed aliasing case shows that its direction-only restoration is not a valid fidelity certificate for the attributed coefficient.",
+        "verdict": "borderline"
+      },
+      {
+        "gap": "No retrieved frontier method shows that a decision rule learned or calibrated on one labeled cohort remains informative when evaluated prospectively on a disjoint cohort whose parent mixture and candidate action realizations change — stakes: practitioners risk leakage-driven selector gains, and the intellectual claim of general recovery selection becomes indistinguishable from memorizing cohort-specific outcomes.",
+        "sub_pattern": "C16 (Encode Structure by Construction)",
+        "tactical_pattern_quoted": "Identify the symmetry group that genuinely acts on the problem's data or parameter space and then construct operators that commute with the group action exactly by construction or characterize and complete a symmetry group the field has only partially recognized. The defining commitment is that the invariant/equivariant property is certified analytically rather than approximated by augmentation or learned from data.",
+        "instantiation_in_core_mechanism": "The candidate canonicalizes roles, poses, directions, and contacts, but it neither pins down the effective rigid-motion subgroup of the full executed pipeline nor derives commutation through clipping, gravity, simulator dynamics, and residuals; Step 8 is only a numerical check without a failure branch.",
+        "verdict": "bypassed"
+      }
+    ],
+    "verdict": "bypassed",
+    "reasoning": "C00 is instantiated in form but its fidelity certification is invalid under interaction aliasing. C16 is bypassed because no analytic group-action/commuting-operator certificate covers the executed pipeline."
+  },
+  "anti_pattern_check": {
+    "composition_set": [
+      "reframe_as_solvable_object",
+      "structural_prior_encoding"
+    ],
+    "matched_pattern_id": null,
+    "required_mitigation_quoted": null,
+    "mitigation_substantively_delivered": "n/a",
+    "reasoning": "The composition contains no heterogeneous_decomposition component, so none of the three reject-favored pairs matches."
+  },
+  "paper_pointed_threat": {
+    "threat_paper_id": "no_threat_found",
+    "threat_source": "n/a",
+    "threat_channel": null,
+    "subsumption_argument": null,
+    "addressable_via": null,
+    "parametric_family_concern": "Fractional-factorial design and functional-ANOVA attribution with interaction aliasing; scoop-check vocabulary: 'resolution IV factorial interaction attribution' and 'functional ANOVA policy action attribution'."
+  },
+  "falsification_structure_check": {
+    "minimal_experiment_named": "yes",
+    "outcome_metric_named": "yes",
+    "load_bearing_variable": "the causal-fidelity radius rho_pc=max(rho_pc^P,rho_pc^H)",
+    "negative_control_target": "outcome_metric",
+    "verdict": "sound",
+    "reasoning": "The disjoint 54-parent comparison names rescue precision, net rescue, excess-harm direction, and rho as the single pivot; permuting rho predicts degradation in those downstream metrics rather than merely changing rho itself."
+  },
+  "blocking_findings_disposition": [
+    {
+      "finding_ref": "The 16-row K=9 Hadamard projection cannot support the claimed unaliased action-unit causal responsibility",
+      "status": "upheld",
+      "basis": "The candidate supplies no premise excluding nonlinear interactions, and the shown z1z2=z3 alias has correct arithmetic and still passes the stated direction-only restoration, so repairing responsibility requires a redesigned estimand or intervention design."
+    },
+    {
+      "finding_ref": "H has no executable type: it is described as normalized impulse increase together with a grasp-loss",
+      "status": "upheld",
+      "basis": "The text simultaneously requires scalar beta/D/interval algebra and an unsclarized impulse-plus-Boolean H, so either reading is ill-typed or drops a stated harm coordinate and requires redesign of the harm representation."
+    },
+    {
+      "finding_ref": "The terminal-free ordinary-env.step loop is undefined when done occurs before first contact or before the",
+      "status": "upheld",
+      "basis": "No candidate premise guarantees legal stepping after termination or rejects reset traces; resolving this requires observing termination or specifying a different continuation contract, changing the no-terminal-query execution semantics."
+    },
+    {
+      "finding_ref": "The global rigid-frame invariance claim is not by construction under a defensible existing-action-contract reading",
+      "status": "upheld",
+      "basis": "The componentwise-clip counterexample is arithmetically valid and the candidate never restricts clipping or the transformation group; repairing it requires an effective-group and full-pipeline equivariance construction, not a wording change."
+    }
+  ],
+  "verdict": "abandon",
+  "verdict_layer": "hard_floor",
+  "verdict_rationale": "The hard floor fires because gap_closure_reject_check.entries[0] matches the lesson 'Conflating a methodological artifact — a computation-granularity difference, a degenerate zero baseline — with genuine signal undermines the entire premise once the confound is identified': a nonlinear term aliases exactly into beta while the stated causal check passes. The C16 entry also triggers 'A symmetry-enforcing shortcut that breaks a property the downstream objective silently depends on — differentiability, smoothness, directional signal — gets rejected even when it is faster and provably respects the target symmetry,' and all four executed blockers are upheld; repairing Hadamard responsibility, harm typing, done semantics, and rigid-frame equivariance changes what the mechanism is rather than a patchable field."
+  ,
+  "revision_targets": []
+}

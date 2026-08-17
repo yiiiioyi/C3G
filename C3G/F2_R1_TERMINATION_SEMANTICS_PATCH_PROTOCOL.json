@@ -1,0 +1,42 @@
+{
+  "schema_version": "c3g_f2_r1_termination_semantics_patch_v1",
+  "status": "F2_R1_T3_PATCH_IMPLEMENTED_PENDING_ACCEPTANCE",
+  "root_cause": "TIME_LIMIT_TERMINATION_NOT_HANDLED",
+  "root_cause_json_sha256": "38738c6770ef78d7c14585949ad4daacfaf2b8e1545fa91a0146785a3e3306ba",
+  "pre_patch_sha256": {
+    "c3g/sim/base.py": "850718ba06759e882aaf4c0985fe709169a58d61815ac6984040885993d9b945",
+    "c3g/sim/libero.py": "3c69fc16f504200eaf2f3566290c30a174b8632116a9b7a19b7faaafe03d84f3",
+    "c3g/sim/libero_pro_task_transplant.py": "f4a5adad31e8271d209e37346b31ba0a529514c8b3b2dc7070648b6425e492a4",
+    "c3g/experiments/position_base_screen.py": "dfb884304ba775aec1404bf7dce417d1faf9893f5a549667d5c33554a554d20f"
+  },
+  "post_patch_sha256": {
+    "c3g/sim/base.py": "4af15ee0365d8a3de77f5ee2390ef57eb60c921c63cb668137e844ee63c36de6",
+    "c3g/sim/libero.py": "a4cc99f20cc875f5aee709206bbf8e86907141bed41f74e2d0624a6175aa3066",
+    "c3g/sim/libero_pro_task_transplant.py": "d30762b14dda061cfe2237f335203e8735c847096f284ba62353e6c3ff06ee8d",
+    "c3g/experiments/position_base_screen.py": "a24f6835e07b04ab2782b01170346880a0798c14c7dabff530bf35c74f26dfea"
+  },
+  "terminal_reason_priority": [
+    "SUCCESS",
+    "TIME_LIMIT",
+    "ENV_TERMINATED_FAILURE",
+    "ENV_TRUNCATED_FAILURE",
+    "OTHER_TERMINAL_FAILURE"
+  ],
+  "episode_done_formula": [
+    "task_success",
+    "returned_terminated",
+    "returned_truncated",
+    "underlying_internal_done",
+    "environment_step_gte_horizon",
+    "runner_elapsed_gte_max_steps"
+  ],
+  "scientific_config_sha256": "0531f16b6416f25a46920180275af816ecd46bab88106f52d9e6be963b99acf4",
+  "execution_prefix": 10,
+  "max_steps": 400,
+  "policy_seed": 0,
+  "qualification_thresholds_modified": false,
+  "checkpoint_or_action_contract_modified": false,
+  "candidate_generation": false,
+  "selector": false,
+  "critic": false
+}

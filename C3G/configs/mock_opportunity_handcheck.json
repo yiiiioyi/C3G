@@ -1,0 +1,33 @@
+{
+  "artifact_labels": [
+    "DEBUG_ONLY",
+    "NOT_FOR_PAPER",
+    "SYNTHETIC_FIXTURE"
+  ],
+  "expected_metrics": {
+    "base_success": 0.5,
+    "candidate_budget_k": 4,
+    "duplicate_ratio": 0.06666666666666667,
+    "family_wise_counts": {
+      "base": 4,
+      "gripper_timing": 4,
+      "structured_pose": 3,
+      "temporal_noise": 4
+    },
+    "family_wise_success": {
+      "base": 0.5,
+      "gripper_timing": 0.25,
+      "structured_pose": 0.3333333333333333,
+      "temporal_noise": 0.5
+    },
+    "opportunity_at_k": 0.5,
+    "opportunity_denominator": 2,
+    "oracle_at_k": 0.75,
+    "pool_count": 4,
+    "safety_rejection_rate": 0.0625,
+    "successful_candidates_mean": 1.5
+  },
+  "fixture_seed": 0,
+  "max_branches": 4,
+  "max_parent_states": 4
+}

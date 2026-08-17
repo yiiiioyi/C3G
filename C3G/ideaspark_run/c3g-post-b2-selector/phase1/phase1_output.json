@@ -1,0 +1,256 @@
+{
+  "intake": {
+    "domain": "Frozen vision-language-action robot-policy recovery selection under stochastic action variation",
+    "venue": "Unspecified top-tier machine-learning or robot-learning venue",
+    "time": "Approximately 5 months for a falsification campaign",
+    "data": [
+      "C3G B2 results for frozen pi0.5, used only as motivating evidence and not as reusable selector outcome labels",
+      "A new, disjoint LIBERO-Pro evaluation cohort with parent-group identities and prospectively collected rescue and harm outcomes"
+    ],
+    "compute": "80GB-class GPUs (A100/H100), up to 8 concurrent (one node), approximately 150 GPU-days over 5 months, plus about $10k inference/API budget for the full falsification campaign",
+    "expertise": "Robot learning, frozen VLA-policy evaluation, uncertainty/risk estimation, and grouped statistical analysis",
+    "preference": "both",
+    "baseline": "C3G with frozen pi0.5; Base and Candidate 4 each achieved 4/6 in B2, while all non-Base candidates had zero rescue and most caused harm",
+    "limitation": "A selector must rank candidates relative to their own Base within parent groups, account for harm, and abstain under insufficient evidence, despite seed-conditioned action variation and cross-task ranking inversions, and must be tested prospectively without reusing outcome labels; policy inconsistency itself is excluded as the novelty claim because Rewind-IL already claims a TIDE-like formulation",
+    "contribution_type": "method",
+    "_inferred_fields": [
+      "venue",
+      "time",
+      "compute",
+      "expertise",
+      "preference",
+      "contribution_type"
+    ]
+  },
+  "bottleneck_statement": "For frozen stochastic robot policies, recovery proposals are nested within parent failure instances and can change actions deterministically with the rollout seed, so an absolute action-risk score or a globally pooled recovery score cannot identify the needed quantity: whether a particular candidate improves rescue over that parent's Base without increasing harm. This failure is exposed by B2's zero rescues among every non-Base candidate, frequent harm, and six cross-task ranking inversions; it remains open because adaptable recovery skills assume known failures and a viable skill solution rather than estimating comparative deployment value (openalex:W4403677337), conformal filtering controls unwanted individual recommendations from outcome feedback rather than parent-conditioned improvement over a Base (openalex:W4414035058), weighted conformal risk control handles covariate shift while retaining conditional-target stability (openalex:W4415368602), and adaptive-conformal POMDP shielding controls collision risk rather than task rescue advantage (openalex:W4402830181). Consequently, on a fresh LIBERO-Pro cohort where prior outcome labels cannot be reused, current machinery cannot defensibly order candidate recoveries, distinguish harmless variation from genuine rescue, or determine when evidence supports no intervention.",
+  "closest_adjacent": [
+    {
+      "paper_id": "openalex:W4414035058",
+      "is_anchor": true,
+      "summary_and_residue": "This work uses conformal risk control and binary item feedback to filter unwanted recommendations while allowing the recommendation set to expand from implicit feedback. Its controlled quantity is absolute item unwantedness, not paired rescue-minus-harm relative to a Base within a robot failure parent, and it does not address seed-conditioned physical actions or parent-wise abstention. [residue is abstract-level: anchor fulltext unfetchable]"
+    },
+    {
+      "paper_id": "openalex:W4402830181",
+      "is_anchor": false,
+      "summary_and_residue": "This work wraps online POMDP planning with adaptive-conformal trajectory sets and on-the-fly shields to maintain probabilistic safety around dynamic agents. It requires a predictive planning model and controls unsafe motion, but does not estimate whether a recovery candidate rescues the task relative to the frozen Base or arbitrate the rescue-harm tradeoff across parent groups."
+    },
+    {
+      "paper_id": "openalex:W4415368602",
+      "is_anchor": false,
+      "summary_and_residue": "This work weights conformal risk control under covariate shift and relates the resulting set size to predictor generalization and shift severity. Its guarantees retain conditional target stability and labeled calibration losses, leaving unresolved parent-specific target changes caused by task identity and seed-conditioned candidate actions when old outcome labels cannot be reused."
+    },
+    {
+      "paper_id": "openalex:W4403677337",
+      "is_anchor": false,
+      "summary_and_residue": "This work represents recovery as behavior-tree and motion-generator skills whose parameters can be tuned by reinforcement learning for known failure scenarios. It assumes failures are identified and a solution exists in the primitive parameter space, but supplies no harm-aware comparison among candidate rollouts against a parent-specific Base and no evidence-based abstention rule."
+    }
+  ],
+  "what_phase_0_did_not_address": [
+    "No retrieved frontier method establishes whether a recovery candidate has positive rescue value relative to its own Base when task identity and rollout seed can reverse candidate rankings and prior outcome labels are unavailable for selection — stakes: robot-learning practitioners can deploy interventions that are merely different rather than better, while pooled benchmark conclusions fail to transfer across parent failures.",
+    "No retrieved frontier method determines when the evidence supports recovery, harmless non-intervention, or abstention while treating physical harm as a coequal outcome rather than a secondary safety screen — stakes: forced selection can turn recoverable failures into damaging actions, and the field lacks a falsifiable account of the rescue-safety tradeoff for frozen stochastic policies.",
+    "No retrieved frontier paper tests whether absolute per-action acceptability is an adequate basis for choosing among recovery candidates whose meaning is defined by improvement over a parent-specific Base — stakes: systems calibrated globally can reverse their choices across tasks, and published aggregate gains may rest on an unexamined comparison assumption.",
+    "No retrieved frontier method shows that a decision rule learned or calibrated on one labeled cohort remains informative when evaluated prospectively on a disjoint cohort whose parent mixture and candidate action realizations change — stakes: practitioners risk leakage-driven selector gains, and the intellectual claim of general recovery selection becomes indistinguishable from memorizing cohort-specific outcomes."
+  ],
+  "method_lineage": {
+    "line": "Risk-controlled selection and abstention for candidate robot recovery actions",
+    "nodes": [
+      {
+        "node_id": "n0",
+        "method": "Statistical decision with a reject option",
+        "move": "Adds the option to withhold a prediction or action when expected decision loss is too high.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "Requires a trustworthy loss or confidence model and offers no distribution-free finite-sample control under shift.",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n1",
+        "method": "Conformal prediction sets",
+        "move": "Replaces model confidence with exchangeability-based finite-sample coverage sets.",
+        "parent": "n0",
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "Marginal coverage does not directly control arbitrary harm losses or comparative recovery utility.",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n2",
+        "method": "Conformal risk control",
+        "move": "Extends conformal calibration from coverage error to expected bounded monotone losses and selectable output sets.",
+        "parent": "n1",
+        "provenance": "parametric",
+        "age_band": "2-4y",
+        "confidence": "medium",
+        "residual_problem": "Controls an absolute calibrated loss, not parent-conditioned improvement over a baseline under changing action realizations.",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n3",
+        "method": "Conformal filtering of unwanted recommendations",
+        "move": "Applies conformal risk control to filter individual recommendations from binary unwanted-item feedback while retaining useful set size.",
+        "parent": "n2",
+        "provenance": "retrieved:openalex:W4414035058",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "Absolute item harm does not identify paired rescue and harm relative to a Base within heterogeneous robot parent groups.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n4",
+        "method": "Weighted conformal risk control under covariate shift",
+        "move": "Reweights calibration examples by training-to-test likelihood ratios and analyzes risk-set informativeness under marginal shift.",
+        "parent": "n2",
+        "provenance": "retrieved:openalex:W4415368602",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "Conditional-target stability and labeled calibration do not cover task- and seed-dependent comparative recovery outcomes on a fresh cohort.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n5",
+        "method": "Conformal risk training for expected and tail risk",
+        "move": "Differentiates through conformal OCE-risk control so a model can trade average performance against expected or tail guarantees during training.",
+        "parent": "n2",
+        "provenance": "retrieved:openalex:W4417115480",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "End-to-end training and labeled losses do not apply directly to a frozen pi0.5 selector evaluated without reusing outcome labels.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n6",
+        "method": "Adaptive-conformal safety shielding for POMDP planning",
+        "move": "Turns conformal trajectory uncertainty into online action shields inside a predictive planner.",
+        "parent": "n1",
+        "provenance": "retrieved:openalex:W4402830181",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "Collision avoidance under a dynamics model does not quantify recovery advantage over a frozen Base or resolve rescue-versus-harm selection.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n7",
+        "method": "Known-failure recovery with parameterized skills and behavior trees",
+        "move": "Composes predefined skill primitives into recovery behaviors triggered by diagnosed failure conditions.",
+        "parent": "n0",
+        "provenance": "parametric",
+        "age_band": "4-8y",
+        "confidence": "high",
+        "residual_problem": "Recovery generation still needs a reliable way to compare candidate executions and decline harmful interventions.",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n8",
+        "method": "BTMG adaptable recovery behaviors",
+        "move": "Adds reinforcement-learning or manual parameter refinement to modular recovery behaviors for progressively harder known failures.",
+        "parent": "n7",
+        "provenance": "retrieved:openalex:W4403677337",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "Assuming a known failure and viable primitive-space solution leaves candidate-relative utility, harm-aware arbitration, and abstention unresolved.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n9",
+        "method": "Continuous probability-expressed robot-action harm estimation",
+        "move": "Represents action-level harm as a differentiable probability for dynamic human-centric environments.",
+        "parent": "n0",
+        "provenance": "retrieved:openalex:W4412731234",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "Generic absolute harm probability does not supply Base-relative task rescue value or parent-conditioned ranking.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "c0",
+        "method": "Safe policy improvement with baseline bootstrapping (SPIBB family)",
+        "move": "Constrains offline policy improvement toward a baseline in poorly supported state-action regions.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "4-8y",
+        "confidence": "high",
+        "residual_problem": "Requires logged MDP outcomes and changes a policy rather than selecting runtime recovery candidates from a frozen policy.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c1",
+        "method": "Learning to defer",
+        "move": "Optimizes a predictor jointly with an abstention/defer decision based on downstream decision loss.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "4-8y",
+        "confidence": "high",
+        "residual_problem": "Standard formulations defer classification to an expert and do not model parent-relative physical rescue and harm.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c2",
+        "method": "Control-barrier-function safety filters",
+        "move": "Projects or blocks proposed controls to maintain forward invariance of a specified safe set.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "Constraint satisfaction screens danger but does not determine whether a safe candidate improves task recovery over its Base.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c3",
+        "method": "Pairwise preference and ranking models",
+        "move": "Infers relative ordering from comparisons instead of absolute scores.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "Pairwise rank alone supplies neither calibrated physical-harm control nor a principled abstention decision under parent shift.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      }
+    ],
+    "notes": "The true ancestry line is reject-option decision making to conformal sets to conformal risk control, with separate branches for safety shielding and recovery-skill synthesis. The residual has historically been attacked through six recognizable families: risk calibration, predictive safety shielding, baseline-constrained safe policy improvement, learning to defer, pairwise ranking, and recovery-skill synthesis; older representatives are included only where confidently known. Retrieved nodes are citable frontier evidence. Parametric nodes are awareness-only regression guards, especially the medium-confidence 2-4y conformal-risk-control attribution; collateral nodes are not gap sites and do not establish novelty. The retrieved harm-estimator full text was unavailable, so its leaf records only the scope stated in the literature table and is not used as the anchor."
+  },
+  "domain_pattern_distribution": {
+    "n_total": 24,
+    "n_on_topic": 15,
+    "patterns": [
+      {"pattern_id": "assumption_audit_and_pivot", "count": 2, "share": 0.13, "saturation_band": "mid_frequency"},
+      {"pattern_id": "architectural_operator_substitution", "count": 1, "share": 0.07, "saturation_band": "untested"},
+      {"pattern_id": "generative_process_redesign", "count": 0, "share": 0.0, "saturation_band": "untested"},
+      {"pattern_id": "controlled_diagnostic_design", "count": 7, "share": 0.47, "saturation_band": "mid_frequency"},
+      {"pattern_id": "unify_into_shared_representation", "count": 0, "share": 0.0, "saturation_band": "untested"},
+      {"pattern_id": "reframe_as_solvable_object", "count": 4, "share": 0.27, "saturation_band": "mid_frequency"},
+      {"pattern_id": "self_supervised_signal_engineering", "count": 0, "share": 0.0, "saturation_band": "untested"},
+      {"pattern_id": "structural_prior_encoding", "count": 2, "share": 0.13, "saturation_band": "mid_frequency"},
+      {"pattern_id": "algebraic_equivalence_unification", "count": 0, "share": 0.0, "saturation_band": "untested"},
+      {"pattern_id": "heterogeneous_decomposition", "count": 4, "share": 0.27, "saturation_band": "mid_frequency"},
+      {"pattern_id": "decompose_and_delegate", "count": 4, "share": 0.27, "saturation_band": "mid_frequency"},
+      {"pattern_id": "relax_discrete_search_to_continuous", "count": 0, "share": 0.0, "saturation_band": "untested"},
+      {"pattern_id": "adapt_via_conditioning", "count": 1, "share": 0.07, "saturation_band": "untested"},
+      {"pattern_id": "characterize_limit_then_surpass", "count": 5, "share": 0.33, "saturation_band": "mid_frequency"},
+      {"pattern_id": "targeted_self_supervised_objective", "count": 1, "share": 0.07, "saturation_band": "untested"}
+    ],
+    "saturation_threshold_saturated": 0.5,
+    "saturation_threshold_untested_count": 1,
+    "notes": "Controlled diagnostic design is most used (7/15), and its closest recovery papers tend to expose failure modes or benchmark disturbance response without producing a parent-relative, harm-aware runtime selection quantity."
+  },
+  "fulltext_degraded": false,
+  "state": "proceed",
+  "ood_reasons": [],
+  "remedial_steps": []
+}

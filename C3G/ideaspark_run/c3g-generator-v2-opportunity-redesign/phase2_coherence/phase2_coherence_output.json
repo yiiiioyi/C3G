@@ -1,0 +1,419 @@
+{
+  "trace_report": {
+    "formalized_procedure": [
+      {
+        "step": "S1",
+        "consumes": [
+          "six planned task/reset/checkpoint tuples",
+          "repeat seeds",
+          "registered B2 parent tuples and closure hashes"
+        ],
+        "produces": [
+          "parent_registry.json with six serialized restore hashes",
+          "disjointness decision"
+        ],
+        "verbatim_step_quote": "1. Materialize parent_registry.json with P01-P06, repeat seeds {41001,41002,41003}, task/reset/checkpoint tuples, and serialized restore hashes; compare both tuples and hashes against the registered B2 parent manifest, and abort before compilation on any intersection.",
+        "note": "The B2 manifest exists, but the six proposed tuples use a non-authorized suite spelling and have no materialized snapshots or checkpoint-24 producer."
+      },
+      {
+        "step": "S2",
+        "consumes": [
+          "valid restored parent",
+          "target-object/eef transforms",
+          "object half extents",
+          "EQCRG source",
+          "controller limits"
+        ],
+        "produces": [
+          "seven CompiledRecovery records, each target_transforms float64[6,4,4]"
+        ],
+        "verbatim_step_quote": "2. Load c3g.candidates.eqcrg_v2 FROZEN_OPERATORS, compile_recovery, phase_names, action_space bounds, MuJoCo model/data, and robosuite controller limits for each parent; output seven unchanged six-phase compilations and their validated (6,4,4) shapes.",
+        "note": "compile_recovery and the six phase names exist; FROZEN_OPERATORS use EQ_-prefixed IDs, so the candidate's shorter names require the explicit alias mapping supplied by the coherence patch."
+      },
+      {
+        "step": "S3",
+        "consumes": [
+          "four literal a_j/d_j word pairs"
+        ],
+        "produces": [
+          "eight unique arm IDs",
+          "four Counter-equality assertions"
+        ],
+        "verbatim_step_quote": "3. Freeze the four explicit a_j/d_j pairs listed in core_mechanism; assert Counter(a_j)=Counter(d_j) for every j and emit exactly eight arm IDs, with no base, reserve, selector, or replacement arm.",
+        "note": "Executed: all four Counter equalities are true and the eight words are unique."
+      },
+      {
+        "step": "S4",
+        "consumes": [
+          "per-parent seven compiled libraries",
+          "one three-symbol word",
+          "EQ_NOMINAL compilation"
+        ],
+        "produces": [
+          "spliced float64[6,4,4] target array per arm-parent cell"
+        ],
+        "verbatim_step_quote": "4. Compile each arm by splicing only the pregrasp/alignment/contact matrices selected by its word and copying nominal stable_grasp/initial_lift/handoff matrices; output the same target_transforms type consumed by _controller_action, so only its downstream Cartesian prefix changes.",
+        "note": "Type-correct and the same-multiset comparison changes only phase assignment at the symbolic input; behavioral feasibility remains delegated to S5-S6."
+      },
+      {
+        "step": "S5",
+        "consumes": [
+          "seven unspliced target arrays",
+          "eight spliced arrays for each parent"
+        ],
+        "produces": [
+          "8x6 continuity table",
+          "global pass/abort"
+        ],
+        "verbatim_step_quote": "5. Compute the per-parent discontinuity envelope from adjacent targets of the seven validated unspliced compilations and reject the entire pilot if any spliced adjacent translation or rotation exceeds it; output a complete eight-by-six continuity table.",
+        "note": "The actual rotation envelope is identically zero and every fixed word has a 5-degree adjacent rotation jump, so this step deterministically aborts with 0/48 cells."
+      },
+      {
+        "step": "S6",
+        "consumes": [
+          "48 spliced cells",
+          "robot kinematics",
+          "MuJoCo link geometry",
+          "workspace limits",
+          "unclipped controller commands"
+        ],
+        "produces": [
+          "48-cell IK/workspace/collision/action-bound table",
+          "frozen manifest or abort"
+        ],
+        "verbatim_step_quote": "6. Without stepping a recovery rollout, run MuJoCo/robosuite workspace and IK checks, 32-sample SE(3) swept collision queries, and unclipped OSC action-bound checks for all 48 arm-parent cells; any failure aborts the pilot with no substitution, while a full pass freezes the manifest.",
+        "note": "No current producer supplies IK or swept whole-robot collision, and the current controller returns only clipped actions; the step consumes undefined artifacts."
+      },
+      {
+        "step": "S7",
+        "consumes": [
+          "frozen eight-arm manifest",
+          "six valid closures",
+          "three repeat seeds",
+          "frozen policy service"
+        ],
+        "produces": [
+          "144 branch records",
+          "per-tick executed trace rows",
+          "sealed outcomes"
+        ],
+        "verbatim_step_quote": "7. Execute the eight visible arms for all six parents and three registered seeds through the unchanged at-most-24-step Cartesian/gripper prefix and frozen pi0.5 V3 handoff; output exactly 144 branch records and never read an outcome until all records close.",
+        "note": "The ledger is exactly 6x8x3=144 with zero hidden formal arms, but S5's actual result makes the executed count zero by design."
+      },
+      {
+        "step": "S8",
+        "consumes": [
+          "per-tick target-object/eef world poses",
+          "executed normalized OSC actions",
+          "unique MuJoCo geom-name contact pairs",
+          "terminal event",
+          "registered bin widths"
+        ],
+        "produces": [
+          "Q sequence per branch",
+          "group-specific and all-eight K_eff per parent-repeat",
+          "half/double sensitivity"
+        ],
+        "verbatim_step_quote": "8. Transform every full state/action/contact trace into Q using the registered bins and terminal token, hash Q only for grouping, and compute K_eff within each parent-repeat cell; also report half/double-threshold sensitivity without changing the primary partition.",
+        "note": "The current B2 trajectory stores only actions, flattened simulator state, and a target-contact boolean. The patch makes the new trace producer, frames, units, canonical rotation, contact set, padding length, and group-specific K_eff explicit."
+      },
+      {
+        "step": "S9",
+        "consumes": [
+          "144 closed outcomes",
+          "four a arms",
+          "four d arms",
+          "repeat-stability rule",
+          "Q classes"
+        ],
+        "produces": [
+          "Delta_U or repeat-unstable/undefined status",
+          "paired per-j differences",
+          "pilot feasibility report"
+        ],
+        "verbatim_step_quote": "9. Unblind terminal outcomes once, compute Delta_U for the four a_j versus four d_j arms and paired per-j success differences, report every failure and duplicate, and stop without calibration, reranking, extra branches, or a downstream selector.",
+        "note": "The patch adopts the repository's existing B2 aggregation authority: repeats are not independent; a parent-arm outcome is available only when all three terminal_success values agree."
+      }
+    ],
+    "dry_run": {
+      "instance": "Actual EQCRG operator constants and controller source; the four literal permutation pairs; actual LIBERO-PRO identity and six-row B2 manifest; one existing B2 trajectory container; a one-tick Q example and repeat outcomes [true,true,false].",
+      "execution": {
+        "mode": "executed",
+        "script": "pairs=[((DEPTH_NEG,YAW_NEG,LATERAL_NEG),(YAW_NEG,LATERAL_NEG,DEPTH_NEG)), ...]; assert Counter(a)==Counter(d). yaw(YAW_*)=+/-pi/36 and yaw(other)=0. Because every unspliced compile_recovery array repeats one rotation through all phases, envelope=max adjacent rotation=0; compute each word's adjacent yaw differences. Load authorized_primary_suites and B2_FROZEN_PARENT_INVENTORY; inspect candidate tuple artifacts, controller clipping, IK/swept callable presence, and trajectory.npz member names. Compute 6*8*3 and any/majority/unanimous readings of [T,T,F]. Full executable is phase2_coherence/dry_run.py.",
+        "output": "PAIR_ISOLATION [True, True, True, True] unique_arms 8\nROTATION_ENVELOPE_RAD 0.0\nCONTINUITY a1 jumps_deg [5.0,5.0] pass False; d1 [5.0,0.0] False; a2 [5.0,5.0] False; d2 [5.0,0.0] False; a3 [5.0,5.0] False; d3 [5.0,0.0] False; a4 [5.0,5.0] False; d4 [5.0,0.0] False\nCONTINUITY_PASS_WORDS 0/8 PASS_CELLS 0/48\nPARENT_PLAN rows 6 authorized_suite_rows 0 materialized_files 0 restore_hashes 0 tuple_intersection_B2 0\nSTATIC_GATE_PRODUCERS compile_recovery True controller_clips True ik_callable False swept_collision_callable False\nEXISTING_TRACE_MEMBERS ['actions.npy','states.npy','target_contacts.npy'] has_object_pose False has_eef_pose False has_contact_pairs False\nREPEAT_AMBIGUITY [True,True,False] any True majority True unanimous_available False candidate_rule UNDEFINED\nBRANCH_LEDGER parents 6 visible_arms 8 repeats 3 formal 144 hidden 0 continuity_implied_formal_execution 0\nCLAIM_SCOPE pilot_feasibility_only True deployment_claim False\nNAIVE_COMPARISON naive_counter_equal False full_counter_equal True naive_changed_operator_counts 2"
+      },
+      "computed_quantities": [
+        {
+          "quantity": "same-multiset isolation",
+          "value": "4/4 pairs pass; 8/8 arm words unique",
+          "arithmetic": "Counter(a_j)==Counter(d_j) for each literal pair; cardinality of the word set is eight"
+        },
+        {
+          "quantity": "actual continuity admission",
+          "value": "0/8 words and 0/48 arm-parent cells pass",
+          "arithmetic": "unspliced adjacent rotation envelope=0; every word contains a +/-5-degree yaw phase adjacent to a 0-degree non-yaw phase"
+        },
+        {
+          "quantity": "parent registry realization",
+          "value": "0/6 authorized suite spellings; 0/6 closures; 0/6 restore hashes",
+          "arithmetic": "planned LIBERO_GOAL compared with authorized {libero_goal_swap,libero_spatial_swap}; filesystem/repository search"
+        },
+        {
+          "quantity": "formal branch ledger",
+          "value": "144 visible, zero hidden by specification; zero reached under actual S5 result",
+          "arithmetic": "6 parents x 8 listed arms x 3 repeats=144; admission pass count=0"
+        },
+        {
+          "quantity": "repeat aggregation discriminator",
+          "value": "[true,true,false] gives any=true, majority=true, unanimity unavailable",
+          "arithmetic": "demonstrates that Delta_U is not unique until the repeat rule is specified"
+        }
+      ],
+      "anomalies": [
+        "The continuity gate's 0-radian reference envelope structurally excludes all eight words with measured 5-degree phase jumps.",
+        "The six exact parents have no authorized suite spelling, snapshot producer, closure files, or restore hashes, so B2 disjointness cannot yet be checked.",
+        "The current repository exposes neither the declared IK/swept-collision producer nor unclipped closed-loop prefix commands.",
+        "The existing trajectory schema lacks the object/eef poses and full contact-pair sets required by Q; instrumentation and repeat aggregation were missing from the written procedure and are locally specified by patches."
+      ]
+    },
+    "degenerate_probes": [
+      {
+        "probe": "empty or unmaterialized parent registry",
+        "behavior": "S1 must abort before compilation.",
+        "finding": "Actual state: unmaterialized, and suite IDs are unauthorized."
+      },
+      {
+        "probe": "k=0 or fewer than eight arm IDs",
+        "behavior": "S3's exact-eight assertion fails; no workload is launched.",
+        "finding": null
+      },
+      {
+        "probe": "all eight Q traces identical",
+        "behavior": "K_eff=1 and K_eff/8=0.125; grouping halts without division by zero.",
+        "finding": null
+      },
+      {
+        "probe": "Q values exactly on a half-bin tie",
+        "behavior": "The original text says rounding but does not choose half-to-even versus half-away; the patch fixes half-away-from-zero integer quantization.",
+        "finding": "patchable wording ambiguity"
+      },
+      {
+        "probe": "early terminal trace",
+        "behavior": "The patch appends one absorbing TERMINAL(reason) token and repeats it to the fixed 400-tick horizon, making sequence equality dimensionally defined.",
+        "finding": null
+      },
+      {
+        "probe": "repeat outcomes [success,success,failure]",
+        "behavior": "The patched B2 rule marks the parent-arm outcome unavailable and Delta_U undefined rather than silently choosing any or majority.",
+        "finding": null
+      },
+      {
+        "probe": "maximum declared 48 preflight cells and 144 formal coordinates",
+        "behavior": "Tables are finite, but actual S5 rejects all 48 before S6/S7.",
+        "finding": "blocking empty admitted set"
+      }
+    ],
+    "claim_step_map": [
+      {
+        "claim": "each a_j/d_j pair holds the operator multiset exactly fixed",
+        "established_by": "S3",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "4/4 Counter equalities true; eight unique words"
+      },
+      {
+        "claim": "the intervention changes only phase assignment at the generated-object level",
+        "established_by": "S3-S4",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "same multiset and same splice rule within each pair"
+      },
+      {
+        "claim": "all eight mixed words can be admitted by the registered continuity rule",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "0/8 words pass; 0/48 cells"
+      },
+      {
+        "claim": "six explicitly registered fresh B2-disjoint parents exist",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "0 authorized suite rows, 0 closure files, 0 restore hashes"
+      },
+      {
+        "claim": "the 48-cell IK/workspace/swept-collision/unclipped-action gate is executable without a formal rollout",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "IK callable absent; swept callable absent; current controller clips internally"
+      },
+      {
+        "claim": "Q is a deterministic tolerance-aware consumer-trace identity",
+        "established_by": "S8",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "the patched per-tick trace instrumentation is implemented before execution",
+          "canonical quaternion-to-rotation-vector conversion is used",
+          "contact geom names are stable in the registered runtime"
+        ],
+        "arbitration": "argument",
+        "measured": "current legacy trajectory has only actions/states/target_contacts, so the new fields must be instrumented"
+      },
+      {
+        "claim": "exactly 144 visible branches and no hidden controls",
+        "established_by": "S3 and S7",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "all preflight gates pass"
+        ],
+        "arbitration": "argument",
+        "measured": "coordinate arithmetic 6x8x3=144, hidden=0; actual continuity result reaches 0 formal branches"
+      },
+      {
+        "claim": "Delta_U targets the stated fixed-six-parent union estimand",
+        "established_by": "S9",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "all three repeat outcomes agree for every parent-arm under the patched aggregation rule"
+        ],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "the result is a pilot feasibility claim rather than deployment validation",
+        "established_by": "S9",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "no selector, calibration, reranking, or deployment step is present"
+      },
+      {
+        "claim": "phase assignment changes downstream success union",
+        "established_by": "S7-S9",
+        "strength_grade": "empirical",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      }
+    ],
+    "naive_comparison": {
+      "declared_branch": "(i) false-premise",
+      "naive_version": "Compare a three-operator word with the constant word obtained by repeating its contact operator, using the same executor.",
+      "instance_behavior": {
+        "naive": "For a1=(DEPTH_NEG,YAW_NEG,LATERAL_NEG), the constant LATERAL_NEG word does not preserve the multiset and removes two operator counts.",
+        "mechanism": "d1=(YAW_NEG,LATERAL_NEG,DEPTH_NEG) preserves Counter(a1) exactly; all four full pairs do so.",
+        "divergence": "naive Counter equality=false versus PPRG 4/4 true; naive changes two operator counts"
+      },
+      "verdict": "confronts_obstacle",
+      "reasoning": "The matched permutation construction genuinely fixes the operator-identity confound named in BLOCK 2. This positive depth result does not repair the independent fact that its own continuity gate admits none of the constructed arms."
+    }
+  },
+  "verdict": "patched",
+  "unrepaired": [
+    {
+      "finding": "The registered continuity gate deterministically rejects every one of the eight fixed permutation arms: the seven unspliced EQCRG compilations have zero adjacent-phase rotation change, while every proposed word contains a yaw operator adjacent to a non-yaw operator and therefore has a 5-degree jump; the mechanism's own admission rule yields 0/8 words and 0/48 arm-parent cells before any pilot branch.",
+      "severity": "blocking",
+      "why_not_repaired": "Relaxing the rotation envelope, changing the eight words, or changing the admission comparator alters the mechanism's declared solution to mixed-program executability and the locked experimental arms; abstaining is already the written behavior and cannot be used to hide that the generator has an empty admitted set.",
+      "verbatim_step_quote": "5. Compute the per-parent discontinuity envelope from adjacent targets of the seven validated unspliced compilations and reject the entire pilot if any spliced adjacent translation or rotation exceeds it; output a complete eight-by-six continuity table.",
+      "executed_evidence": "dry_run.py encodes the repository's eqcrg_v2 values: EQ_YAW_NEG/POS use +/-pi/36 and each unspliced compilation repeats one fixed rotation through all six phases, so unspliced_rotation_envelope=0. Output: ROTATION_ENVELOPE_RAD 0.0; all a1,d1,a2,d2,a3,d3,a4,d4 have at least one jumps_deg=5.0; CONTINUITY_PASS_WORDS 0/8 and PASS_CELLS 0/48.",
+      "reading_dependence": "reading_robust"
+    },
+    {
+      "finding": "The six claimed fresh B2-disjoint parents are not an executable registry or snapshot plan in the actual repository: LIBERO_GOAL is not an authorized suite identifier, none of the six tuples or restore hashes is materialized, and 'post-prefix checkpoint 24' has no producer specifying the prefix actions, episode index, target perturbation, or snapshot serialization; the empty B2 intersection is therefore vacuous.",
+      "severity": "blocking",
+      "why_not_repaired": "Selecting valid suite/task/episode coordinates and defining how two distinct fresh parents per task are produced at checkpoint 24 changes the experimental population and requires new external parent artifacts; substituting the already-used B2 parents would violate the declared disjointness.",
+      "verbatim_step_quote": "1. Materialize parent_registry.json with P01-P06, repeat seeds {41001,41002,41003}, task/reset/checkpoint tuples, and serialized restore hashes; compare both tuples and hashes against the registered B2 parent manifest, and abort before compilation on any intersection.",
+      "executed_evidence": "dry_run.py loads LIBERO_PRO_BENCHMARK_IDENTITY.json and the actual six-row B2_FROZEN_PARENT_INVENTORY.jsonl. Output: PARENT_PLAN rows 6 authorized_suite_rows 0 materialized_files 0 restore_hashes 0 tuple_intersection_B2 0; B2_AUTHORIZED_SUITES ['libero_goal_swap','libero_spatial_swap']. Repository search finds seeds 31001..31202 and 41001..41003 only inside the candidate JSON, not in a parent producer or artifact.",
+      "reading_dependence": "reading_robust"
+    },
+    {
+      "finding": "The purported zero-rollout 48-cell feasibility gate has no legal producer in the current interface: compile_recovery emits target transforms but no robot IK or swept-link collision query exists, and _controller_action clips commands internally, so an unclipped full-prefix bound cannot be certified from a static initial pose without executing or otherwise propagating the closed-loop robot state.",
+      "severity": "blocking",
+      "why_not_repaired": "A valid producer requires choosing and implementing an IK model, whole-robot collision geometry/path interpolation, controller-state propagation, and an unclipped command interface; those choices define what counts as an executable mixed program and can change the admitted arm set, so they redesign the declared obstacle solution rather than repair wording.",
+      "verbatim_step_quote": "6. Without stepping a recovery rollout, run MuJoCo/robosuite workspace and IK checks, 32-sample SE(3) swept collision queries, and unclipped OSC action-bound checks for all 48 arm-parent cells; any failure aborts the pilot with no substitution, while a full pass freezes the manifest.",
+      "executed_evidence": "dry_run.py inspects the actual eqcrg_v2.py, candidates/safety.py, and f4_task5_generator.py interfaces. Output: STATIC_GATE_PRODUCERS compile_recovery True controller_clips True ik_callable False swept_collision_callable False. The actual _controller_action computes the command from the current pose, then executes np.clip(action,-1,1); later closed-loop poses are simulator outputs, not derivable from the six target matrices alone.",
+      "reading_dependence": "reading_robust"
+    }
+  ],
+  "applied_revisions": [
+    {
+      "scope": "coherence",
+      "op": "replace",
+      "field": "hook",
+      "value": "Holding operator identity exactly fixed, merely permuting where the same three Cartesian operators enter the recovery prefix can change the downstream recovery-success union. The pilot compares each first-listed word with its visible cyclic-permutation mate; these labels encode preregistered direction, not an independently established notion of phase alignment.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the T1 ambiguity that 'phase-aligned' and 'deranged' had no producer or criterion while preserving the same permutation experiment."
+    },
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "core_mechanism_steps",
+      "value": "Implementation definitions required by Steps 2, 7, 8, and 9: map the word tokens DEPTH_NEG/POS, YAW_NEG/POS, and LATERAL_NEG/POS bijectively to the repository IDs EQ_DEPTH_NEG/POS, EQ_YAW_NEG/POS, and EQ_LATERAL_NEG/POS; before outcomes are opened, instrument every simulator control tick with target-object and EEF world-frame position in meters, canonical w>=0 quaternion converted to a rotation vector in radians, the six executed normalized OSC coordinates plus exact gripper command, and the sorted set of unique unordered MuJoCo geom-name contact pairs; quantize scalar coordinates by half-away-from-zero integer rounding at 0.002 m, 2*pi/180 rad, and 0.001 normalized-action units, append TERMINAL(reason), and repeat that absorbing token to the fixed 400-tick horizon. Report K_eff separately for the four a arms, the four d arms, and all eight arms in each parent-repeat cell. Repeats are not independent: a parent-arm terminal_success is available only when all three registered repeats agree, otherwise label it repeat-unstable, leave Delta_U undefined, and make no positive pilot claim; 'success-without-terminal-harm' denotes terminal_success=true under the frozen terminal protocol and is not a separate unproduced harm label.",
+      "outcome": "applied",
+      "delta_summary": "Repairs T1/T3 undefined token aliases, Q frames/units/tie/padding/contact semantics, group-specific K_eff, and repeat aggregation without changing arms, outcomes, branch count, or the locked falsification experiment."
+    }
+  ],
+  "final_candidate": {
+    "title": "Permutation-Paired Cartesian Codebooks for Frozen-Policy Recovery",
+    "hook": "Holding operator identity exactly fixed, merely permuting where the same three Cartesian operators enter the recovery prefix can change the downstream recovery-success union. The pilot compares each first-listed word with its visible cyclic-permutation mate; these labels encode preregistered direction, not an independently established notion of phase alignment.",
+    "hook_shape_rationale": "Shape (a) is used: the named non-obvious metric is the paired difference in recovery-success union between phase-aligned and deranged permutations of identical operator multisets. Shape (c) was viable because the policy, compiler, primitive count, and branch count do not increase, but it was rejected because the sharper claim is the phase-assignment regime split.",
+    "gap_closure": [
+      {
+        "gap": "The retrieved leaves do not jointly account for interface executability, behavioral non-equivalence, and limited-sample complementarity as properties of the same candidate portfolio, so satisfying one can silently destroy another under a fixed branch budget — stakes: researchers can report diverse but unusable portfolios or executable but redundant ones, wasting scarce fresh rollouts and obscuring which failure prevents deployment.",
+        "main_pattern": "assumption_audit_and_pivot",
+        "sub_pattern": "C01 (Audit and Pivot an Assumption)",
+        "companion_pattern": "generative_process_redesign",
+        "how_closed": "Corpus support is thin for frozen-policy recovery: the C01 move relocates diversity identity from nominal arm labels to the tolerance-quantized state/action/contact trace produced by the immutable consumer, while generative_process_redesign ships four statically admitted permutation pairs that hold operator multisets fixed and alter only phase assignment."
+      }
+    ],
+    "core_mechanism": "Permutation-Paired Recovery Generation (PPRG) keeps the existing EQCRG FROZEN_OPERATORS, compile_recovery output, six-phase (6,4,4) target_transforms object, gripper rule, _controller_action path, and frozen pi0.5 V3 consumer unchanged. Its only generated object is four preregistered pairs (a_j,d_j): a_1=(DEPTH_NEG,YAW_NEG,LATERAL_NEG), d_1=(YAW_NEG,LATERAL_NEG,DEPTH_NEG); a_2=(DEPTH_POS,YAW_POS,LATERAL_POS), d_2=(YAW_POS,LATERAL_POS,DEPTH_POS); a_3=(DEPTH_NEG,YAW_POS,LATERAL_NEG), d_3=(YAW_POS,LATERAL_NEG,DEPTH_NEG); and a_4=(DEPTH_POS,YAW_NEG,LATERAL_POS), d_4=(YAW_NEG,LATERAL_POS,DEPTH_POS), where positions are pregrasp, alignment, and contact. Each d_j is a cyclic permutation of a_j, so every pair has exactly the same operator multiset and scalar magnitudes; the intervention changes only which phase receives each existing operator, and no learned or outcome-driven selector exists. For a word, compile each distinct operator with the current parent geometry, splice its named pregrasp/alignment/contact matrix into the existing array, and retain EQ_NOMINAL matrices for stable_grasp, initial_lift, and handoff. Before any recovery execution, require both members of every pair on every registered parent to pass four deterministic gates: adjacent-phase translation/rotation discontinuity no larger than the maximum observed in the seven unspliced validated compilations for that parent; every target inside MuJoCo joint/workspace reachability; 32-sample SE(3) swept-volume collision checks with only the registered target-object contact exempted at contact; and unclipped OSC commands inside the existing action_space bounds. If any of the eight words fails on any parent, feasibility is falsified and the pilot stops before executing a branch; there is no replacement, reserve, or calibration rollout. The exact parent registry is P01=(LIBERO_GOAL,task_index 0,reset_seed 31001,post-prefix checkpoint 24), P02=(LIBERO_GOAL,0,31002,24), P03=(LIBERO_GOAL,1,31101,24), P04=(LIBERO_GOAL,1,31102,24), P05=(LIBERO_GOAL,2,31201,24), and P06=(LIBERO_GOAL,2,31202,24), with frozen-policy repeat seeds {41001,41002,41003}; before preflight, serialized restore hashes and tuples must have empty intersection with the registered B2 parent manifest or execution aborts. Behavioral identity is relocated to Q(trace), a deterministic full-branch signature formed at simulator control ticks by rounding object/eef position to 2 mm bins, axis-angle orientation to 2 degree bins, the six Cartesian action coordinates to 1e-3 bins, preserving gripper commands and sorted MuJoCo contact-pair bitsets exactly, and padding early termination only with an absorbing terminal token; equality of Q, not exact float64 equality or arm name, defines the primary realized classes. The eight visible arms execute for three repeats on six parents, exactly 6×8×3=144 branches, after which tolerance-aware K_eff and the recovery-success union of {a_j} versus {d_j} are reported without reruns or feedback.",
+    "core_mechanism_reasoning": "BLOCK 1 — PREMISES\nP1: compile_recovery already yields named six-phase (6,4,4) Cartesian targets consumed by the unchanged OSC/gripper prefix; this is believed from the existing executable EQCRG contract.\nP2: A per-operator valid target sequence need not remain valid after cross-operator splicing, so admission must check continuity, workspace/IK, swept collision, and action bounds jointly; this follows from hybrid trajectory feasibility.\nP3: With operator multiset fixed, phase assignment can change the immutable consumer's state/action/contact trajectory and downstream success — untested — falsification target.\nP4: Q thresholds of 2 mm, 2 degrees, and 1e-3 action units suppress simulator-scale jitter while exact contact bitsets retain mode changes; threshold sensitivity at one-half and twice these values is reported, not tuned.\nOBSERVATION-MODEL: generation observes only the six registered fresh parent restores, current MuJoCo geometry, compiler outputs, and static controller limits; it observes no B2 outcome, candidate success, terminal state, or frozen-policy continuation when freezing the eight arms. B2 disjointness is checked from identities and serialized-state hashes, not outcomes.\nESTIMAND: over the fixed six parents and repeat seeds {41001,41002,41003}, the primary outcome is Delta_U, the fraction of parents with at least one success-without-terminal-harm among the four a_j arms minus the analogous fraction among paired d_j arms; the primary identity statistic is mean K_eff/8 under Q over parent-repeat cells.\nBLOCK 2 — NAIVE-BASELINE AUDIT\nNaive version: compare a phase-aligned word against a constant word built from its contact operator. Branch (i): that comparison falsely assumes changing two operator identities isolates routing; it does not. PPRG confronts the confound with a_j/d_j permutation pairs that preserve the full operator multiset and differ only in phase assignment. STANDARD-TOOL FOLLOW-UP: matched ablation is standard experimental design, but the domain-specific structure is that every member must compile into the same six-phase Cartesian object, pass joint hybrid-trajectory gates on six immutable parents, and occupy one of exactly eight visible arms under a 144-branch cap; this is a pilot method claim, not a general causal-identification theorem.\nBLOCK 3 — DESIGN RATIONALE\nThe anchor stays one deep leg because the same permutation pair supplies the runnable intervention, its exact confound-isolating ablation, and its consumer-trace identity audit. Event graphs, BDDL invariants, learned proposal models, outcome-ranked codebooks, exact float hashes, and max-min selectors were rejected because they add unsupported interfaces, reuse outcomes, mismeasure behavior, or obscure the single routing variable; classical DMPs, behavior trees, QD archives, latent skills, and novelty search remain excluded ancestral nodes.",
+    "core_mechanism_steps": "1. Materialize parent_registry.json with P01-P06, repeat seeds {41001,41002,41003}, task/reset/checkpoint tuples, and serialized restore hashes; compare both tuples and hashes against the registered B2 parent manifest, and abort before compilation on any intersection.\n2. Load c3g.candidates.eqcrg_v2 FROZEN_OPERATORS, compile_recovery, phase_names, action_space bounds, MuJoCo model/data, and robosuite controller limits for each parent; output seven unchanged six-phase compilations and their validated (6,4,4) shapes.\n3. Freeze the four explicit a_j/d_j pairs listed in core_mechanism; assert Counter(a_j)=Counter(d_j) for every j and emit exactly eight arm IDs, with no base, reserve, selector, or replacement arm.\n4. Compile each arm by splicing only the pregrasp/alignment/contact matrices selected by its word and copying nominal stable_grasp/initial_lift/handoff matrices; output the same target_transforms type consumed by _controller_action, so only its downstream Cartesian prefix changes.\n5. Compute the per-parent discontinuity envelope from adjacent targets of the seven validated unspliced compilations and reject the entire pilot if any spliced adjacent translation or rotation exceeds it; output a complete eight-by-six continuity table.\n6. Without stepping a recovery rollout, run MuJoCo/robosuite workspace and IK checks, 32-sample SE(3) swept collision queries, and unclipped OSC action-bound checks for all 48 arm-parent cells; any failure aborts the pilot with no substitution, while a full pass freezes the manifest.\n7. Execute the eight visible arms for all six parents and three registered seeds through the unchanged at-most-24-step Cartesian/gripper prefix and frozen pi0.5 V3 handoff; output exactly 144 branch records and never read an outcome until all records close.\n8. Transform every full state/action/contact trace into Q using the registered bins and terminal token, hash Q only for grouping, and compute K_eff within each parent-repeat cell; also report half/double-threshold sensitivity without changing the primary partition.\n9. Unblind terminal outcomes once, compute Delta_U for the four a_j versus four d_j arms and paired per-j success differences, report every failure and duplicate, and stop without calibration, reranking, extra branches, or a downstream selector. Implementation definitions required by Steps 2, 7, 8, and 9: map the word tokens DEPTH_NEG/POS, YAW_NEG/POS, and LATERAL_NEG/POS bijectively to the repository IDs EQ_DEPTH_NEG/POS, EQ_YAW_NEG/POS, and EQ_LATERAL_NEG/POS; before outcomes are opened, instrument every simulator control tick with target-object and EEF world-frame position in meters, canonical w>=0 quaternion converted to a rotation vector in radians, the six executed normalized OSC coordinates plus exact gripper command, and the sorted set of unique unordered MuJoCo geom-name contact pairs; quantize scalar coordinates by half-away-from-zero integer rounding at 0.002 m, 2*pi/180 rad, and 0.001 normalized-action units, append TERMINAL(reason), and repeat that absorbing token to the fixed 400-tick horizon. Report K_eff separately for the four a arms, the four d arms, and all eight arms in each parent-repeat cell. Repeats are not independent: a parent-arm terminal_success is available only when all three registered repeats agree, otherwise label it repeat-unstable, leave Delta_U undefined, and make no positive pilot claim; 'success-without-terminal-harm' denotes terminal_success=true under the frozen terminal protocol and is not a separate unproduced harm label.",
+    "falsification_prediction": "On the six explicitly registered B2-disjoint LIBERO_GOAL parents, first require all eight fixed permutation arms to pass the pre-execution gates, then execute four a_j/d_j pairs for three frozen-policy seeds, exactly 144 visible branches. If phase assignment is useful, Delta_U, the routed-minus-deranged recovery-success union over parents, will be positive and mean tolerance-aware K_eff/8 will not be lower for the a_j group. The single load-bearing variable is the phase-assignment permutation pi with the operator multiset held fixed: each d_j cyclically permutes the identical multiset used by a_j, and the predicted downstream recovery-success union falls toward or below the d_j value. Any preflight failure, nonpositive Delta_U, or collapse of the result under the preregistered Q threshold sensitivity falsifies the pilot claim; no replacement branch is run.",
+    "compute_budget": "Exactly 144 fresh LIBERO branches after a zero-rollout static preflight; approximately 1.5 A100-80GB GPU-days for frozen pi0.5 V3 inference plus simulator CPU time, and $0 paid API cost. No training, B2 outcome replay, calibration branch, selector, reserve arm, or retry is budgeted.",
+    "differentiation_from_lit": [
+      {
+        "paper_id": "user_ref:arxiv_id:2407.17515",
+        "delta": "Abstract-only inference: the QD critique diagnoses superficial archive cells, whereas PPRG constructs matched same-multiset Cartesian permutation pairs and measures their post-consumer identity with a preregistered tolerance-aware state/action/contact quotient."
+      },
+      {
+        "paper_id": "user_ref:arxiv_id:2410.04855",
+        "delta": "Abstract-only inference: automatic task generation learns skills from outcomes, whereas PPRG freezes eight compiler-compatible recovery arms from identities, geometry, and static bounds before any candidate outcome exists."
+      },
+      {
+        "paper_id": "user_ref:arxiv_id:2410.01702",
+        "delta": "Abstract-only inference: D(R,O) supplies diverse grasp hypotheses, whereas PPRG isolates phase assignment with same-multiset executed pairs and quotients the immutable consumer's realized state/action/contact traces."
+      },
+      {
+        "paper_id": "user_ref:arxiv_id:2509.22149",
+        "delta": "Abstract-only inference: DemoGrasp outcome-optimizes pose and joint edits, whereas PPRG uses no outcome optimization and admits only eight fixed existing-operator permutations through static feasibility gates."
+      },
+      {
+        "paper_id": "user_ref:arxiv_id:2408.00776",
+        "delta": "Abstract-only inference: contact-conditioned locomotion trains a policy to realize contact requests, whereas PPRG leaves the manipulation policy unchanged and varies only where existing Cartesian operators enter its fixed recovery prefix."
+      }
+    ],
+    "almost_prior_paper_id": "user_ref:arxiv_id:2407.17515",
+    "what_step_was_missed": "It would have needed to replace nominal archive-cell identity with matched same-multiset phase-permutation interventions, pass every mixed intervention through the frozen Cartesian compiler's joint feasibility envelope, and quotient resulting state/action/contact traces with preregistered tolerances.",
+    "signature_terms": [
+      "same-multiset recovery permutation pairs",
+      "tolerance-aware consumer trace quotient",
+      "outcome-blind Cartesian phase routing",
+      "B2-disjoint frozen-policy pilot"
+    ],
+    "alias_terms": [
+      "matched switching-sequence experiment",
+      "hybrid mode permutation ablation",
+      "quantized trajectory equivalence classes"
+    ],
+    "composition_note": ""
+  },
+  "falsification_rewritten": false
+}

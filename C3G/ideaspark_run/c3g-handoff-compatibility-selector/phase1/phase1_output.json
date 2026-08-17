@@ -1,0 +1,282 @@
+{
+  "intake": {
+    "domain": "safe recovery selection for frozen vision-language-action robot manipulation policies",
+    "venue": "CoRL",
+    "time": "one conference cycle (approximately 5 months)",
+    "data": [
+      "54 labeled parent situations with outcomes for fixed candidates C1 and C6",
+      "C1 succeeds on 51/54 parents, C6 succeeds on 47/54, and their success union covers 54/54",
+      "the observed switch labels contain 3 C6-over-C1 rescues and 7 C6-over-C1 harms",
+      "pre-terminal observations and frozen-policy outputs available before any recovery candidate is allowed to run to termination"
+    ],
+    "compute": "80GB-class GPUs (A100/H100), up to 8 concurrent (one node), ≈150 GPU-days over 5 months, plus ~$10k inference/API budget for the full falsification campaign",
+    "expertise": "robot learning, vision-language-action policies, offline evaluation, and selective prediction",
+    "preference": "both",
+    "baseline": "always select C1, compared with C6 and with grouped out-of-fold static-geometry selection; rollout/MPC and terminal branch selection are disallowed",
+    "limitation": "Static geometry did not generalize under grouped out-of-fold evaluation, while the candidate advantage is rare and asymmetric (3 rescues versus 7 harms); a post-hoc short-handoff continuation-action fluctuation is an unvalidated diagnostic hypothesis and is excluded from the bottleneck evidence.",
+    "contribution_type": "method",
+    "_inferred_fields": [
+      "venue",
+      "time",
+      "compute",
+      "expertise",
+      "preference",
+      "contribution_type"
+    ]
+  },
+  "bottleneck_statement": "For the class of frozen-policy recovery decisions in which interventions cannot be executed to termination before selection, the needed quantity is a parent-specific difference in downstream safety and success between fixed candidates, yet the available pre-terminal record is not automatically candidate-relative and the labeled advantage events are both rare and harm-asymmetric. RecoveryChaining obtains applicability by actually executing a terminal nominal suffix and uses that outcome to train recovery (user_ref:arxiv_id:2410.13979), whereas failure-prevention arbitration obtains the choice from enumerated risk-to-skill mappings (user_ref:arxiv_id:2305.02807), Rewind-IL detects inconsistency but always returns to the latest semantically verified checkpoint rather than comparing recovery candidates (user_ref:arxiv_id:2604.16683), and safe policy-improvement machinery targets aggregate policy change with data-hungry guarantees rather than parent-specific exceptions (user_ref:arxiv_id:2208.00724). Consequently, under the C3G regime of 54 parents, 3 rescues, and 7 harms, current machinery cannot identify when the inferior-on-average candidate is the safer local choice without either importing candidate semantics, observing forbidden terminal evidence, or accepting an unbounded rate of harmful switches.",
+  "closest_adjacent": [
+    {
+      "paper_id": "user_ref:arxiv_id:2410.13979",
+      "is_anchor": true,
+      "summary_and_residue": "RecoveryChaining puts primitive recovery actions and nominal controller suffixes in a hybrid action space, then evaluates a chosen suffix to terminal task success as a stationary reward while learning a recovery policy. It therefore learns and prospectively executes recovery behavior, but does not resolve how to choose safely among already frozen candidates when terminal suffix evaluation is forbidden and positive candidate advantages are rare."
+    },
+    {
+      "paper_id": "user_ref:arxiv_id:2305.02807",
+      "is_anchor": false,
+      "summary_and_residue": "Learning Failure Prevention Skills separates base and prevention skills and arbitrates with rule-based, risk-specific mappings plus predefined priorities. Its selector assumes that each relevant failure has an observable risk estimator and a designated learned prevention skill, leaving candidate-relative choice from sparse paired development outcomes unresolved."
+    },
+    {
+      "paper_id": "user_ref:arxiv_id:2604.16683",
+      "is_anchor": false,
+      "summary_and_residue": "Rewind-IL calibrates TIDE on successful action-chunk rollouts to decide when to intervene and uses VLM-verified checkpoint similarity to choose where to rewind. Its self-consistency signal is a failure detector and its recovery target is the latest peaked checkpoint, so it neither estimates the relative value of multiple recovery skills nor validates rare beneficial switches against their harms."
+    },
+    {
+      "paper_id": "user_ref:arxiv_id:2208.00724",
+      "is_anchor": false,
+      "summary_and_residue": "Safe Policy Improvement Approaches and their Limitations audits baseline-bootstrapped improvement guarantees and shows that meaningful bounds can require very large datasets. Its unit is an improved policy over an MDP, not a selective parent-level decision between frozen recovery candidates with only a handful of discordant outcomes."
+    }
+  ],
+  "what_phase_0_did_not_address": [
+    "No retrieved frontier leaf establishes when a fixed candidate that is worse in aggregate is nevertheless better for a particular parent using only evidence available before either candidate terminates, while controlling the larger observed class of harmful switches; this is the shared residual of terminal-option verification in user_ref:arxiv_id:2410.13979 and risk-indexed arbitration in user_ref:arxiv_id:2305.02807 — stakes: a robot operator either forfeits all three observed rescue opportunities by always choosing C1 or exposes deployments to the seven observed harms, while the field lacks a principled account of identifiable local recovery advantage under terminal-free evidence.",
+    "No retrieved frontier leaf tests whether recovery identity must be supplied by an external semantic witness—an enumerated risk, an executed nominal suffix, or a demonstration checkpoint—rather than treating that requirement itself as an assumption; this assumption is inherited across user_ref:arxiv_id:2305.02807, user_ref:arxiv_id:2410.13979, and user_ref:arxiv_id:2604.16683 — stakes: systems cannot extend safely to fixed libraries whose useful interventions lack hand-authored meanings, and published conclusions about recovery selection may reflect the supplied witness rather than recoverability itself.",
+    "No retrieved frontier leaf demonstrates that a recovery selector learned from only a few discordant parent outcomes retains its harm ordering prospectively on unseen parent groups while retaining an explicit option to make no switch; safe-policy guarantees in user_ref:arxiv_id:2208.00724 do not supply this candidate-level evidence and Rewind-IL's conformal threshold in user_ref:arxiv_id:2604.16683 calibrates failure detection rather than comparative recovery utility — stakes: an apparently accurate development selector can concentrate errors exactly on rare safety-critical parents, blocking deployment and making small-sample recovery claims non-transferable."
+  ],
+  "method_lineage": {
+    "line": "runtime safeguarding and arbitration over temporally extended robot interventions while the nominal policy remains fixed",
+    "nodes": [
+      {
+        "node_id": "n0",
+        "method": "supervisory robot safeguarding with fault monitors and predefined fallback modes",
+        "move": "Separated nominal task control from a runtime supervisor that detects a fault and invokes a designated safe behavior.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "The intervention identity and applicability must be supplied by a designer or verified outcome rather than inferred for an unfamiliar fixed library.",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n1",
+        "method": "options and semi-Markov decision processes",
+        "move": "Represented a skill as an initiation set, an intra-option policy, and termination, allowing temporally extended actions to be selected by a higher-level policy.",
+        "parent": "n0",
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "Initiation sets and option values still have to be known, estimated through interaction, or learned with adequate coverage.",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n2",
+        "method": "learned option policies, termination, and state-conditioned skill schedulers",
+        "move": "Replaced fully hand-coded temporal abstractions with learned skills and learned state-conditioned arbitration.",
+        "parent": "n1",
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "Training the scheduler or option value normally requires interactive returns, task rewards, or dense state-action coverage unavailable for rare frozen-library exceptions.",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n3",
+        "method": "action-chunked visuomotor imitation policies with temporal ensembling",
+        "move": "Predicted overlapping action sequences from observations and aggregated them for smoother long-horizon control.",
+        "parent": "n0",
+        "provenance": "parametric",
+        "age_band": "4-8y",
+        "confidence": "medium",
+        "residual_problem": "After off-manifold drift, internally plausible chunks do not specify which external recovery intervention would restore task success.",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n4",
+        "method": "risk-indexed modular failure-prevention skill arbitration",
+        "move": "Kept base skills unchanged, learned reusable prevention skills, and selected one by a corresponding rule-based risk estimate and priority.",
+        "parent": "n2",
+        "provenance": "retrieved:user_ref:arxiv_id:2305.02807",
+        "age_band": "2-4y",
+        "confidence": "high",
+        "residual_problem": "Selection presumes enumerated risks and one-to-one skill semantics, so it cannot rank semantically opaque frozen candidates from rare comparative outcomes.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n5",
+        "method": "RecoveryChaining with terminal nominal options",
+        "move": "Let a learned recovery policy decide when to transfer to a nominal plan suffix and used the suffix's terminal success as a stationary sparse reward.",
+        "parent": "n2",
+        "provenance": "retrieved:user_ref:arxiv_id:2410.13979",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "Candidate applicability is revealed by a terminal rollout and recovery behavior is learned, leaving terminal-free selection among already frozen candidates unresolved.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n6",
+        "method": "Rewind-IL with TIDE detection and semantic checkpoint respawning",
+        "move": "Used action-chunk self-inconsistency to trigger intervention and rewound to the latest VLM-verified checkpoint without retraining the policy.",
+        "parent": "n3",
+        "provenance": "retrieved:user_ref:arxiv_id:2604.16683",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "The framework detects failure and chooses a predetermined checkpoint type, but does not compare the downstream safety of multiple recovery skills for the current parent.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "c1",
+        "method": "baseline-bootstrapped safe policy improvement",
+        "move": "Constrained policy changes using confidence bounds around behavior-policy data to avoid degradation.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "Aggregate policy guarantees can be vacuous with sparse coverage and do not identify rare parent-specific intervention advantages.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c2",
+        "method": "selective classification with a reject option",
+        "move": "Allowed a predictor to abstain when expected error or uncertainty exceeded a chosen acceptance region.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "Generic rejection controls prediction risk only after a label and score are defined; it does not make candidate-relative recovery utility identifiable.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c3",
+        "method": "offline policy evaluation and conservative contextual-bandit policy selection",
+        "move": "Estimated or bounded the value of a decision rule from logged actions and outcomes without deploying every alternative online.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "Reliable comparison depends on overlap or propensities and enough discordant outcomes, which the 54-parent recovery regime may not provide.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c4",
+        "method": "classifier-estimated option initiation sets",
+        "move": "Learned where a skill could be initiated successfully from demonstrations or rollout outcomes instead of specifying initiation sets by hand.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "Applicability labels still come from executing or demonstrating the option, so this family does not solve terminal-free evidence acquisition.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c5",
+        "method": "successor-representation option discovery",
+        "move": "Discovered reusable temporally extended skills by grouping states with similar future occupancy rather than by task-specific recovery labels.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "4-8y",
+        "confidence": "high",
+        "residual_problem": "It constructs the option library and its reachability structure but does not safely select among frozen recovery candidates for a perturbed parent.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      }
+    ],
+    "notes": "The reconstructed ancestry separates the recent retrieved leaves from awareness-only history. Five collateral mechanism families were checked against the same residual—safe policy improvement, selective rejection, offline value comparison, initiation-set estimation, and successor-based option discovery—to expose regressions without treating parametric nodes as citable prior art. The 2-4y scheduler branch is the least secure historical band, while the options, reject-option, and supervisory-control roots are textbook-solid. Legal gaps remain only at n4, n5, and n6: all leave parent-specific, terminal-free comparative recovery value unresolved."
+  },
+  "domain_pattern_distribution": {
+    "n_total": 23,
+    "n_on_topic": 12,
+    "patterns": [
+      {
+        "pattern_id": "heterogeneous_decomposition",
+        "count": 3,
+        "share": 0.25,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "adapt_via_conditioning",
+        "count": 3,
+        "share": 0.25,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering",
+        "count": 1,
+        "share": 0.08,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "generative_process_redesign",
+        "count": 3,
+        "share": 0.25,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "decompose_and_delegate",
+        "count": 2,
+        "share": 0.17,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot",
+        "count": 1,
+        "share": 0.08,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "characterize_limit_then_surpass",
+        "count": 3,
+        "share": 0.25,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "structural_prior_encoding",
+        "count": 2,
+        "share": 0.17,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "count": 1,
+        "share": 0.08,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "architectural_operator_substitution",
+        "count": 1,
+        "share": 0.08,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "unify_into_shared_representation",
+        "count": 1,
+        "share": 0.08,
+        "saturation_band": "untested"
+      }
+    ],
+    "saturation_threshold_saturated": 0.5,
+    "saturation_threshold_untested_count": 1,
+    "notes": "Four patterns tie for most used at 3/12 papers; despite differing tactics, the closest adjacent methods commonly obtain intervention identity from external risk semantics, terminal execution, or fixed checkpoint semantics rather than sparse candidate-relative evidence."
+  },
+  "fulltext_degraded": false,
+  "state": "proceed"
+}

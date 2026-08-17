@@ -1,0 +1,65 @@
+[
+  {
+    "type": "title",
+    "value": "ASID: Active Exploration for System Identification in Robotic Manipulation"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "2404.12308",
+    "raw_match": "2404.12308"
+  },
+  {
+    "type": "title",
+    "value": "Active Exploration for Robotic Manipulation"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "2210.12806",
+    "raw_match": "2210.12806"
+  },
+  {
+    "type": "title",
+    "value": "ActSafe: Active Exploration with Safety Constraints for Reinforcement Learning"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "2410.09486",
+    "raw_match": "2410.09486"
+  },
+  {
+    "type": "title",
+    "value": "Safe Active Dynamics Learning and Control: A Sequential Exploration-Exploitation Framework"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "2008.11700",
+    "raw_match": "2008.11700"
+  },
+  {
+    "type": "title",
+    "value": "AcTExplore: Active Tactile Exploration of Unknown Objects"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "2310.08745",
+    "raw_match": "2310.08745"
+  },
+  {
+    "type": "title",
+    "value": "Robust Contact-rich Manipulation through Implicit Motor Adaptation"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "2412.11829",
+    "raw_match": "2412.11829"
+  },
+  {
+    "type": "title",
+    "value": "Imagine2touch: Predictive Tactile Sensing for Robotic Manipulation"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "2405.01192",
+    "raw_match": "2405.01192"
+  }
+]

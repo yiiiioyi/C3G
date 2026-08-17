@@ -1,0 +1,41 @@
+{
+  "branch_execution": {
+    "base_candidate_must_run_fresh_branch": true,
+    "candidate_prefix_steps": 10,
+    "continuation": "request frozen v3 Base policy at every subsequent decision",
+    "independent_repeats": true,
+    "restore": "same exact canonical parent before every candidate repeat",
+    "save": ["raw_action", "postprocessed_action", "environment_action", "state", "observation", "stage", "event", "terminal_outcome"],
+    "terminal_conditions": ["SUCCESS", "TIME_LIMIT"]
+  },
+  "execution_status": "AUTHORIZED_ONLY_AFTER_F3_C_PASS_NOT_RUN",
+  "go_thresholds": {
+    "minimum_mean_effective_k": 5.0,
+    "minimum_opportunity_at_8": 0.2,
+    "minimum_oracle_minus_base_percentage_points": 8.0
+  },
+  "metrics": {
+    "Base continuation success": "mean terminal success over the 3 fresh index-0 branches per parent",
+    "Oracle@8": "fraction of parents with at least one candidate having at least one successful repeat",
+    "Oracle@8 - Base": "Oracle@8 minus Base continuation success, reported in percentage points",
+    "blind unique rescue": "failed-Base parents rescued only by blind_temporal candidates",
+    "conditional Opportunity@8": "among parents whose fresh Base continuation fails, fraction rescued by any non-Base candidate",
+    "duplicate ratio": "(safety-valid slots - unique safety-valid action hashes) / safety-valid slots",
+    "family-wise success": "terminal success rate by frozen candidate family",
+    "harm": "fraction of candidate repeats failing where the matched fresh Base repeat succeeds",
+    "infrastructure failures": "count and rate of branches without a valid terminal outcome due only to infrastructure",
+    "mean effective K": "mean unique safety-valid action hashes across canonical parents",
+    "safety rejection rate": "rejected registered slots / all registered slots",
+    "structured unique rescue": "failed-Base parents rescued only by structured non-blind candidates",
+    "successful candidate count": "number of non-Base candidate identities with at least one successful repeat"
+  },
+  "pilot_claim_scope": "development Go/No-Go only; not a formal held-out claim",
+  "schema_version": "c3g_f3_d_mixed_k8_candidate_truth_protocol_v1",
+  "status": "F3_D_CANDIDATE_TRUTH_PILOT_PROTOCOL_FROZEN_NOT_RUN",
+  "workload": {
+    "candidate_budget_per_parent": 8,
+    "canonical_parent_count": 4,
+    "maximum_branches": 96,
+    "repeats_per_candidate": 3
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "gap_closure_reject_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier leaf establishes when a fixed candidate that is worse in aggregate is nevertheless better for a particular parent using only evidence available before either candidate terminates, while controlling the larger observed class of harmful switches; this is the shared residual of terminal-option verification in user_ref:arxiv_id:2410.13979 and risk-indexed arbitration in user_ref:arxiv_id:2305.02807 — stakes: a robot operator either forfeits all three observed rescue opportunities by always choosing C1 or exposes deployments to the seven observed harms, while the field lacks a principled account of identifiable local recovery advantage under terminal-free evidence.",
+        "main_pattern": "structural_prior_encoding",
+        "sub_pattern": "C16 (Encode Structure by Construction)",
+        "tactical_failure_mode_quoted": "The most common structural flaw is presenting a symmetry construction that is a special case or simple variation of existing equivariant machinery whose operator basis is never shown to be complete — once a relaxation to a subgroup or a low-order restriction silently drops part of the admissible map space, reviewers read it as expressivity-limiting rather than novel. A second shape is the correct-but-unmotivated result: propositions without proofs, no real downstream application, and a narrow architecture or single contrived experiment, so the work reads as 'mathematics in search of a problem.'",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "A layer that relaxes a global symmetry constraint to a subgroup may gain expressivity on paper, but without a proof that the resulting operator family is complete it is dismissed as a special case of known techniques.",
+            "candidate_match": "no",
+            "reasoning": "The candidate uses the complete two-element S2 exchange action and explicitly shows q minus q-swapped represents every antisymmetric function available within the scorer class, rather than relaxing to an uncharacterized subgroup."
+          },
+          {
+            "lesson_quoted": "A correct and novel group-theoretic result presented without proofs and without a developed real-world application reads as 'mathematics in search of a problem,' no matter how clean the algebra.",
+            "candidate_match": "no",
+            "reasoning": "The antisymmetry and representability argument are stated analytically and instantiated in a concrete frozen-policy recovery selector with a prospective C3G evaluation."
+          },
+          {
+            "lesson_quoted": "A unified symmetry-invariant representation that serves many tasks from a single set of parameters but fails to beat any specialized baseline on any task turns its own versatility into the decisive weakness.",
+            "candidate_match": "no",
+            "reasoning": "The candidate makes no multi-task versatility claim and preregisters a direct comparison against a parameter-matched fixed-order MLP and grouped static geometry."
+          },
+          {
+            "lesson_quoted": "A symmetry-enforcing shortcut that breaks a property the downstream objective silently depends on — differentiability, smoothness, directional signal — gets rejected even when it is faster and provably respects the target symmetry.",
+            "candidate_match": "no",
+            "reasoning": "The q-minus-q-swapped construction remains differentiable and preserves a signed candidate-preference direction; the executed blockers show irrelevance and shortcuts, not destruction of one of these properties."
+          },
+          {
+            "lesson_quoted": "Symmetry-exploiting augmentation that requires bespoke per-problem symmetry analysis is read as narrow engineering rather than a transferable method, capping its perceived generality.",
+            "candidate_match": "no",
+            "reasoning": "The construction analytically encodes the generic two-candidate exchange group rather than relying on bespoke augmentation or case-specific orbit enumeration."
+          }
+        ],
+        "verdict": "clear"
+      },
+      {
+        "gap": "No retrieved frontier leaf demonstrates that a recovery selector learned from only a few discordant parent outcomes retains its harm ordering prospectively on unseen parent groups while retaining an explicit option to make no switch; safe-policy guarantees in user_ref:arxiv_id:2208.00724 do not supply this candidate-level evidence and Rewind-IL's conformal threshold in user_ref:arxiv_id:2604.16683 calibrates failure detection rather than comparative recovery utility — stakes: an apparently accurate development selector can concentrate errors exactly on rare safety-critical parents, blocking deployment and making small-sample recovery claims non-transferable.",
+        "main_pattern": "controlled_diagnostic_design",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_failure_mode_quoted": "Papers attempting this tactic fail most often when the constructed instrument isolates the confound only inside an artificial regime and never demonstrates that the isolated signal transfers to real deployment conditions — the synthetic-to-real gap is asserted rather than shown. A second recurring shape is circularity: the diagnostic is validated against the same definition, assumption, or system population it was built to interrogate (using the evaluated models as their own oracle, or hardcoding a contested definition of the target property), so it cannot independently confirm what it claims.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "A diagnostic that only re-confirms a shortcut already known in advance, surfacing no previously unmeasurable failure, is read as confirmatory rather than as a contribution.",
+            "candidate_match": "no",
+            "reasoning": "The planned headline outcome is prospective rescue-versus-harm ordering on sealed parent groups, not merely another measurement of a previously established shortcut."
+          },
+          {
+            "lesson_quoted": "Validating a synthetic-ground-truth instrument only on synthetic data, without demonstrating that the controlled finding transfers to real-world instances, leaves ecological validity unestablished and undermines the central claim.",
+            "candidate_match": "no",
+            "reasoning": "C3G-BlindPairs is specified as a prospectively collected set of parent situations with independent paired terminal outcomes, not a synthetic-only oracle."
+          },
+          {
+            "lesson_quoted": "Building the instrument around one contested definition of the target property means it cannot independently confirm that the definition is correct, and reviewers flag the resulting circularity.",
+            "candidate_match": "no",
+            "reasoning": "The diagnostic uses sealed observed C1/C6 terminal outcomes and reports rescued and harmful switches separately, rather than hardcoding a contested proxy as ground truth."
+          },
+          {
+            "lesson_quoted": "Resting an unsupervised evaluation on the unverified premise that the systems under test can reliably judge one another stakes the entire method on an assumption that collapses under scrutiny.",
+            "candidate_match": "no",
+            "reasoning": "An evaluator independent of fitting reveals paired outcomes; neither frozen candidate judges the other."
+          },
+          {
+            "lesson_quoted": "Pairing a single-task or small-sample instrument with broad capability claims triggers a scope-mismatch rejection, and assembling retrieval or engineering blocks without an isolating scientific insight reads as application rather than research.",
+            "candidate_match": "no",
+            "reasoning": "The claim is explicitly bounded to C3G parent groups and a two-candidate selector, with no general safety or broad robot-capability guarantee."
+          }
+        ],
+        "verdict": "clear"
+      }
+    ],
+    "verdict": "clear",
+    "reasoning": "Neither the structural-prior gap nor the blind-validation gap directly matches a quoted Reject lesson: C16 states the exact S2 construction and a concrete application, while C02 uses independent paired outcomes and a scoped claim. The blockers below expose more fundamental mechanism-validity failures, but those failures are not themselves one of the cards' verbatim Reject lessons."
+  },
+  "recipe_application_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier leaf establishes when a fixed candidate that is worse in aggregate is nevertheless better for a particular parent using only evidence available before either candidate terminates, while controlling the larger observed class of harmful switches; this is the shared residual of terminal-option verification in user_ref:arxiv_id:2410.13979 and risk-indexed arbitration in user_ref:arxiv_id:2305.02807 — stakes: a robot operator either forfeits all three observed rescue opportunities by always choosing C1 or exposes deployments to the seven observed harms, while the field lacks a principled account of identifiable local recovery advantage under terminal-free evidence.",
+        "sub_pattern": "C16 (Encode Structure by Construction)",
+        "tactical_pattern_quoted": "The defining commitment is that the invariant/equivariant property is certified analytically rather than approximated by augmentation or learned from data.",
+        "instantiation_in_core_mechanism": "Core mechanism step 3 evaluates one shared q_theta in both candidate orders and subtracts the scores to produce m_theta; the mechanism analytically establishes m(c,d)=-m(d,c), m(c,c)=0, and representational completeness for antisymmetric functions within q's class.",
+        "verdict": "applied"
+      },
+      {
+        "gap": "No retrieved frontier leaf demonstrates that a recovery selector learned from only a few discordant parent outcomes retains its harm ordering prospectively on unseen parent groups while retaining an explicit option to make no switch; safe-policy guarantees in user_ref:arxiv_id:2208.00724 do not supply this candidate-level evidence and Rewind-IL's conformal threshold in user_ref:arxiv_id:2604.16683 calibrates failure detection rather than comparative recovery utility — stakes: an apparently accurate development selector can concentrate errors exactly on rare safety-critical parents, blocking deployment and making small-sample recovery claims non-transferable.",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_pattern_quoted": "The shared move is to construct a controlled set of evaluation instances in which exactly one named confound is either structurally blocked or independently varied, then report the divergence between apparent and de-confounded performance as the primary result rather than an aggregate leaderboard score.",
+        "instantiation_in_core_mechanism": "Steps 6-8 seal labels and move to prospective parent groups, but they do not independently vary one named confound while holding the remaining axes fixed or report an apparent-versus-de-confounded performance divergence; swapping serialization only audits an identity already guaranteed by the operator, and the margin permutation tests association rather than isolating candidate-record use.",
+        "verdict": "bypassed"
+      }
+    ],
+    "verdict": "bypassed",
+    "reasoning": "The C16 entry applies its exact group-action construction in step 3. The C02 entry drives the aggregate because prospective sealing and a swap identity check do not instantiate the card's confound-isolating intervention and de-confounded-gap result."
+  },
+  "anti_pattern_check": {
+    "composition_set": [
+      "structural_prior_encoding",
+      "controlled_diagnostic_design"
+    ],
+    "matched_pattern_id": null,
+    "required_mitigation_quoted": null,
+    "mitigation_substantively_delivered": "n/a",
+    "reasoning": "The composition contains no heterogeneous_decomposition pattern, so it matches none of the three documented reject-favored pairs."
+  },
+  "paper_pointed_threat": {
+    "threat_paper_id": "no_threat_found",
+    "threat_source": "n/a",
+    "threat_channel": null,
+    "subsumption_argument": null,
+    "addressable_via": null,
+    "parametric_family_concern": "Individualized treatment rules and uplift modeling are an obvious older mechanism family not surfaced by the pool; run a scoop-check with 'conditional average treatment effect policy learning' and 'uplift model treatment assignment'."
+  },
+  "falsification_structure_check": {
+    "minimal_experiment_named": "yes",
+    "outcome_metric_named": "yes",
+    "load_bearing_variable": "the antisymmetric compatibility margin m_theta(j;C6,C1)",
+    "negative_control_target": "outcome_metric",
+    "verdict": "sound",
+    "reasoning": "The paragraph fixes a 54-parent training and 120-parent prospective comparison, requires positive R-H exceeding two named baselines, names m_theta as the single load-bearing variable, and predicts that permuting it returns downstream R-H to the always-C1-centered null. The executed shortcut finding defeats the diagnostic's specificity, not this paragraph's required structural form."
+  },
+  "blocking_findings_disposition": [
+    {
+      "finding_ref": "OBSTACLE HOLE: on the canonical deployment domain the antisymmetric selector is operationally equivalent to the independently constructed",
+      "status": "upheld",
+      "basis": "The executed permitted submodel gives zero margin and decision divergence from the matched fixed-order MLP on the canonical domain, so the swap operator does not confront the candidate's declared missing-orbit obstacle and repairing this requires a new restriction, data intervention, or objective."
+    },
+    {
+      "finding_ref": "OBSTACLE HOLE: candidate identifiers permit context-plus-identity or identity-only shortcuts that satisfy exact antisymmetry, and the blind permutation",
+      "status": "upheld",
+      "basis": "The executed width-16-admissible construction ignores both candidate records yet passes exact antisymmetry and achieves an extreme blind permutation result, so diagnosing or preventing the shortcut requires changing the load-bearing model restrictions or experimental interventions."
+    }
+  ],
+  "verdict": "abandon",
+  "verdict_layer": "soft_judgment",
+  "verdict_rationale": "Both blocking_findings_disposition entries are upheld: the first shows exact canonical equivalence to the independently constructed naive selector, and the second shows that an outputs-unused identity/context shortcut can pass the blind permutation diagnostic. In addition, recipe_application_check.entries[1].verdict is bypassed because C3G-BlindPairs does not perform C02's quoted one-confound intervention and apparent-versus-de-confounded comparison. These are load-bearing redesigns rather than Phase 3.3 field edits, so abandonment is required despite a clear Reject-lesson check, no retrieved paper-level subsumer, and a structurally sound falsification paragraph.",
+  "revision_targets": []
+}

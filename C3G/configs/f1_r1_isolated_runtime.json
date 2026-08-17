@@ -1,0 +1,42 @@
+{
+  "schema_version": "c3g_libero_pro_isolated_runtime_v1",
+  "main_python": "/home/yixiuhong/.conda/envs/pi0lerobot/bin/python",
+  "worker_python": "/home/yixiuhong/.conda/envs/c3g_libero_pro/bin/python",
+  "worker_prefix": "/home/yixiuhong/.conda/envs/c3g_libero_pro",
+  "official_source_root": "/home/yixiuhong/c3g_benchmarks/LIBERO-PRO",
+  "official_source_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+  "runtime_lock": "LIBERO_PRO_RUNTIME_LOCK.json",
+  "python": "3.8.13",
+  "direct_simulator_pins": {
+    "bddl": "1.0.1",
+    "cloudpickle": "2.1.0",
+    "easydict": "1.9",
+    "future": "0.18.2",
+    "gym": "0.25.2",
+    "numpy": "1.22.4",
+    "opencv-python": "4.6.0.66",
+    "robosuite": "1.4.0"
+  },
+  "excluded_official_training_packages": [
+    "einops",
+    "hydra-core",
+    "matplotlib",
+    "robomimic",
+    "thop",
+    "transformers",
+    "wandb"
+  ],
+  "forbidden_packages": [
+    "torch",
+    "torchaudio",
+    "torchvision"
+  ],
+  "editable_official_install": false,
+  "local_policy_load": false,
+  "cpu_environment": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "C3G_DEVICE": "cpu",
+    "OMP_NUM_THREADS": "4",
+    "MKL_NUM_THREADS": "4"
+  }
+}

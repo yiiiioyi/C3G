@@ -1,0 +1,52 @@
+[
+  {
+    "type": "title",
+    "value": "Quality Diversity for Robot Learning: Limitations and Future Directions",
+    "raw_match": "Quality Diversity for Robot Learning: Limitations and Future Directions"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "2407.17515",
+    "raw_match": "https://arxiv.org/abs/2407.17515"
+  },
+  {
+    "type": "title",
+    "value": "Unsupervised Skill Discovery for Robotic Manipulation through Automatic Task Generation",
+    "raw_match": "Unsupervised Skill Discovery for Robotic Manipulation through Automatic Task Generation"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "2410.04855",
+    "raw_match": "https://arxiv.org/abs/2410.04855"
+  },
+  {
+    "type": "title",
+    "value": "D(R, O) Grasp: A Unified Representation of Robot and Object Interaction for Cross-Embodiment Dexterous Grasping",
+    "raw_match": "D(R, O) Grasp: A Unified Representation of Robot and Object Interaction for Cross-Embodiment Dexterous Grasping"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "2410.01702",
+    "raw_match": "https://arxiv.org/abs/2410.01702"
+  },
+  {
+    "type": "title",
+    "value": "DemoGrasp: Universal Dexterous Grasping from a Single Demonstration",
+    "raw_match": "DemoGrasp: Universal Dexterous Grasping from a Single Demonstration"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "2509.22149",
+    "raw_match": "https://arxiv.org/abs/2509.22149"
+  },
+  {
+    "type": "title",
+    "value": "Contact-conditioned learning of locomotion policies",
+    "raw_match": "Contact-conditioned learning of locomotion policies"
+  },
+  {
+    "type": "arxiv_id",
+    "value": "2408.00776",
+    "raw_match": "https://arxiv.org/abs/2408.00776"
+  }
+]

@@ -1,0 +1,80 @@
+{
+  "schema_version": "c3g_f5_task5_family_completion_v1",
+  "status": "TASK5_OBJECT_CENTRIC_BASIN_STEERING_SUPPORTED",
+  "recovery_task": "F5-R1",
+  "attempt_1_preserved_branches": 50,
+  "recovery_completed_branches": 250,
+  "total_completed_new_branches": 300,
+  "attempt_1_completed_branch_reruns": 0,
+  "formal_full_graph_reused_branches": 96,
+  "formal_full_graph_reruns": 0,
+  "family_results": {
+    "FULL_GRAPH_K8": {
+      "stable_rescue_parents": 2,
+      "stable_successful_pairs": 5,
+      "opportunity_at_8": 0.5
+    },
+    "OBJECT_CENTRIC_GEOMETRY_ONLY_K8": {
+      "stable_rescue_parents": 2,
+      "stable_successful_pairs": 5,
+      "opportunity_at_8": 0.5
+    },
+    "WORLD_FRAME_GEOMETRY_ONLY_K8": {
+      "stable_rescue_parents": 2,
+      "stable_successful_pairs": 4,
+      "opportunity_at_8": 0.5
+    },
+    "MAGNITUDE_MATCHED_BLIND_K8": {
+      "stable_rescue_parents": 1,
+      "stable_successful_pairs": 3,
+      "opportunity_at_8": 0.25
+    },
+    "TIME_MATCHED_HOLD": {
+      "stable_rescue_parents": 0,
+      "stable_successful_pairs": 0,
+      "opportunity_at_8": 0.0
+    }
+  },
+  "route_tests": {
+    "event_factorization_supported": false,
+    "object_centric_basin_steering_supported": true,
+    "structured_geometry_supported_object_centric_unsupported": true,
+    "generic_perturbation_explanation_not_rejected": false,
+    "no_family_level_rescue": false
+  },
+  "object_centric_only_stable_pairs_relative_to_world_and_blind": [
+    [1, 5],
+    [1, 7]
+  ],
+  "multitask_expansion_authorized_not_run": true,
+  "independent_validation": "PASS_RECOVERY_10_OF_10_AND_SCIENCE_26_OF_26",
+  "automatic_retry": false,
+  "critic_training_runs": 0,
+  "selector_training_runs": 0,
+  "generator_parameter_tuning": 0,
+  "new_task_count": 0,
+  "new_source_trajectory_count": 0,
+  "new_candidate_family_after_result_inspection": 0,
+  "service_identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+  "material_passport": {
+    "origin_mode": "run",
+    "origin_skill": "academic-research-suite/experiment-agent",
+    "verification_status": "INDEPENDENTLY_VALIDATED"
+  },
+  "artifacts": {
+    "execution_protocol": "F5_R1_EXECUTION_PROTOCOL.json",
+    "execution_protocol_sha256": "42ca28a5c43986d895e56f8e20da06f45ad8c75ab6184cd9bd79f803367e1376",
+    "recovery_protocol": "outputs/f5_task5_generator_family_evaluation/F5_R1_RECOVERY_PROTOCOL.json",
+    "recovery_protocol_sha256": "3e8bb24b5d60879d01115690d5909e90a41e59fcc9cbffced1fbc356e51a9c72",
+    "report": "outputs/f5_task5_generator_family_evaluation/F5_TASK5_FAMILY_REPORT.json",
+    "report_sha256": "1cecf9e3989fa3aca5f496f451060b83a066275e8ef13b267497553b42a15b80",
+    "independent_validation": "outputs/f5_task5_generator_family_evaluation/F5_TASK5_FAMILY_INDEPENDENT_VALIDATION.json",
+    "independent_validation_sha256": "5cdadb6efa68fbb9c6c92390cd8999b7af1b398a77ed9c16a93dd4e2b6353e64",
+    "manifest": "outputs/f5_task5_generator_family_evaluation/F5_TASK5_FAMILY_MANIFEST.json",
+    "manifest_file_sha256": "46fa0d7ebc392d866cabddcf7ab787f3a52397c5a4f15908bb0db97b6537705c",
+    "manifest_embedded_sha256": "d655991a867720fb9ded8781b18ff1a346978de2192c64e5711dbc4367c136f8",
+    "execution_log_sha256": "1051cf926af3a8fd0af3394d5f23fcc8aa284baccfad9e242e7512a73d5d726c",
+    "pair_summaries_sha256": "28f7bd3da1ea5797d99b2077b58264fd516da4ae5524f21c99a82fd4c978916c",
+    "causal_route_decision_sha256": "079869a39093493ec70066b9a71d7d527be098cacf6641626889ae18e0263d5d"
+  }
+}

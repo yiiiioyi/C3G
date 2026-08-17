@@ -1,0 +1,56 @@
+{
+  "intake": {
+    "domain": "safe recovery selection for frozen vision-language-action robot policies",
+    "venue": "ICLR/ICML/NeurIPS-style machine learning and robot learning venue",
+    "time": "next available submission cycle",
+    "data": [
+      "labeled development episodes with pre-terminal evidence",
+      "C3G evidence from 54 parent episodes: C1 succeeds on 51, C6 succeeds on 47, and their oracle union succeeds on 54",
+      "grouped out-of-fold results in which static geometry failed and C6-over-C1 produced 3 rescues versus 7 harms"
+    ],
+    "compute": "80GB-class GPUs (A100/H100), up to 8 concurrent (one node), ≈150 GPU-days over 5 months, plus ~$10k inference/API budget for the full falsification campaign",
+    "expertise": "robot learning, frozen VLA policy evaluation, offline predictive modeling, and prospective safety validation",
+    "preference": "empirical",
+    "baseline": "a fixed recovery-skill library headed by C1 and C6, with no rollout/MPC search and no terminal-outcome branch selection",
+    "limitation": "pre-terminal observations have not yet supported a grouped-out-of-fold selector that realizes the three C6-only rescues without incurring the seven observed C6-over-C1 harms; unsafe cases must instead be abstained on and validated prospectively",
+    "contribution_type": "method",
+    "_inferred_fields": [
+      "venue",
+      "time",
+      "compute",
+      "expertise",
+      "preference",
+      "contribution_type"
+    ]
+  },
+  "bottleneck_statement": "",
+  "closest_adjacent": [],
+  "what_phase_0_did_not_address": [],
+  "method_lineage": {
+    "line": "not reconstructable from the eligible Phase 0 evidence because lit_table.md contains no paper rows",
+    "nodes": [],
+    "notes": "No retrieved frontier leaf can legally anchor a gap. The separately fetched user-reference files are not represented by paper_id rows in lit_table.md and therefore cannot satisfy Phase 1's grounded-citation or legal-gap-site requirements."
+  },
+  "domain_pattern_distribution": {
+    "n_total": 0,
+    "n_on_topic": 0,
+    "patterns": [],
+    "saturation_threshold_saturated": 0.5,
+    "saturation_threshold_untested_count": 1,
+    "notes": "No paper rows are present, so no domain pattern distribution or shared limitation can be computed."
+  },
+  "fulltext_degraded": false,
+  "state": "do_not_generate",
+  "ood_reasons": [
+    {
+      "trigger_id": 3,
+      "trigger_name": "Sparse literature grounding",
+      "match_evidence": "lit_table.md has the required schema but zero paper rows. The 18 records in lit_results.json are dominated by off-topic surveys, generic safe/offline RL, and non-robotics applications; fewer than approximately five directly support frozen-policy pre-terminal recovery-skill selection. Because no paper_id appears in lit_table.md, a bottleneck cannot cite two eligible papers or place gaps at retrieved frontier-leaf residuals."
+    }
+  ],
+  "remedial_steps": [
+    "Rerun Phase 0 with mechanism-first queries for frozen VLA failure recovery, pre-terminal failure evidence, recovery-policy or skill handoff, selective skill routing, and prospective robot validation.",
+    "Register and resolve stable identifiers for RecoveryChaining, Rewind-IL, TIDE, and the most relevant frozen-VLA recovery and failure-monitoring papers before full-text fetching.",
+    "Populate lit_table.md with at least five distinct on-topic paper rows, then rerun phase0_fulltext so the eventual anchor and adjacent methods have inspectable method sections."
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "gap_closure_reject_check": {
+    "entries": [
+      {
+        "gap": "The retrieved leaves do not jointly account for interface executability, behavioral non-equivalence, and limited-sample complementarity as properties of the same candidate portfolio, so satisfying one can silently destroy another under a fixed branch budget — stakes: researchers can report diverse but unusable portfolios or executable but redundant ones, wasting scarce fresh rollouts and obscuring which failure prevents deployment.",
+        "main_pattern": "generative_process_redesign",
+        "sub_pattern": "C24 (Liberate a Fixed Generative Component)",
+        "tactical_failure_mode_quoted": "Papers attempting this tactic fail most often by attaching a different conditioning encoder, latent space, or control channel to an existing refinement backbone and presenting the swap itself as the contribution, without isolating it. The recurring structural shortcut is the missing ablation that holds backbone, data, and compute fixed while toggling only the new interface.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "Eliminating two inherited bottlenecks at once is only compelling if the combined system clearly beats systems that removed each in isolation; marginal gains plus a regression in primary quality read as recombination, not a new method.",
+            "candidate_match": "borderline",
+            "reasoning": "The candidate combines phase routing, max-min portfolio selection, and an exact-prefix quotient, but its six-parent union comparison does not separately identify the contribution of selection and quotienting from routing."
+          },
+          {
+            "lesson_quoted": "Swapping the conditioning encoder for a more powerful one is not a new model class if the output quality still trails incumbents and the encoder's advantage is never ablated against the prior encoder under matched conditions.",
+            "candidate_match": "no",
+            "reasoning": "No encoder is added or strengthened; the frozen Cartesian operator alphabet and controller are retained."
+          },
+          {
+            "lesson_quoted": "A controllable pipeline assembled from frozen pretrained modules needs an ablation proving that the new control surface — not the off-the-shelf components — drives the gain, or it collapses into prior synthetic-data and adapter work.",
+            "candidate_match": "yes",
+            "reasoning": "The purported ablation b_i=(o_contact,o_contact,o_contact) changes the pregrasp and alignment operator identities as well as removing routing, so it does not isolate the new phase-routing control surface."
+          },
+          {
+            "lesson_quoted": "Claiming a unified or foundation-model reframe obligates you to actually demonstrate the unification (multi-domain pretraining plus transfer); per-setting retraining under a single architecture does not substantiate the claim.",
+            "candidate_match": "no",
+            "reasoning": "The candidate claims a bounded pilot generator, not a unified or foundation model."
+          },
+          {
+            "lesson_quoted": "Importing a representation from a semantically adjacent domain as the conditioning signal fails when that space is orthogonal to the geometry or dynamics that actually determine the output being synthesized.",
+            "candidate_match": "no",
+            "reasoning": "The phase word is built from the recovery system's own Cartesian operators rather than an imported representation."
+          }
+        ],
+        "verdict": "triggered"
+      }
+    ],
+    "verdict": "triggered",
+    "reasoning": "The sole generative_process_redesign gap triggers the C24 lesson requiring an ablation that isolates the new control surface. The visible constant-word controls do not do so because they simultaneously replace the pregrasp and alignment operator identities, exactly the confound that the quoted lesson rules out."
+  },
+  "recipe_application_check": {
+    "entries": [
+      {
+        "gap": "The retrieved leaves do not jointly account for interface executability, behavioral non-equivalence, and limited-sample complementarity as properties of the same candidate portfolio, so satisfying one can silently destroy another under a fixed branch budget — stakes: researchers can report diverse but unusable portfolios or executable but redundant ones, wasting scarce fresh rollouts and obscuring which failure prevents deployment.",
+        "sub_pattern": "C24 (Liberate a Fixed Generative Component)",
+        "tactical_pattern_quoted": "Hold the generative backbone fixed and treat how its condition enters across refinement stages as the free variable. Redesign exactly one interface while holding architecture, objective, data, and compute fixed, then ablate that interface against the inherited default.",
+        "instantiation_in_core_mechanism": "Under the declared thin-corpus exception, Steps 2-5 perform the abstract C24 move: the frozen EQCRG primitives and unchanged OSC/gripper/pi0.5 consumer are held fixed while operator injection is routed across pregrasp, alignment, and contact, with constant words intended as the default-interface comparison. The move is genuinely present even though the comparison that is supposed to validate it is confounded.",
+        "verdict": "applied"
+      }
+    ],
+    "verdict": "applied",
+    "reasoning": "The candidate does perform C24's stage-selective conditioning-interface move through phase-indexed operator injection while retaining the frozen executor; the failure is the validity of its isolating control, not absence of the tactic."
+  },
+  "anti_pattern_check": {
+    "composition_set": [
+      "generative_process_redesign",
+      "reframe_as_solvable_object"
+    ],
+    "matched_pattern_id": null,
+    "required_mitigation_quoted": null,
+    "mitigation_substantively_delivered": "n/a",
+    "reasoning": "The composition contains neither heterogeneous_decomposition nor any of the three reject-favored pairs."
+  },
+  "paper_pointed_threat": {
+    "threat_paper_id": "user_ref:arxiv_id:2407.17515",
+    "threat_source": "lit_table",
+    "threat_channel": null,
+    "subsumption_argument": "The QD limitations paper is the most specific retrieved threat because it argues that position-indexed archives can be superficially diverse without reusable behavioral structure. This candidate's phase-indexed codebook stands against that critique only if its post-consumer quotient measures behavioral identity; exact float64 prefix equality does not, as tolerance-equivalent state/action/contact traces can be counted as two classes, so the central defense against superficial diversity presently fails. The paper does not disclose the same phase-routing mechanism and therefore is not an exact-mechanism collision.",
+    "addressable_via": "Replace the exact-prefix K_eff definition in core_mechanism, Steps 7-8, and its locked evaluation with a preregistered tolerance-aware state/action/contact behavioral quotient.",
+    "parametric_family_concern": "Hybrid mode scheduling and switched-systems input design; scoop-check vocabulary: 'finite-horizon mode sequence optimization' and 'hybrid control switching schedule'."
+  },
+  "falsification_structure_check": {
+    "minimal_experiment_named": "yes",
+    "outcome_metric_named": "yes",
+    "load_bearing_variable": "the three-position phase-routing word c",
+    "negative_control_target": "outcome_metric",
+    "verdict": "sound",
+    "reasoning": "The paragraph specifies six parents, eight arms, three repeats, the routed-minus-control recovery-success union direction, one load-bearing phase word, and a control evaluated on that downstream union. Its structure is complete even though the chosen control is causally confounded."
+  },
+  "blocking_findings_disposition": [
+    {
+      "finding_ref": "The (6,4,4) splice is type-correct for the unchanged consumer but has no static cross-phase continuity",
+      "status": "upheld",
+      "basis": "The quoted Step 4 supplies only array splicing, and the executed 0.10-m jumps exceed the stated 0.06-m bound while retaining the required shape; a valid mixed-program admission test would change the eligible codebook and may invalidate the fixed three-word allocation."
+    },
+    {
+      "finding_ref": "The visible b_i control does not remove only phase routing: replacing c_i by a constant contact word",
+      "status": "upheld",
+      "basis": "For c_i=(DEPTH_POS,YAW_NEG,LATERAL_POS), the written b_i changes positions 0 and 1 to LATERAL_POS, so the arithmetic exactly follows Step 5 and proves that operator identity and routing are not isolated."
+    },
+    {
+      "finding_ref": "Exact float64 action-prefix equality is not the required behavioral quotient: it ignores tolerance-aware state, action, and contact",
+      "status": "upheld",
+      "basis": "Step 7 explicitly requires exact hashing; the executed pair is unequal in float64 yet equal under the stated 1e-3 state/action/contact tolerance, so exact K=2 versus behavioral K=1 directly invalidates the claimed opportunity quotient."
+    },
+    {
+      "finding_ref": "The six-parent pilot is not executable as a preregistered fresh/no-repeat sample: no exact task/reset/checkpoint registry",
+      "status": "upheld",
+      "basis": "The candidate contains zero of six required parent registry entries and no B2 exclusion evidence; although 6×8×3=144 is arithmetically correct, fresh lineage and global-versus-parent-specific codebook scope cannot be verified or executed from the named inputs."
+    }
+  ],
+  "verdict": "abandon",
+  "verdict_layer": "hard_floor",
+  "verdict_rationale": "gap_closure_reject_check.entries[0].reject_lessons_evaluated[2].lesson_quoted is triggered: the constant-word arm changes two operator identities and therefore does not prove that the phase-routing control surface drives recovery union. The upheld executability and behavioral-quotient findings additionally require redesigning the eligible codebook and locked K_eff metric, while the fresh-parent blocker leaves the 144-branch experiment without an executable registered lineage; these are not field-level Phase 3.3 repairs.",
+  "revision_targets": []
+}

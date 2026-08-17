@@ -1,0 +1,7 @@
+{
+  "automatic_retry": false,
+  "completed_branches": 45,
+  "error": "external policy service unavailable: TimeoutError: timed out",
+  "error_type": "ExternalPolicyServiceUnavailable",
+  "status": "F3_D_PIPELINE_BLOCKED"
+}

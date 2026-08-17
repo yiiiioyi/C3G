@@ -1,0 +1,175 @@
+{
+  "title": "Tangent-Orbit Lifting for Frozen-Policy Robot Recovery",
+  "method_name": "Tangent-Orbit Lifting (TOL)",
+  "abstract_draft": "Frozen vision-language-action policies can fail deterministically: changing decoder seeds produces nominally different action chunks but no candidate that leaves the same physical transition class. Existing recovery systems instead learn recovery options from rollouts (semanticscholar:4c590291dbbefa850d56864639a8fa4d2ada7b8b), convert perturbations into supervised correction data (semanticscholar:8a340822717cb795e448631529d2fefbc588809c), or retrain specialized experts (semanticscholar:256d0ee85480fbece495fa5b67501b7c9eb3ef57). We propose Tangent-Orbit Lifting (TOL), an inference-only construction that queries frozen pi0.5 with same-seed, symmetric, physically structured scene perturbations, aligns the resulting finite-difference action responses back to the clean action frame, and extrapolates their aggregate tangent into a clipped 12-member action orbit. On existing LIBERO-Pro C3G failure seeds, the proposal is falsified unless this orbit achieves strictly positive Base-relative oracle-any task-success rescue, unlike the observed zero for ordinary seed-sampled C3G, and unless rescue increases with task-aligned tangent energy. Permuting the correspondence between perturbation axes and inverse action-coordinate blocks must erase downstream rescue while preserving query count, response norms, clipping, and potentially nominal diversity. A positive result would establish that a frozen policy's conditioning response can contain productive recovery support even when its decoder-seed support does not, enabling recovery without demonstrations, labels, auxiliary supervisors, or weight updates.",
+  "core_claim": "Same-seed finite differences under paired physical scene perturbations can expose and extrapolate a task-aligned recovery direction from frozen pi0.5 even when decoder-seed sampling yields no useful behavioral diversity.",
+  "sub_claims": [
+    {
+      "id": "c1",
+      "statement": "Symmetric same-seed queries cancel seed variation and isolate the frozen policy's local action response to each physical perturbation axis.",
+      "supports_which_aspect": "Identifies a structured signal that ordinary C3G seed sampling does not measure."
+    },
+    {
+      "id": "c2",
+      "statement": "Inverse coordinate alignment makes responses from distinct perturbation axes composable into one clean-frame tangent q.",
+      "supports_which_aspect": "Turns heterogeneous counterfactual responses into an executable recovery direction rather than nominal action diversity."
+    },
+    {
+      "id": "c3",
+      "statement": "A bounded orbit around the base action can test multiple tangent magnitudes and signs without changing pi0.5 or training an auxiliary module.",
+      "supports_which_aspect": "Expands frozen-policy executable support under the deployment constraints."
+    },
+    {
+      "id": "c4",
+      "statement": "Axis-to-action permutation distinguishes task-aligned tangent structure from gains caused solely by candidate multiplication or large action norms.",
+      "supports_which_aspect": "Makes the proposed recovery mechanism falsifiable at the downstream task-success level."
+    }
+  ],
+  "key_equations": [
+    {
+      "id": "e1",
+      "linked_step_id": "S2",
+      "latex": "d_j = \\frac{\\pi_{\\theta}(o_j^{+};\\xi)-\\pi_{\\theta}(o_j^{-};\\xi)}{2\\delta_j}",
+      "description": "Same-seed central difference of the frozen policy's H-step action response along physical axis j.",
+      "description_zh": "沿物理轴 j、固定解码种子得到的冻结策略 H 步动作响应中心差分。"
+    },
+    {
+      "id": "e2",
+      "linked_step_id": "S3",
+      "latex": "\\tilde d_j = B_j^{-1}d_j",
+      "description": "Map each response through its declared inverse action-coordinate block into the clean action frame.",
+      "description_zh": "通过预先声明的逆动作坐标块，将每个响应映射回干净动作坐标系。"
+    },
+    {
+      "id": "e3",
+      "linked_step_id": "S3",
+      "latex": "q = \\sum_{j=1}^{4} w_j\\tilde d_j,\\qquad w_j = \\frac{\\|\\tilde d_j\\|_2}{\\sum_{k=1}^{4}\\|\\tilde d_k\\|_2+\\varepsilon}",
+      "description": "Aggregate four aligned responses into a norm-weighted task-aligned tangent q.",
+      "description_zh": "将四个对齐响应按范数加权，聚合为任务对齐切向量 q。"
+    },
+    {
+      "id": "e4",
+      "linked_step_id": "S4",
+      "latex": "a^{(m)} = \\operatorname{clip}_{\\mathcal A}\\!\\left(a^{(0)}+\\alpha_m\\frac{q}{\\|q\\|_2+\\varepsilon}\\right),\\quad m=1,\\ldots,12",
+      "description": "Construct a 12-member bounded orbit by extrapolating the normalized tangent at fixed, predeclared signed scales.",
+      "description_zh": "使用预先声明的带符号尺度外推归一化切向量，构造 12 个有界动作候选。"
+    },
+    {
+      "id": "e5",
+      "linked_step_id": "S5",
+      "latex": "E_{\\mathrm{tan}}=\\|q\\|_2,\\qquad R_{\\mathrm{any}}=\\max_m \\mathbf{1}[\\operatorname{success}(a^{(m)})]-\\mathbf{1}[\\operatorname{success}(a^{(0)})]",
+      "description": "The load-bearing tangent energy and Base-relative oracle-any rescue used to connect mechanism strength to downstream success.",
+      "description_zh": "以切向能量和相对 Base 的 oracle-any 挽救指标，将机制强度连接到下游任务成功。"
+    }
+  ],
+  "method_flow": {
+    "high_level_pipeline": "Restore a known pi0.5 failure state and obtain a clean H-step base action under a fixed decoder seed. Render symmetric positive and negative counterfactuals along four predefined physical scene axes, query the unchanged policy with the same seed, and central-difference each paired response. Map the four responses back through their corresponding inverse action-coordinate blocks and aggregate them into a clean-frame tangent q. Extrapolate q at 12 bounded signed scales around the base chunk, execute each candidate from the identical restored state, and evaluate whether the resulting physical transitions and task outcomes expand beyond Base and ordinary C3G.",
+    "steps": [
+      {
+        "step_id": "S1",
+        "title": "Anchor the matched query",
+        "what_changes": "Restore one recorded LIBERO-Pro failure state, render its clean observation o, fix decoder seed ξ, and query frozen pi0.5 once for the base H-step action chunk a^(0).",
+        "why_this_step": "A common state and seed remove rollout and decoding variation before measuring conditioning response.",
+        "linked_component": "engineering",
+        "linked_falsification": "metric_specification",
+        "input": "Recorded C3G failure seed, simulator state, task instruction, and frozen pi0.5",
+        "output": "Clean observation o, fixed seed ξ, and base action chunk a^(0)"
+      },
+      {
+        "step_id": "S2",
+        "title": "Probe paired physical counterfactuals",
+        "what_changes": "For each of four declared physical scene axes j, render o_j+ and o_j− at matched magnitude δ_j without advancing dynamics; query both with seed ξ and compute the central-difference H-step response d_j.",
+        "why_this_step": "Symmetry cancels the even-order offset while the shared seed isolates sensitivity to the physical counterfactual rather than stochastic decoding.",
+        "linked_component": "both",
+        "linked_falsification": "mechanism_distinguisher",
+        "input": "Clean restored state, four perturbation operators, δ_j values, and fixed seed ξ",
+        "output": "Four paired action-response tensors d_j"
+      },
+      {
+        "step_id": "S3",
+        "title": "Align and aggregate the tangent",
+        "what_changes": "Apply the predefined inverse action-coordinate block B_j^-1 associated with each physical axis, normalize only after alignment, and combine the four responses with norm-derived weights into q; retain ||q||_2 before normalization.",
+        "why_this_step": "Coordinate alignment makes perturbation responses commensurate and exposes the load-bearing task-aligned tangent energy used by the prediction and permutation control.",
+        "linked_component": "theory",
+        "linked_falsification": "mechanism_distinguisher",
+        "input": "Responses d_j and the declared axis-to-action block correspondence",
+        "output": "Clean-frame tangent q and tangent energy ||q||_2"
+      },
+      {
+        "step_id": "S4",
+        "title": "Lift a bounded action orbit",
+        "what_changes": "Add the normalized q to a^(0) at 12 fixed signed scales α_m and clip every action coordinate to the same pi0.5/LIBERO limits, yielding 12 H-step chunks without a weight update or learned selector.",
+        "why_this_step": "Extrapolation deliberately leaves the seed-sampled support while clipping keeps every candidate executable under the original control interface.",
+        "linked_component": "engineering",
+        "linked_falsification": "metric_specification",
+        "input": "Base chunk a^(0), tangent q, 12 scale coefficients, and action limits",
+        "output": "Twelve tangent-orbit action chunks a^(1)…a^(12)"
+      },
+      {
+        "step_id": "S5",
+        "title": "Execute and classify rescue",
+        "what_changes": "Replay Base, ordinary C3G, and each tangent-orbit chunk from identical restored states; record task success and cluster outcomes using the existing tolerance-stable physical transition rule, then compute Base-relative oracle-any rescue and its association with ||q||_2.",
+        "why_this_step": "The downstream metric tests productive support rather than action-space spread, while transition classes reveal whether the orbit actually escapes the failed behavior class.",
+        "linked_component": "engineering",
+        "linked_falsification": "both",
+        "input": "Restored failure states and Base, C3G, and tangent-orbit action chunks",
+        "output": "Task-success rescue, physical transition classes, and tangent-energy association"
+      }
+    ],
+    "design_reasoning_echo": "The design treats frozen-policy failure as a support-access problem rather than an immediate reason to retrain. Same-seed symmetric queries are chosen because they turn the existing visual conditioning interface into a zeroth-order local probe; physical perturbation axes give the probe semantics, inverse action-coordinate blocks make the responses composable, and extrapolation converts a measured sensitivity into executable candidates. The 12-member orbit is bounded and deliberately small so any rescue is attributable to the direction q rather than an unconstrained candidate search. Most importantly, the axis-to-block permutation control preserves query budget, response norms, and clipping while destroying the proposed semantic alignment, so nominal diversity alone cannot satisfy the mechanism claim."
+  },
+  "plain_method_steps_en": [
+    {
+      "step_id": "S1",
+      "what_to_do": "Use a recorded C3G failure seed, simulator state, task instruction, and frozen pi0.5 to restore one LIBERO-Pro failure state. Render the clean observation o, fix decoder seed ξ, and query pi0.5 once to obtain the base H-step action chunk a⁽⁰⁾. The outputs are o, ξ, and a⁽⁰⁾.",
+      "why_this_makes_sense": "Using the same restored state and decoder seed removes rollout and decoding variation before the policy's response to conditioning is measured."
+    },
+    {
+      "step_id": "S2",
+      "what_to_do": "Starting from the clean restored state, use the four declared perturbation operators and their δ_j values. For each physical scene axis j, render matched positive and negative observations o_j⁺ and o_j⁻ without advancing the dynamics, query both with the same seed ξ, and take their central difference to produce an H-step response tensor d_j. The output is four paired response tensors.",
+      "why_this_makes_sense": "The symmetric pair cancels the even-order offset, while the shared seed makes the measured change come from the physical counterfactual rather than random decoding."
+    },
+    {
+      "step_id": "S3",
+      "what_to_do": "For each response d_j, apply its predefined inverse action-coordinate block B_j⁻¹ so all four responses use the clean action frame. Normalize only after alignment, combine the responses using weights derived from their norms to form q, and retain the pre-normalization tangent energy ‖q‖₂. The outputs are q and ‖q‖₂.",
+      "why_this_makes_sense": "Alignment makes responses from different physical axes comparable. Their combined task-aligned tangent energy is the load-bearing quantity used by the prediction and the permutation control."
+    },
+    {
+      "step_id": "S4",
+      "what_to_do": "Use the base chunk a⁽⁰⁾, tangent q, 12 fixed signed scale coefficients α_m, and the action limits. Add normalized q to a⁽⁰⁾ at each scale and clip every action coordinate to the same pi0.5/LIBERO limits. This produces 12 H-step tangent-orbit chunks a⁽¹⁾…a⁽¹²⁾ without updating weights or learning a selector.",
+      "why_this_makes_sense": "Extrapolation moves beyond the seed-sampled support, while clipping keeps every candidate executable through the original control interface."
+    },
+    {
+      "step_id": "S5",
+      "what_to_do": "From identical restored failure states, replay Base, ordinary C3G, and every tangent-orbit chunk. Record task success, group outcomes with the existing tolerance-stable physical-transition rule, compute oracle-any rescue relative to Base, and measure its association with ‖q‖₂. The outputs are task-success rescue, physical transition classes, and the tangent-energy association.",
+      "why_this_makes_sense": "Task success tests whether the added support is useful rather than merely spread out in action space. The transition classes show whether the orbit leaves the failed behavior class."
+    }
+  ],
+  "plain_method_steps_zh": [
+    {
+      "step_id": "S1",
+      "what_to_do": "使用已记录的 C3G 失败种子、模拟器状态、任务指令和冻结的 pi0.5，恢复一个 LIBERO-Pro 失败状态。渲染干净观测 o，固定解码种子 ξ，并查询一次 pi0.5，得到基础 H 步动作块 a⁽⁰⁾。输出为 o、ξ 和 a⁽⁰⁾。",
+      "why_this_makes_sense": "在测量策略对条件输入的响应之前，使用同一个恢复状态和解码种子可以排除回放变化与解码变化。"
+    },
+    {
+      "step_id": "S2",
+      "what_to_do": "从干净的恢复状态出发，使用四个已声明的扰动算子及其 δ_j。对每个物理场景轴 j，在不推进动力学的情况下渲染幅度匹配的正、负观测 o_j⁺ 和 o_j⁻；使用相同种子 ξ 查询二者，并取中心差分，得到 H 步响应张量 d_j。输出为四个成对响应张量。",
+      "why_this_makes_sense": "对称观测对可以抵消偶数阶偏移，共享种子则使测得的变化来自物理反事实，而不是随机解码。"
+    },
+    {
+      "step_id": "S3",
+      "what_to_do": "对每个响应 d_j 应用预先定义的逆动作坐标块 B_j⁻¹，把四个响应都映射到干净动作坐标系。只在对齐后进行归一化，再使用由各响应范数得到的权重将它们合成为 q，并保留归一化前的切向能量 ‖q‖₂。输出为 q 和 ‖q‖₂。",
+      "why_this_makes_sense": "坐标对齐使不同物理轴上的响应可以比较。合成后的任务对齐切向能量是预测和置换控制所使用的关键量。"
+    },
+    {
+      "step_id": "S4",
+      "what_to_do": "使用基础动作块 a⁽⁰⁾、切向量 q、12 个固定的带符号尺度系数 α_m 和动作限制。在每个尺度上把归一化的 q 加到 a⁽⁰⁾，并将每个动作坐标裁剪到相同的 pi0.5/LIBERO 限制内。由此得到 12 个 H 步切向轨道动作块 a⁽¹⁾…a⁽¹²⁾，不更新权重，也不学习选择器。",
+      "why_this_makes_sense": "外推使候选动作离开种子采样的支持范围，裁剪则保证每个候选都能通过原有控制接口执行。"
+    },
+    {
+      "step_id": "S5",
+      "what_to_do": "从完全相同的恢复失败状态开始，分别回放 Base、普通 C3G 和每个切向轨道动作块。记录任务成功，使用现有的容差稳定物理转移规则对结果分组，计算相对 Base 的 oracle-any 挽救，并测量它与 ‖q‖₂ 的关联。输出为任务成功挽救、物理转移类别和切向能量关联。",
+      "why_this_makes_sense": "任务成功可以检验新增支持是否真正有用，而不只是动作空间中的分布更分散。物理转移类别则显示该轨道是否离开了失败行为类别。"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "finding": "BLOCKER C3G-IFACE: the actual K=8 B2 arms are not eight interchangeable frozen candidates and cannot all be queried through one no-env.step action-proposal interface. Base is an external 50x7 provider inference; the seven EQCRG arms are scripted state-feedback controllers under a fixed 3x8-step phase schedule and then hand off to Base. The candidate-specific full-horizon residual vector field therefore has no producer.",
+    "severity": "blocking",
+    "why_not_repaired": "Repair requires a new unified arm-state contract (including phase/contact state), a decision whether the EQCRG arms are 24-step prefixes or arbitrary-state policies, and a Base-query execution/accounting policy. That changes what the mechanism is rather than clarifying prose.",
+    "verbatim_step_quote": "3. Add a runner-side arm switch that, at each current observation s_t, calls the unchanged action-inference entry point for all eight frozen candidates and returns their eight native action vectors as inputs to the intervention calculation.",
+    "executed_evidence": "interface_probe.py imported the actual compile_frozen_library, _controller_action, and B2 run_branch. Output: scripted_arm_count=7; candidate_targets_shape=[6,4,4]; runner_scripted_phase_loop_is_3x8=true; runner_provider_continuation_after_prefix=true; runner_has_uniform_query_action_proposal=false; runner_calls_client_infer=true; runner_calls_env_step=true. Seven scripted one-step calls succeeded without env.step only after an external phase choice and gripper-history value were supplied; there is no analogous Base call without provider inference.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "BLOCKER C3G-GRIPPER: componentwise median and shared-scalar residual reversal leave the registered discrete environment-gripper action image. Box bounds alone are insufficient for the hybrid action contract.",
+    "severity": "blocking",
+    "why_not_repaired": "A sound fix must introduce a separate categorical gripper consensus/intervention or exclude gripper from the residual estimand and revise the guarded direction claim. Either is a mechanism redesign; clipping or signing after the formula destroys equal signed residual magnitude.",
+    "verbatim_step_quote": "4. Compute m_t, d_c,t, and rho_t from those proposals and the environment's existing action bounds; output one executed action for E, P, Z, or N according to the fixed formulas, with no learned parameters or outcome-conditioned branch.",
+    "executed_evidence": "Executed T2: median gripper=0, candidate gripper=1, shared rho=0.1875, hence P gripper=+0.1875 and N gripper=-0.1875. Both fail membership in {-1,0,+1}. The actual interface probe showed the generic EEFDeltaAdapter accepts these fractional bounded values, but FROZEN_POLICY_DEPLOYMENT_IDENTITY_V3 registers libero_osc_pose_clip_panda_gripper_sign_v2 with 'continuous postprocessed scalar mapped by numpy.sign to {-1,0,+1}'. Thus generic bounds validation does not establish executable-stage contract identity.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "BLOCKER RHO-ZERO: the largest symmetric feasible scalar can be rho=0 on legal proposals, making P=Z=N and erasing the load-bearing mechanism-negative intervention.",
+    "severity": "blocking",
+    "why_not_repaired": "Abstaining, skipping, or clamping these states would evade the declared obstacle. Preserving a nonzero reversal at a boundary requires redefining consensus, residual geometry, or the feasible action domain.",
+    "verbatim_step_quote": "Let rho_t be the largest scalar in [0,1] for which both m_t+rho_t d_c,t and m_t-rho_t d_c,t remain inside the environment's declared per-coordinate action bounds, making the signed interventions symmetric without clipping.",
+    "executed_evidence": "Executed boundary probe with eight legal scalar proposals [-1,+1,+1,+1,+1,+1,+1,+1], c=-1. Arithmetic median m=+1 and d=-2. N=m-rho*d=1+2rho must be <=1, so rho=0 exactly; output P=Z=N=1.0. No directional contrast remains.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "BLOCKER RECONSTRUCTION: existing trajectory.npz is not sufficient to reconstruct the executed proposal formula by re-query at each logged state. It records post-step simulator states, not the pre-action observations, phase/contact policy state, or all-arm proposals; Base re-query additionally executes the provider.",
+    "severity": "blocking",
+    "why_not_repaired": "A repair requires either new per-step pre-action observation/proposal logging or exact restore-and-observe probes plus phase/contact restoration and provider execution. Both contradict the declared no-new-logger/no-hidden-execution artifact contract and change workload/provenance.",
+    "verbatim_step_quote": "7. Offline, re-query the frozen policies on each logged state, reconstruct the arm action, and fail the run if any executed action differs from the reconstructed formula beyond the runner's existing numeric tolerance.",
+    "executed_evidence": "Actual run_branch order is env.step(action), then actions.append(action), states.append(get_sim_state()), contacts.append(target_robot_contact()). npz inspection returned keys actions:(147,7), states:(147,92), target_contacts:(147,); no observations, pre-step states, phase sequence, contact_seen history, proposals, m, d, or rho. Therefore states[t] is the result of actions[t], not its query input. Re-querying Base necessarily calls client.infer and requires regenerated observation bytes.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "BLOCKER CLOSED-LOOP-ESTIMAND: because P/Z/N query their own diverged states, they do not reverse one common candidate residual direction after t=0. They compare closed-loop signed-residual policies whose m_t and d_c,t paths differ; the guarded falsification text still interprets G as the effect of 'the' candidate-specific action direction.",
+    "severity": "blocking",
+    "why_not_repaired": "The defensible policy-level estimand could be stated in core prose, but the locked falsification_prediction repeatedly names a common normalized residual direction and equal feasible magnitude. Aligning it requires an audit-authorized falsification rewrite, outside the coherence patch contract.",
+    "verbatim_step_quote": "From each newly generated parent checkpoint and fixed rollout seed, execute four matched arms ... recomputing all proposals at each arm's own current state. The only manipulated object in P/Z/N is the signed candidate-specific residual relative to the same online consensus rule.",
+    "executed_evidence": "Dual reading: if 'same online consensus' means the same numeric m_t/d_t, the statement is false once arms reach different states; if it means the same mapping rule, the policy-level intervention is coherent but no longer a common-state local residual reversal. T2 already shows P differs from E by 1.3 in one coordinate when rho<1; subsequent state inputs therefore diverge and induce different proposal/residual values by construction.",
+    "reading_dependence": "reading_dependent: robust as a wording/estimand mismatch; the exact false clause depends on interpreting 'same' as value rather than rule"
+  },
+  {
+    "finding": "BLOCKER BUDGET: 6,912 is correct only as the terminal-rollout count. It omits the Base provider queries required at every P/Z/N state, the same queries again for offline reconstruction, ordinary E continuation queries, parent materialization/restore probes, and nominal/reconstruction processing. The stated 30 GPU-day budget has no throughput derivation for this dominant workload.",
+    "severity": "blocking",
+    "why_not_repaired": "compute_budget is a locked kill-switch field. Correcting the campaign scope or replacing re-query with logging is outside the coherence patch contract.",
+    "verbatim_step_quote": "Approximately 30 80GB-class GPU-days for 6,912 bounded-horizon simulator rollouts plus offline frozen-policy re-query and parent-cluster bootstrap, with up to 8 concurrent GPUs.",
+    "executed_evidence": "Executed arithmetic: rollouts=3*24*8*3*4=6,912. Let H be steps per P/Z/N rollout. Online Base proposal requests alone are 3*24*8*3*3*H=5,184H; reconstruction repeats 5,184H. At H=500 this is 5,184,000. Ordinary E requests under the current 10-action Base execution and 24-step scripted prefix add 216*ceil(500/10)+1,512*ceil(476/10)=83,376, totaling 5,267,376 provider requests before preflight and parent-generation work.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "BLOCKER PRODUCER: the claimed existing parent generator cannot currently materialize 24 fresh parents for each of three tasks. The actual B2 materializer hard-fails unless the planned inventory length is exactly six, and the formal runner hard-gates a frozen 144-coordinate order.",
+    "severity": "blocking",
+    "why_not_repaired": "A new 72-parent protocol, inventory producer, parent validation workload, and execution order are required. This is not a field-level prose repair and must be resolved before the 6,912-rollout campaign is executable.",
+    "verbatim_step_quote": "2. Use the existing parent generator to materialize 24 fresh recovery checkpoints per task, excluding the B2 pilot parents, and instantiate three preregistered rollout seeds for each parent-candidate pair.",
+    "executed_evidence": "Read-only actual-code check: materialize_c3g_post_d1_b2_parents.py contains `if ... or len(planned) != 6: raise SystemExit(\"B2_PARENT_PROTOCOL_MISMATCH\")`; run_c3g_post_d1_b2_eqcrg_formal_144.py preflight requires protocol['formal_workload']==144, len(inventory)==6, and len(order)==144. Current planned inventory has exactly 6 rows (two per task).",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "BLOCKER POWER: 24 parents per task was not prospectively power-reviewed for the parent-cluster lower-bound-above-zero kill switch, and candidate/rollout repetitions do not create independent parent clusters. The clustering unit was also ambiguous across tasks before the wording patch.",
+    "severity": "blocking",
+    "why_not_repaired": "The sample size appears in locked falsification_prediction and compute_budget. A defensible repair needs a preregistered minimally relevant G, parent-level variance/dependence assumptions or pilot estimate, bootstrap specification, target power, and then either justification of 24/task or an authorized budget/sample-size change.",
+    "verbatim_step_quote": "Cluster-bootstrap only over parent seeds, preserving all candidate, rollout-seed, and arm observations within a parent, and report G with its 95% interval plus per-task estimates as scope checks.",
+    "executed_evidence": "No power/MDE calculation is present in either allowed Phase 2 input. Executed sensitivity (not a substitute for a real power analysis): for parent-level paired D with Pr(+1)=.20, Pr(-1)=.10, true G=.10, 50,000 seeded experiments gave only 0.35062 probability that mean(D)-1.96*s/sqrt(72)>0; merging same-numbered task seeds into 24 clusters gave 0.17806. Candidate and rollout repeats remain within cluster by the candidate's own rule and cannot be counted as 1,728 independent units.",
+    "reading_dependence": "reading_robust"
+  }
+]

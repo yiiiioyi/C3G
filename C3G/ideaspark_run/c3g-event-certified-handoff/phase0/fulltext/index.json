@@ -1,0 +1,92 @@
+{
+  "semanticscholar:0302fc633cb2e203d5bdc0699cf9faad4456d202": {
+    "file": "fulltext/semanticscholar_0302fc633cb2e203d5bdc0699cf9faad4456d202.md",
+    "title": "A Factory-Floor Deployment Case Study of VLA Pipelines for Industrial Packaging Task: Workflow, Failures, and Lessons",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 4262,
+    "method_chars": 1309,
+    "warning": null
+  },
+  "semanticscholar:31aa1da03b31cf1e83af874c98d68d6888bd105f": {
+    "file": "fulltext/semanticscholar_31aa1da03b31cf1e83af874c98d68d6888bd105f.md",
+    "title": "Rewind-IL: Online Failure Detection and State Respawning for Imitation Learning",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 4148,
+    "method_chars": 14981,
+    "warning": null
+  },
+  "semanticscholar:4c590291dbbefa850d56864639a8fa4d2ada7b8b": {
+    "file": "fulltext/semanticscholar_4c590291dbbefa850d56864639a8fa4d2ada7b8b.md",
+    "title": "RecoveryChaining: Learning Local Recovery Policies for Robust Manipulation",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 4255,
+    "method_chars": 16260,
+    "warning": null
+  },
+  "semanticscholar:8a340822717cb795e448631529d2fefbc588809c": {
+    "file": "fulltext/semanticscholar_8a340822717cb795e448631529d2fefbc588809c.md",
+    "title": "RACER: Rich Language-Guided Failure Recovery Policies for Imitation Learning",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 5386,
+    "method_chars": 40615,
+    "warning": null
+  },
+  "semanticscholar:0b8f1de4afdf8e4d6b9fdb88d2d005171da9b5fb": {
+    "file": "fulltext/semanticscholar_0b8f1de4afdf8e4d6b9fdb88d2d005171da9b5fb.md",
+    "title": "Failure-Aware RL: Reliable Offline-to-Online Reinforcement Learning with Self-Recovery for Real-World Manipulation",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 4383,
+    "method_chars": 9032,
+    "warning": null
+  },
+  "openalex:W7134291448": {
+    "file": "fulltext/openalex_W7134291448.md",
+    "title": "Traversal-as-Policy: Log-Distilled Gated Behavior Trees as Externalized, Verifiable Policies for Safe, Robust, and Efficient Agents",
+    "tier": "T2",
+    "source_used": "pdf_paper_url_pymupdf",
+    "intro_chars": 10000,
+    "method_chars": 4899,
+    "warning": null
+  },
+  "openalex:W4415597099": {
+    "file": "fulltext/openalex_W4415597099.md",
+    "title": "Quantum-Safe AI-Optimized Interchain Architecture Whitepaper",
+    "tier": "T2",
+    "source_used": "failed",
+    "intro_chars": 2743,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "openalex:W7125788873": {
+    "file": "fulltext/openalex_W7125788873.md",
+    "title": "Will AI Replace Physicians in the Near Future? AI Adoption Barriers in Medicine",
+    "tier": "T2",
+    "source_used": "failed",
+    "intro_chars": 1876,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "openalex:W4403119362": {
+    "file": "fulltext/openalex_W4403119362.md",
+    "title": "Who is vulnerable to deceptive design patterns? A transdisciplinary perspective on the multi-dimensional nature of digital vulnerability",
+    "tier": "T2",
+    "source_used": "failed",
+    "intro_chars": 1913,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "openalex:W4405034014": {
+    "file": "fulltext/openalex_W4405034014.md",
+    "title": "Collaborative Instance Object Navigation: Leveraging Uncertainty-Awareness to Minimize Human-Agent Dialogues",
+    "tier": "T2",
+    "source_used": "pdf_paper_url_pymupdf",
+    "intro_chars": 10000,
+    "method_chars": 5623,
+    "warning": null
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "c3g_f4_task5_generator_validation_recovery_v1",
+  "status": "ATTEMPT_2_LOCKED_NOT_RUN",
+  "scope": "independent validator numeric-tolerance repair only; formal 96 branches immutable",
+  "root_cause": "attempt-1 compared float32 executed environment actions against float64 controller bounds with a 1e-12 absolute tolerance",
+  "repair": "use IEEE float32 per-component quantization envelope eps32 * environment_scale * sqrt(3) plus 1e-12",
+  "formal_rollout_rerun_authorized": false,
+  "outcome_or_candidate_change_authorized": false,
+  "critic_training_authorized": false,
+  "automatic_retry": false,
+  "validator_path": "scripts/validate_f4_task5_generator.py",
+  "validator_source_lock_commit": "3b46482fa8d4b9a1a9205b93a837e9ee392cf4c1",
+  "attempt_1_validator_sha256": "4603d71f618114e6f74512516a67e473f5599c221e43b27ffcd0d1472d0bb901",
+  "attempt_2_validator_sha256": "3b856d6141a2ab97c37c39889f32d7c6c25d99e3219221b4365d6d2034b83080",
+  "recovery_test_path": "tests/test_f4_task5_validator_recovery.py",
+  "recovery_test_sha256": "63f48474689ebea48de093487dd88e0b8eaa171d16fdd3ee0286a65cfb25bc1e",
+  "attempt_1_validation_report": "F4_TASK5_INDEPENDENT_VALIDATION_ATTEMPT_1.json",
+  "attempt_1_validation_sha256": "ae225f7945abfb9c7f789bf4b8f65dca08786099d9dc6b6113fe58418957489a",
+  "pre_recovery_manifest_sha256": "8978f679ea2c57870c15a436247a57f65fd87b7a5e26381b14da23e50a4b9bac"
+}

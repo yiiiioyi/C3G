@@ -1,0 +1,45 @@
+{
+  "selected_gaps": [
+    {
+      "gap": "No retrieved frontier leaf demonstrates harm-sensitive prospective discrimination when the positive comparative event is rarer than the adverse event (3 rescues versus 7 harms) and static plus zero-step internal signals have already failed; existing leaves target parameter error, exploration safety, reconstruction, or adapted-policy robustness rather than this rare paired-outcome ordering — stakes: conventional average predictive accuracy can reward always choosing C1 or hide concentrated harmful switches, blocking a defensible decision rule and a transferable theory of small-sample recovery selection.",
+      "chosen_pattern_id": "controlled_diagnostic_design",
+      "anchor_alternates": [],
+      "companion_pattern": null,
+      "companion_rationale": "",
+      "selection_rationale": "This is the load-bearing method gap on retry because the pilot must expose rare rescue-versus-harm information without fitting or deploying a selector on the same small cohort. Controlled diagnostic design supplies a fresh paired-outcome oracle, an exact conditional randomization test, and a fail-closed minimum-event gate, so the only permissible positive conclusion is simulator-pilot feasibility."
+    },
+    {
+      "gap": "No retrieved frontier leaf establishes whether any bounded pre-decision physical response can carry enough parent-local information to predict the sign of the downstream difference between two frozen recovery candidates after the parent is restored, without observing either candidate's continuation; this is the shared residual of parameter-oriented active identification in user_ref:arxiv_id:2404.12308 and online planning-and-learning in user_ref:arxiv_id:2210.12806 — stakes: always choosing C1 discards all 3 observed rescues, while an uncalibrated switch rule can realize the 7 observed harms, and the field lacks an identifiability account connecting local physical evidence to comparative recovery utility.",
+      "chosen_pattern_id": "reframe_as_solvable_object",
+      "anchor_alternates": [],
+      "companion_pattern": null,
+      "companion_rationale": "",
+      "selection_rationale": "Under a sequential_pipeline thread, this leg produces the fixed scalar that the anchor diagnostic consumes; removing it leaves no new pre-decision evidence to test and makes the anchor unrunnable. Reframe-as-solvable-object turns the vague search for a useful contact signal into a reserved-frequency nonlinear-system measurement whose null is fixed analytically before outcomes are revealed."
+    }
+  ],
+  "coherence_thread_type": "sequential_pipeline",
+  "deliverable_coverage": "method — the anchor controlled_diagnostic_design ships a runnable 144-branch, fresh-parent pilot; the sibling reframe_as_solvable_object supplies its pre-registered intermodulation score.",
+  "composition_note": "",
+  "pattern_saturation": {
+    "controlled_diagnostic_design": {
+      "share": 0.0,
+      "saturation_band": "untested",
+      "selection_note": "untested lane — differentiation_from_lit must substantively defend the choice"
+    },
+    "reframe_as_solvable_object": {
+      "share": 0.14,
+      "saturation_band": "untested",
+      "selection_note": "untested lane — differentiation_from_lit must substantively defend the choice"
+    }
+  },
+  "deferred_gaps": [
+    {
+      "gap": "No retrieved frontier leaf tests whether informative interaction for contact-rich recovery must be chosen with respect to a task controller, a reconstruction target, or an evolving dynamics model at all; that dependence is inherited by user_ref:arxiv_id:2210.12806, user_ref:arxiv_id:2310.08745, and user_ref:arxiv_id:2404.12308 — stakes: frozen-policy systems cannot use methods that require controller modification or task-directed continuation, and conclusions about the value of active sensing may conflate information about the environment with information about which recovery is safer.",
+      "reason": "fails removal test — the frozen two-tone probe is already candidate-independent, so a separate mechanism leg is unnecessary"
+    },
+    {
+      "gap": "No retrieved frontier leaf establishes that a pre-decision contact-derived statistic remains stable under exact parent restoration yet varies with the latent interaction property that changes comparative recovery outcome, rather than with nuisance differences introduced by the diagnostic interaction itself; the retrieved safe-exploration methods constrain trajectories (user_ref:arxiv_id:2410.09486; user_ref:arxiv_id:2008.11700) but do not supply this one-decision invariance — stakes: a probe-corrupted or nuisance-driven score can appear predictive in at most 144 pilot episodes while changing the state it purports to diagnose, producing unsafe switches and invalidating claims that the selector is outcome-blind.",
+      "reason": "fails removal test — exact full-snapshot restore and byte-level closure are executable validity preconditions inside the anchor pilot, not a separately claimed statistic"
+    }
+  ]
+}

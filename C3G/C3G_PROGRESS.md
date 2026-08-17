@@ -1,0 +1,18995 @@
+# C3G_PROGRESS
+
+> 本文件是 C3G-Sim 的唯一进度事实来源。
+> Codex 必须在每个小任务结束后更新本文件。
+> 禁止删除失败记录；禁止把未执行实验写成已完成结果。
+
+---
+
+## 1. 项目范围
+
+- 项目：C3G-Sim
+- 范围：仿真-only
+- 基础策略：冻结，通过 cached/http/mock provider 接入
+- Codex 运行设备：CPU only
+- 真机：不做
+- 世界模型：不做
+- 在线强化学习：不做
+- π0.5 本地加载或训练：不做
+- 子智能体或多智能体：禁止
+- 默认候选预算：K=8，第一轮 K0=4，第二轮 K1=4
+
+---
+
+## 2. 当前状态总览
+
+### Innovation-1 G3 当前权威状态（2026-08-07）
+
+```text
+innovation1_route=CONTACT_ORDER_OBJECT_CENTRIC_PICK_AND_PLACE
+g3_current_status=G3_A_TASK3_NEGATIVE_RECONCILED_G3_B_PASS_G3_C_V2_PASS_G3_D_PENDING
+g3_a_task3=G3_SOURCE_TASK3_SOURCE_SUPPORT_INSUFFICIENT_STOP
+g3_a_task3_parents=30
+g3_a_task3_base_branches=60
+g3_a_task3_stable_successes=0
+g3_a_task3_candidate_executions=0
+g3_a_task3_target_outcome_reads=0
+g3_a_task3_independent_validation=PASS_21_OF_21
+g3_contact_order_sources=TASK4_TASK5_SOURCE_ONLY_RECONCILIATION_PASS
+g3_contact_order_heldout_targets=TASK6_PRIMARY_TASK7_CONFIRMATORY
+g3_contact_order_split_validation=PASS_10_OF_10
+g3_c_v1=FAIL_CLOSED_TARGET_SELECTOR_AMBIGUOUS_BOWL_INSTANCES
+g3_c_v1_simulator_resets=4
+g3_c_v1_env_steps=40
+g3_c_v1_candidate_executions=0
+g3_c_v1_provider_requests=0
+g3_c_v1_target_outcome_reads=0
+g3_c_v2=G3C_V2_OUTCOME_BLIND_GENERATOR_AUDIT_PASS_G3D_READY_NOT_EXECUTED
+g3_c_v2_rows=36
+g3_c_v2_declared_k=9
+g3_c_v2_realized_k_eff=7_PER_TASK
+g3_c_v2_duplicate_quotient=2_PER_TASK
+g3_c_v2_simulator_resets=4
+g3_c_v2_settle_env_steps=40
+g3_c_v2_candidate_executions=0
+g3_c_v2_provider_requests=0
+g3_c_v2_target_outcome_reads=0
+g3_c_v2_independent_validation=PASS
+g3_d_pilot=NOT_EXECUTED_G3D_PREFLIGHT_NEXT
+g3_e_confirmatory=NOT_AUTHORIZED
+g3_automatic_retry=false
+```
+
+权威 G3-C 产物：
+
+- `outputs/c3g_g3_contact_order_generator_audit/v1/`：V1 失败现场，原因是运行时存在两个
+  `akita_black_bowl_*`，旧 selector 要求唯一 bowl；该失败不可删除、不可计为科学负结果。
+- `outputs/c3g_g3_contact_order_generator_audit/v2/`：按官方 BDDL 第一条 goal predicate
+  的 subject 解析为 `akita_black_bowl_1` 后的通过结果；V2 独立 validator 全部检查通过。
+
+G3-C 只证明 outcome-blind 编译完整性、运行时 consumer witness 和 realized quotient；它没有
+读取 Candidate 或 target outcome，因此不能单独支持 zero-shot utility/generalization claim。
+下一步必须先完成 G3-D pilot 的 parent/materialization、arm-order 和 execution-boundary
+preflight，再取得一次新的 bounded authorization。
+
+### C3G-POST-D1-B3 Recovery V2 当前权威状态（2026-08-04）
+
+```text
+paper_experiment_direction=OETA_IDENTIFIABILITY_PRIMARY_RECOMMENDED_NOT_AUTHORIZED
+paper_current_maturity=CENTRAL_SCIENTIFIC_HYPOTHESIS_NOT_YET_TESTED
+paper_b3_role=PAUSED_SECONDARY_TASK_RANKING_AUDIT_PARENT_GATE_BLOCKED
+paper_next_gate=OETA_OUTCOME_BLIND_PAIR_MATERIALIZATION_AND_INDEPENDENT_IDENTITY_VALIDATION
+paper_next_big_task=OETA_M1_BLOCKED_FRESH_RESTORE_CLOSURE_IDENTITY
+paper_next_small_task=OETA_M1_FAILURE_ROOT_CAUSE_DIAGNOSIS_NOT_AUTHORIZED
+oeta_m1_goal_status=BLOCKED_AFTER_THREE_CONSECUTIVE_AUDITS_NEW_AUTHORITY_REQUIRED
+paper_stop_condition=OETA_FORMAL_PRIMARY_CROSS_TASK_CONTROL_GATE_FAIL_STOPS_CURRENT_PAPER_ROUTE
+b3_parent_gate_recovery_v2=B3_PARENT_GATE_FAIL_FORMAL_EXECUTION_BLOCKED
+b3_parent_gate_materialized=54_OF_54
+b3_parent_gate_pass=52_OF_54
+b3_parent_gate_failed_parents=B3P-0-05_B3P-0-17
+b3_parent_gate_failure=PASSIVE_TARGET_DRIFT_EXCEEDS_FROZEN_GATE
+b3_parent_gate_diagnosis=READ_ONLY_COMPLETE_PRE_SNAPSHOT_SETTLE_COLLISION_IMPULSE
+b3_parent_gate_diagnosis_collision_pair=TARGET_BOWL_COOKIES_1_STRONGLY_SUPPORTED_EXACT_GEOM_UNRESOLVED
+b3_parent_gate_independent_validation=B3_PARENT_GATE_INDEPENDENT_VALIDATION_FAIL_FORMAL_BLOCKED_11_OF_14
+b3_parent_gate_provider_requests=0
+b3_parent_gate_candidate_executions=0
+b3_parent_gate_outcome_reads=0
+b3_formal_1296=BLOCKED_0_OF_1296
+b3_formal_start_request_2026_08_04=NOT_EXECUTED_FROZEN_PARENT_GATE_BLOCKED
+b3_automatic_retry=0
+b3_recovery_v2_processes=NOT_RUNNING
+b3_recovery_v2_sequence_status_artifact=ABSENT_AFTER_VALIDATOR_EXIT
+oeta_materialization=COMPLETE_21_OF_21_PAIR_GATE_FAIL_0_OF_21
+oeta_pair_gate_failure=FRESH_RESTORE_CLOSURE_EXACT_FALSE_42_OF_42_SIDES
+oeta_pair_gate_independent_validation=ATTEMPTED_ONCE_FAIL_CLOSED_OETA_PAIR_REPORT_NOT_PASS_NO_ARTIFACT
+oeta_formal_1008=NOT_AUTHORIZED_NOT_RUN
+```
+
+Recovery V2 已完成 54/54 个 outcome-blind parent bundles，但冻结 parent gate
+仅通过 52/54。`B3P-0-05` 与 `B3P-0-17` 均属于 Task0、severe、正向
+`target_object_translation_x=0.02 m`；它们的三次 60-step passive replay 各自
+完全一致且 finite，但 maximum target drift 分别为 `1.9563698641 m` 和
+`2.0985599233 m`，因此 `passive_stable=false`。两个 parent 的 fresh restore
+closure/contact/observation identity 均通过，provider request、Candidate execution
+和 outcome read 均为 0。这是 parent physical-stability gate failure，不是
+Candidate、Selector、Generator 或 frozen pi0.5 的正式科学结果。
+
+独立 validator 重算后发布
+`B3_PARENT_GATE_INDEPENDENT_VALIDATION_FAIL_FORMAL_BLOCKED`（11/14 checks）；
+formal runner 未启动，formal branches 保持 0/1296。Recovery V2 parent runner、
+sequence supervisor 与 formal runner 当前均不在运行；sequence monitor 最后登记
+validator exit 1，但 supervisor 没有发布 `B3_RECOVERY_V2_SEQUENCE_STATUS.json`。
+根据冻结 gate 与 no-auto-retry 约束，当前不得补跑 parent、修改 gate、启动 formal
+或启动 OETA；任何诊断、协议修订或 recovery 均需新的显式授权。
+
+### C3G-P1-S3/S4 当前权威状态（2026-07-27）
+
+```text
+p1_r6_formal_matrix=COMPLETE_432_OF_432
+p1_r6_scientific_route=P1_PARENT_CONDITIONED_SELECTOR_JUSTIFIED
+p1_s1_selector_diagnostic=SELECTOR_DIAGNOSTIC_FEASIBLE_NEW_COHORT_AUTHORIZED_NOT_RUN
+p1_s2_protocol=STRUCTURED_SELECTOR_NEW_COHORT_PROTOCOL_READY_NOT_RUN
+p1_s3_parent_materialization=COMPLETE_54_OF_54
+p1_s3_independent_validation=PASS_14_OF_14
+p1_s4_formal_target=1296
+p1_s4_formal_complete=0_OF_1296
+p1_s4_current_status=P1_S3_S6_BLOCKED_EXACT_CLOSURE_IDENTITY_AWAITING_EXPLICIT_RECOVERY_AUTHORIZATION
+p1_s4_failure_parent=P1S3P-046
+p1_s4_failure_gate=STRICT_EXACT_CLOSURE_IDENTITY
+p1_s4_failure=RESTORED_STATE_CLOSURE_HASH_DIFFERS_FROM_CAPTURED_SNAPSHOT
+p1_s3_s6_r0=P1_S3_S6_R0_BLOCKED_CLASS_A_REPAIR_LIMIT_EXHAUSTED
+p1_s3_s6_r0_r1=P1_S3_S6_R0_T1_REEXECUTION_FAILED
+p1_s3_s6_r0_r1_targeted_tests=PASS_13_OF_13
+p1_s3_s6_r0_r1_full_tests=FAIL_7_FAILED_490_PASSED
+p1_s3_s6_r0_r1_t1_reexecution=NOT_STARTED
+p1_s3_s6_r0_r2=P1_S3_S6_R0_R2_PATCH_NOT_CAUSAL_HISTORICAL_TEST_DEBT_REMEDIATION_REQUIRED
+p1_s3_s6_r0_r2_attribution=7_OF_7_UNIQUE
+p1_s3_s6_r0_r2_classification=HISTORY_2_ENVIRONMENT_4_STALE_EXPECTATION_1
+p1_s3_s6_r0_r2_patch_induced_regression=0
+p1_s3_s6_r0_r2_independent_validation=PASS_18_OF_18
+p1_s3_s6_r0_r2_ab_worktrees=0
+p1_s3_s6_r0_r2_test_exemptions=0
+p1_s3_s6_r0_r3=P1_S3_S6_R0_R3_FULL_TEST_SUITE_GREEN_R0_T1_REAUTHORIZATION_READY
+p1_s3_s6_r0_r3_original_failures=PASS_7_OF_7
+p1_s3_s6_r0_r3_full_suite=PASS_497_OF_497
+p1_s3_s6_r0_r3_skipped_xfail=0
+p1_s3_s6_r0_r3_independent_validation=PASS_19_OF_19
+p1_s3_s6_r0_r3_serialization_patch=RETAINED
+p1_s3_s6_r0_r3_r0_t1=AUTHORIZED_NOT_RUN
+p1_s3_s6_r4=P1_S3_S6_R4_FIELD_INVENTORY_COMPLETE
+p1_s3_s6_r4_execution_count=1
+p1_s3_s6_r4_field_rows=1218
+p1_s3_s6_r4_exact_rows=1114
+p1_s3_s6_r4_mismatch_rows=104
+p1_s3_s6_r4_formal_actual_mismatch_fields=3
+p1_s3_s6_r4_root_cause=NOT_GENERATED_IN_R4
+p1_s3_s6_r4_launcher_exit=KNOWN_XVFB_CLEANUP_AFTER_ATOMIC_PYTHON_COMPLETION
+p1_s3_s6_r5_inventory_validation=PASS_13_OF_13
+p1_s3_s6_r5_root_cause=C_RESTORE_ASSIGNMENT_OR_ORDER_MISMATCH
+p1_s3_s6_r5_root_cause_independent_validation=PASS_4_OF_4
+p1_s3_s6_r5_repair_class=AUTHORIZED_BOUNDED
+p1_s3_s6_r6=P1_S3_S6_R6_MINIMAL_REPAIR_FAILED
+p1_s3_s6_r6_attempts=2_OF_2_CONSUMED
+p1_s3_s6_r6_targeted_tests=PASS_21_OF_21_AFTER_ATTEMPT_2
+p1_s3_s6_r6_full_suite=PASS_498_OF_498_AFTER_ATTEMPT_2
+p1_s3_s6_r6_p1s3p046=FAILED_STRICT_EXACT_CLOSURE
+p1_s3_s6_r6_54_parent_preflight=NOT_RUN
+p1_s3_s6_r6_r1=P1_S3_S6_R6_R1_LIFECYCLE_PROBE_LAUNCH_FAILED_AWAITING_EXPLICIT_RECOVERY_AUTHORIZATION
+p1_s3_s6_r6_r1_recovery=P1_S3_S6_R6_R1_LAUNCHER_RECOVERY_FAILED_NO_AUTOMATIC_RETRY
+p1_s3_s6_r6_r1_recovery_attempts=1_OF_1_CONSUMED
+p1_s3_s6_r6_r1_runtime_identity_recovery=P1_S3_S6_R6_R1_RUNTIME_IDENTITY_RECOVERY_PROBE_FAILED_NO_AUTOMATIC_RETRY
+p1_s3_s6_r6_r1_runtime_identity_recovery_attempts=1_OF_1_CONSUMED
+p1_s3_s6_r6_r1_diagnostic_stack_recovery=P1_S3_S6_R6_R1_DIAGNOSTIC_STACK_RECOVERY_PROBE_INCOMPLETE_NO_AUTOMATIC_RETRY
+p1_s3_s6_r6_r1_diagnostic_stack_recovery_attempts=1_OF_1_CONSUMED
+p1_s3_s6_r6_r1_c8_absent_rng_recovery=P1_S3_S6_R6_R1_CONTROLLER_LAST_WRITER_UNRESOLVED
+p1_s3_s6_r6_r1_c8_absent_rng_recovery_attempts=1_OF_1_CONSUMED
+p1_s3_s6_r6_r1_static_last_writer_audit=PUBLISHED
+p1_s3_s6_r6_r1_t0=PUBLISHED_IN_RECOVERY_V3_V4_V5
+p1_s3_s6_r6_r1_c0_c12=COMPLETE_13_OF_13_IN_V5
+p1_s3_s6_r6_r1_simulator_resets=1
+p1_s3_s6_r6_r1_restore_calls=1_COMPLETED_IN_V5
+p1_s3_s6_r6_r1_causal_classification=J_UNRESOLVED_CONTROLLER_REPLAY_DRIFT
+p1_s3_s6_r6_r1_independent_causal_validation=PASS_16_OF_16
+p1_s3_s6_r6_r1_alias_audit=P1_S3_S6_R6_R1_ALIAS_ROOT_CAUSE_IDENTIFIED_RESTORE_REPAIR_NOT_AUTHORIZED
+p1_s3_s6_r6_r1_alias_classification=CONTROLLER_NDARRAY_ALIAS_IN_PLACE_RESTORE_OVERWRITE
+p1_s3_s6_r6_r1_alias_assignments=PASS_120_OF_120
+p1_s3_s6_r6_r1_alias_independent_validation=PASS_17_OF_17
+p1_s3_s6_r6_r1_restore_repair=NOT_AUTHORIZED_NOT_RUN
+p1_r6r2_s4_s6=P1_R6R2_S4_S6_TRACK_A_EXACT_RESTORE_RECOVERY_COMPLETE
+p1_r6r2_s4_s6_track_a=A3_CLASS_11_ALIAS_OVERWRITE_REPAIRED_A7_54_OF_54_PASS
+p1_r6r2_s4_s6_track_a_independent_validation=PASS_18_OF_18
+p1_r6r2_s4_s6_a4_repair=CLASS_11_FINAL_REPLAY_ARRAY_REBIND_1_OF_1_CONSUMED
+p1_r6r2_s4_s6_a5=PASS_TARGETED_22_FULL_499_CPU_GUARD
+p1_r6r2_s4_s6_a6=P1S3P_046_PASS_203_OF_203
+p1_r6r2_s4_s6_a7=PASS_54_OF_54_INDEPENDENT_12_OF_12
+p1_r6r2_s4_s6_tracks_b_d=SELECTOR_PORTFOLIO_FROZEN_VALIDATION_PASS_16_OF_16
+p1_r6r2_s4_s6_track_e=S4_FORMAL_1296_RUNNING
+p1_r6r2_s4_s6_track_f=NOT_RUN
+p1_r6r2_s4_s6_formal_branches=RUNNING_SNAPSHOT_3_OF_1296
+p1_r6r2_s4_s6_proposed_a3_extension=CLASS_11_ALIAS_OVERWRITE_AUTHORIZED_AND_REGISTERED
+p1_r6r2_s4_s6_proposed_repair=FINAL_CONTROLLER_REPLAY_ARRAY_REBIND_IMPLEMENTED
+p1_r6r2_s4_s6_repair_proposal_validation=PASS_15_OF_15
+p1_r6r2_s4_s6_goal=ACTIVE_TRACK_B_SELECTOR_DEVELOPMENT_EVIDENCE_LOCK
+p1_r6r2_s4_s6_blocker_consecutive_goal_turns=0
+p1_s3_s6_r6_r1_conditional_repair=NOT_RUN
+p1_s3_s6_r6_r1_54_parent_preflight=NOT_RUN
+p1_s3_s6_r7_r10=NOT_RUN_DUE_TO_R6_HARD_STOP
+p1_s3_s6_r0_t0=PASS
+p1_s3_s6_r0_root_cause_classification=NOT_PUBLISHED
+p1_s3_s6_r0_54_parent_preflight=NOT_RUN
+p1_s4_post_repair_54_parent_preflight=NOT_STARTED
+p1_s4_attempt_3=NOT_STARTED
+p1_s4_automatic_retry=0
+p1_s5=NOT_RUN
+p1_s6=NOT_RUN
+calibration_locked=NOT_AUTHORIZED
+```
+
+S3 已完成独立 cohort 的 54/54 parent materialization 和独立验证。S4 当前
+在 `P1S3P-046` 的 strict exact-closure identity gate 发生 Class B
+infrastructure hard stop；这不是 Candidate、Selector、Generator 或 π0.5 的科学负结果。
+根据冻结协议，不得自动重跑单点 restore、54-parent preflight 或 S4 formal branch；
+继续诊断或恢复需要新的显式授权。
+
+R0 recovery 已获得只读逐字段诊断授权并完成 T0 evidence lock，但诊断报告
+工具在两次允许的 Class A 最小修复后仍发生 `numpy.int64` canonical JSON
+序列化错误。根据 R0 的 repair-limit 约束，当前不得自动进行第三次修复或重跑。
+R0-R1 随后仅修复该序列化边界，专项测试 13/13 PASS；但完整测试套件为
+490 PASS / 7 FAIL，因此在启动任何 R0-T1 physical probe 前按协议停止。
+R0-R2 已逐项审计这 7 个失败：2 个依赖历史授权/输出 artifact，4 个由完整
+测试启动环境缺少冻结 `CONDA_PREFIX` 触发，1 个仍断言已被 R6 权威状态替代
+的旧 guard 文本。七项均不导入或到达 diagnostic serializer，补丁诱发回归为
+0；独立验证 18/18 PASS。由于补丁前后状态没有可复现的 Git commit pair，
+未伪造隔离 A/B worktree 或执行测试。所有 7 个测试仍必须保留；下一任务须
+逐项修复历史/环境测试债务并恢复完整套件 green，之后才可重新授权 R0-T1。
+R0-R3 已完成该测试债务修复：七项原失败全部通过，正反顺序隔离验证均为
+7/7，三个修改测试文件为 30/30，完整套件单次执行为 497/497 PASS，
+skipped/xfail=0。生产科学源码与 serialization patch 哈希均未漂移，独立验证
+19/19 PASS。当前仅达到 R0-T1 重新授权准备状态；本任务没有执行 physical
+probe、closure inventory、R0-T2、54-parent preflight 或 S4。
+R4 已对 P1S3P-046 单次执行字段级诊断并发布完整 inventory：1218 行中
+1114 exact、104 mismatch；正式 post-restore closure 仅有 3 个 controller
+字段 mismatch，observation exact，两个 formal probe 确定性一致。R4 未进行
+根因分类。外层 Xvfb 的 cleanup exit 1 已锁定为 Python 原子完成后的已知清理
+现象，没有重跑。
+R5 将根因唯一分类为 Class C restore assignment/order mismatch，主分类器与
+独立分类器一致。R6 的最终 controller-cache replay 修复通过 targeted 21/21
+和完整套件 498/498，但 P1S3P-046 在正式路径 strict closure gate 仍失败。
+两次 Class A 工程额度已经用尽，状态为
+`P1_S3_S6_R6_MINIMAL_REPAIR_FAILED`；54-parent preflight 与 R7-R10 均未运行。
+R6-R1 已获得 controller last-writer 单次诊断和一次条件修复授权，但首次
+launcher 在 T0 发布及 simulator 创建前因 `MUJOCO_GL=gl` 不被当前冻结
+MuJoCo runtime 接受而退出。该次启动的 simulator reset、restore、env.step、
+provider、Candidate 和 outcome 均为 0，未形成 C0-C12 probe。按照
+`automatic retry=false`，没有更换环境变量后自动重启；条件修复、
+P1S3P-046 复核和 54-parent preflight 均未执行，等待新的显式 recovery 授权。
+用户随后授权一次 launcher recovery。recovery 使用冻结的
+`MUJOCO_GL=glx` 并成功发布静态 last-writer audit，但 runtime identity
+collector 查询不存在的 `mujoco-py` distribution metadata 时退出；失败仍发生
+在 T0 发布和 simulator 创建前。单次 recovery 额度已消耗，未自动修改或重跑。
+因此动态 C0-C12、独立分类、条件修复、P1S3P-046 复核和 54-parent preflight
+仍全部未运行。
+用户随后授权 runtime-identity recovery-v3。MuJoCo module source/version
+identity 修复成功，T0 和静态审计均发布，且 probe 单次进入 simulator。
+restore 在第一个 controller assignment event 写入调用栈时，因代码使用不存在的
+`FrameSummary.function` 属性而失败；仅 C0-C3 完成，C4-C12 缺失。probe 文件中
+自动生成的 `J` 仅是失败 fallback，因节点不完整而不登记为权威因果分类。
+本次 reset=1、restore=1 started、env.step/provider/Candidate/outcome=0。
+按 no-auto-retry 停止，条件修复额度仍未使用。
+用户随后授权 diagnostic-stack recovery-v4。两处 `FrameSummary.name` 修复
+成功，restore 与 12 个 lifecycle nodes 完成并发布；但 frozen parent 没有
+local RNG state，`_restore_rng_state` wrapper 未被调用，导致 C8 未发布。
+完整性 gate 因唯一缺少 C8 返回失败。probe fallback `J` 仍不登记为权威分类，
+独立因果验证未运行。单次 v4 已消耗且未自动补写节点或重跑；条件科学修复
+额度仍未使用。
+用户随后授权 absent-RNG C8 recovery-v5。C8 在 absent-RNG authority 下于
+最终 controller replay 前纯记录发布，没有执行或伪造 RNG restore。v5 单次
+probe 完成 C0-C12 全部 13 节点和 12 个 writer events。独立 validator
+重算所有字段/依赖 hash、节点、first drift、capture side effect、对象 identity
+和执行边界，16/16 PASS。主诊断与独立诊断一致为
+`J. UNRESOLVED_CONTROLLER_REPLAY_DRIFT`：direct target writes 每次均写入
+frozen bytes，但最终 replay checkpoint 再次 mismatch；controller instance
+恒定、capture 无副作用，且没有捕获到 update/goal writer。按 J gate 不得使用
+条件修复额度，P1S3P-046 与 54-parent preflight 不运行，S4 保持 0/1296。
+用户随后授权 alias-aware last-writer 审计，但明确禁止直接修复 restore。
+单次 fresh reset/restore probe 完整记录 120/120 controller assignments。
+运行时确认三对字段为同一个 ndarray object：
+`ee_ori_mat/initial_ee_ori_mat`、`ee_pos/initial_ee_pos` 和
+`initial_joint/joint_pos`。最终 replay 中 index 99、100、105 对兄弟字段的
+原位 `_assign_numeric` 分别间接覆盖三个目标字段。主审计与独立 validator
+一致确认 `CONTROLLER_NDARRAY_ALIAS_IN_PLACE_RESTORE_OVERWRITE`，独立验证
+17/17 PASS。没有修改 restore，没有运行 formal revalidation 或 54-parent
+preflight。
+新大任务 `C3G-P1-R6R2-S4-S6` 的附件仍以早期 launcher failure 为起点，
+但当前工作树已有更晚且独立验证过的 alias-aware authority，因此先完成了
+authority reconciliation。物理根因
+`CONTROLLER_NDARRAY_ALIAS_IN_PLACE_RESTORE_OVERWRITE` 不属于附件冻结的
+A3 类别 1–7；不能映射为 `WRONG_CONTROLLER_INSTANCE_MAPPING`，因为 v5 已
+证明 controller object identity 恒定。它也不是 controller initialization call
+或 float recomputation。按冻结十类只能登记为第10类 `UNRESOLVED`
+（protocol taxonomy gap），而第10类明令禁止进入 A4。独立 reconciliation
+18/18 PASS。因此任务在 A3 发布 BLOCKED，A4–A7、Tracks B–F 和 1296
+formal branches 均未运行。
+在不解除 BLOCKED、不修改 production code 的前提下，已完成下一步只读 repair
+design audit：fresh controller 仅有三组 ndarray alias，均为已识别的六个字段，
+不存在额外 alias component。拟议的 versioned A3 扩展新增第11类
+`CONTROLLER_NDARRAY_ALIAS_IN_PLACE_RESTORE_OVERWRITE`；拟议唯一修复仅在
+最终 controller replay 对 ndarray 使用现有 `_assign_exact_array` 进行属性重绑定，
+scalar、早期 replay、capture 和正常 rollout 保持不变。taxonomy extension 与
+repair contract 均明确为 `PROPOSED_NOT_AUTHORIZED`，独立验证 15/15 PASS，
+`c3g/sim/libero_state.py` 哈希仍为
+`c291af712f98548f03fbe38b72fd170795fc877f3f54c2d2e47d88966a9f12ae`。
+同一授权 blocker 随后连续复核至第3个 goal turn：没有出现 Class 11 或
+repair contract 的新授权 artifact，S4 branch 文件仍为0。安全的只读准备工作
+已完成，继续执行必须依赖用户显式扩展 A3 taxonomy 并授权一次 repair；
+持久 goal 因此正式进入 blocked，而不是越权修改 restore。
+
+### C3G-P1-T5 R4 历史状态（2026-07-25；已被后续 R6 完成状态取代）
+
+```text
+p1_t5_current_status=P1_T5_R4_FULL_432_INFRASTRUCTURE_BLOCKED
+p1_t5_scientific_matrix=NOT_COMPLETE
+p1_t5_current_formal_prefix=0_OF_432
+p1_t5_current_failure_coordinate=P1D4R-16_CANDIDATE_5_REPEAT_0_ORDER_INDEX_0
+p1_t5_current_failure=SIMULATOR_DEPENDENCY_UNAVAILABLE_NO_MODULE_NAMED_LIBERO
+p1_t5_r1_old_complete_prefix=65_NON_REUSABLE
+p1_t5_r1_old_incomplete=1_NON_REUSABLE
+p1_t5_historical_72_reuse=0
+p1_t5_r3_blind_firewall=PASS
+p1_t5_r3_service_stability=HEALTH_20_OF_20_IDENTITY_20_OF_20_FIXED_ACTION_5_OF_5
+p1_t5_r4_t0=PASS_21_OF_21
+p1_t5_r4_simulator_instances_created=0
+p1_t5_r4_env_steps=0
+p1_t5_r4_formal_provider_inferences=0
+p1_t5_r4_formal_candidate_executions=0
+p1_t5_r4_automatic_retry=0
+p1_t5_completion_validation=NOT_RUN
+p1_t5_realized_keff_audit=NOT_RUN
+p1_t5_metrics=NOT_PUBLISHED
+p1_t5_scientific_route=NOT_PUBLISHED
+p1_t5_next_action=RESTORE_FROZEN_SIMULATOR_ENVIRONMENT_AND_REQUIRE_NEW_EXPLICIT_RECOVERY_AUTHORIZATION
+```
+
+R4 尚未产生可聚合的科学结果。当前 failure 是第一个正式坐标
+`adapter.reset()` 中的 simulator dependency infrastructure block；不能解释为
+Candidate、Generator、Selector 或 π0.5 的科学负结果。
+
+### C3G-Q2-R1 Stage-Conditioned Relational Recovery（2026-07-23）
+
+```text
+q2_r1_m0_method_lock=PASS
+q2_r1_m0_independent_validation=PASS_14_OF_14
+q2_r1_m0_locked_files=4043
+q2_r1_m0_locked_bytes=175209995
+q2_r1_m1_protocol=C3G_Q2_R1_M1_PREREGISTERED_NOT_RUN
+q2_r1_m1_protocol_validation=PASS_13_OF_13
+q2_r1_m1_execution_t0_validation=PASS_7_OF_7
+q2_r1_m1_attempt_1=INFRASTRUCTURE_BLOCKED_EXTERNAL_PI05_TIMEOUT
+q2_r1_m1_attempt_1_completed_new_prefix=188_OF_216
+q2_r1_m1_attempt_1_completed_formal_prefix=254_OF_288
+q2_r1_m1_attempt_1_failed_coordinate=ROW_35_CANDIDATE_4_REPEAT_2
+q2_r1_m1_attempt_1_prefix_files=1694
+q2_r1_m1_attempt_1_prefix_bytes=55434636
+q2_r1_m1_attempt_1_failure_scene_validation=PASS_11_OF_11
+q2_r1_m1_recovery_attempt_2_protocol=PREREGISTERED_AWAITING_EXPLICIT_AUTHORIZATION
+q2_r1_m1_recovery_attempt_2_protocol_validation=PASS_13_OF_13
+q2_r1_m1_recovery_attempt_2_read_only_prefix=188
+q2_r1_m1_recovery_attempt_2_remaining_new=28
+q2_r1_m1_recovery_attempt_2_runner=IMPLEMENTED_GUARDED_BY_EXPLICIT_AUTHORIZATION_T0
+q2_r1_m1_recovery_attempt_2_completion_validator=IMPLEMENTED_NOT_RUN
+q2_r1_m1_recovery_attempt_2_publication_pipeline=IMPLEMENTED_NOT_RUN
+q2_r1_m1_recovery_attempt_2_implementation_lock=PASS_7_OF_7_12_SOURCES
+q2_r1_m1_recovery_attempt_2_tests=PASS_5_OF_5
+q2_r1_m1_recovery_attempt_2_pre_execution_simulator_provider=ZERO
+q2_r1_m1_recovery_attempt_2_authorization_t0=PASS_7_OF_7
+q2_r1_m1_recovery_attempt_2_execution=COMPLETE_28_OF_28
+q2_r1_m1_recovery_attempt_2_simulator_steps=5997
+q2_r1_m1_recovery_attempt_2_provider_requests=488
+q2_r1_m1_unified_matrix=COMPLETE_288_OF_288
+q2_r1_m1_stable_arms=96_OF_96
+q2_r1_m1_completion_validation=PASS_14_OF_14
+q2_r1_m1_launcher_exit1=XVFB_CLEANUP_AFTER_ATOMIC_PYTHON_COMPLETION_LOCKED_NO_RERUN
+q2_r1_m1_stable_rescue_parents=6_OF_6
+q2_r1_m1_parent_specific_alternatives=ROW_19
+q2_r1_m1_candidate_dependent_parents=6_19_20_24_31_35_49
+q2_r1_m1_route=M1_PARENT_SPECIFIC_ALTERNATIVES_PASS_M2_AUTHORIZED_NOT_RUN
+q2_r1_m1_publication_validation=PASS_11_OF_11
+q2_r1_m1_post_publication_audit=PASS_6_OF_6
+q2_r1_m2=COMPLETE
+q2_r1_m2_protocol_validation=PASS_13_OF_13
+q2_r1_m2_old_m4_support_revision=PASS_8_OF_8_EXACT_72_IMPUTED_24
+q2_r1_m2_diagnostic_fits=36_CPU_ONLY
+q2_r1_m2_strongest_nonlearned=OLD_M4_PAIRWISE_0.766234
+q2_r1_m2_tiny_deepsets_pairwise=0.810606_DIAGNOSTIC_ONLY
+q2_r1_m2_analytic_learned_pairwise=0.657359
+q2_r1_m2_analytic_learned_decision_rescue=0_OF_6
+q2_r1_m2_fixed_rule_decision_rescue=5_OF_6
+q2_r1_m2_phase_heuristic_decision_rescue=6_OF_6_HARM_1_OF_6
+q2_r1_m2_route=M2_SELECTOR_FEASIBILITY_NEGATIVE_M3_AUTHORIZED_NOT_RUN
+q2_r1_m2_independent_validation=PASS_15_OF_15
+q2_r1_m2_post_publication_audit=PASS_6_OF_6
+q2_r1_m3_protocol=C3G_Q2_R1_M3_PREREGISTERED_NOT_RUN
+q2_r1_m3_protocol_validation=PASS_15_OF_15
+q2_r1_m3_parents=6_9_26_31_35_49
+q2_r1_m3_phase_scope=PRE_CONTACT_ONLY
+q2_r1_m3_v2_execution=COMPLETE_144_OF_144_REUSE_18_NEW_126
+q2_r1_m3_oc_v1_baseline=READ_ONLY_144_OF_144
+q2_r1_m3_simulator_steps=22125
+q2_r1_m3_provider_requests=1707
+q2_r1_m3_stable_arms=V2_48_OF_48_OC_V1_48_OF_48
+q2_r1_m3_v2_stable_rescue_parents=9_26_31
+q2_r1_m3_oc_v1_stable_rescue_parents=9_26_31
+q2_r1_m3_v2_successful_nonbase_pairs=36
+q2_r1_m3_oc_v1_successful_nonbase_pairs=36
+q2_r1_m3_benefited_parents=ZERO
+q2_r1_m3_launcher_exit1=XVFB_CLEANUP_AFTER_ATOMIC_PYTHON_COMPLETION_NO_RERUN
+q2_r1_m3_route=M3_V2_NONINFERIOR_NO_GAIN_V1_RETAINED_M4_AUTHORIZED_NOT_RUN
+q2_r1_m3_winner_for_m4=GENERATOR_V1
+q2_r1_m3_independent_validation=PASS_12_OF_12
+q2_r1_m3_post_publication_audit=PASS_4_OF_4
+q2_r1_m4_protocol=C3G_Q2_R1_M4_PREREGISTERED_NOT_RUN
+q2_r1_m4_protocol_validation=PASS_15_OF_15
+q2_r1_m4_discovery_parents=26_BASE_FAILURE_13_BASE_SUCCESS_13
+q2_r1_m4_formal_target=624
+q2_r1_m4_exact_reuse=330
+q2_r1_m4_new_target=294
+q2_r1_m4_rejected_reuse=1116_FAMILY_OR_GENERATOR_864_FRACTION_OR_DURATION_252
+q2_r1_m4_attempt_1=INFRASTRUCTURE_BLOCKED_EXTERNAL_PI05_CONNECTION_REFUSED
+q2_r1_m4_attempt_1_completed_new_prefix=19_OF_294
+q2_r1_m4_attempt_1_completed_formal_prefix=349_OF_624
+q2_r1_m4_attempt_1_failed_coordinate=ROW_8_CANDIDATE_7_REPEAT_1_PI05_CONTINUATION
+q2_r1_m4_attempt_1_remaining_new=275
+q2_r1_m4_attempt_1_prefix_files=209
+q2_r1_m4_attempt_1_failure_scene_validation=PASS_8_OF_8
+q2_r1_m4_completion=NOT_PUBLISHED
+q2_r1_m4_route=NOT_PUBLISHED_RECOVERY_NOT_AUTHORIZED
+automatic_retry=ZERO
+calibration_locked_visual_rl_world_model=ZERO
+```
+
+M0 已只读锁定 F7-B/C/D/E 的全部正式证据、路线、validation/manifest hashes 与 Generator V1
+定义，并明确 K8 为 `candidate 0 = frozen Base anchor`、`candidates 1..7 = immutable interventions`；
+14/14 独立检查通过。M1 随后在 outcome-blind 冻结协议下登记 12 parents×8 arms×3 repeats=288：
+72 branches 只读复用，216 branches 为新 simulator workload，fraction 固定为 0.50。
+
+M1 attempt-1 在完成 188/216 个新分支（连同复用行形成 254/288 formal prefix）后，于
+`row 35 / candidate 4 / repeat 2` 遭遇首次外部 π0.5 HTTP timeout。Python runner 按协议写入
+`C3G_Q2_R1_M1_INFRASTRUCTURE_BLOCKED` 并退出 1；`xvfb-run` 随后清理已退出 Xvfb PID 的非零
+只是次生 launcher 现象，不改变 primary provider-timeout 分类。未自动重试，失败临时目录未被计为
+formal branch，completion/formal aggregate/route 均未发布。已将 188 个完整分支和失败临时目录的
+1,694 个文件逐一 hash 锁定（55,434,636 bytes），失败现场独立验证 11/11 PASS。M1 recovery 需要
+新的显式授权；在此之前 M2 及后续阶段保持未运行，且不得从 incomplete prefix 发布科学路线。
+
+已进一步完成不运行仿真的 attempt-2 recovery 预注册：严格按原 outcome-blind 216-branch sequence
+切分为 attempt-1 的 exact first 188 read-only prefix 与 remaining 28 suffix；首个剩余坐标固定为
+`row 35 / candidate 4 / repeat 2`，末坐标固定为 `row 49 / candidate 7 / repeat 2`。失败临时目录继续
+永久保留但明确排除于 formal evidence 和 recovery input。原 fraction=0.50、repeats=3、K8 mapping、
+M2 gate、route precedence 和全部数值阈值逐字段保持不变，独立验证 13/13 PASS，回归测试 4/4 PASS。
+协议状态为 `PREREGISTERED_AWAITING_EXPLICIT_AUTHORIZATION`；execution path 尚不存在，simulator、
+env.step、provider 和 training 均为 0，故这不构成 retry 或 recovery 执行授权。
+
+Attempt-2 runner、显式 authorization T0 locker、独立 T0 validator 与 unified-completion validator 已
+离线实现。Runner 将 source hashes、service identity、188-prefix hashes、failed-partial preservation、
+fresh output 和 strict 28-suffix 作为执行前硬门；缺少 authorization T0 时在 HTTP preflight 和目录创建
+之前拒绝。无授权 guard 实测 exit=1 且 execution path absent；相关回归测试 5/5 PASS。授权 T0、T0
+validation、28-branch execution 和 completion validation 均尚未运行。
+
+Canonical matrix publisher、独立 route recomputation validator 与 post-publication read-only audit 也已
+在任何 recovery outcome 前实现。完整 recovery 执行/验证/发布链的 12 个 source files 已逐 SHA256
+冻结，implementation lock 独立验证 7/7 PASS；publisher 必须先看到统一 288/288 completion validation
+全通过，才可按原 M1 precedence 发布唯一 route。上述代码冻结没有创建 authorization T0 或 execution
+目录，也没有读取尚不存在的 suffix outcomes。
+
+用户随后显式授权 M1 recovery attempt-2。Authorization T0 验证 7/7 PASS 后，runner 在 fresh
+versioned execution path 中严格执行 remaining suffix 28/28；attempt-1 的 188 个新分支和历史 72 个
+reuse branches 均未重跑。Attempt-2 正式计数为 simulator resets=28、steps=5,997、provider
+requests=488、infrastructure failures=0、action rejections=0、automatic retry=false。Python runner
+已原子发布统一 formal 288/288；外层 `xvfb-run` 仅在完成后清理已退出 Xvfb PID 返回 exit 1，现场已
+锁定且禁止重跑。预冻结 completion validator 独立验证 14/14 PASS。
+
+统一矩阵为 96/96 stable arms；六个 Base-failure parents `[9,18,19,26,28,31]` 全部具有 stable Rescue，
+row 19 满足“slot1 stable failure 且 slots2..7 至少一个 stable success”的 parent-specific alternative；
+candidate-dependent parents 为 `[6,19,20,24,31,35,49]`，slot1 对 Base-success Harm parents=0。
+因此全部冻结 M2 clauses 成立，按原 precedence 发布唯一 route
+`M1_PARENT_SPECIFIC_ALTERNATIVES_PASS_M2_AUTHORIZED_NOT_RUN`。Route 独立重算 11/11 PASS，发布后
+只读审计 6/6 PASS；M2 仅获授权，尚未运行任何模型 fit。
+
+M2 随后冻结 12-fold canonical-row LOPO、七类比较、Base/Abstain 语义、support=0.95、margin=0.05、
+全部绝对门和 route precedence，协议验证 13/13 PASS。旧 M4 只精确覆盖 72/96 arms；首次 runner
+在 fit=0、results=0 时 fail-closed，随后仅以同 parent 已发布 slots `[1,2,7]` 的均值 outcome-blind
+填充六个 success parents 的 slots `[3,4,5,6]`，并强制保留 72-arm exact-support 审计；revision
+独立验证 8/8 PASS，任何数值门均未改变。
+
+正式 M2 完成 36 个 CPU-only diagnostic fits（两类 fixed Ridge + Tiny DeepSets，12 LOPO folds），
+不构成正式 Selector 训练。原始 informative-parent pairwise accuracy：old M4=0.766234、analytic=0.754978、
+pairwise linear residual=0.669481、analytic+learned residual=0.657359、Tiny DeepSets=0.810606；Tiny 仅为
+诊断模型。固定 support/margin abstention 后 analytic、两类 residual 和 Tiny 均在 failure parents 保持
+Base，decision Rescue=0/6；fixed candidate1 为 5/6 Rescue、0/6 Harm，phase heuristic 为 6/6 Rescue、
+1/6 Harm。因此 learned gain 与 absolute decision gates 均失败，按冻结 precedence 发布唯一负路线
+`M2_SELECTOR_FEASIBILITY_NEGATIVE_M3_AUTHORIZED_NOT_RUN`。独立重算 15/15 PASS，发布后审计 6/6 PASS。
+该结果否定当前 12-parent learned Selector feasibility，但不阻断独立的 Generator V2 贡献，故进入 M3。
+
+M3 在任何 outcome 前冻结六个 outcome-blind pilot parents `[6,9,26,31,35,49]`、PRE_CONTACT
+关系配额 K8、等预算 OC-V1 baseline、数值 gate 与 route precedence，协议独立验证 15/15 PASS。
+六个 parent 均位于 timestep 10，因此本轮只执行并声明 PRE_CONTACT；O-Goal/E-Goal 名义 slots 明确
+降格为固定 object-frame support proxies，不声称估计真实 goal direction，也不外推 Contact/Post-grasp。
+OC-V1 baseline 选择来自 M3 outcome 之前的 F5 family 结论，144 branches 全部只读复用；V2 formal
+为 144 branches，其中 Base 18 只读复用、slots 1..7 新执行 126，fraction=0.50、repeats=3。
+
+唯一正式 V2 execution 完成 126/126 new branches：simulator resets=126、steps=22,125、provider
+requests=1,707，infrastructure failures=0、action rejections=0、post-terminal env.step=0、automatic
+retry=false。Python 已原子发布 completion；外层 `xvfb-run` 随后只在清理已退出 Xvfb PID 时返回 1，
+未重跑。V2 与 OC-V1 均为 48/48 stable arms，stable Rescue parents 同为 `[9,26,31]`，成功的 non-Base
+pairs 同为 36，success-parent-with-any-Harm 同为 `[6,35,49]`，V2 benefited parents=0。故 V2
+结果严格 non-inferior 但无 material gain，按冻结 precedence 发布唯一 route
+`M3_V2_NONINFERIOR_NO_GAIN_V1_RETAINED_M4_AUTHORIZED_NOT_RUN`；M4 的最终 Generator 选择为 V1。
+独立重算 12/12 PASS，发布后只读审计 4/4 PASS；M4 仅获授权，尚未运行。
+
+M4 随后锁定完整 F6-R1 Discovery split 的 26 parents（13 stable Base-failure / 13 stable
+Base-success）、Generator V1、K8、fraction=0.50、repeats=3、25% checkpoint、opportunity/
+identifiability gates 与四条 route precedence，协议独立验证 15/15 PASS。历史身份审计覆盖相关
+branch summaries：330 branches 精确复用，294 branches 为缺失 workload；另有 1,116 条证据被拒绝
+复用，其中 family/Generator mismatch=864、fraction/duration mismatch=252。历史 exact intervention
+reuse 中 18 条已有 25% checkpoint、234 条没有；后者按“只运行缺失 branches”与“不重跑 exact
+reuse”优先级明确登记为 unavailable，不因补诊断而重跑。
+
+唯一 attempt-1 在完成 19/294 new branches 后，于
+`row 8 / candidate 7 / repeat 1 / pi0.5 continuation` 遭遇用户管理 frozen π0.5 HTTP service
+`ConnectionRefusedError`。这是外部 infrastructure failure，不是 terminal scientific outcome。
+Runner 立即 fail-closed，automatic retry=false；19 个完整 prefix branches 的 209 个文件已逐一 hash
+锁定，连同 330 reuse 构成 349/624 formal prefix。失败临时目录只含 intervention 完成后的 25% 与
+50% snapshots 共 4 个文件，永久保留但排除 formal。失败现场独立验证 8/8 PASS；remaining new=275，
+completion/dataset/route 均未发布，M4 recovery 尚未授权，Calibration/Locked/formal Critic/Selector=0。
+
+### F7-E Fixed-Duration Rule Necessity and Generalization Gate（2026-07-22）
+
+```text
+f7_e_t0_protocol_validation=PASS_12_OF_12
+f7_e_execution_t0_validation=PASS_7_OF_7
+f7_e_nonpilot_failure_parents=18_19_28
+f7_e_nonpilot_success_parents=13_20_24
+f7_e_fixed_coordinate=OBJECT_CENTRIC_GEOMETRY_K8_CANDIDATE_1_FRACTION_0.50
+f7_e_formal_execution=COMPLETE_18_OF_18
+f7_e_terminal_success_branches=15_OF_18
+f7_e_failure_parent_stable_rescue=2_OF_3
+f7_e_success_parent_stable_harm=0_OF_3
+f7_e_success_parent_same_success=3_OF_3
+f7_e_parent_level_failure_cases=ROW_19
+f7_e_early_harm_accuracy=1.0
+f7_e_early_harm_recall=NOT_IDENTIFIABLE_ZERO_HARM
+f7_e_launcher_exit1=XVFB_CLEANUP_AFTER_ATOMIC_PYTHON_COMPLETION_LOCKED_NO_RERUN
+f7_e_completion_validation=PASS_14_OF_14
+f7_e_route=F7_E_SELECTOR_NECESSARY
+f7_e_publication_validation=PASS_12_OF_12
+f7_e_post_publication_audit=PASS_5_OF_5
+calibration_locked_visual_training=ZERO
+formal_critic_selector=NOT_TRAINED
+generator_mutation=ZERO
+```
+
+F7-E 将 F7-D 的 fixed coordinate 原样应用于全部六个 non-pilot F7-B parents，未按 candidate outcome
+重新挑选 parent，也没有测试其他 candidate 或 fraction。正式 workload 为 6 parents×1 coordinate×3
+repeats=18，新 simulator branches=18；保存 18 个 25% 只读诊断 checkpoints 与 18 个 50% handoff
+snapshots。Base-failure rows 18、28 为 3/3 stable Rescue，row 19 为 0/3 stable Same-failure；三个
+Base-success rows 13、20、24 均为 3/3 stable Same-success，Harm=0。固定规则因此安全但并非全 parent
+充分，按 outcome-blind 冻结 gate 发布唯一结果 `F7_E_SELECTOR_NECESSARY`，仅表示 development 阶段
+需要 parent-conditioned selection，绝不构成已训练或已验证正式 Selector 的 claim。
+
+25% frozen nearest-centroid safety signal 在三个 non-pilot success parents 上预测均为 safe，accuracy=1.0；
+但由于正式测试中 Harm parent=0，Harm recall 不可识别，不能据此发布 `HARM_VETO_REQUIRED`。外层
+`xvfb-run` 在 Python runner 已原子发布 18/18 completion 后清理已退出 Xvfb PID 返回 exit 1；现场已
+永久锁定，独立验证 14/14 接受科学产物且明确禁止重跑。
+
+### F7-C/F7-D Counterfactual Intervention Utility Graph Feasibility（2026-07-22）
+
+```text
+f7_b_counterfactual_dataset=FROZEN_288_OF_288
+f7_b_labels=RESCUE_59_HARM_35_SAME_SUCCESS_61_SAME_FAILURE_133_UNSTABLE_0
+f7_b_negative_result=PRESERVED
+f7_c_offline_route=PAIRWISE_UTILITY_FEASIBLE
+f7_c_independent_validation=PASS_16_OF_16
+f7_c_prefix_response=NO_MEANINGFUL_GAIN
+f7_d_pilot_authorization=AUTHORIZED_BY_F7_C_ROUTE_A
+f7_d_attempt_1=FAILED_BEFORE_ENV_STEP_DEPENDENCY_CLOSURE_PRESERVED
+f7_d_attempt_2=FAILED_AFTER_10_ENV_STEPS_PROVIDER_REQUEST_ID_COLLISION_PRESERVED
+f7_d_attempt_3=COMPLETE_180_OF_180
+f7_d_attempt_3_independent_completion_validation=PASS_11_OF_11
+f7_d_stable_handoff_boundaries=1_OF_6
+f7_d_nonmonotonic_curves=9_OF_12
+f7_d_fixed_coordinate=OBJECT_CENTRIC_GEOMETRY_K8_CANDIDATE_1_FRACTION_0.50
+f7_d_fixed_coordinate_success=18_OF_18
+f7_d_early_harm_accuracy=1.0
+f7_d_early_harm_recall=1.0
+f7_d_early_pairwise_accuracy=1.0
+f7_d_old_static_m4_accuracy=0.8643187831
+f7_d_route=F7_D_FIXED_DURATION_ONLY
+f7_d_publication_validation=PASS_14_OF_14
+f7_d_post_publication_read_only_audit=PASS_5_OF_5
+visual_model=NOT_RUN_FORBIDDEN
+formal_critic_selector_training=NOT_RUN_FORBIDDEN
+calibration_locked=NOT_RUN_FORBIDDEN
+generator_v1_v2_mutation=ZERO
+```
+
+F7-C 在不运行任何新 `env.step` 的条件下锁定 F7-B 288/288 branches 与全部四类标签，完成
+parent×family×candidate 结构、parent/candidate/interaction effect、同 parent pairwise 与已有 prefix
+审计。固定 candidate-linear LOPO 在 failure parents 上得到 pairwise accuracy=0.918746、NDCG=0.928238、
+Top-1 Rescue Recall=5/6；在 success parents 上得到 pairwise accuracy=0.836409、NDCG=0.899296、
+Top-1 Harm rate=1/6。既有 prefix 未提供有意义增益，但离线路线 A 成立，因此仅授权 F7-D 限定 pilot。
+
+F7-D 的正式 attempt-3 严格执行 6 parents×2 candidates×5 fractions×3 repeats=180 branches，保存
+180/180 handoff snapshots；正式计数为 reset=180、simulator steps=56046、provider requests=4980、
+terminal successes=57、infrastructure failure=0。逐 cell 均为 3/3 稳定，但只有 1/6 parents 存在按冻结
+suffix 定义的稳定 handoff boundary，12 条曲线中 9 条非单调，动态 handoff Go gate 不成立。与此同时，
+固定坐标 `OBJECT_CENTRIC_GEOMETRY_K8 / candidate 1 / fraction 0.50` 在六个 parents 上 18/18 成功，
+故按冻结 precedence 发布唯一结果 `F7_D_FIXED_DURATION_ONLY`。早期 Harm 信号虽可区分，不能覆盖
+稳定 boundary gate 的失败，也不得升级为动态 routing 可行性结论。
+
+### F2 Restorable Hard-Task Recovery and Opportunity Gate（2026-07-15）
+
+```text
+libero_pro_native_runtime=BENCHMARK_INCOMPATIBLE_CONFIRMED
+libero_pro_native_base_screen=NOT_RUN
+task_transplant=POSITION_TASK_TRANSPLANT_COMPATIBLE
+canonical_restore_gate=POSITION_TASK_CANONICAL_RESTORE_PASS
+policy_contract_gate=POSITION_TASK_POLICY_CONTRACT_PASS
+base_only_difficulty_screen_initial=PIPELINE_BLOCKED_EPISODE_TERMINATION_BOUNDARY
+base_only_difficulty_screen=F2_T4_BASE_SCREEN_PASS_VIA_R1_T6
+termination_root_cause=TIME_LIMIT_TERMINATION_NOT_HANDLED
+formal_screen_restart=PASS_72_OF_72
+formal_opportunity=NOT_COMPUTABLE
+critic=NOT_AUTHORIZED
+f2_r1_t0_evidence_lock=PASS
+f2_r1_t1_exact_termination_replay=REPRODUCED
+f2_r1_t2_root_cause=PASS_UNIQUE
+f2_r1_t3_termination_patch=IMPLEMENTED_PENDING_ACCEPTANCE
+f2_r1_t4_unit_integration_acceptance=PASS
+f2_r1_t5_initial_attempt=PIPELINE_BLOCKED_PRE_EXECUTION_INPUT_PATH
+f2_r1_t5_deterministic_revalidation=PASS_VIA_R5_LOCKED_INPUT_RECOVERY
+f2_r1_t6_full_screen_restart_stale_historical=AUTHORIZED_NOT_RUN_SUPERSEDED_BY_COMPLETE
+f2_r1_t7_initial_route=PIPELINE_BLOCKED_BEFORE_R5
+f2_r1_r5_t0_evidence_lock=PASS
+f2_r1_r5_t1_authority_path=PASS
+f2_r1_r5_t2_path_tests=PASS_8_OF_8
+f2_r1_r5_t3_recovery_protocol=EXECUTED_EXACTLY_ONCE
+f2_r1_r5_t4_deterministic_revalidation=PASS_6_OF_6
+f2_r1_r5_t5_route=R1_T6_FULL_SCREEN_RESTART_AUTHORIZED
+f2_r1_r5_recovery=COMPLETE
+f2_r1_t6_t0_restart_evidence=PASS
+f2_r1_t6_t1_workload_protocol=EXECUTED_EXACTLY_ONCE
+f2_r1_t6_t2_atomic_execution=PASS_72_OF_72
+f2_r1_t6_t3_formal_publication=PASS
+f2_r1_t6_t4_route=F2_T4_BASE_SCREEN_PASS_PRIMARY_TASK_SELECTED
+f2_r1_t6_full_screen_restart=COMPLETE
+f2_t5=PIPELINE_BLOCKED_INSUFFICIENT_FAILURE_EVIDENCE
+f2_t5_t0_authority_input_lock=PASS
+f2_t5_t1_stage_definition=FROZEN_OFFLINE_ONLY
+f2_t5_t2_six_episode_audit=EVIDENCE_INCOMPLETE_0_OF_4_FAILURES
+f2_t5_t3_independent_validation=PASS
+f2_t5_t4_route=PIPELINE_BLOCKED_INSUFFICIENT_FAILURE_EVIDENCE
+f2_t6_candidate_truth_audit=NOT_AUTHORIZED
+f2_r2=STOPPED_LOW_RECOVERABILITY
+f2_r2_t0_evidence_lock=PASS
+f2_r2_t1_observability_module=PASS
+f2_r2_t2_instrumented_base_replay=ACCEPTED_PASS_VIA_VALIDATION_ATTEMPT_2
+f2_r2_t2_attempt_1=FAILED_PRESERVED_NO_AUTOMATIC_RETRY
+f2_r2_t2_recovery_preparation=PASS_ATTEMPT_2_NOT_AUTHORIZED
+f2_r2_t2_attempt_2_offline_init_preflight=PASS_NOT_EXECUTED
+f2_r2_t2_attempt_2=EXECUTED_EXACTLY_ONCE_RAW_PASS_8_OF_8
+f2_r2_t2_independent_validation_attempt_1=FAILED_VALIDATOR_IMPLEMENTATION_ERROR_PRESERVED
+f2_r2_t2_independent_validation_recovery=COMPLETE
+f2_r2_t2_independent_validation_attempt_2=PASS_18_OF_18
+f2_r2_t3_recoverability_audit=STOP_CANDIDATE_ROUTE_LOW_RECOVERABILITY
+f2_r2_t3_t0_input_evidence_lock=PASS
+f2_r2_t3_t1_parent_selection=COMPLETE_1_OF_4_SELECTED
+f2_r2_t3_t2_recoverability_classification=PASS_4_OF_4_ASSESSED_1_RECOVERABLE
+f2_r2_t3_t3_gate=STOP_CANDIDATE_ROUTE_LOW_RECOVERABILITY
+f2_r2_t3_independent_validation=PASS_12_OF_12
+f2_r2_t3_result_classification=HISTORICAL_SINGLE_PARENT_PROTOCOL_RESULT
+f2_r2_t4_candidate_protocol=NOT_AUTHORIZED
+f2_r2_t5_candidate_truth_pilot=NOT_AUTHORIZED
+f2_r2_t6_final_route=NOT_RUN_NOT_AUTHORIZED_LOW_RECOVERABILITY
+f3_a=COMPLETE
+f3_a_validated_parents=312_OF_312_EXACT_RESTORE
+f3_b=F3_B_MULTI_PARENT_RECOVERABILITY_GATE_PASS
+f3_b_completion=COMPLETE
+f3_b_t0_input_lock=PASS
+f3_b_t1_windows=COMPLETE_4_OF_4
+f3_b_t2_canonical_selection=COMPLETE_4_OF_4_SELECTED
+f3_b_t3_gate=F3_B_MULTI_PARENT_RECOVERABILITY_GATE_PASS
+f3_b_t4_independent_validation=PASS_11_OF_11
+f3_c=COMPLETE
+f3_c_t0_input_state_code_lock=PASS
+f3_c_t1_offline_candidate_generation=PASS_32_OF_32_REGISTERED
+f3_c_t2_safety_diversity_gate=PASS_EFFECTIVE_K_8_OF_8
+f3_c_t3_independent_validation_attempt_1=FAILED_VALIDATOR_METRIC_COUNT_IMPLEMENTATION_ERROR_PRESERVED
+f3_c_t3_independent_validation_attempt_2=PASS_16_OF_16
+f3_d=STOP_CANDIDATE_ROUTE_LOW_OPPORTUNITY
+f3_d_t0_preflight=PASS_24_OF_24
+f3_d_completed_branches=96_OF_96
+f3_d_infrastructure_failure=PROVIDER_TIMEOUT_AT_ROW_2_CANDIDATE_7_REPEAT_0
+f3_d_formal_metrics=COMPUTED_AFTER_96_OF_96_AND_INDEPENDENTLY_VALIDATED
+f3_d_r0=F3_D_R0_RESUME_PROTOCOL_READY
+f3_d_r0_validation_attempt_2=PASS_19_OF_19
+f3_d_r1=ATTEMPT_4_COMPLETE_51_OF_51_INDEPENDENT_VALIDATION_PASS
+f3_d_r1_authorization=RECEIVED_SINGLE_EXECUTION
+f3_d_r1_t0=PASS_22_OF_22
+f3_d_r1_completed_recovery_branches=51_OF_51
+f3_d_r1_retry=ATTEMPT_4_EXECUTED_EXACTLY_ONCE_NO_RETRY
+f3_d_r1_offline_recovery_audit=PASS_WAITING_REAUTHORIZATION
+f3_d_r1_attempt_3_t0=PASS_26_OF_26
+f3_d_r1_attempt_4_t0=PASS_29_OF_29
+f4_a1b_r2=F4_A1B_THRESHOLD_CALIBRATION_PASS_ATTEMPT_4
+f4_a1c=F4_A1C_SPARSE_OBJECT_CENTRIC_SKILL_BANK_PASS
+f4_task5=TASK5_GENERATOR_GO_NO_GO_PASS_INDEPENDENTLY_VALIDATED
+f4_task5_planned_branches=96
+f4_task5_critic=FORBIDDEN
+f4_task5_mechanism=TASK5_MECHANISM_ATTRIBUTION_INCONCLUSIVE_INDEPENDENTLY_VALIDATED
+f5_task5_family_evaluation=TASK5_OBJECT_CENTRIC_BASIN_STEERING_SUPPORTED_INDEPENDENTLY_VALIDATED
+f5_r1_recovery=COMPLETE_250_OF_250_UNIFIED_300_OF_300_ZERO_PREFIX_RERUNS
+f5_independent_validation=PASS_RECOVERY_10_OF_10_AND_SCIENCE_26_OF_26
+f5_critic_training=NOT_RUN_FORBIDDEN
+f5_multitask_expansion=AUTHORIZED_NOT_RUN
+f6=F6_MULTITASK_SELECTION_BLOCKED_HARD_STOP
+f6_a=F6_A_METHOD_LOCK_PASS_ATTEMPT_2_INDEPENDENTLY_VALIDATED
+f6_b=F6_MULTITASK_SELECTION_BLOCKED_INDEPENDENTLY_VALIDATED_0_OF_2_NEW_TASKS
+f6_c=NOT_RUN_HARD_STOP_AT_F6_B
+f6_d=NOT_RUN_HARD_STOP_AT_F6_B
+f6_r1=F6_R1_TASK5_GEOMETRY_EXPANSION_PASS_INDEPENDENTLY_VALIDATED
+f6_r1_task5_authoritative_init_table=50_ROWS_X_92
+f6_r1_historical_rows=0_1_2_3_4_5_READ_ONLY
+f6_r1_unused_canonical_rows=44_PRE_OUTCOME
+f6_r1_preregistration_attempt_1=FAILED_BEFORE_FIRST_RESET_DISPLAY_MISSING_GLADLOADGL
+f6_r1_preregistration_attempt_1_inventory_rows=0
+f6_r1_preregistration_attempt_1_policy_requests=0
+f6_r1_preregistration_attempt_2=PASS_50_OF_50
+f6_r1_unique_geometry_groups=50
+f6_r1_unique_unused_geometry_groups=44
+f6_r1_preregistered_split=DISCOVERY_26_CALIBRATION_9_LOCKED_9
+f6_r1_preregistration_independent_validation=PASS_18_OF_18
+f6_r1_base_screen=COMPLETE_105_OF_105
+f6_r1_base_screen_states=35_DISCOVERY_PLUS_CALIBRATION
+f6_r1_base_screen_branch_budget=70_TO_105
+f6_r1_base_screen_stable_success=18
+f6_r1_base_screen_stable_failure=17
+f6_r1_base_screen_unstable=0
+f6_r1_base_screen_stable_recoverable_failure=13
+f6_r1_base_screen_independent_validation=PASS_18_OF_18
+f6_r1_final_gate=PASS_ALL_8_HARD_GATES
+f6_r1_final_independent_validation=PASS_23_OF_23
+f6_r1_teacher_ready_geometries=18
+f6_r1_locked_geometry_test=AUTHORIZED_NOT_RUN_9_GEOMETRIES
+f6_r2=F6_R2_C2_STRUCTURED_GEOMETRY_NOT_OC_UNIQUE_CALIBRATION_AUTHORIZED_NOT_RUN
+f6_r2_discovery_parents=6_ROWS_31_26_9_19_18_28
+f6_r2_calibration_parents=3_ROWS_27_15_38
+f6_r2_candidate_mapping=COMPLETE_288_COORDINATES_9_PARENTS_X_4_FAMILIES_X_K8
+f6_r2_offline_validation_attempt_1=FAILED_BLIND_EMPTY_DIRECTION_SHAPE_CHECK_PRESERVED
+f6_r2_offline_independent_validation=PASS_18_OF_18
+f6_r2_simulator_provider_candidate_outcomes=C1_COMPLETE_288_FORMAL_252_NEW_SIMULATOR_BRANCHES
+f6_r2_locked_geometry_test=ZERO_BRANCHES_BASE_EVIDENCE_ONLY
+f6_r1_generator_critic_selector=ZERO_EXECUTION
+f6_r2_c1_oc=COMPLETE_144_OF_144_FORMAL_BRANCHES_72_TERMINAL_SUCCESSES
+f6_r2_c1_blind=COMPLETE_144_OF_144_FORMAL_BRANCHES_30_TERMINAL_SUCCESSES
+f6_r2_c1_gate=PASS_OC_6_OF_6_RESCUE_GEOMETRIES_BLIND_4_OF_6_OC_ONLY_PAIRS_15_BLIND_ONLY_PAIRS_1
+f6_r2_c1_independent_validation=PASS_ATTEMPT_2_15_OF_15_POST_PUBLICATION_AUDIT_7_OF_7
+f6_r2_c1_validator_attempt_1=FAILED_OUTPUT_NOT_PUBLISHED_ARCHIVED
+f6_r2_c2_world_residual=F6_R2_C2_WORLD_SCIENTIFIC_COMPLETION_ACCEPTED_144_OF_144_WORLD_RERUN_FORBIDDEN_OLD_RESIDUAL_AUTHORIZED_NOT_RUN
+f6_r2_c2_world_completion_acceptance=PASS_V2_INDEPENDENT_17_OF_17_POST_PUBLICATION_AUDIT_6_OF_6
+f6_r2_c2_world_launcher_classification=KNOWN_XVFB_CLEANUP_FALSE_FAILURE
+f6_r2_c2_discovery_route=F6_R2_C2_STRUCTURED_GEOMETRY_NOT_OC_UNIQUE
+f6_r2_c2_old_residual=COMPLETE_144_OF_144_NEW_126_REUSE_18_INDEPENDENT_VALIDATION_PASS_13_OF_13
+f6_r2_c2_old_residual_metrics=0_OF_144_TERMINAL_0_STABLE_PAIRS_0_OF_6_RESCUE
+f6_r2_c2_discovery_aggregate=VERSIONED_PUBLISHED_576_OF_576_RECOVERY_PASS_5_OF_5
+f6_r2_c2_discovery_final_route=F6_R2_C2_STRUCTURED_GEOMETRY_NOT_OC_UNIQUE
+f6_r2_c2_discovery_independent_validation=PASS_16_OF_16
+f6_r2_c2_discovery_post_publication_audit=PASS_10_OF_10
+f6_r2_c2_discovery_aggregate_publication_failure_lock=PASS_8_OF_8
+f6_r2_calibration=CALIBRATION_AUTHORIZED_NOT_RUN
+f6_r2_c2_discovery_aggregate_publication_recovery_attempt_1=FAILED_PRE_REPAIR_FAILURE_LOCK_CHECK_NO_TARGET_MUTATION
+f6_r2_c2_world_metrics=75_OF_144_TERMINAL_25_STABLE_PAIRS_6_OF_6_RESCUE
+f6_r2_c2_t0=PASS_26_OF_26_INDEPENDENT_22_OF_22_POST_PUBLICATION_AUDIT_12_OF_12
+f6_r2_c2_protocol_revision=ATTEMPT_1_BUILT_OUTCOME_BLIND
+f6_r2_c2_protocol_revision_independent_validation=FAIL_19_OF_20_UNREACHABLE_SCIENTIFIC_FAIL_ROUTE
+f6_r2_c2_protocol_revision_recovery_attempt_2=PASS_17_OF_17_NUMERIC_THRESHOLD_CHANGES_0
+f6_r2_c2_protocol_revision_recovery_authority=F6_R2_C2_PROTOCOL_REVISION_RECOVERY_ATTEMPT_2
+f6_r2_c2_t0_reauthorization=PUBLISHED_AUTHORIZED_NOT_RUN
+f6_r2_c2_t0_builder_prepublication_failure=ENGINEERING_TYPE_ERROR_PRESERVED_ZERO_EXECUTION
+f6_r2_c2_execution_route=F6_R2_C2_WORLD_RESIDUAL_AUTHORIZED_NOT_RUN
+f6_r2_c2_t0_execution_boundaries=ALL_ZERO
+f6_r2_calibration=NOT_AUTHORIZED_PENDING_DISCOVERY_ROUTE
+f7_a=GENERATOR_V1_PERMANENTLY_FROZEN
+f7_a_discovery_raw_evidence=FROZEN_576_OF_576_192_STABLE_PAIRS
+f7_a_candidate_mapping=FROZEN_288_COORDINATES
+f7_a_anchor_bank=FROZEN_TREE_9_FILES_NO_MUTATION
+f7_a_formal_route=F6_R2_C2_STRUCTURED_GEOMETRY_NOT_OC_UNIQUE
+f7_a_calibration=AUTHORIZED_BUT_INTENTIONALLY_NOT_RUN
+f7_a_locked_geometry=NOT_RUN
+f7_b_base_failure_parents=REUSED_6_ROWS_31_26_9_19_18_28
+f7_b_existing_label_audit=PASS_RESCUE_59_SAME_FAILURE_133_HARM_0_SAME_SUCCESS_0_UNSTABLE_0
+f7_b_base_success_parents=FROZEN_6_ROWS_20_13_6_24_49_35_OUTCOME_BLIND_GEOMETRY_MATCH
+f7_b_k4=FROZEN_INDICES_0_1_2_7_ALL_4_FAMILIES
+f7_b_pair_label_protocol=FROZEN_RESCUE_HARM_SAME_SUCCESS_SAME_FAILURE_UNSTABLE
+f7_b_harm_workload=288_FORMAL_72_REUSE_216_NEW
+f7_b_preflight_independent_validation=PASS_23_OF_23
+f7_b_harm_collection=F7_B3_HARM_COLLECTION_COMPLETE_288_OF_288
+f7_b_execution_boundaries=FORMAL_288_REUSE_72_NEW_216_SIMULATOR_RESET_216_PROVIDER_REQUEST_4566_INFRA_FAILURE_0_ACTION_REJECTION_0_POST_TERMINAL_0_CALIBRATION_0_LOCKED_0_CRITIC_0_SELECTOR_0_BANK_MUTATION_0
+f7_b3_t0=PASS_18_OF_18_ZERO_EXECUTION
+f7_b3_attempt_1=F7_B_INFRASTRUCTURE_BLOCKED_BEFORE_FIRST_SIMULATOR_RESET
+f7_b3_attempt_1_root_cause=NONCANONICAL_SYSTEM_PYTHON_MISSING_LIBERO
+f7_b3_attempt_1_preserved_prefix=3_READ_ONLY_REUSE_REGISTRATIONS
+f7_b3_attempt_1_new_simulator_branches=0_OF_216
+f7_b3_attempt_1_simulator_resets=0
+f7_b3_attempt_1_provider_requests=0
+f7_b3_attempt_1_automatic_retry=FALSE_RECOVERY_NOT_AUTHORIZED
+f7_b3_counterfactual_dataset=F7_B_COUNTERFACTUAL_DATASET_READY_NOT_TRAINED_VALIDATION_21_OF_21_POST_AUDIT_9_OF_9
+f7_b3_labels=STABLE_RESCUE_59_STABLE_HARM_35_STABLE_SAME_SUCCESS_61_STABLE_SAME_FAILURE_133_UNSTABLE_0
+f7_b3_training=CPU_ONLY_PRIVILEGED_FEASIBILITY_FITS_ONLY_VISUAL_0_CRITIC_0_SELECTOR_0
+f7_e2e=AUTHORIZED_CONTINUOUS_INNOVATION_2_3_FEASIBILITY_CLOSURE
+f7_b3_recovery_environment=PASS_CANONICAL_PI0LEROBOT_PYTHON_3_10_19
+f7_b3_recovery_t0=PASS_INDEPENDENT_16_OF_16_ZERO_RESET_ZERO_PROVIDER
+f7_b3_recovery_attempt_2=COMPLETE_PRESERVE_REUSE_PREFIX_3_RERUN_PREFIX_0
+f7_b_label_feasibility_protocol=FROZEN_BEFORE_HARM_OUTCOMES_LOPO_CPU_ONLY
+f7_b_label_feasibility_dependency_attempt_1=LOCKED_MISSING_SKLEARN_BEFORE_IMPORT_ZERO_MODEL_FITS
+f7_b_label_feasibility_dependency_recovery=PASS_CANONICAL_PYTHON_SCIKIT_LEARN_1_7_2_NO_SIMULATOR_RERUN
+f7_b_label_feasibility_coverage=RESCUE_PARENTS_6_HARM_PARENTS_6_STABLE_HARM_35_REPEAT_INSTABILITY_0
+f7_b_label_feasibility_metrics=RESCUE_M4_GAIN_0_0106127444_HARM_M4_GAIN_0_0_THRESHOLD_0_05
+f7_b_label_feasibility_validation=PASS_13_OF_13
+f7_b_label_feasibility_route=F7_B_COUNTERFACTUAL_LABEL_NOT_LEARNABLE
+f7_e2e_tests=TARGETED_4_PASS_FULL_423_PASS_CPU_GUARD_PASS_DIFF_CHECK_PASS
+f7_c_timing_handoff=NOT_RUN_SCIENTIFIC_STOP_AT_F7_B
+f7_generator_v2=NOT_RUN
+f7_c_label_diagnosis_t0=PASS_7_OF_7_DATASET_288_HASH_LOCKED_ZERO_EXECUTION
+f7_c_label_structure=PASS_RESCUE_59_HARM_35_SAME_SUCCESS_61_SAME_FAILURE_133_UNSTABLE_0
+f7_c_support_domain=PASS_RESCUE_MEDIAN_PERCENTILE_0_15_HARM_0_10_NOT_INSUFFICIENT_PARENT_DIVERSITY
+f7_c_support_retrieval=FAIL_RESCUE_GAIN_MINUS_0_2825650958_HARM_GAIN_MINUS_0_2196988197
+f7_c_static_interaction=FAIL_RESCUE_GAIN_MINUS_0_0522000213_HARM_GAIN_MINUS_0_1494436890
+f7_c_early_response_10pct=FAIL_RESCUE_GAIN_0_0000373809_HARM_GAIN_MINUS_0_0407687991
+f7_c_early_response_25pct=FAIL_RESCUE_GAIN_MINUS_0_0176831469_HARM_GAIN_MINUS_0_0378750659
+f7_c_label_diagnosis_validation_attempt_1=PRESERVED_FAILED_ONLY_INCORRECT_EQUAL_MINIMUM_LOG_LENGTH_ASSERTION
+f7_c_label_diagnosis_validation=PASS_19_OF_19
+f7_c_label_diagnosis_post_audit=PASS_13_OF_13
+f7_c_label_diagnosis_execution=CPU_BASELINE_FITS_60_HYPERPARAMETER_SEARCH_0_SIMULATOR_0_ENV_STEP_0_PROVIDER_0_VISUAL_0_CRITIC_0_SELECTOR_0_CALIBRATION_0_LOCKED_0_TIMING_FORMAL_0_GENERATOR_V1_MUTATION_0
+f7_c_label_diagnosis_tests=TARGETED_3_PASS_FULL_426_PASS_CPU_GUARD_PASS_DIFF_CHECK_PASS
+f7_c_label_diagnosis_route=F7_C_STATIC_GATE_UNLEARNABLE
+active_goal=COMPLETE_F7_C_STATIC_GATE_UNLEARNABLE
+```
+
+F6-R1 已获用户授权。R1-A 权威来源审计确认 task5（`libero_spatial_swap/task_id=5`）
+的官方 Position `.pruned_init` 为 `50 x 92`，文件身份仍为
+`06bcf32eb88b0f3b51faf19d5cd4f0a8149024699f695f81673cb99113b32977`；历史 rows
+0–5 仅标记为只读 reference，剩余 44 rows 尚未产生任何本轮 Base outcome。当前正在进行
+outcome-blind geometry fingerprint、duplicate grouping、bin 与 split 预注册；尚未调用 frozen
+π0.5，未运行 Generator/Critic/Selector，也未创建 synthetic init。
+
+R1-A preregistration attempt-1 在第一个 reset 完成前因 shell 未提供历史 GLX 合同所需的
+`DISPLAY` 而失败（GLFW not initialized / `gladLoadGL error`）。失败证据保存在
+`outputs/f6_r1_task5_geometry_expansion_attempt_1_failed_gl/`；完成 inventory rows=0、
+policy requests=0、Base outcomes=0。恢复只允许补回 `DISPLAY=:0` 并先做单-row reset smoke，
+不得改变 task/init/renderer 算法或科学门槛。
+
+R1-A preregistration attempt-2 在 canonical Python + software-GLX foreground Xvfb 下完成；
+Python collector 原子发布 50/50 canonical rows，得到 50 个 unique geometry groups，其中排除
+历史 groups 后 unused unique=44。纯几何 SHA256 排序 split 已在任何新 Base outcome 前冻结为
+discovery=26、calibration=9、locked geometry test=9；locked 9 不进入本任务 Base screen。
+独立 validator 未导入 F6-R1 builder/runner，重算 authoritative raw row identities、全部 SE(3)
+fingerprints、duplicate groups、geometry bins、split、source/manifest hashes，结果 PASS 18/18。
+collector wrapper 仅在 Python 完整发布后出现已知 Xvfb cleanup exit=1，未重跑 collector。
+
+R1-B Base-only protocol 已预注册：只读 discovery+calibration 共 35 states，先各 2 repeats；
+仅 first-two 二值 outcome 一致时恰好增加一次 confirmation，故 branch count 冻结为 70–105；
+不一致立即标记 `BASE_SCREEN_UNSTABLE` 且不追加 repeat。locked test rows 7/12/16/23/25/
+30/33/37/41 明确排除。max timestep=400、execution prefix=10、service PID/identity、
+五类 failure taxonomy、三步 stable-grasp 证据、minimum remaining horizon=100 与全部零执行边界
+均写入 `F6_R1_BASE_SCREEN_PROTOCOL.json`；当前尚未调用 policy。
+
+R1-B 正式 Base-only screen 在 frozen service PID 656874 / identity `ad2269...e64` 下完成
+105/105 branches：35 states 的 first-two 全部 outcome 一致，故每个 state 恰好执行一次 confirmation；
+stable success=18、stable failure=17、unstable=0、stable recoverable failure=13。discovery 为
+13 success / 13 failure，calibration 为 5 success / 4 failure；FAR=4/8、NEAR=9/2、
+MID=5/7（success/failure）。独立 validator 未导入 runner/aggregation，逐 branch 重算 NPZ
+contact/close/stable-grasp/lift events、五类 failure mechanism、recoverability windows、2+1 repeat、
+105 manifests、service/init/split identities 与 post-terminal=0，PASS 18/18。Xvfb wrapper 仅在
+Python 发布最终 state summary 后出现已知 cleanup exit=1；没有 retry、locked test 或 Generator。
+
+R1-C finalization 已从冻结的 105/105 Base branches 独立聚合并发布全部 readiness artifacts。
+44 个 unused canonical geometries、18 个 stable success geometries、13 个 stable recoverable
+failure geometries、三个 geometry bins 均同时含 success/failure、discovery 与 calibration 均同时含
+success/failure、locked test 保留 9 个 unique geometries，environment contract drift=false；全部 8 个
+硬门通过，正式路线为 `F6_R1_TASK5_GEOMETRY_EXPANSION_PASS`。最终独立 validator 不导入
+builder/runner/aggregation，逐一复算 canonical table、50 个 geometry fingerprints、105 个 NPZ
+时序机制、全部 branch/aggregate manifests 和路线边界，结果 PASS 23/23。F6-R2 仅为
+`AUTHORIZED_NOT_RUN`；locked test、Generator、Critic、Selector、训练与 tuning 均为 0。
+
+F6-R2 A/B 离线阶段已完成：仅用 split/bin/fingerprint/remaining-horizon/readiness，从 13 个
+F6-R1 stable recoverable failures 中冻结 discovery parents rows 31/26/9/19/18/28 与 calibration
+parents rows 27/15/38；FAR/MID 以冻结 round-robin 平衡，locked 9 未进入 parent inventory。
+四族 `OBJECT_CENTRIC_GEOMETRY_K8` / `WORLD_FRAME_GEOMETRY_K8` /
+`MAGNITUDE_MATCHED_BLIND_K8` / `OLD_TEMPORAL_RESIDUAL_K8` 的 9×4×8=288 个离线 coordinates
+已逐项哈希。首次独立 validation 因 candidate-0 空 blind direction 的 JSON shape 表达检查失败，
+失败文件保留；修正 validator 仅把两种 size=0 表达视为等价，未重建 mapping。attempt-2 PASS
+18/18。到此 simulator resets/provider requests/candidate outcomes/locked branches/调参/训练均为 0；
+C1 尚未运行。
+
+F2 已由用户明确授权：停止修复 native isolated LIBERO-PRO restore，改为将已锁定的官方
+Position BDDL/init/task identity 移植到 canonical `pi0lerobot` LIBERO runtime。不得重跑或修改
+旧 restore schema；只有 task semantic audit 与 canonical exact restore 均通过，才允许调用 frozen
+v3 service 和运行 Base-only screen。
+
+### F1-R1 LIBERO-PRO Isolated Runtime Recovery（2026-07-15）
+
+```text
+f1_r1_t0_evidence_lock=PASS
+f1_r1_t1_runtime_lock=PASS
+f1_r1_t2_isolated_worker_env=PASS
+worker_python=3.8.13
+worker_mujoco_resolved=3.2.3
+f1_r1_t3_runtime_smoke=PASS
+worker_torch=1.11.0+cpu
+worker_torch_cuda_available=false
+f1_r1_t4_restore_gate=REAL_RESTORE_FAIL_CORE_HASH
+f1_r1_route=BENCHMARK_INCOMPATIBLE_CONFIRMED
+base_screen=NOT_RUN_RESTORE_GATE_FAILED
+candidate_opportunity=NOT_RUN_RESTORE_GATE_FAILED
+selector_critic=NOT_AUTHORIZED
+libero_plus_fallback_preflight=BLOCKED
+libero_plus_checkout=NOT_PRESENT
+libero_plus_assets=NOT_DOWNLOADED
+historical_goal_state=BLOCKED_PENDING_F2_AUTHORIZATION_AND_EXTERNAL_IDENTITY
+```
+
+用户已授权以新隔离环境恢复 LIBERO-PRO；原 F1-T3 `BENCHMARK_INCOMPATIBLE` 失败目录永久保留。
+R1-T0 已确认失败产物哈希未漂移、C3G 工作树原始状态 clean、live frozen v3 service 健康且
+identity 精确；未重启服务、未请求 inference。当前只允许按 R1-T1→R1-T10 gate 顺序推进。
+
+### F0-R2 v3 Lineage Migration and Scientific Gate Recovery（2026-07-14）
+
+```text
+v3_service=READY
+v3_client_registration=PASS
+v3_fresh_lineage=2
+v3_real_ccd=PASS
+f0_t4_v3=COMPLETE_NO_ELIGIBLE_TASK
+formal_opportunity=NOT_RUN_LOW_DENOMINATOR
+critic=NOT_STARTED_NOT_AUTHORIZED
+route_decision=INCONCLUSIVE_LOW_DENOMINATOR
+```
+
+该摘要以用户管理式 v3 deployment 记录为 service-ready 依据；C3G client 已精确注册 v3，
+并已通过 v3 Fresh Lineage 与 Real CCD/closed-loop 迁移 gate。
+历史 v1 gripper contract failure、v2 pose 422、v2 Fresh Lineage、v2 CCD、v2 F0-T3 PASS
+和 v2 F0-T4 hard stop 全部保留。v2 Fresh Lineage、CCD 与 closed-loop 结果仅作为
+`V2_ENGINEERING_ARCHIVE / NOT_FOR_V3_FORMAL_ANALYSIS`，不得混入 v3 正式实验。
+
+| Phase | 内容 | 状态 | 验收摘要 |
+|---|---|---|---|
+| P0 | 仓库审计与 CPU 防护 | DONE | P0-T1/T2/T2R/T3 DONE；CPU-only、Git、配置、种子、线程、实验 ID 与 provenance 基础通过 |
+| P1 | 数据结构与策略/动作接口 | DONE | P1-T1–T7 DONE；fresh mock bundles strict PASS；real bundle/provider仍 BLOCKED |
+| P2 | 第一轮候选生成 | DONE | P2-T1–T3 engineering/fixture PASS；formal candidate experiment remains BLOCKED |
+| P3 | 仿真分支与 C3G-CCD | DONE | P3-T1–T4 engineering/mock PASS；real restore PASS；正式 CCD collection 仍等待 real Fresh Lineage Bundle |
+| P4 | Opportunity Audit | STOPPED | v3 F0-T4 48/48 完成；max base failures=3 < minimum 4；无合法 primary task，F0-T5–T8 未运行 |
+| P5 | Critic MVP | NOT STARTED | ranking、success、uncertainty |
+| P6 | 纠偏码本与多任务头 | NOT STARTED | mode、residual、outcome |
+| P7 | 二轮候选与集合选择 | NOT STARTED | K1=4、success-weighted diversity |
+| P8 | 保守选择与完整指标 | NOT STARTED | Rescue、Harm、gap utilization |
+| P9 | Baseline 与消融 | NOT STARTED | 等预算实验矩阵 |
+| P10 | 在线仿真评估与导出 | NOT STARTED | final logs、tables、figures |
+
+允许状态：
+
+- `NOT STARTED`
+- `IN PROGRESS`
+- `BLOCKED`
+- `DONE`
+- `FAILED`
+- `DEFERRED`
+
+---
+
+## 3. 研究假设与 Go/No-Go
+
+| ID | 假设/门槛 | 结果 | 状态 |
+|---|---|---|---|
+| G1 | Oracle@8 − Base ≥ 8pp | NOT RUN | PENDING |
+| G2_PRE | Structured Oracle@8 − strongest blind Oracle@8 ≥ 3pp；strongest blind=max(POLICY_SEED_K8, TEMPORAL_RESIDUAL_K8) | NOT RUN | PENDING |
+| G3 | Hard-pair accuracy ≥ 70% | NOT RUN | PENDING |
+| G4 | ECE ≤ 0.12 | NOT RUN | PENDING |
+| G5 | Oracle gap utilization ≥ 35% | NOT RUN | PENDING |
+| G6 | Harm increase ≤ 3pp | NOT RUN | PENDING |
+| G7 | Full C3G > strongest equal-budget baseline | NOT RUN | PENDING |
+
+规则：
+
+- G1 失败：停止扩展 critic；
+- G2 失败：优先修改生成器；
+- G3/G4 失败：不启用 critic-guided generation；
+- G6 失败：提高保守门控或回退；
+- G7 失败：不得宣称完整方法有效。
+
+---
+
+## 4. 实验注册表
+
+| Exp ID | Config | Dataset/Tasks | Seed(s) | Status | Output Path | Notes |
+|---|---|---|---|---|---|---|
+| E000 | cpu_debug | synthetic/mock | 0 | NOT RUN | TBD | 仅验证代码，不进入论文 |
+| E001 | base_reproduction | TBD | TBD | NOT RUN | TBD | 基础策略与环境审计 |
+| E010 | opportunity_temporal_residual | TBD | TBD | NOT RUN | TBD | TEMPORAL_RESIDUAL_K8；不得称为 SDE |
+| E011 | opportunity_structured | TBD | TBD | NOT RUN | TBD | 结构化候选 |
+| E012 | instrumented_base_failure_replay | libero_spatial_swap/task5 failure rows [1,2,3,5] | policy seed 0; 2 repeats/row | PASS | outputs/f2_r2_observability_candidate_truth_v1/instrumented_base_replay_attempt_2 | attempt 2 恰好执行一次，8/8 bundles 完整且重复 exact；corrected independent validation attempt 2 为 18/18 PASS；attempt 1 validator failure 永久保留 |
+| E013 | failure_recoverability_audit | E012 object-level evidence | offline deterministic audit | STOPPED_LOW_RECOVERABILITY | outputs/f2_r2_observability_candidate_truth_v1/recoverability | 4/4 evidence-complete、4/4 assessed、1/4 recoverable（25% < 60%）；independent validation 12/12 PASS；T4 不授权 |
+| E014 | candidate_truth_pilot_k8 | T3 recoverable task5 parents | frozen K=8; 3 repeats/candidate | NOT AUTHORIZED | outputs/f2_r2_observability_candidate_truth_v1/candidate_truth_pilot | 最多 96 branches；仅在 recoverability gate PASS 后授权 |
+| E020 | critic_mvp | TBD | TBD | NOT RUN | TBD | ranking + success |
+| E030 | codebook | train split only | TBD | NOT RUN | TBD | 纠偏模式 |
+| E040 | c3g_full | frozen final set | TBD | NOT RUN | TBD | 完整方法 |
+| E050 | ablations | frozen final set | TBD | NOT RUN | TBD | 等预算消融 |
+
+---
+
+## 5. 数据与版本登记
+
+| Item | Version/Hash | Status | Notes |
+|---|---|---|---|
+| Simulation environment | LeRobot source；LIBERO 0.1.1；robosuite 1.4.0；mujoco 3.6.0 | AVAILABLE | `pi0lerobot` 是当前可用的 CPU 仿真/测试环境；P0-T1 未导入或启动仿真 |
+| Task suite | LIBERO spatial/object/goal/10/90 available | PARTIAL | C3G 最终任务集合尚未冻结；`libero_90` 默认最大 400 steps |
+| Base policy checkpoint | frozen HTTP checkpoint SHA256 `279e884f...087c`；live v3 service commit `88cd893...28a`；v3 identity SHA256 `d9940a95...dc1` | V3 SERVICE READY / CLIENT REGISTERED | v1/v2 authority、失败与工程结果均保留；C3G 未加载本地 policy；F0-R2 T1/T2 完成 v3 reachability 与 v2→v3 exact registration |
+| Normalization statistics | clean legacy postprocessor config + state hashes 可解析；v2.9 repair rows unknown | PARTIAL / BLOCKED | clean cache 可确认已由 postprocessor 转成 environment action，但无同父状态 snapshot；v2.9 有 repaired snapshot 但缺 checkpoint/normalization/execution-prefix identity；正式交集为 0 |
+| Action space | relative OSC 7D | AUDITED | `Δxyz(3) + scaled axis-angle(3) + gripper(1)`，范围 `[-1,1]`；runner 默认 relative control |
+| Action horizon | model chunk 50；legacy runner execution prefix 20 | PARTIAL | checkpoint `chunk_size=50`、`n_action_steps=10`；旧 Ghost runner 默认执行 20 且可配置；C3G 最终执行前缀尚未冻结；K=8 是候选预算而非动作 horizon |
+| Cached policy outputs | P1-T4 canonical audit：2,604 candidate rows；0 VALID / 2,072 QUARANTINED / 532 INVALID | BLOCKED FOR FORMAL CCD | manifest SHA `6aa14ce08a4fdb14cadc8ba1ac9db965e2cb948bab7d6e18b636027dbbcef3c3`；只读扫描，未复制 cache；详情见 P1-T4 日志 |
+| Fresh Lineage Bundle | real schema `c3g_real_fresh_lineage_v1`；lineage `62d5c9df...d3c2` | REAL_FRESH_LINEAGE_PASS / REAL COUNT 2 | F0-T2：2 parents × 4 candidates；base 三层 action 和四类 candidate lineage/hash 完整；无 UNKNOWN/mock/half bundle；tree SHA `87431133...026fe` |
+| State restore | C3G `c3g_libero_replay_snapshot_v1`；reference `protocol_v29_replay_snapshot_v2` | REAL_RESTORE_PASS | 2 parents × 2 actions × 3 repeats；4/4 comparisons all exact；203 closure fields/parent；manifest `59c21e99...6029` |
+| C3G-CCD schema | `c3g_ccd_v1` | REAL F0-T3 PASS | 2 parents × 4 candidates × 3 repeats all exact；base closed-loop 3 repeats 均在 69 steps terminal success；manifest `ae58d0fe...24134` |
+| Codebook | none | NOT STARTED | 只能使用 train split |
+| Critic checkpoint | none | NOT STARTED | P5/P6 完成 |
+
+### 5A. P0-T1 仓库审计（2026-07-13）
+
+#### 仓库与代码边界
+
+| Audit item | Finding | P0-T1 decision |
+|---|---|---|
+| C3G root | `/home/yixiuhong/C3G` 原先只有 3 个规格/进度 Markdown，无 package、config、script 或 test | C3G 保持独立根目录；后续按任务逐步建立最小包结构 |
+| Reusable sibling repo | `/home/yixiuhong/ghost_gripper_experiments`，Git HEAD `ef837e7dbdd15863d3c3a1f2513e8ca077a16ebe` | 只复用接口与经审计机制；仓库已有大量用户未提交改动，本任务未触碰 |
+| Local environment source | `/home/yixiuhong/lerobot_src` | 可复用 LIBERO env/action adapter 语义，不复制或加载 π0.5 policy |
+| Existing entrypoint | `python -m ghost_gripper_experiments.libero_runner run|screen` | 现入口会调用 `PI05Policy.from_pretrained(...).to(device)`，不符合 C3G provider 边界，不能作为 C3G policy provider |
+| Existing protocol/config | 9 个 YAML protocol、argparse 参数和 JSON manifests，配置分散 | P0-T3 需要建立统一的 C3G config/seed 框架 |
+| Existing tests | 顶层 9 个 `test_*.py`，混用 unittest/pytest/零依赖 runner | C3G 后续 CPU 测试优先使用 `pi0lerobot`；P0-T1 不运行功能测试 |
+
+#### 可复用模块与禁止直接复用项
+
+| Area | Reusable evidence | Boundary / gap |
+|---|---|---|
+| LIBERO adapter | `lerobot_src/src/lerobot/envs/libero.py` 已定义 7D action、suite 与 episode limits | C3G action adapter 尚未实现 |
+| Candidate chunks | legacy runner/缓存使用 `[N,50,7]`，已有 `[4,50,7]` 断言实例 | 缓存尚无 C3G canonical manifest，不能直接作为正式数据 |
+| Deterministic restore | `protocol_v29_state.py` 闭合 sim/model/controller、robot history、observable sampling state，并要求 renderer `offsamples=0` | 旧 `libero_runner` restore 只保存 sim + wrapper timing，禁止用于正式 C3G-CCD |
+| CPU guard precedent | `protocol_v210_cpu.configure_cpu_only` 检查空 `CUDA_VISIBLE_DEVICES`、torch CUDA 不可用、线程与软件渲染 | 该实现绑定旧协议；P0-T2 应实现通用 C3G CPU guard |
+| Provider layer | 未发现 `CachedPolicyProvider`、`HttpPolicyProvider` 或 `MockPolicyProvider` | P1-T2 前 policy access 为 BLOCKED；禁止回退到本地 π0.5 |
+
+#### 环境与依赖审计
+
+| Conda env | Key packages | Result |
+|---|---|---|
+| `pi0lerobot` | Python 3.10.19；torch 2.7.1；pytest 9.0.2；LIBERO 0.1.1；robosuite 1.4.0；mujoco 3.6.0；lerobot 0.4.4 | 当前推荐的 CPU 仿真/测试环境；缺 sklearn、zarr |
+| `newpi0` | Python 3.12.12；torch 2.10.0；lerobot 0.5.1 | 缺 LIBERO、robosuite、mujoco、pytest、sklearn、zarr，不适合作为当前 C3G 仿真环境 |
+
+依赖检查只读取包 metadata，未 import、加载或运行 π0.5。P0-T1 没有安装或修改任何环境。
+
+#### 已确认与仍阻塞事项
+
+- 已确认：action 是 relative OSC 7D；模型输出 chunk 是 50×7；legacy runner 默认只执行前 20 steps；候选预算 K 与动作 horizon 是两个独立概念。
+- 已确认：本地 checkpoint 仅可作为版本/hash reference，C3G 不得加载；现有 Ghost runner 的本地 policy path 不可复用。
+- 已确认：v2.9 repaired snapshot 是当前唯一可接受的 restore 设计依据；其旧协议结论仍是 development-only，不能转写为 C3G 实验结果。
+- BLOCKED：C3G 最终任务集、执行前缀、normalization ID、canonical cache manifest、provider 接口尚未冻结或实现。
+- STOP 条件保留：若后续 restore consistency、cache provenance、normalization/action hash 或 action-space validator 任一失败，正式 C3G-CCD 采集必须停止。
+- 本节仅是 repository audit；没有运行 E000–E050，没有产生论文数值，也没有把 mock、synthetic、privileged 或旧协议结果计入 C3G 表格。
+
+---
+
+## 6. 关键设计决策
+
+| Decision ID | Decision | Reason | Date |
+|---|---|---|---|
+| D001 | 只做仿真，不做真机 | 缩小论文范围并减少不可控变量 | 2026-07-12 |
+| D002 | 不使用世界模型 | 避免引入额外预测误差和算力负担 | 2026-07-12 |
+| D003 | Codex 只运行 CPU | 避免占用 GPU，保持开发可控 | 2026-07-12 |
+| D004 | 基础策略冻结 | 将贡献限定为候选生成和评价 | 2026-07-12 |
+| D005 | 固定 K=8 | 保证与 baseline 的推理预算公平 | 2026-07-12 |
+| D006 | 先做 Opportunity Audit | 在训练评价器前验证候选上限 | 2026-07-12 |
+| D007 | 使用纠偏码本而非纯 MDN | 降低模式坍缩和 CPU 训练难度 | 2026-07-12 |
+| D008 | 不训练 Set Transformer | 保持方法可解释并降低失败定位难度 | 2026-07-12 |
+| D009 | 基础动作永久保留 | 控制 Harm | 2026-07-12 |
+| D010 | final 不允许 privileged sim-state feature | 保证方法评价有效 | 2026-07-12 |
+
+---
+
+## 7. 已知风险
+
+| Risk ID | 风险 | 监测方式 | 缓解方式 | 状态 |
+|---|---|---|---|---|
+| R001 | π0.5 无法 CPU 本地推理 | provider 检查 | 只使用用户管理的 frozen HTTP service | MITIGATED AT SERVICE：v2 service READY；client registration/preflight 仍须从 S1-D1 重跑，禁止本地 policy |
+| R002 | 状态恢复不确定 | restore consistency test | 阻塞 CCD 正式采集 | MITIGATED：受限 real gate PASS |
+| R003 | 标准 LIBERO 天花板 | Base SR | 主结果使用中等难度扰动 | OPEN |
+| R004 | Oracle gap 很小 | Opportunity Audit | 改候选或任务，不堆 critic | OPEN |
+| R005 | Critic 数据泄漏 | parent split validator | 强制 grouped split | OPEN |
+| R006 | 纠偏模式坍缩 | mode entropy/usage | 固定码本 + balance | OPEN |
+| R007 | Reward hacking | simulator outcome check | trust region + factual validation | OPEN |
+| R008 | Harm 过高 | Harm metric | relative LCB gate | OPEN |
+| R009 | 候选预算不公平 | config validator | 所有主实验固定 K | OPEN |
+| R010 | debug feature 混入 final | final validator | 检测并拒绝运行 | OPEN |
+
+---
+
+## 8. 工作日志
+
+### 2026-07-12 — PLAN-001
+
+**Task ID:** Planning
+**Status:** DONE
+**Goal:** 固化 simulation-only、CPU-only 的 C3G-Sim 小论文方案和 Codex 任务清单。
+**Files changed:**
+- `C3G_SMALL_PAPER_METHOD.md`
+- `C3G_CODEX_MASTER_TASK.md`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+- 仅生成规划文件；未运行仓库代码、训练或实验。
+
+**Test results:**
+- NOT RUN。
+
+**Artifacts:**
+- 方法说明；
+- Codex 大任务和小任务；
+- 进度跟踪模板。
+
+**Decisions:**
+- 删除真机、世界模型、在线 RL 和大型 Set Transformer；
+- 保留反事实数据、纠偏型评价器、二轮生成和保守选择；
+- Codex 不启动 π0.5，不使用 GPU，不创建智能体。
+
+**Known limitations:**
+- 尚未看到用户仓库；
+- 环境、action space、policy cache 和任务版本未知；
+- 所有数值结果均为 NOT RUN。
+
+**Blockers:**
+- 需要 Codex 在实际仓库中完成 P0 审计；
+- 若没有缓存的 π0.5 输出或外部服务，只能完成代码、mock 测试与离线组件。
+
+**Next task:**
+- P0-T1：审计实际仓库并更新本文件。
+
+---
+
+### 2026-07-13 00:28 — P0-T1
+
+**Task ID:** P0-T1
+**Status:** DONE
+**Goal:** 在 CPU-only、禁止本地 π0.5 的边界下完成仓库、环境、action、horizon、cache、restore、config 与测试入口的只读审计。
+**Files changed:**
+- `C3G_CODEX_START_PROMPT.txt`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES=""
+export C3G_DEVICE=cpu
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+# 只读命令族：pwd/find/rg/sed/git status/git rev-parse/git log
+# 环境审计：conda env list；各环境 Python importlib.metadata 包版本/availability
+# artifact 审计：rg --files、find 计数、sha256sum、JSON/YAML/NPZ schema 只读检查
+```
+
+**Test results:**
+- 未运行功能测试：P0-T1 只允许读取与记录。
+- 包检查只读取 distribution metadata；未 import、启动、加载或训练 π0.5。
+- 所有审计命令均设置 CPU-only 环境变量；未创建后台任务或子智能体。
+
+**Artifacts:**
+- 本文件 `5A. P0-T1 仓库审计`。
+- `C3G_CODEX_START_PROMPT.txt`。
+
+**Decisions:**
+- C3G 使用 `/home/yixiuhong/C3G` 作为独立实现根目录，按需适配 sibling repo，不改写旧协议。
+- 当前 CPU 仿真/测试环境选 `pi0lerobot`；不安装新依赖。
+- 状态恢复只以 v2.9 repaired snapshot closure 为设计依据，不使用 legacy restore。
+- 任何 legacy cache 在通过 provenance、normalization、action hash 与 manifest validator 前不得进入正式实验。
+- policy provider 必须是 cached/http/mock；禁止将现有 local `PI05Policy.from_pretrained` path 接入 C3G。
+
+**Known limitations:**
+- C3G 尚无代码包、统一配置、CPU guard、provider 或测试。
+- C3G 最终 task set、execution prefix 和 normalization ID 未冻结。
+- legacy cache 数量充足但可用性尚未完成逐文件/逐 source 验证。
+- 旧 v2.9/v2.10 数值只作为工程审计证据，不是 C3G 论文结果。
+
+**Blockers:**
+- 正式 policy/candidate 实验在 provider 与 canonical cache manifest 完成前 BLOCKED。
+- 正式 C3G-CCD 在 restore consistency validator 完成前 BLOCKED。
+- normalization 与 checkpoint/action 对齐在 normalization ID 可验证前 BLOCKED。
+
+**Next task:**
+- P0-T2：实现 CPU-only guard，并运行对应 CPU 测试；本轮不提前执行。
+
+---
+
+### 2026-07-13 00:31 — DOC-001
+
+**Task ID:** DOC-001
+**Status:** DONE
+**Goal:** 按用户提供的任务包说明补充 C3G 根目录 README，不推进功能任务。
+**Files changed:**
+- `README.md`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES=""
+export C3G_DEVICE=cpu
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+# 只读检查 README 是否存在、读取进度文件尾部和当前时间
+```
+
+**Test results:**
+- 文档任务无功能测试；执行 Markdown 内容与文件存在性检查。
+- 未运行仿真、模型、provider 或实验。
+
+**Artifacts:**
+- `README.md`：C3G CPU-only 任务包索引、启动指令与边界说明。
+
+**Decisions:**
+- README 仅作为入口说明；`C3G_PROGRESS.md` 仍是唯一进度事实来源。
+- P0 状态与下一任务保持不变，不提前执行 P0-T2。
+
+**Known limitations:**
+- README 不改变 P0-T1 已登记的 provider、normalization、cache 与 restore blockers。
+
+**Blockers:**
+- 无新增 blocker。
+
+**Next task:**
+- P0-T2：实现 CPU-only guard，并运行对应 CPU 测试；本轮不提前执行。
+
+---
+
+### 2026-07-13 00:44 — P0-T2
+
+**Task ID:** P0-T2
+**Status:** FAILED
+**Goal:** 实现统一 CPU Guard、CUDA代码路径检测、CLI启动检查及对应CPU测试。
+**Files changed:**
+- `c3g/__init__.py`
+- `c3g/utils/__init__.py`
+- `c3g/utils/cpu_guard.py`
+- `c3g/cli.py`
+- `scripts/check_cpu_only.py`
+- `tests/test_cpu_guard.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES=""
+export C3G_DEVICE=cpu
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+PATH=/home/yixiuhong/.conda/envs/pi0lerobot/bin:$PATH \
+  python scripts/check_cpu_only.py
+```
+
+**Test results:**
+- `python scripts/check_cpu_only.py`: **FAILED**, exit code 1。
+- 原始异常：`ModuleNotFoundError: No module named 'c3g'`，发生在 `scripts/check_cpu_only.py:8`。
+- `python -m pytest tests/test_cpu_guard.py -q`: **NOT RUN — HARD STOP AFTER FIRST ACCEPTANCE FAILURE**。
+- 未运行仿真、provider、π0.5、训练或论文实验。
+
+**Artifacts:**
+- CPU Guard初始实现及测试文件已保留，未删除失败现场。
+- 没有有效实验结果或论文数值。
+
+**Decisions:**
+- 严格按“遇到特殊情况即刻停止”和实验执行规范，在首个验收失败后不自动修复、不重跑。
+- P0-T2不能标记DONE，P0整体暂时BLOCKED；不进入P0-T3。
+
+**Known limitations:**
+- 直接以文件路径运行`scripts/check_cpu_only.py`时，Python将`scripts/`而非仓库根目录放入首要import path，因此当前脚本无法导入本地`c3g`包。
+- CPU Guard逻辑和pytest测试尚未获得运行时验证，不能声称通过。
+
+**Blockers:**
+- 需要修复脚本的包导入/安装入口，然后从第一个验收命令重新开始。
+
+**Next task:**
+- 保持在P0-T2；经下一轮继续执行后，先修复入口，再重新运行两条规定CPU验收命令。
+
+---
+
+### 2026-07-13 — P0-T2 包入口修复复验
+
+**Task ID:** P0-T2
+**Status:** FAILED
+**Goal:** 建立稳定的本地 `c3g` 包入口，重新运行两条 CPU-only 验收命令，并完成规定的 Git 检查；不进入 P0-T3、P1 或任何实验。
+**Files changed:**
+- `pyproject.toml`
+- `C3G_PROGRESS.md`
+
+CPU Guard 核心逻辑、CLI 和测试文件本轮未修改。
+
+**Commands run:**
+```bash
+cd /home/yixiuhong/C3G
+
+export CUDA_VISIBLE_DEVICES=""
+export C3G_DEVICE=cpu
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+
+find c3g scripts tests -maxdepth 3 -type f | sort
+sed -n '1,240p' scripts/check_cpu_only.py
+sed -n '1,300p' c3g/utils/cpu_guard.py
+sed -n '1,260p' tests/test_cpu_guard.py
+for f in pyproject.toml setup.py setup.cfg; do
+  if [ -e "$f" ]; then ls -l "$f"; fi
+done
+
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  -m pip install -e . --no-deps
+
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/check_cpu_only.py
+
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  -m pytest tests/test_cpu_guard.py -q
+
+git diff --check
+```
+
+**Test results:**
+- 本地 editable install：**PASS**，exit code 0；安装 `c3g-sim-0.1.0`，项目运行依赖为空。
+- `python scripts/check_cpu_only.py`：**PASS**，exit code 0。
+- Guard 输出：`selected_device="cpu"`、`cuda_visible_devices=""`、`torch_cuda_available=false`。
+- `python -m pytest tests/test_cpu_guard.py -q`：**PASS**，`12 passed in 0.04s`。
+- 测试覆盖正常 CPU-only 接受、非空 `CUDA_VISIBLE_DEVICES` 拒绝、非 CPU `C3G_DEVICE` 拒绝、CUDA 代码路径检测和 CLI 调用 `assert_cpu_only()`。
+- `git diff --check`：**FAILED**，exit code 129。
+- 原始异常首行：`warning: Not a git repository. Use --no-index to compare two paths outside a working tree`；随后 Git 输出 `git diff --no-index` usage。
+- `git status --short`：**NOT RUN — HARD STOP AFTER git diff --check FAILURE**。
+- 未运行仿真、π0.5、模型、训练、provider、候选生成、数据采集或论文实验。
+
+**Artifacts:**
+- `pyproject.toml`：使用 setuptools 的最小本地 packaging 配置，仅发现并注册 `c3g*`，未声明运行依赖，未包含 sibling repo。
+- 原 P0-T2 `ModuleNotFoundError` 失败记录完整保留；本节仅追加修复与复验事实。
+- 没有生成实验结果或论文数值。
+
+**Decisions:**
+- 采用稳定 editable install 修复直接脚本入口，没有使用临时 `PYTHONPATH`，也没有在 `c3g` 内加入 `sys.path` hack。
+- 两条 CPU Guard 功能验收均通过，但验收条件 10 未满足，因此 P0-T2 仍不能标记为 DONE。
+- 严格在 `git diff --check` 失败后停止；未运行 `git status`，未初始化 Git 仓库，未执行替代 whitespace 检查。
+
+**Known limitations:**
+- `/home/yixiuhong/C3G` 当前不是 Git 工作树，因此规定的 Git 验收命令无法在该目录成立。
+- 本轮没有授权创建 Git 仓库或改变验收口径。
+
+**Blockers:**
+- 需要用户明确决定：将 C3G 纳入一个 Git 工作树，或批准适用于非 Git 目录的等价 whitespace 验收方式；在此之前 P0-T2 保持 FAILED、P0 保持 BLOCKED。
+
+**Next task:**
+- 保持在 P0-T2；先解决 Git 工作树/验收上下文，再重新完成规定的 Git 检查。不得进入 P0-T3。
+
+---
+
+### 2026-07-13 — P0-T2R
+
+**Task ID:** P0-T2R
+**Status:** DONE
+**Goal:** 建立本地 Git 上下文，完成基线提交，并重新验证 P0-T2 CPU Guard。
+**Files changed:**
+- `.gitignore`
+- `C3G_CODEX_MASTER_TASK.md`（仅机械移除行尾空白）
+- `C3G_SMALL_PAPER_METHOD.md`（仅机械移除行尾空白及多余 EOF 空行）
+- `README.md`（仅机械移除行尾空白）
+- `C3G_PROGRESS.md`（保留全部历史记录并追加本节）
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES=""
+export C3G_DEVICE=cpu
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+
+find . -type f -size +20M -print
+git init -b main
+git config user.name "C3G Codex"       # 仅当 identity 缺失
+git config user.email "c3g-codex@local" # 仅当 identity 缺失
+git add .
+git diff --cached --check
+
+# RECOVERABLE attempt 1 修复
+perl -pi -e 's/[ \t]+$//' C3G_CODEX_MASTER_TASK.md C3G_PROGRESS.md C3G_SMALL_PAPER_METHOD.md README.md
+perl -0777 -pi -e 's/\n+\z/\n/' C3G_CODEX_MASTER_TASK.md C3G_PROGRESS.md C3G_SMALL_PAPER_METHOD.md README.md
+git add .
+git diff --cached --check
+git commit -m "chore: initialize C3G project baseline"
+
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/check_cpu_only.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest tests/test_cpu_guard.py -q
+git diff --check
+git status --short
+```
+
+**Test results:**
+- 大文件预检：PASS；仓库内没有超过 20 MiB 的文件。
+- 初次 `git diff --cached --check`：FAILED，exit code 2；已有 Markdown 文件包含 trailing whitespace，归类为 RECOVERABLE。
+- RECOVERABLE attempt 1：只清理行尾空白及多余 EOF 空行；重跑 staged whitespace 检查 PASS。
+- 本地 baseline commit：`1874f2e`，message=`chore: initialize C3G project baseline`。
+- `scripts/check_cpu_only.py`：PASS，exit code 0；selected device=`cpu`，CUDA visible devices 为空。
+- `tests/test_cpu_guard.py`：PASS，`12 passed in 0.04s`。
+- `git diff --check`：PASS。
+- `git status --short`：空输出，baseline 工作树干净。
+- 未运行仿真、π0.5、provider、训练、候选生成、数据采集或论文实验。
+
+**Artifacts:**
+- 本地 Git repository，branch=`main`；没有 remote，没有 push。
+- `.gitignore` 排除 Python cache、构建产物、实验输出、缓存、数据集和模型权重；没有忽略 `c3g/data` 源代码目录。
+- P0-T2 之前两次失败记录均原样保留。
+
+**Decisions:**
+- 非 Git 工作树问题按连续推进规则归类为 RECOVERABLE，并在授权范围内创建本地仓库。
+- P0-T2 功能与工程验收现均通过，标记 DONE；P0 保持 IN PROGRESS，因为 P0-T3 尚未完成。
+- 所有后续正式数值必须记录代码 commit、配置和原始日志。
+
+**Known limitations:**
+- 当前只有本地 Git 历史；未设置 remote，符合边界。
+- CPU Guard 脚本当前 source scan 输入为空，完整仓库级静态扫描应在后续快速回归中显式执行或扩展，但现有 P0-T2 规定测试已通过。
+
+**Blockers:**
+- 无 P0-T2R blocker。
+
+**Next task:**
+- P0-T3：建立统一配置、随机种子、线程和实验 ID 框架。
+
+---
+
+### 2026-07-13 — P0-T3
+
+**Task ID:** P0-T3
+**Status:** DONE
+**Goal:** 建立统一 CPU-only 配置、随机种子、线程限制、确定性实验 ID、输出目录与代码 provenance 框架。
+**Files changed:**
+- `c3g/config.py`
+- `c3g/runtime.py`
+- `c3g/utils/hashing.py`
+- `c3g/utils/logging.py`
+- `c3g/utils/seed.py`
+- `configs/cpu_debug.json`
+- `scripts/initialize_run.py`
+- `tests/test_reproducibility.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES=""
+export C3G_DEVICE=cpu
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest tests/test_reproducibility.py -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/initialize_run.py \
+  --config configs/cpu_debug.json \
+  --output-dir outputs/p0_t3_acceptance
+git diff --check
+git status --short
+```
+
+**Test results:**
+- P0-T3 task tests：`5 passed in 2.67s`。
+- 全部快速回归：`17 passed in 2.23s`。
+- 相同 seed 的 Python/NumPy mock candidates 完全相同；不同 seed 结果不同。
+- 非 CPU 配置被拒绝；线程范围限制为 1–4。
+- CLI smoke：PASS，experiment ID=`E000_cpu_debug-s0-99b25d8d39`。
+- 配置快照 SHA256=`c844c02f4d2bc894b07a8919ccdfda291966e87ba1a47d8e6f42534b62570db5`。
+- 运行 manifest 记录 baseline commit=`57521bab16458b79c733ad44d7397113c25860a0`、config hash、seed 与 CPU-only 状态。
+- `git diff --check`：PASS；`git status --short` 仅显示本任务预期源码/配置/测试文件。
+- 未运行仿真、π0.5、provider、候选数据采集、训练或论文实验；E000 仍为 NOT RUN。
+
+**Artifacts:**
+- `outputs/p0_t3_acceptance/config.snapshot.json` 与 `run_manifest.json`，位于被 Git 忽略的 smoke 输出目录。
+- 配置与 manifest 使用原子写入；已存在且内容不一致时拒绝覆盖。
+- JSON 配置不依赖 PyYAML 或任何新增第三方包。
+
+**Decisions:**
+- P0-T3 使用 dependency-free JSON 配置；后续若需要 YAML，必须显式评估依赖，不在本任务引入。
+- 默认实验 ID 由 experiment name、seed 和 canonical config SHA256 派生，保证确定性。
+- Git 不可用时 manifest 明确记录 `unavailable`；当前本地仓库会记录完整 commit hash。
+- 输出目录默认位于被 `.gitignore` 排除的 `outputs/`，避免实验产物进入代码提交。
+
+**Known limitations:**
+- P0-T3 只建立运行元数据框架，不包含仿真 runner 或正式实验结果。
+- manifest 的 commit 对应启动时 HEAD；工作树是否干净由任务级 Git 协议另行检查。
+
+**Blockers:**
+- 无 P0-T3 blocker。
+
+**Next task:**
+- P1-T1：定义强类型数据结构与形状验证。
+
+---
+
+### 2026-07-13 — P1-T1
+
+**Task ID:** P1-T1
+**Status:** DONE
+**Goal:** 定义 C3G 核心强类型记录，并对数组形状、动作语义、父状态、safety 和 censor 标签执行失败即拒绝的验证。
+**Files changed:**
+- `c3g/types.py`
+- `tests/test_types.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES=""
+export C3G_DEVICE=cpu
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest tests/test_types.py -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+git diff --check
+git status --short
+```
+
+**Test results:**
+- P1-T1 task tests：`9 passed in 0.15s`。
+- 全部快速回归：`26 passed in 2.22s`。
+- `ActionChunk` 强制二维、有限值、声明 horizon/dim 与实际 shape 一致，并复制为只读 float64 数组。
+- `Candidate` 分开保存 `before_safety`/`after_safety`；合法候选必须有过滤后动作，非法候选必须有原因。
+- `CandidateSet` 强制 base index 0、candidate ID 唯一、父状态一致和动作 shape/action space 一致。
+- terminal/censored outcome、critic 概率和 observation reference 均通过边界测试。
+- `git diff --check`：PASS；Git status 仅包含本任务预期文件。
+- 未运行仿真、π0.5、provider、训练或论文实验。
+
+**Artifacts:**
+- `ObservationRef`
+- `ActionChunk`
+- `Candidate`
+- `ParentStateRecord`
+- `BranchOutcome`
+- `CandidateSet`
+- `CriticPrediction`
+- `ExperimentResult`
+
+**Decisions:**
+- action space 首期只接受 `eef_delta` 与 `joint_position`；二者不得在同一候选集中混用。
+- normalization ID 必填，避免后续 cache/action 失去语义来源。
+- 未完成 rollout 使用显式 `censored=True` 且不能携带 terminal success，防止伪装成失败。
+- 数组在记录中复制并设为只读，降低生成后被静默修改的风险。
+
+**Known limitations:**
+- 当前类型层不负责磁盘 schema/serialization；该工作属于 P3-T3。
+- action unit、范围和 EEF/joint 映射将在 P1-T3 ActionAdapter 中验证。
+
+**Blockers:**
+- 无 P1-T1 blocker。
+
+**Next task:**
+- P1-T2：实现 Cached/HTTP/Mock policy providers，禁止本地 π0.5 加载。
+
+---
+
+### 2026-07-13 — P1-T2
+
+**Task ID:** P1-T2
+**Status:** DONE
+**Goal:** 实现冻结基础策略的 Cached、HTTP-client 和 Mock Provider，并禁止任何本地 π0.5 加载路径。
+**Files changed:**
+- `c3g/policy/__init__.py`
+- `c3g/policy/base.py`
+- `c3g/policy/cached_provider.py`
+- `c3g/policy/http_provider.py`
+- `c3g/policy/mock_provider.py`
+- `tests/test_policy_providers.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES=""
+export C3G_DEVICE=cpu
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest tests/test_policy_providers.py -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+rg -n "\\.cuda\\(|from_pretrained|PI05Policy|load_local_policy" c3g scripts
+git diff --check
+git status --short
+```
+
+**Test results:**
+- P1-T2 task tests：`8 passed in 0.20s`。
+- 全部快速回归：`34 passed in 2.28s`。
+- Cached Provider：匹配 action shape/action space、observation hash、checkpoint ID、normalization ID 和 action file SHA256；篡改或 mismatch 均拒绝。
+- HTTP Provider：使用注入 fake transport 完成请求/响应 schema 与 provenance 测试；外部网络调用次数为 0，未启动服务。
+- Mock Provider：相同请求/seed 输出完全一致，checkpoint mismatch 被拒绝。
+- 禁止路径扫描：未发现 `.cuda()`、`from_pretrained`、`PI05Policy` 或 local-policy loader。
+- `git diff --check`：PASS；Git status 仅包含本任务预期文件。
+- 未加载或运行 π0.5，未运行仿真、训练、provider 服务或论文实验。
+
+**Artifacts:**
+- `c3g_policy_cache_v1` manifest reader。
+- `c3g_policy_request_v1` / `c3g_policy_response_v1` HTTP schema。
+- 确定性 test-only Mock Provider。
+
+**Decisions:**
+- Cached action path 必须相对 manifest 且不得逃逸 manifest 目录。
+- HTTP Provider 只负责 POST client；连接失败显式报错，不回退本地 policy。
+- Provider 统一返回已验证的 `ActionChunk`，不静默 reshape、normalize 或 clip。
+
+**Known limitations:**
+- 尚未存在 C3G canonical cache manifest；legacy cache 将在 P1-T4 单独审计与隔离。
+- HTTP 外部服务未配置，因此真实在线基础动作仍为 BLOCKED；不影响 cache/mock 接口开发。
+
+**Blockers:**
+- 正式 Cached Provider 数据在 P1-T4 provenance/normalization 审计前不可标记 VALID。
+- 外部 HTTP 服务不存在时 closed-loop terminal 路径保持 BLOCKED。
+
+**Next task:**
+- P1-T3：实现 ActionAdapter 的 EEF delta、joint position、gripper、单位与范围验证。
+
+---
+
+### 2026-07-13 — P1-T3
+
+**Task ID:** P1-T3
+**Status:** DONE
+**Goal:** 实现 EEF delta 与 joint position ActionAdapter，明确单位、范围、gripper 语义及 EEF-to-joint 映射边界。
+**Files changed:**
+- `c3g/action/__init__.py`
+- `c3g/action/adapter.py`
+- `tests/test_action_adapter.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES=""
+export C3G_DEVICE=cpu
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest tests/test_action_adapter.py -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+git diff --check
+git status --short
+```
+
+**Test results:**
+- P1-T3 task tests：`7 passed in 0.18s`。
+- 全部快速回归：`41 passed in 2.71s`。
+- EEF adapter 将米/弧度 axis-angle 残差按显式 scale 映射到 normalized relative OSC action。
+- 超范围 pose/gripper action 显式报错，不执行静默 clip。
+- Joint adapter 验证弧度 joint limits、gripper 范围及 action-space/dim 一致性。
+- Joint action 上施加 EEF residual 时，缺少显式 IK/Jacobian mapper 会硬拒绝；注入 mapper 的路径通过测试。
+- `git diff --check`：PASS；Git status 仅包含本任务预期文件。
+- 未运行仿真、π0.5、provider 服务、训练或论文实验。
+
+**Artifacts:**
+- `EEFDeltaAdapter`
+- `JointPositionAdapter`
+- `ActionAdapterError`
+
+**Decisions:**
+- 当前 relative OSC 环境动作语义固定为 `[xyz normalized delta, axis-angle normalized delta, gripper]` 共 7D。
+- 物理 EEF translation 单位为 meter，rotation 为 radian axis-angle；必须通过 adapter scale 映射。
+- 不合法动作拒绝而不是自动替换，便于后续统计 safety rejection。
+
+**Known limitations:**
+- 实际 LIBERO controller scale 尚需与 cache normalization/provenance 联合确认；本任务只实现显式可配置映射。
+- 未提供真实 IK/Jacobian 实现；joint-position structured EEF family 在 mapper 缺失时保持禁用。
+
+**Blockers:**
+- legacy action 是否已经反归一化、controller scale 与 normalization ID 尚待 P1-T4 审计。
+
+**Next task:**
+- P1-T4：只读扫描 legacy cache，建立 canonical manifest 并按 VALID/QUARANTINED/INVALID/UNKNOWN 分类。
+
+---
+
+### 2026-07-13 14:26 — P1-T4
+
+**Task ID:** P1-T4
+**Status:** DONE（正式 C3G-CCD 数据分支 BLOCKED）
+**Goal:** 只读扫描 legacy candidate cache 与 v2.9 repaired snapshot 索引，建立 canonical manifest，并审计动作阶段、checkpoint、normalization、执行前缀、父状态快照、观测与文件哈希。
+**Files changed:**
+- `c3g/data/__init__.py`
+- `c3g/data/cache_manifest.py`
+- `scripts/canonicalize_legacy_cache.py`
+- `tests/test_cache_manifest.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES=""
+export C3G_DEVICE=cpu
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest tests/test_cache_manifest.py -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/canonicalize_legacy_cache.py \
+  --candidate-csv /home/yixiuhong/ghost_gripper_results/protocol_v2_4_learned_selective_override_dev_20260708/dataset_v2_clean_v2_ish_eval/candidate_level.csv \
+  --snapshot-selection-csv /home/yixiuhong/ghost_gripper_results/protocol_v2_9_fixed_seed_replay_determinism_repair_dev_20260710/step6_tiered_regression/tier3_20pools_4candidates_3repeats/tier_pool_selection.csv \
+  --repaired-snapshot-index /home/yixiuhong/ghost_gripper_results/protocol_v2_9_fixed_seed_replay_determinism_repair_dev_20260710/step6_tiered_regression/tier3_20pools_4candidates_3repeats/repaired_snapshot_index.csv \
+  --output-dir artifacts/p1_t4_legacy_cache_audit
+
+git diff --check
+git status --short
+```
+
+**Test results:**
+- P1-T4 task tests：`3 passed in 0.17s`。
+- 全部快速回归：`44 passed in 2.37s`。
+- 只读真实审计：exit code 0；2,604 candidate rows、651 parent states、duplicate canonical key=0。
+- 状态：`VALID=0`、`QUARANTINED=2072`、`INVALID=532`、`UNKNOWN=0`。
+- 原因计数：`action_file_missing=532`、`same_parent_snapshot_missing=1992`、`outside_nominal_env_range=2072`、`checkpoint_id_unknown=80`、`normalization_id_unknown=80`、`execution_prefix_unverified=80`。
+- clean legacy 2,524 rows 中，1,992 个现存 candidate action 可由 source episode 的 policy path 追溯到 checkpoint config 与 postprocessor config/state SHA；runner 在 postprocessor 后直接执行这些 chunk，因此记录为 `policy_postprocessed_environment_action`，不得再次反归一化。
+- v2.9 80 rows 可连接 repaired same-parent snapshot，但对应输出 manifest 没有 checkpoint、normalization 和 execution-prefix identity，不能补造为已知。
+- 2,072 个现存动作有轻微越过 nominal `[-1,1]` 的值；validator 不 clip，统一 quarantine，避免静默改变已执行动作。
+- `git diff --check`：PASS；Git status 仅包含本任务预期源码、测试和进度文件。
+- 未运行仿真、π0.5、provider、训练、候选生成、数据采集或论文实验。
+
+**Artifacts:**
+- `artifacts/p1_t4_legacy_cache_audit/canonical_candidate_cache_manifest.csv`（Git ignored）。
+- `artifacts/p1_t4_legacy_cache_audit/cache_audit_summary.json`（Git ignored）。
+- canonical manifest SHA256=`6aa14ce08a4fdb14cadc8ba1ac9db965e2cb948bab7d6e18b636027dbbcef3c3`。
+- legacy cache copied=`false`；source repo modified=`false`。
+
+**Decisions:**
+- canonical status 严格限定为 `VALID/QUARANTINED/INVALID/UNKNOWN`；只有 VALID 可进入正式 C3G-CCD。
+- `raw_candidate_chunks.npy` 是 postprocessed environment action，而非可安全再次 normalization 的 raw policy tensor。
+- clean cache 的 checkpoint/normalization provenance 与 v2.9 snapshot closure 分属不同 artifact 集，目前没有可信交集；不得跨 lineage 拼接。
+- 曾按旧命名猜测读取一个不存在的 v2.9 manifest，归类为 LOCAL BLOCKER；随后只读定位实际 `RESTORE_REPAIR_MANIFEST.json` 与 `TIER3_REGRESSION_MANIFEST.json`，未修改 sibling repo，未删除失败记录。
+
+**Known limitations:**
+- summary-only clean rows中 532 行对应 raw action 文件不存在，结构上标记 INVALID；没有用 summary 数值重建动作。
+- nominal range 越界可能来自旧 controller/postprocessor 语义，但在缺少冻结 action validator 证据时不能放宽范围。
+- 本任务完成的是审计工具和事实分类，不表示存在可用于正式论文实验的数据。
+
+**Blockers:**
+- `valid_for_formal_c3g_ccd=0`：当前无法同时确认同一候选的 checkpoint、normalization、执行前缀和同父状态 repaired snapshot。
+- 正式 cache-backed C3G-CCD、Oracle@K 与 simulator outcome pilot 均保持 BLOCKED。
+
+**Next task:**
+- P1-T5：明确 closed-loop terminal 可行性与 short-horizon 边界；完成后依据 research hard-stop 规则决定是否允许进入 P2。
+
+---
+
+### 2026-07-13 14:31 — P1-T5
+
+**Task ID:** P1-T5
+**Status:** DONE（RESEARCH HARD STOP before P2）
+**Goal:** 明确当前 provider/cache 条件下能否执行 arbitrary-branch closed-loop terminal rollout，并禁止把原始轨迹 cache 误当成分支后的 π0.5 continuation。
+**Files changed:**
+- `c3g/data/__init__.py`
+- `c3g/data/rollout_readiness.py`
+- `scripts/audit_closed_loop_readiness.py`
+- `tests/test_rollout_readiness.py`
+- `CACHE_PROVENANCE_RESEARCH_HARD_STOP.md`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES=""
+export C3G_DEVICE=cpu
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest tests/test_rollout_readiness.py -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/audit_closed_loop_readiness.py \
+  --cache-summary artifacts/p1_t4_legacy_cache_audit/cache_audit_summary.json \
+  --output-dir artifacts/p1_t5_closed_loop_readiness
+git diff --check
+git status --short
+```
+
+**Test results:**
+- P1-T5 task tests：`4 passed in 0.11s`。
+- 全部快速回归：`48 passed in 2.44s`。
+- readiness CLI：exit code 0；`rollout_mode=short_horizon_only`。
+- `closed_loop_terminal_status=BLOCKED`；`terminal_oracle_authorized=false`。
+- `short_horizon_factual_status=BLOCKED_NO_VALID_CACHE`；`short_horizon_pilot_authorized=false`。
+- external policy service available=`false`；arbitrary branch continuation available=`false`；local π0.5 loaded=`false`。
+- original trajectory cache used as branch policy=`false`。
+- RECOVERABLE attempt 1：首次新增文件 patch 因 `c3g/data/__init__.py` 的预期旧文本不匹配而被工具完整拒绝；读取实际文件后重放精确 patch 成功，源码未留下半写状态。
+- `git diff --check`：PASS；Git status 仅包含本任务预期文件。
+- 未运行仿真、π0.5、provider、候选生成、训练、数据采集或论文实验。
+
+**Artifacts:**
+- `artifacts/p1_t5_closed_loop_readiness/closed_loop_readiness.json`（Git ignored）。
+- `artifacts/p1_t5_closed_loop_readiness/CLOSED_LOOP_READINESS.md`（Git ignored）。
+- 输入 cache summary SHA256=`d6505c23eb506e3b0948eb0aaa49c8ac1dfb2ea870ce6ae1c67ca63fdd93fa95`。
+- `CACHE_PROVENANCE_RESEARCH_HARD_STOP.md`（tracked root-cause report）。
+
+**Decisions:**
+- 当前唯一诚实的模式声明是 `short_horizon_only`；没有 external provider 时禁止报告完整 terminal Oracle@K。
+- 由于 canonical cache `VALID=0`，模式声明不等于 pilot 已获授权；当前 short-horizon factual pilot 同样 BLOCKED。
+- P1-T4 已确认 clean action provenance 与 v2.9 repaired snapshot provenance 没有可信交集，命中 `cache 与 snapshot 无法建立可信对应` 和 `normalization 无法为同一 repaired row 确认` 的 RESEARCH HARD STOP。
+- 按连续推进协议的停止条件，本轮不进入 P2-T1，也不以 mock 数值替代正式结果。
+
+**Known limitations:**
+- readiness 判定只检查数据/provider 必要条件，不启动或探测网络服务。
+- 未来即使外部 provider 可用，仍需先产生至少一个 fully VALID same-parent smoke set。
+
+**Blockers:**
+- 无 external frozen-policy service，无法在任意分支后的新观测上获得后续 π0.5 动作。
+- 0 VALID legacy candidates，无法启动正式 short-horizon factual pilot、C3G-CCD 或 Opportunity Audit。
+- 恢复条件详见 `CACHE_PROVENANCE_RESEARCH_HARD_STOP.md`。
+
+**Next task:**
+- STOP before P2。等待具备同一 lineage 的 checkpoint/normalization/action/snapshot provenance，或用户管理的外部 frozen-policy service；之后从 P1-T4 重新审计。
+
+---
+
+### 2026-07-13 — P1-T6
+
+**Task ID:** P1-T6
+**Status:** DONE — `NO_RECOVERABLE_LINEAGE`
+**Goal:** 对 clean legacy cache 与 v2.9 repaired snapshot 只执行一次 bounded、original-evidence-only lineage salvage，禁止默认值补全、目录推断和跨 lineage 拼接。
+**Files changed:**
+- `c3g/data/lineage_salvage.py`
+- `scripts/audit_lineage_salvage.py`
+- `tests/test_lineage_salvage.py`
+- `PROVENANCE_SALVAGE_AUDIT.md`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES=""
+export C3G_DEVICE=cpu
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/audit_lineage_salvage.py \
+  --legacy-root /home/yixiuhong/ghost_gripper_experiments \
+  --results-root /home/yixiuhong/ghost_gripper_results \
+  --output-dir outputs/lineage_salvage \
+  --strict
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest tests/test_lineage_salvage.py -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/check_cpu_only.py
+rg -n -e '\.cuda\(' -e 'from_pretrained' -e 'device *= *"cuda' c3g scripts
+git diff --check
+```
+
+**Test results:**
+- 仓库事实核对：起点 commit=`a167621`，工作树干净，既有 48 tests PASS。
+- P1-T6 task tests：`5 passed in 0.19s`。
+- 全部快速回归：`53 passed in 11.11s`。
+- strict audit result=`NO_RECOVERABLE_LINEAGE`；recovered lineage IDs=`[]`。
+- clean legacy family：mandatory PROVEN=`13/19`；4 `INFERRED_ONLY`、2 `MISSING`。
+- v2.9 repaired family：mandatory PROVEN=`8/19`；2 `INFERRED_ONLY`、9 `MISSING`。
+- timestamp used as lineage proof=`false`；cross-lineage merge=`false`；legacy cache copied=`false`；sibling modified=`false`。
+- RECOVERABLE attempt 1：首次读取 ARS code-runner role 时使用了缺少 `ars/` 的错误资源路径，得到 file-not-found；立即改用 skill 声明的实际路径并完整读取，未影响仓库或审计数据。
+- 未运行仿真、本地 π0.5、外部 provider、candidate generation、Opportunity Audit 或训练。
+
+**Artifacts:**
+- `outputs/lineage_salvage/lineage_field_evidence.csv`（ignored），SHA256=`58992ed0e88cc3a042d9a39f04eeba0ea43ede3eb5caaf883153d68d5d738337`。
+- `outputs/lineage_salvage/lineage_summary.csv`（ignored），SHA256=`48ecc4fb8ebe268577c248f26b536f5494697de65db72f3fce6b36490b3ddbf2`。
+- `outputs/lineage_salvage/lineage_salvage_result.json`（ignored）。
+- `PROVENANCE_SALVAGE_AUDIT.md`（tracked）。
+
+**Decisions:**
+- clean legacy 缺 original same-parent repaired snapshot 和 executed-action identity；checkpoint revision、normalization ID、action-space identity 与 parent ID 不能用目录/派生表补证。
+- v2.9 repaired family 虽有 snapshot/action/repeatability 证据，但没有原始 policy checkpoint、normalization、execution-prefix、collector commit/config 和 environment version lock。
+- 任一 mandatory 字段非 PROVEN 即拒绝；因此不能生成 canonical recovered manifest，也不能运行 recovered-lineage validation。
+- 按任务规则立即关闭所有 legacy salvage，自动进入 P1-T7；P1-T4/P1-T5 hard stop 保留。
+
+**Known limitations:**
+- 本审计只覆盖任务指定的两个已知 lineage families，不进行新的无界 legacy 搜索。
+- `NO_RECOVERABLE_LINEAGE` 是预期的基础设施分支结果，不是新的论文研究失败。
+
+**Blockers:**
+- 正式 short-horizon pilot、terminal evaluation、P4-T3、Oracle@K 与 critic 训练继续 BLOCKED。
+
+**Next task:**
+- P1-T7：实现 Fresh Lineage Collection Infrastructure、HTTP provider contract 与 2-parent mock CPU smoke。
+
+---
+
+### 2026-07-13 — P1-T7
+
+**Task ID:** P1-T7
+**Status:** DONE（mock infrastructure only；real collection BLOCKED）
+**Goal:** 建立同一次采集中封存 policy identity、processor/normalization、parent snapshot、observation、raw/postprocessed/executed actions、environment 与 collector provenance 的原子 Fresh Lineage Bundle，并用 mock CPU fixture 验证。
+**Files changed:**
+- `c3g/data/fresh_lineage.py`
+- `c3g/data/fresh_lineage_validator.py`
+- `c3g/data/atomic_bundle_writer.py`
+- `scripts/prepare_fresh_lineage_collection.py`
+- `scripts/validate_fresh_lineage_bundle.py`
+- `tests/test_fresh_lineage.py`
+- `tests/test_atomic_bundle_writer.py`
+- `FRESH_LINEAGE_COLLECTION_RUNBOOK.md`
+- `HTTP_POLICY_SERVICE_CONTRACT.md`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES=""
+export C3G_DEVICE=cpu
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  -m pytest tests/test_fresh_lineage.py tests/test_atomic_bundle_writer.py -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/prepare_fresh_lineage_collection.py \
+  --provider mock --max-parent-states 2 --candidates-per-state 4 \
+  --seed 0 --output-dir outputs/fresh_lineage_mock --cpu-only
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/validate_fresh_lineage_bundle.py \
+  --bundle outputs/fresh_lineage_mock --strict
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+git diff --check
+```
+
+**Test results:**
+- P1-T7 task tests：`8 passed in 14.67s`。
+- 全部快速回归：`61 passed in 5.19s`。
+- mock collection：2 parent states、8 candidates、lineage ID=`25e48ac36bb9faa379405a1cc6ce4827a01048dcb079b40dee61d657647071eb`。
+- strict validation：`PASS`；bundle count=2、candidate count=8、single lineage=true。
+- atomic temporary-directory write、resume、corruption detection、lineage mismatch rejection、executed-prefix identity 和 missing/UNKNOWN rejection 均有测试覆盖。
+- HTTP mock transport 验证完整 server identity；normalization identity 静默变化会拒绝。没有打开 socket、启动服务或访问网络。
+- 两个 bundle SHA256：`3e4111e14f88d6b50e9d0ee73ec0a1ba5f204db47e61d0c4a339bea9597330a7`、`021d989f7096b6f35f08272176528e89ac11ceb717affcb176ae6bf73293ffbb`。
+- labels=`DEBUG_ONLY, NOT_FOR_PAPER, MOCK_POLICY`；local π0.5 loaded=false；external service called=false。
+- 未运行仿真、正式 P2、Opportunity Audit、Oracle@K 或训练。
+
+**Artifacts:**
+- `outputs/fresh_lineage_mock/`（ignored mock smoke；不进入论文）。
+- `FRESH_LINEAGE_COLLECTION_RUNBOOK.md`。
+- `HTTP_POLICY_SERVICE_CONTRACT.md`。
+
+**Decisions:**
+- bundle metadata 与数组先写 `.tmp-<parent>`，manifest 最后写入，再原子 rename；完成 bundle 只允许同 lineage resume。
+- strict validator 禁止空值/`UNKNOWN`、hash mismatch、action shape/prefix mismatch、重复 parent 与跨 lineage collection。
+- HTTP client 只允许与预注册 checkpoint/processors/normalization/server identity 完全一致的响应；retry 默认关闭，不提供 local-policy fallback。
+- mock环境版本与策略身份明确标为 fixture，不构成 real bundle readiness。
+
+**Known limitations:**
+- 当前没有用户管理的外部冻结 π0.5 service；真实 Fresh Lineage Bundle 数量仍为 0。
+- mock observation payload 未通过真实 HTTP 传输；contract 要求 production channel 的字节必须匹配 observation hash。
+
+**Blockers:**
+- 正式 P2/P4-T3、short-horizon factual pilot、terminal evaluation、Oracle@K 和 critic training 继续 BLOCKED，直到至少一个 real bundle strict PASS。
+
+**Next task:**
+- P2-T1：仅实现和测试 mock/fixture 时间基残差，不运行正式候选实验。
+
+---
+
+### 2026-07-13 — P2-T1
+
+**Task ID:** P2-T1
+**Status:** DONE（engineering only）
+**Goal:** 实现固定 seed、同 action-chunk shape、边界平滑的 RBF 时间基残差，并与逐步白噪声 baseline 分离。
+**Files changed:**
+- `c3g/candidates/__init__.py`
+- `c3g/candidates/temporal_basis.py`
+- `tests/test_temporal_basis.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES="" C3G_DEVICE=cpu OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest tests/test_temporal_basis.py -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+git diff --check
+```
+
+**Test results:**
+- Task tests：`7 passed in 0.28s`；全部快速回归：`68 passed in 3.12s`；`git diff --check` PASS。
+- RBF basis 每行归一化；structured residual 固定 seed exact；首尾为零且二阶差分平滑。
+- white-noise baseline 使用独立函数，fixture roughness 明显高于 structured residual。
+- 仅使用 NumPy fixture；没有真实 bundle、仿真、provider、正式 candidate 或论文数值。
+
+**Artifacts:**
+- 无实验 artifact。
+
+**Decisions:**
+- structured residual 使用 normalized RBF basis 与 sine boundary envelope；不自动施加到 base action，也不 clip。
+
+**Known limitations:**
+- scale 仍是工程参数；不得在真实数据缺失时调成论文超参数。
+
+**Blockers:**
+- 正式 P2 candidate experiment 仍由 real Fresh Lineage Bundle gate 阻塞。
+
+**Next task:**
+- P2-T2：仅用 fixture 实现固定 K0=4 第一轮候选集合。
+
+---
+
+### 2026-07-13 — P2-T2
+
+**Task ID:** P2-T2
+**Status:** DONE（engineering only）
+**Goal:** 实现严格固定 K0=4 的 base、temporal noise、structured pose、gripper timing 候选集合。
+**Files changed:**
+- `c3g/candidates/first_round.py`
+- `c3g/candidates/__init__.py`
+- `tests/test_first_round_candidates.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES="" C3G_DEVICE=cpu OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest tests/test_first_round_candidates.py -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+git diff --check
+```
+
+**Test results:**
+- Task tests：`5 passed in 1.60s`；全部快速回归：`73 passed in 8.02s`；whitespace PASS。
+- base 永远 index 0；候选 family 顺序与数量固定；seed/parameters 可复现。
+- joint-position 输入上的 structured EEF pose 候选被显式标 invalid，保留槽位且不静默替换。
+- gripper timing 只改变 gripper channel；仅 fixture，无正式数值。
+
+**Artifacts:**
+- 无实验 artifact。
+
+**Decisions:**
+- safety 前候选始终保留；invalid family 通过 `valid=false + invalid_reason` 记录，不回填其他候选。
+
+**Known limitations:**
+- structured pose 当前是固定 z/sine 工程 fixture；真实参数不得在没有 real bundle 时调优。
+
+**Blockers:**
+- 正式 candidate generation 仍 BLOCKED。
+
+**Next task:**
+- P2-T3：实现 action/velocity/joint/workspace/gripper safety constraints 与原因统计。
+
+---
+
+### 2026-07-13 — P2-T3
+
+**Task ID:** P2-T3
+**Status:** DONE（engineering only）
+**Goal:** 实现 action range、velocity、joint limits、workspace、gripper legality 和可选 collision precheck，并保存过滤前后动作及原因统计。
+**Files changed:**
+- `c3g/candidates/safety.py`
+- `c3g/candidates/__init__.py`
+- `tests/test_candidate_safety.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES="" C3G_DEVICE=cpu OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest tests/test_candidate_safety.py -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+git diff --check
+```
+
+**Test results:**
+- Task tests：`5 passed in 0.13s`；全部快速回归：`78 passed in 2.83s`；whitespace PASS。
+- 每个 rejection reason 可独立累计；多原因候选完整保留；upstream invalid 不被替换。
+- safe candidate 的 before/after safety actions 是独立只读记录，数值保持 exact；filter 不 clip。
+- workspace 需要显式 initial EEF context；collision precheck 为可选注入函数。
+
+**Artifacts:**
+- 无实验 artifact。
+
+**Decisions:**
+- 所有约束 fail closed；缺 workspace context 时不能假设安全。
+- P2 engineering 完成不改变 formal gate，mock/synthetic 结果不进入论文。
+
+**Known limitations:**
+- collision 是接口级 precheck，未连接真实几何引擎。
+
+**Blockers:**
+- 正式 P2 仍需 real Fresh Lineage Bundle strict PASS。
+
+**Next task:**
+- P3-T1：实现仿真接口抽象和 capability 缺失标记，仅使用 mock adapter 测试。
+
+---
+
+### 2026-07-13 — P3-T1
+
+**Task ID:** P3-T1
+**Status:** DONE（mock interface only）
+**Goal:** 定义 save/restore、action-chunk execution、progress、terminal success 与 failure-signal 仿真接口，并显式报告 capability 缺失。
+**Files changed:**
+- `c3g/sim/base.py`
+- `c3g/sim/mock.py`
+- `c3g/sim/__init__.py`
+- `tests/test_sim_interface.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES="" C3G_DEVICE=cpu OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest tests/test_sim_interface.py -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+git diff --check
+```
+
+**Test results:**
+- Task tests：`4 passed in 0.11s`；全部快速回归：`82 passed in 3.17s`；whitespace PASS。
+- mock save/restore/state hash、execution-prefix validation、progress/terminal/failure contract PASS。
+- capability 不存在时通过 `missing` 明确报告，不静默实现空值。
+- 未 import 或启动 LIBERO、robosuite、MuJoCo；没有真实仿真数值。
+
+**Artifacts:**
+- 无实验 artifact。
+
+**Decisions:**
+- mock adapter 明确是 deterministic fixture，不是论文环境；真实 adapter 缺失保持可见。
+
+**Known limitations:**
+- 当前没有 real simulator adapter，也没有验证 v2.9 snapshot schema 的 C3G implementation。
+
+**Blockers:**
+- real restore consistency 与正式 CCD 采集继续 BLOCKED。
+
+**Next task:**
+- P3-T2：实现通用 restore consistency test framework，并仅在 mock 上验收。
+
+---
+
+### 2026-07-13 — P3-T2
+
+**Task ID:** P3-T2
+**Status:** DONE（framework + mock only）
+**Goal:** 实现同一 snapshot、同一 action、至少三次执行的 restore consistency validator，失败即禁止正式 CCD。
+**Files changed:**
+- `c3g/sim/restore_validation.py`
+- `c3g/sim/__init__.py`
+- `tests/test_restore_consistency.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES="" C3G_DEVICE=cpu OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest tests/test_restore_consistency.py -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+git diff --check
+```
+
+**Test results:**
+- Task tests：`3 passed in 0.11s`；全部快速回归：`85 passed in 3.21s`；whitespace PASS。
+- deterministic mock 三次 initial/final state、progress、outcome exact PASS。
+- injected divergence 返回 FAIL 且 `formal_ccd_authorized=false`；缺 save/restore capability 返回 BLOCKED。
+- 未运行真实 restore 或仿真。
+
+**Artifacts:**
+- 无真实 restore report；只有测试内 report。
+
+**Decisions:**
+- real adapter 必须独立通过同一 framework 才能采集 CCD；v2.9 旧数值不会自动转写为 C3G PASS。
+
+**Known limitations:**
+- framework 当前比较 state hash、progress/outcome/failure；真实 adapter 还需定义完整 state closure hash。
+
+**Blockers:**
+- real restore consistency status=`NOT RUN`，正式 CCD 保持 BLOCKED。
+
+**Next task:**
+- P3-T3：实现 C3G-CCD schema、原子存储、resume 与完整性校验。
+
+---
+
+### 2026-07-13 — P3-T3
+
+**Task ID:** P3-T3
+**Status:** DONE（schema/store + fixture only）
+**Goal:** 实现每个 parent 独立读取的 C3G-CCD v1 schema、原子写入、resume、重复保护与完整性校验。
+**Files changed:**
+- `c3g/data/ccd_store.py`
+- `tests/test_ccd_store.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES="" C3G_DEVICE=cpu OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest tests/test_ccd_store.py -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+git diff --check
+```
+
+**Test results:**
+- Task tests：`3 passed in 1.22s`；全部快速回归：`88 passed in 5.68s`；whitespace PASS。
+- 每个 parent 目录包含 metadata JSON、candidate NPZ 与 integrity JSON；原子 rename 后才可见。
+- 相同 semantic fingerprint resume PASS；同 parent 冲突内容拒绝；数组篡改被 SHA 校验检测。
+- 未写真实 C3G-CCD 数据。
+
+**Artifacts:**
+- schema version=`c3g_ccd_v1`；仅测试临时目录。
+
+**Decisions:**
+- metadata 保留 before/after safety array keys、lineage ID、outcome censor 状态与 debug labels。
+- semantic fingerprint 与文件 integrity hash 分开，避免仅靠压缩容器字节判断内容身份。
+
+**Known limitations:**
+- 当前使用 JSON+NPZ，不依赖未安装的 Parquet/Zarr；规模化存储性能未测试。
+
+**Blockers:**
+- real CCD collection 仍需 real bundle + real restore PASS。
+
+**Next task:**
+- P3-T4：实现 bounded/resumable Branch Collector，仅运行 mock smoke。
+
+---
+
+### 2026-07-13 — P3-T4
+
+**Task ID:** P3-T4
+**Status:** DONE（bounded mock collection only）
+**Goal:** 实现受限、可恢复的 branch collector；每个 candidate 从同一 parent snapshot 执行，正式 terminal continuation 保持 fail closed。
+**Files changed:**
+- `c3g/collector.py`
+- `configs/mock_branch_debug.json`
+- `scripts/run_mock_branch_collection.py`
+- `tests/test_branch_collector.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES="" C3G_DEVICE=cpu OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest tests/test_branch_collector.py -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_mock_branch_collection.py \
+  --max-parent-states 2 --max-branches 4 --seed 0 --resume \
+  --output-dir outputs/mock_branch_collection \
+  --config configs/mock_branch_debug.json
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+git diff --check
+```
+
+**Test results:**
+- 首轮 smoke：2 parent × 4 branches PASS；record fingerprints 为 `37cde73a...9968`、`e4cac390...6617`。
+- 首次验收后发现跨进程 `--resume` 虽复用记录但错误报告 `written=true`；修复为显式检测已存在记录，未传 resume 时 fail closed，resume 时验证并报告 `written=false`。
+- 修复 resume 测试时发现 collector 结束后未恢复 parent snapshot，触发 `parent state hash does not match simulation snapshot`；使用 `try/finally` 闭合成功与异常路径。
+- 最终 task tests：`4 passed in 1.19s`；全部快速回归：`92 passed in 3.58s`；whitespace PASS。
+- 最终跨进程 resume：两个 parent 均 `status=PASS, written=false`。
+
+**Artifacts:**
+- `outputs/mock_branch_collection/`：2 个 mock parent CCD records；均标记 `DEBUG_ONLY/NOT_FOR_PAPER/MOCK_POLICY`，不进入论文。
+
+**Decisions:**
+- 仅允许 `short_horizon_only`；terminal collection 因没有冻结的 continuation policy 而拒绝。
+- collector 无论成功或异常都恢复 parent snapshot；resume 必须显式开启。
+
+**Known limitations:**
+- 使用 deterministic mock adapter 和 mock observations；未运行 LIBERO、MuJoCo、π0.5 或 provider。
+
+**Blockers:**
+- real restore consistency=`NOT RUN`；real Fresh Lineage Bundle=`BLOCKED`；正式 C3G-CCD 与正式 P2/P4 实验禁止。
+
+**Next task:**
+- P4-T1：只实现 Opportunity/Oracle 指标库和 synthetic unit tests；不得运行 P4-T3 正式 audit。
+
+---
+
+### 2026-07-13 — P4-T1
+
+**Task ID:** P4-T1
+**Status:** DONE（metrics implementation only）
+**Goal:** 实现 Base Success、Oracle@K、conditional Opportunity@K、成功候选数量、duplicate ratio、family-wise success 与 safety rejection rate。
+**Files changed:**
+- `c3g/metrics/__init__.py`
+- `c3g/metrics/opportunity.py`
+- `tests/test_opportunity_metrics.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES="" C3G_DEVICE=cpu OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest tests/test_opportunity_metrics.py -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+git diff --check
+```
+
+**Test results:**
+- Task tests：`6 passed in 0.05s`；全部快速回归：`98 passed in 3.58s`；whitespace PASS。
+- 手工 fixture 验证 Base=`0.5`、Oracle@4=`0.75`、Opportunity@4=`0.5`（分母为 2 个 base-failure pools）、成功候选均值=`1.5`。
+- duplicate 使用每 pool 有效 candidate action hash 的重复数 / 全部有效 candidates；safety rejection 使用 invalid / 全部 K candidates。
+- family-wise 指标只使用 safety-valid candidates；成功且 rejected 的矛盾输入直接拒绝。
+
+**Artifacts:**
+- 无 audit artifact；只有纯函数与单元测试。
+
+**Decisions:**
+- Opportunity@K 定义为 `P(any valid non-base success | base failure)`；无 base-failure pool 时返回 `None` 并记录 denominator=0。
+- `k` 只取 base-first prefix，且必须在每个 pool 中可用；重复 parent ID 与非法输入 fail closed。
+
+**Known limitations:**
+- 本轮未接入 CCD 文件读取器；没有计算任何真实或 legacy dataset 数值。
+
+**Blockers:**
+- P4-T3、正式 Oracle@K/Opportunity@K、Go/No-Go 与论文报告继续 BLOCKED，直到真实 Fresh Lineage Bundle strict PASS 且 real restore PASS。
+
+**Next task:**
+- P4-T2：仅对 synthetic/mock pools 运行 CPU smoke 并与手算表逐项核对；随后停止。
+
+---
+
+### 2026-07-13 — P4-T2
+
+**Task ID:** P4-T2
+**Status:** DONE（synthetic/mock hand-check only）
+**Goal:** 使用固定的 4-pool × 4-candidate synthetic fixture，在 CPU 上逐项复核 P4-T1 指标，不进入正式 Opportunity Audit。
+**Files changed:**
+- `configs/mock_opportunity_handcheck.json`
+- `scripts/run_mock_opportunity_audit.py`
+- `tests/test_mock_opportunity_audit.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES="" C3G_DEVICE=cpu OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest \
+  tests/test_mock_opportunity_audit.py tests/test_opportunity_metrics.py -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_mock_opportunity_audit.py \
+  --max-parent-states 4 --max-branches 4 --seed 0 \
+  --output-dir outputs/mock_opportunity_handcheck \
+  --config configs/mock_opportunity_handcheck.json
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_mock_opportunity_audit.py \
+  --max-parent-states 4 --max-branches 4 --seed 0 --resume \
+  --output-dir outputs/mock_opportunity_handcheck \
+  --config configs/mock_opportunity_handcheck.json
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+git diff --check
+```
+
+**Test results:**
+- P4 task tests：`8 passed in 9.04s`；最终全部快速回归：`100 passed in 11.19s`；whitespace PASS。
+- 手算与代码 exact/1e-12 tolerance 一致：Base=`0.5`；Oracle@4=`0.75`；Opportunity@4=`0.5`（base-failure denominator=`2`）；successful candidates mean=`1.5`。
+- duplicate ratio=`1/15=0.0666667`；safety rejection=`1/16=0.0625`；family counts/success 与注册配置一致。
+- resume 再次验证相同 metrics hash，并返回 `written=false`。
+- 最终 CPU Guard：selected device=`cpu`、`CUDA_VISIBLE_DEVICES=""`、`torch_cuda_available=false`；最终全量回归 `100 passed in 13.70s`。
+- 首次静态扫描命令因 shell 引号错误退出，修正后全仓扫描只命中两个故意的 CUDA 拒绝测试 fixture；生产代码范围 `c3g/ scripts/` 扫描 PASS，无 `.cuda()`、`from_pretrained` 或硬编码 CUDA device 入口。
+
+**Artifacts:**
+- `outputs/mock_opportunity_handcheck/`：JSON、CSV、Markdown 与 manifest。
+- manifest SHA256=`d0949a70a5964c8d622e80c9b848f6fee52bb7bdaeaca82f0a545a280f86174b`。
+- artifact labels=`DEBUG_ONLY/NOT_FOR_PAPER/SYNTHETIC_FIXTURE`；`formal_opportunity_audit=false`。
+
+**Decisions:**
+- CLI 固定并验证 4 parents、K=4、seed=0；其他组合直接拒绝，避免误用为通用或正式 audit runner。
+- 本轮 smoke 数值只证明指标代码与手算一致，不能用于 G1/G2 或任何论文 claim。
+
+**Known limitations:**
+- 数据完全 synthetic；没有读取 real/legacy CCD、没有 terminal simulator outcomes、没有 π0.5/provider。
+
+**Blockers:**
+- P4-T3、正式 Oracle/Opportunity、P5 critic training 及后续正式实验仍为 HARD BLOCKED。
+- 解锁条件：至少一个真实 Fresh Lineage Bundle strict validator PASS，且 real restore consistency PASS。
+
+**Next task:**
+- STOP。等待真实 Fresh Lineage Bundle 与 real restore evidence；不得进入 P4-T3、P5 或任何正式实验。
+
+---
+
+### 2026-07-13 — R1-T1
+
+**Task ID:** R1-T1
+**Status:** DONE（real adapter/schema implementation；real audit pending）
+**Goal:** 独立实现真实 LIBERO adapter 与完整状态闭合 schema，为受限真实 restore audit 建立 fail-closed 入口。
+**Files changed:**
+- `c3g/sim/libero.py`
+- `c3g/sim/libero_state.py`
+- `c3g/sim/__init__.py`
+- `scripts/run_real_libero_restore_audit.py`
+- `configs/real_libero_restore_smoke.json`
+- `tests/test_libero_state_schema.py`
+- `REAL_LIBERO_RESTORE_PROTOCOL.md`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES="" C3G_DEVICE=cpu OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MUJOCO_GL=osmesa
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -c \
+  'from libero.libero import benchmark; from libero.libero.envs import OffScreenRenderEnv'
+
+export MUJOCO_GL=egl PYOPENGL_PLATFORM=egl LIBGL_ALWAYS_SOFTWARE=1
+export MESA_LOADER_DRIVER_OVERRIDE=llvmpipe EGL_PLATFORM=surfaceless
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -c \
+  'from libero.libero import benchmark; from libero.libero.envs import OffScreenRenderEnv; print("DIRECT_LIBERO_IMPORT_PASS")'
+
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m py_compile \
+  c3g/sim/libero_state.py c3g/sim/libero.py \
+  scripts/run_real_libero_restore_audit.py tests/test_libero_state_schema.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest tests/test_libero_state_schema.py -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+git diff --check
+```
+
+**Test results:**
+- 初始 OSMesa preflight 失败：主机无 `libOSMesa`，PyOpenGL 报 `AttributeError: 'NoneType' object has no attribute 'glGetError'`；未进入仿真。
+- 第二次工程修复使用 Mesa software EGL：`MUJOCO_GL=egl`、`PYOPENGL_PLATFORM=egl`、`LIBGL_ALWAYS_SOFTWARE=1`、`MESA_LOADER_DRIVER_OVERRIDE=llvmpipe`；direct LIBERO import PASS。
+- 环境版本：LIBERO `0.1.1`、robosuite `1.4.0`、MuJoCo `3.6.0`、LeRobot `0.4.4`。
+- Schema task tests：`5 passed in 0.12s`；全部快速回归：`105 passed in 18.26s`；whitespace PASS。
+- 九类 closure（sim/model/controller/robot/wrapper/observable/task/rng/renderer）任一缺失、非 numeric 或 non-finite 均拒绝。
+
+**Artifacts:**
+- 尚无 real restore result；仅 protocol/config/code/tests。
+
+**Decisions:**
+- 不导入 sibling repo；只根据已审计 v2.9 思路独立实现 C3G schema。
+- 不使用 legacy `libero_runner.save_state/restore_state`；直接使用 LIBERO API。
+- 主机缺 OSMesa，因此登记 software EGL/llvmpipe 为 CPU renderer；MuJoCo `offsamples=0` 固定。
+
+**Known limitations:**
+- `get_task_progress` 目前只能使用 LIBERO binary task success；R1-T2 仍必须比较其 exact 值以及完整 closure/observation/action/failure signals。
+
+**Blockers:**
+- `REAL_RESTORE_PASS` 尚未生成；真实 Fresh Lineage 与 P4-T3 仍 BLOCKED。
+
+**Next task:**
+- R1-T2：执行注册的 1 task、2 parents、2 actions、3 repeats 真实 restore audit；任何不一致立即 hard stop。
+
+---
+
+### 2026-07-13 — R1-T2
+
+**Task ID:** R1-T2
+**Status:** DONE（`REAL_RESTORE_PASS`）
+**Goal:** 在真实 LIBERO CPU renderer 上完成注册的 2 parents × 2 deterministic actions × 3 repeats 状态恢复一致性 gate。
+**Files changed:**
+- `configs/real_libero_restore_smoke.json`
+- `REAL_LIBERO_RESTORE_PROTOCOL.md`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES="" C3G_DEVICE=cpu OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+export MUJOCO_GL=egl PYOPENGL_PLATFORM=egl LIBGL_ALWAYS_SOFTWARE=1
+export MESA_LOADER_DRIVER_OVERRIDE=llvmpipe
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/run_real_libero_restore_audit.py \
+  --config configs/real_libero_restore_smoke.json \
+  --max-parent-states 2 --actions-per-state 2 --repeats 3 \
+  --output-dir outputs/real_libero_restore_smoke
+
+export MUJOCO_GL=glx PYOPENGL_PLATFORM=glx LIBGL_ALWAYS_SOFTWARE=1
+export MESA_LOADER_DRIVER_OVERRIDE=llvmpipe
+xvfb-run -a -s '-screen 0 1024x768x24' \
+  /home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/run_real_libero_restore_audit.py \
+  --config configs/real_libero_restore_smoke.json \
+  --max-parent-states 2 --actions-per-state 2 --repeats 3 \
+  --output-dir outputs/real_libero_restore_smoke_retry1
+
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/check_cpu_only.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest tests/test_libero_state_schema.py -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+git diff --check
+```
+
+**Test results:**
+- 首轮 EGL run：`REAL_RESTORE_BLOCKED`，comparison_count=0；robosuite 将空 `CUDA_VISIBLE_DEVICES` 解析为 EGL device list，报 `ValueError: invalid literal for int() with base 10: ''`。失败目录完整保留。
+- CPU GLX preflight：真实 LIBERO environment、assets、双相机 observation 与固定 init state 创建 PASS；未加载 policy。
+- retry1：`REAL_RESTORE_PASS`；4/4 parent/action comparisons 的 initial/final closure hash、initial/final observation hash、progress、terminal success、failure signals、executed action hash 与 prefix 全部 exact。
+- 共 12 次 action replay；execution prefix=`5`；progress tolerance=`0.0`。
+- 每个 parent snapshot=`203` fields：sim 8、model 2、controller 40、robot 19、wrapper 3、observable 124、task 4、rng 2、renderer 1。
+- Task tests：`5 passed in 0.15s`；全量：`105 passed in 14.40s`；CPU Guard PASS；whitespace PASS。
+
+**Artifacts:**
+- 失败现场：`outputs/real_libero_restore_smoke/`，status=`REAL_RESTORE_BLOCKED`。
+- 有效 gate：`outputs/real_libero_restore_smoke_retry1/`。
+- 有效 manifest SHA256=`59c21e992c502ef1ab9e451d85bef50c4073c94af47f721240efb8a056296029`。
+- repeat rows SHA256=`4d5809da2254c8837a9eaf28302bf4485e66b5752d1c6bdc67856de9de88b396`。
+
+**Decisions:**
+- software GLX/llvmpipe 是本机唯一满足空 CUDA visibility 的可用真实 renderer；`xvfb-run` 只作为前台临时 display wrapper。
+- `xvfb-run` cleanup 报已退出 Xvfb PID 并返回 1，但 Python audit 与 manifest 完整；最终状态以已校验 manifest 内 `REAL_RESTORE_PASS` 为准。
+- 旧 v2.9 数值未继承；该 PASS 完全来自 C3G 独立 runner 和新 snapshot schema。
+
+**Known limitations:**
+- 只覆盖一个 task、两个 init states 和两个小 deterministic actions；这是 Fresh Lineage 解锁 gate，不是论文 Opportunity 实验。
+
+**Blockers:**
+- real Fresh Lineage Bundle 仍为 0；P4-T3 仍需 external service identity/determinism 与 strict bundle PASS。
+
+**Next task:**
+- R2-T1：实现并运行外部 policy service health/identity/inference preflight；服务不存在时完成 R2-T2 入口后停止。
+
+---
+
+### 2026-07-13 — R2-T1
+
+**Task ID:** R2-T1
+**Status:** DONE（client/preflight implementation）；`EXTERNAL_POLICY_SERVICE_REQUIRED`
+**Goal:** 在禁止本地加载或启动 π0.5 的条件下，实现用户管理外部策略服务的 health、immutable identity、inference echo 与三次固定输入确定性 gate，并执行真实 service availability preflight。
+**Files changed:**
+- `c3g/policy/service_preflight.py`
+- `c3g/policy/__init__.py`
+- `configs/external_policy_identity.json`
+- `scripts/preflight_external_policy_service.py`
+- `scripts/check_policy_determinism.py`
+- `tests/test_policy_service_preflight.py`
+- `EXTERNAL_POLICY_HANDOFF.md`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES="" C3G_DEVICE=cpu OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest \
+  tests/test_policy_service_preflight.py -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/preflight_external_policy_service.py \
+  --config configs/external_policy_identity.json \
+  --output outputs/external_policy_preflight.json
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/check_policy_determinism.py \
+  --config configs/external_policy_identity.json --repeats 3 --seed 0 \
+  --output outputs/external_policy_determinism.json
+git diff --check
+```
+
+**Test results:**
+- 首次 task test：`4 passed, 1 failed`；失败仅是测试预期错误文本为 `SHA256`，而生产 validator 正确返回 `must be explicit and must not be UNKNOWN`。修正断言后 task tests：`5 passed in 0.22s`。
+- 全量回归：`110 passed in 13.98s`；whitespace PASS。
+- Mock transport 覆盖：healthy/identity PASS、identity drift 拒绝、三次 action hash 不一致拒绝、未配置 identity fail closed、UNKNOWN hash 拒绝。
+- 真实 endpoint `http://127.0.0.1:8765` 两条 preflight 均退出码 0，并明确输出 `EXTERNAL_POLICY_SERVICE_REQUIRED`；原始原因：`URLError: <urlopen error [Errno 111] Connection refused>`。
+
+**Artifacts:**
+- `outputs/external_policy_preflight.json`
+- `outputs/external_policy_determinism.json`
+- 两个 artifact 均记录 `collection_authorized=false`、`service_started_by_client=false`、`local_policy_loaded=false`。
+
+**Decisions:**
+- C3G 只实现 HTTP client，不具备启动、重启或本地加载策略的代码路径。
+- 每个 inference response 必须回显 observation SHA、request ID 和完整 immutable policy/preprocessor/postprocessor/normalization identity；任一 drift 立即拒绝。
+- 正式服务 identity 尚未由用户填写，且 endpoint 当前拒绝连接；不得用 mock identity 或本地 π0.5 代替。
+
+**Known limitations:**
+- 当前只完成 client 和离线 mock contract validation；没有获得任何真实策略 action。
+
+**Blockers:**
+- 真实 policy service 不可用，三次固定输入 action determinism 尚无法在真实 provider 上执行。
+- R2-T2 只能完成真实采集入口、readiness 和 strict validator 工程；实际 real Fresh Lineage Bundle 必须保持 0。
+
+**Next task:**
+- R2-T2：完成 real Fresh Lineage smoke config、原子采集入口与 readiness recheck；若 service 仍不可用，标记 `BLOCKED_SERVICE_REQUIRED` 并停止。
+
+---
+
+### 2026-07-13 — R2-T2
+
+**Task ID:** R2-T2
+**Status:** DONE（collection/readiness engineering）；actual collection `BLOCKED_SERVICE_REQUIRED`
+**Goal:** 建立只在 CPU、clean commit、真实 restore PASS、外部策略 identity/determinism PASS 和冻结 collection config 全部满足后才允许创建真实 Fresh Lineage Bundle 的原子入口。
+**Files changed:**
+- `c3g/data/atomic_bundle_writer.py`
+- `c3g/data/real_fresh_lineage.py`
+- `c3g/data/__init__.py`
+- `c3g/sim/libero.py`
+- `configs/real_fresh_lineage_smoke.json`
+- `scripts/collect_real_fresh_lineage_smoke.py`
+- `scripts/recheck_real_collection_readiness.py`
+- `tests/test_real_collection_readiness.py`
+- `REAL_FRESH_LINEAGE_RUNBOOK.md`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES="" C3G_DEVICE=cpu OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m py_compile \
+  c3g/data/atomic_bundle_writer.py c3g/data/real_fresh_lineage.py \
+  c3g/sim/libero.py scripts/recheck_real_collection_readiness.py \
+  scripts/collect_real_fresh_lineage_smoke.py tests/test_real_collection_readiness.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest \
+  tests/test_real_collection_readiness.py tests/test_atomic_bundle_writer.py \
+  tests/test_fresh_lineage.py -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/check_cpu_only.py
+git diff --check
+git commit -m "feat: add real Fresh Lineage collection gate"
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/recheck_real_collection_readiness.py \
+  --config configs/real_fresh_lineage_smoke.json \
+  --output outputs/real_collection_readiness.json
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/collect_real_fresh_lineage_smoke.py \
+  --config configs/real_fresh_lineage_smoke.json
+```
+
+**Test results:**
+- R2-T2 task tests：`12 passed in 0.85s`。
+- 全量回归：`114 passed in 12.29s`；CPU Guard PASS；whitespace PASS。
+- Readiness 顺序结果：frozen config PASS；clean Git commit `7922807404bf8ddd2a5ae4729f5b658a6ef18550` PASS；registered real restore manifest `59c21e99...6029` PASS；external policy identity/determinism BLOCKED。
+- Readiness 与 collector 两个入口均退出码 0，并返回 `BLOCKED_SERVICE_REQUIRED`；没有 import/create LIBERO environment，也没有调用 inference endpoint。
+- `outputs/real_fresh_lineage_smoke` 不存在；`.real_fresh_lineage_smoke.tmp` 不存在；no-half-bundle gate PASS。
+
+**Artifacts:**
+- `outputs/real_collection_readiness.json`：`collection_authorized=false`、`real_restore_pass=true`、`local_policy_loaded=false`、`service_started_by_collector=false`。
+- 原子 writer/strict validator 已登记 before/after safety arrays、observation bytes/hash、snapshot closure、request hash、policy/processor/normalization identity、environment identity、collector commit/config 与 bundle SHA。
+- 本轮真实 Fresh Lineage Bundle 数量仍为 `0`。
+
+**Decisions:**
+- 真实 smoke 固定为 `libero_spatial task 0`、2 parents、4 candidates、environment seeds `20260713/20260714`、candidate seeds `0..3`、chunk 由服务 identity 决定、execution prefix `20`。
+- 只有 `REAL_COLLECTION_READY` 才能进入 software-GLX 前台采集；任何异常删除 sibling temporary collection directory。
+- observation bytes 与每个 provider request 的 SHA 一致性在原子 collection 内再次 hard-check；service 尚未通过时不伪造该 PASS。
+
+**Known limitations:**
+- 真实 service 没有启动且 immutable identity 尚未配置，因此实际采集路径未被执行；真实 strict bundle validation 只有 fixture coverage，不能写成 real PASS。
+
+**Blockers:**
+- `R3-T1 = BLOCKED_SERVICE_REQUIRED`。
+- P4-T3、2×4 factual smoke、20-parent K=8 Opportunity Audit、G1/G2、P5/P6/P7 全部 NOT RUN / BLOCKED。
+
+**Next task:**
+- STOP。用户唯一需要执行的接入步骤：启动用户管理的 frozen policy HTTP service，并将其完整 immutable identity 写入 `configs/external_policy_identity.json`；随后从两条 service preflight 重新开始。
+
+---
+
+### 2026-07-13 — R3-T1
+
+**Task ID:** R3-T1
+**Status:** BLOCKED_SERVICE_REQUIRED
+**Goal:** 采集首个 2-parent × 4-candidate real Fresh Lineage Bundle。
+**Result:** NOT RUN。外部 service endpoint `http://127.0.0.1:8765` connection refused，且 `expected_identity` 尚未由用户配置。没有 bundle、仿真、provider inference、Opportunity Audit 或训练被执行。
+
+**Next task:**
+- 等待用户管理的 frozen policy service 与 immutable identity；不得进入 P4-T3。
+
+---
+
+### 2026-07-13 — S1 External Policy Service Preflight（retry after user service-start notice）
+
+**Task ID:** S1
+**Status:** `POLICY_SERVICE_PREFLIGHT_FAIL` / `EXTERNAL_POLICY_SERVICE_REQUIRED`
+**Goal:** 从 clean CPU-only 仓库开始，验证用户管理 frozen policy service 的 health、预注册 immutable identity 和同输入三次 action determinism。
+**Files changed:**
+- `c3g/data/__init__.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+cd /home/yixiuhong/C3G
+export CUDA_VISIBLE_DEVICES="" C3G_DEVICE=cpu OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+export MUJOCO_GL=osmesa
+git status --short
+git log --oneline -8
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/check_cpu_only.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+
+# read-only endpoint reachability check
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python - <<'PY'
+# GET http://127.0.0.1:8765/health and /identity using urllib
+PY
+
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/preflight_external_policy_service.py \
+  --config configs/external_policy_identity.json \
+  --output outputs/external_policy_preflight_s1.json
+
+# after circular-import repair
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest \
+  tests/test_policy_service_preflight.py tests/test_real_collection_readiness.py -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/preflight_external_policy_service.py \
+  --config configs/external_policy_identity.json \
+  --output outputs/external_policy_preflight_s1_retry1.json
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/check_policy_determinism.py \
+  --config configs/external_policy_identity.json --repeats 3 --seed 0 \
+  --output outputs/external_policy_determinism_s1_retry1.json
+```
+
+**Test results:**
+- 起始工作树 clean；CPU Guard PASS；起始全量回归 `114 passed in 14.87s`。
+- `/health`：`URLError: <urlopen error [Errno 111] Connection refused>`。
+- `/identity`：`URLError: <urlopen error [Errno 111] Connection refused>`。
+- 第一次正式 preflight 暴露普通工程错误：`ImportError: cannot import name 'ExternalPolicyServiceClient' from partially initialized module`；原因是 `c3g.data.__init__` 的 convenience export 与 policy client 循环导入。失败现场保留在终端日志；未生成结果文件。
+- 修复为不在 package `__init__` eager-import real collector 后，相关 tests `9 passed in 0.21s`。
+- retry1 identity preflight 和 determinism 命令均明确输出 `EXTERNAL_POLICY_SERVICE_REQUIRED`；两个命令退出码均为 0，但 `collection_authorized=false`。
+- `configs/external_policy_identity.json` 仍为 `expected_identity: null`；没有猜测、抓取或自动写入服务 identity。
+
+**Artifacts:**
+- `outputs/external_policy_preflight_s1_retry1.json`
+- `outputs/external_policy_determinism_s1_retry1.json`
+- 两者均记录 `service_available=false`、`local_policy_loaded=false`、`service_started_by_client=false`。
+
+**Decisions:**
+- 服务在注册的 `http://127.0.0.1:8765` endpoint 对当前 C3G 进程不可达，因此无法执行 immutable identity exact comparison，也无法合法发出三次 inference。
+- 未尝试其他端口、未修改 endpoint、未自动注册 identity、未启动本地 π0.5。
+
+**Known limitations:**
+- 用户报告服务已启动，但当前执行环境观测到 connection refused；可能是服务监听地址、端口或网络 namespace 与注册配置不一致，尚未验证。
+
+**Blockers:**
+- S1 未通过；S2 real Fresh Lineage、S3 real CCD、S4-S7 Opportunity Pilot 与 G1/G2 全部 NOT RUN。
+
+**Next task:**
+- STOP。等待用户使预注册 endpoint 对 C3G 可达，并在运行前提供已经预注册的完整 immutable identity；随后从 S1 重跑。
+
+---
+
+### 2026-07-13 — S1-D1 External Policy Service reachability diagnosis
+
+**Task ID:** S1-D1
+**Status:** `SERVICE_ROOT_CAUSE_UNRESOLVED`
+**Goal:** 只读解释用户报告 service 已启动、但 C3G 对预注册 `127.0.0.1:8765` 仍观察到 connection refused 的原因；不启动、停止、重启或扫描服务。
+**Files changed:**
+- `SERVICE_REACHABILITY_DIAGNOSIS.md`
+- `outputs/service_reachability_diagnosis.json`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES="" C3G_DEVICE=cpu OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+hostname
+id -un; id -u
+readlink /proc/self/ns/net
+readlink /proc/1/ns/net
+cat /proc/self/cgroup
+git rev-parse HEAD
+git status --short
+cat configs/external_policy_identity.json
+ss -ltnp
+
+# sanitized /proc cmdline scan; only 8765/policy/pi0/uvicorn/gunicorn matches
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python - <<'PY'
+# read-only, secret-like command arguments redacted before output
+PY
+
+docker ps --no-trunc --format '{{json .}}'
+podman ps --no-trunc --format json
+ss -ltnp '( sport = :8765 )'
+fuser -n tcp 8765
+ip -brief address show
+
+# exact GET requests to the registered endpoint only
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python - <<'PY'
+# GET /health and /identity using urllib, timeout from registered config
+PY
+
+sha256sum SERVICE_REACHABILITY_DIAGNOSIS.md \
+  outputs/service_reachability_diagnosis.json
+python -m json.tool outputs/service_reachability_diagnosis.json >/dev/null
+```
+
+**Test results / evidence:**
+- hostname=`gpu03`；user/uid=`yixiuhong/1054`；self network namespace=`net:[4026531840]`。
+- 初始 Git commit=`6d0565f575af1ece48a7ac92dec3ebf1880d32f2`；worktree clean。
+- `ss` 与 `fuser` 都没有发现 TCP 8765 listener。
+- `GET /health` 与 `GET /identity` 均为 `URLError: [Errno 111] Connection refused`。
+- 用户已有 PID `2108359` 是同 namespace 下的 `ghostguard` terminal pilot，不是 HTTP service，未监听 8765；Codex 没有触碰该进程。
+- root-owned uvicorn 命令行明确监听 8091，但没有 frozen policy/C3G identity 证据；不能把它当作唯一实际 endpoint。
+- Docker CLI 存在，但当前用户访问 daemon socket permission denied；Podman container list 为空。
+- JSON parse PASS；`git diff --check` PASS。
+- S1-D1 related tests：`9 passed in 0.27s`；全量回归：`114 passed in 78.66s`；CPU Guard PASS。
+- 最终回归因两条前台 pytest 调用短暂重叠而明显慢于历史约 10–15 秒；进程均自然完成，未自动 kill、未重试实验，最终日志完整且无失败。
+
+**Artifacts:**
+- `SERVICE_REACHABILITY_DIAGNOSIS.md` SHA256=`4ae2bfd9a5d8cc1d8c8ad7612c608e1b1f1b5cb31d548a871842d8525b66b541`。
+- `outputs/service_reachability_diagnosis.json` SHA256=`f4346e67bda51af5aa88361c8c1e34519aeaeec19652416c806269568e59740e`。
+- 原始检查日志：`outputs/s1_d1_task_tests.log`、`outputs/s1_d1_full_tests.log`、`outputs/s1_d1_cpu_guard.log`、`outputs/s1_d1_diff_check.log`。
+- artifact 明确记录 `service_started_by_codex=false`、`local_policy_loaded=false`。
+
+**Decisions:**
+- 没有证据唯一支持替代 endpoint，故没有修改 `configs/external_policy_identity.json`。
+- 当前证据只能证明 C3G namespace 内 8765 无 listener；不能在无 Docker/其他 host 证据时武断区分“未启动”和“network namespace mismatch”，因此保守分类为 `SERVICE_ROOT_CAUSE_UNRESOLVED`。
+
+**Known limitations:**
+- 无 Docker daemon 只读权限，无法审计潜在容器内未发布端口；也没有用户提供的 service PID、host 或 deployment manifest。
+
+**Blockers:**
+- S1-D1 非 `SERVICE_REACHABLE`；S1-D2、S1-D3、R3-T1、S3、S4、P4-T3 均 NOT RUN。
+
+**Next task:**
+- STOP。需要用户提供/修复与 C3G 同一可达 namespace 的 registered endpoint，或提供唯一的 service PID/container/host+port deployment evidence；之后从 S1-D1 重跑。
+
+---
+
+### 2026-07-13 — Task 1 / S1-D1 rerun with promised deployment evidence
+
+**Task ID:** Task 1 / S1-D1 rerun
+**Status:** `SERVICE_PROCESS_NOT_FOUND`
+**Goal:** 使用用户承诺的 deployment identity/report、PID/container、host/bind/port 证据重新闭合 registered endpoint，并只在 `SERVICE_REACHABLE` 时继续。
+**Files changed:**
+- `SERVICE_REACHABILITY_DIAGNOSIS_RERUN.md`
+- `outputs/service_reachability_diagnosis_rerun.json`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES="" C3G_DEVICE=cpu OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+git status --short
+git rev-parse HEAD
+git log --oneline -6
+cat configs/external_policy_identity.json
+
+rg --files /home/yixiuhong | rg \
+  'FROZEN_POLICY_DEPLOYMENT_IDENTITY.json|POLICY_SERVICE_DEPLOYMENT_REPORT.md'
+find /home/yixiuhong -maxdepth 5 -type f \
+  \( -name FROZEN_POLICY_DEPLOYMENT_IDENTITY.json \
+  -o -name POLICY_SERVICE_DEPLOYMENT_REPORT.md \)
+
+hostname
+id -un
+readlink /proc/self/ns/net
+ss -ltnp '( sport = :8765 )'
+
+# bounded /proc scan: exact literal 8765 only; no port scan
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python - <<'PY'
+# report persistent cmdlines containing registered port
+PY
+
+# exact registered GET requests only
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python - <<'PY'
+# GET http://127.0.0.1:8765/health and /identity
+PY
+
+sha256sum SERVICE_REACHABILITY_DIAGNOSIS_RERUN.md \
+  outputs/service_reachability_diagnosis_rerun.json
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m json.tool \
+  outputs/service_reachability_diagnosis_rerun.json >/dev/null
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest \
+  tests/test_policy_service_preflight.py tests/test_real_collection_readiness.py -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/check_cpu_only.py
+git diff --check
+git status --short
+```
+
+**Exit codes / test results:**
+- deployment evidence searches completed but returned no matching files。
+- related tests：exit 0，`9 passed in 15.73s`。
+- full tests：exit 0，`114 passed in 181.65s`；运行变慢但自然完成，无 retry/kill。
+- CPU Guard：exit 0；selected device=`cpu`、`CUDA_VISIBLE_DEVICES=""`、`torch_cuda_available=false`。
+- JSON parse：exit 0；`git diff --check`：exit 0。
+
+**Reachability evidence:**
+- initial commit=`fc51f2158543f9e71cbd208d2e8a9f6bcae6b53c`；initial worktree clean。
+- hostname=`gpu03`；network namespace=`net:[4026531840]`。
+- `FROZEN_POLICY_DEPLOYMENT_IDENTITY.json`：MISSING。
+- `POLICY_SERVICE_DEPLOYMENT_REPORT.md`：MISSING。
+- TCP 8765 listener：absent；持久 8765 process：absent（唯一命中为本次诊断 shell 自身）。
+- registered `/health` 与 `/identity`：均 `[Errno 111] Connection refused`。
+- `expected_identity` 仍为 null；没有修改 endpoint 或 identity。
+
+**Artifacts:**
+- `SERVICE_REACHABILITY_DIAGNOSIS_RERUN.md` SHA256=`34aac1e54231ab1f705d426174ee51fee10e856d4450f228a801ffec31a1e180`。
+- `outputs/service_reachability_diagnosis_rerun.json` SHA256=`3d4dc73060a4a0f278b3ebe936692b1e4c16ed9cefc2fd86bea4af9b86cf44d0`。
+
+**Decisions:**
+- Task 1 只有 `SERVICE_REACHABLE` 才能继续；当前 endpoint、contract response 和唯一 deployment provenance 均未通过，因此立即停止。
+- 没有使用 8091 或其他无证据 endpoint；没有端口扫描；没有启动服务；没有加载本地 π0.5。
+
+**Blockers:**
+- S1-D2 identity audit、S1-D3 inference determinism、R3-T1 Fresh Lineage 全部 NOT RUN。
+
+**Next task:**
+- 用户需要把两份权威 deployment 文件放入可读工作区，并确保其中登记的唯一 endpoint 从 gpu03 当前 namespace 可达；随后再次从 Task 1 重跑。
+
+---
+
+### 2026-07-13 23:05 — S1-D0 / S1-D1 / S1-D2 frozen policy registration
+
+**Task ID:** S1-D0 / S1-D1 / S1-D2
+**Status:** `S1_D2_IDENTITY_REGISTERED`
+**Goal:** 在 C3G CPU-only 客户端中核验权威部署证据，只访问唯一登记 endpoint，保存原始响应并完成 immutable identity 原子注册。
+
+**Files changed:**
+- `FROZEN_POLICY_DEPLOYMENT_IDENTITY.json`（新增权威文件，内容未由在线响应生成）
+- `POLICY_SERVICE_DEPLOYMENT_REPORT.md`（新增权威部署报告）
+- `c3g/policy/registration.py`
+- `scripts/register_external_policy_service.py`
+- `tests/test_policy_service_registration.py`
+- `configs/external_policy_identity.json`
+- `POLICY_SERVICE_REACHABILITY_REPORT.md`
+- `POLICY_SERVICE_REGISTRATION_REPORT.md`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+cd /home/yixiuhong/C3G
+export CUDA_VISIBLE_DEVICES=""
+export C3G_DEVICE=cpu
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+export MUJOCO_GL=osmesa
+
+git status --short
+git log --oneline -8
+sha256sum FROZEN_POLICY_DEPLOYMENT_IDENTITY.json POLICY_SERVICE_DEPLOYMENT_REPORT.md
+test -f /home/yixiuhong/c3g_policy_service/deployment/POLICY_SERVICE_SOURCE_AUDIT.md
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/check_cpu_only.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+
+curl --silent --show-error --max-time 5 \
+  --output outputs/policy_service_registration/health_response.raw.json \
+  --write-out '%{http_code}' http://127.0.0.1:8765/health
+curl --silent --show-error --max-time 5 \
+  --output outputs/policy_service_registration/identity_response.raw.json \
+  --write-out '%{http_code}' http://127.0.0.1:8765/identity
+
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest \
+  tests/test_policy_service_registration.py tests/test_policy_service_preflight.py -q
+
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/register_external_policy_service.py \
+  --config configs/external_policy_identity.json \
+  --authority FROZEN_POLICY_DEPLOYMENT_IDENTITY.json \
+  --expected-authority-sha256 88cfb8dac7ce26523fe5eb715f8683b38ed69fa7217319fa3be6018445e05559 \
+  --health-response outputs/policy_service_registration/health_response.raw.json \
+  --identity-response outputs/policy_service_registration/identity_response.raw.json \
+  --output-dir outputs/policy_service_registration \
+  --probe-time 2026-07-13T23:02:12+08:00 \
+  --health-http-status 200 --identity-http-status 200
+```
+
+**Exit codes / test results:**
+- 起始 Git 工作树在提交两份用户提供的权威文件后 clean；authority commit=`f1d3f46`。
+- frozen identity SHA256=`88cfb8dac7ce26523fe5eb715f8683b38ed69fa7217319fa3be6018445e05559`，与预注册值 exact。
+- CPU Guard exit 0：device=`cpu`、`CUDA_VISIBLE_DEVICES=""`、`torch_cuda_available=false`。
+- S1-D0 全量回归 exit 0：`114 passed in 86.33s`。
+- S1-D1 attempt 1：`/health` HTTP 200、`/identity` HTTP 200；无需 retry。
+- 注册定向测试 exit 0：`8 passed in 1.73s`。
+- S1-D2 注册命令 exit 0：`S1_D1_REACHABILITY_PASS`、`S1_D2_IDENTITY_REGISTERED`。
+- 注册后全量回归 exit 0：`117 passed in 47.97s`；CPU Guard 与 `git diff --check` 均 exit 0。
+
+**Artifacts / exact identity:**
+- health raw SHA256=`210b076dd58f1645fa92ec0a4e3716141438db5221bad283e29ff768abd1d43f`。
+- identity raw SHA256=`0bc717c81331a91bfed62a9852920f5dce6d2ed2ded7381d1eb43b23b8cff57d`。
+- registered config SHA256=`c461744cbddee0dbc6b81491eb8c17400d523c5e1dabc121897bc7bea7d15e89`。
+- service runtime PID=`963750`（仅运行日志，不属于 immutable identity）。
+- checkpoint SHA256=`279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c`。
+- service code commit=`c931b7908bbf11f4e70ea1c518d7a4ea80e4aa55`。
+- normalization=`lerobot-quantiles-sha256:e2007a17900c64a3992f8a3af45169815466131f6fcace8281e15db30cc22b37`。
+- action space/chunk=`eef_delta` / `50x7`。
+
+**Decisions:**
+- 唯一访问 endpoint 为 `http://127.0.0.1:8765`；没有扫描、猜测或使用 8091。
+- frozen authority、live identity 与注册后 config 的 10 个合同字段全部 exact；mandatory evidence 全部 `PROVEN`。
+- 在线响应没有覆盖或修正 frozen authority；配置只在完整比较通过后原子写入。
+- C3G 没有启动/修改服务，没有加载本地 policy，没有运行仿真或论文实验。
+- S1-D0 首次 CPU Guard 因压缩文件系统冷启动没有立即返回，又启动了一个同样只读的前台 guard；两者均自然完成，未形成后台任务或状态修改。后续未重复启动验收进程。
+
+**Known limitations:**
+- S1-D3 真实 LIBERO observation 的三次 C3G provider determinism probe 尚未执行。
+- Fresh Lineage、CCD、Opportunity、G1/G2、critic 均未运行。
+
+**Blockers:**
+- 当前无 S1-D1/D2 blocker；后续必须先通过 S1-D3。
+
+**Next task:**
+- S1-D3：使用同一真实 LIBERO observation/instruction/seed 完成三次 C3G-side determinism probe；失败立即停止。
+
+---
+
+### 2026-07-13 23:11 — S1-D3 real observation provider probe
+
+**Task ID:** S1-D3
+**Status:** `S1_D3_ACTION_CONTRACT_MISMATCH` / HARD STOP
+**Goal:** 使用同一真实 LIBERO observation、instruction 与 seed，经 C3G `HttpPolicyProvider` 请求三次冻结服务，并在执行前验证 raw/post action、identity、shape、dtype、finite、normalization 与 action-space contract。
+
+**Files changed:**
+- `c3g/policy/http_provider.py`
+- `scripts/probe_real_policy_determinism.py`
+- `tests/test_policy_providers.py`
+- `C3G_POLICY_SERVICE_PREFLIGHT_FAIL.md`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES=""
+export C3G_DEVICE=cpu
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+
+# 定向 compile/tests
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m py_compile \
+  c3g/policy/http_provider.py scripts/probe_real_policy_determinism.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest \
+  tests/test_policy_providers.py tests/test_policy_service_preflight.py \
+  tests/test_real_collection_readiness.py -q
+
+# Attempt 1：按请求使用 OSMesa
+export MUJOCO_GL=osmesa
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/probe_real_policy_determinism.py \
+  --config configs/external_policy_identity.json \
+  --output outputs/external_policy_preflight.json \
+  --determinism-output outputs/external_policy_determinism.json \
+  --repeats 3 --seed 0
+
+# Attempt 2：复用已锁定 REAL_RESTORE_PASS 的 CPU software GLX path
+export MUJOCO_GL=glx PYOPENGL_PLATFORM=glx LIBGL_ALWAYS_SOFTWARE=1
+export MESA_LOADER_DRIVER_OVERRIDE=llvmpipe
+xvfb-run -a -s '-screen 0 1024x768x24' \
+  /home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/probe_real_policy_determinism.py \
+  --config configs/external_policy_identity.json \
+  --output outputs/external_policy_preflight.json \
+  --determinism-output outputs/external_policy_determinism.json \
+  --repeats 3 --seed 0
+```
+
+**Exit codes / test results:**
+- 首次定向测试 exit 1：新增 fixture 使用非 SHA256 占位字符串，被严格 identity validator 正确拒绝；计普通工程修复 1 次。
+- fixture 修复后定向测试 exit 0：`18 passed in 0.37s`。
+- OSMesa attempt exit 1，发生在 LIBERO import/reset 前：`AttributeError: 'NoneType' object has no attribute 'glGetError'`；主机 `ldconfig` 无 `libOSMesa`。没有服务 inference。
+- software GLX attempt exit 1；真实 observation 与首个服务响应成功获得，但在任何 action 执行前触发：`c3g.action.adapter.ActionAdapterError: gripper command exceeds configured range`。
+- 硬停止后的全量回归 exit 0：`118 passed in 20.86s`；CPU Guard exit 0；`git diff --check` exit 0。
+
+**Artifacts / failure scene:**
+- `C3G_POLICY_SERVICE_PREFLIGHT_FAIL.md`。
+- 旧 `outputs/external_policy_preflight.json` 与 `outputs/external_policy_determinism.json` 的 mtime 仍为 17:45，状态仍是历史 `EXTERNAL_POLICY_SERVICE_REQUIRED`；本轮脚本在 PASS 前不会原子覆盖，因此它们没有被误写成当前 PASS。
+- 本轮未生成 `C3G_POLICY_SERVICE_PREFLIGHT_PASS`。
+
+**Decisions:**
+- postprocessed action 已由服务声明为 environment `eef_delta` action；C3G 不允许再次 normalization、静默 clipping 或放宽 gripper `[-1,1]` validator。
+- action contract mismatch 属于用户指定的立即停止条件。剩余两次 determinism request、readiness、Fresh Lineage、CCD、Opportunity 和 G1/G2 全部停止。
+- C3G 保持空 CUDA；没有启动、修改或重启服务，没有加载本地 π0.5，没有执行任何候选动作。
+
+**Known limitations:**
+- 因首个 response 在 action validator 处失败，本轮没有可合法认证的三次 raw/post hash exact 结果。
+- 失败脚本没有在异常前保存 action payload/metadata；不得从缺失证据推断超界幅度或修复方式。
+
+**Blockers:**
+- 服务端 postprocessor/action-space contract 与 C3G 冻结 `EEFDeltaAdapter` 不一致。必须由用户提供权威解释或修复服务部署证据；C3G 不能自行改变 action semantics。
+
+**Next task:**
+- STOP。不得运行 S2/S3/S4/S5/S6、P5/P6/P7 或任何正式实验。若用户修复并重新冻结服务 action contract，必须从 S1-D1 全部重跑。
+
+---
+
+### 2026-07-14 17:20 — S1-D3A Action Contract Root-Cause Audit
+
+**Task ID:** S1-D3A / A0–A7
+**Status:** `ACTION_CONTRACT_PATCH_READY_RESTART_REQUIRED`
+**Goal:** 在不执行动作、不重启服务、不加载本地 π0.5 的边界内，精确定位 v1 服务
+`postprocessed_action_chunk`、可信 LIBERO runner 与 C3G validator 的夹爪语义差异；根因明确后实现
+服务/C3G v2 三阶段动作合同。
+
+**Files changed (C3G commit `859b6251e419053f4dc831c10dedb89d6ad12bf2`):**
+- `ACTION_CONTRACT_ROOT_CAUSE_REPORT.md`
+- `HTTP_POLICY_SERVICE_CONTRACT.md`
+- `c3g/action/contract_audit.py`
+- `c3g/data/fresh_lineage.py`
+- `c3g/data/fresh_lineage_validator.py`
+- `c3g/data/real_fresh_lineage.py`
+- `c3g/policy/http_provider.py`
+- `c3g/policy/registration.py`
+- `c3g/policy/service_preflight.py`
+- `configs/external_policy_identity_v2.required_fields.json`
+- `scripts/audit_action_contract_response.py`
+- `scripts/compare_official_action_path.py`
+- `scripts/finalize_action_contract_root_cause.py`
+- `scripts/prepare_fresh_lineage_collection.py`
+- `scripts/probe_real_policy_determinism.py`
+- `tests/test_action_contract_audit.py`
+- `tests/test_fresh_lineage.py`
+- `tests/test_policy_providers.py`
+- `tests/test_policy_service_preflight.py`
+- `tests/test_policy_service_registration.py`
+
+**Service patch:**
+- repo=`/home/yixiuhong/c3g_policy_service`
+- commit=`4520fe787178c47fa8797c76e95c90ce350f56e9`
+- changed tracked files=`README.md`, `c3g_policy_service.py`, `tests/test_contract.py`
+- existing untracked `deployment/` evidence was preserved and was not added, overwritten or deleted。
+- running v1 process was not restarted, stopped or modified。
+
+**Commands run:**
+```bash
+cd /home/yixiuhong/C3G
+export CUDA_VISIBLE_DEVICES=""
+export C3G_DEVICE=cpu
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+export MUJOCO_GL=glx
+export PYOPENGL_PLATFORM=glx
+export LIBGL_ALWAYS_SOFTWARE=1
+export MESA_LOADER_DRIVER_OVERRIDE=llvmpipe
+
+# A0 read-only failure-scene lock
+git status --short
+git log --oneline -8
+sha256sum FROZEN_POLICY_DEPLOYMENT_IDENTITY.json
+sed -n '1,260p' C3G_POLICY_SERVICE_PREFLIGHT_FAIL.md
+sed -n '1,260p' POLICY_SERVICE_REGISTRATION_REPORT.md
+sed -n '1,260p' configs/external_policy_identity.json
+
+# A1 exactly one service request; no env.step
+xvfb-run -a -s '-screen 0 1024x768x24' \
+  /home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/audit_action_contract_response.py \
+  --config configs/external_policy_identity.json \
+  --output-dir outputs/action_contract_audit \
+  --request-id c3g-s1d3a-action-contract-20260714
+
+# A2 read-only source audit
+sed/nl/rg over:
+  /home/yixiuhong/c3g_policy_service/c3g_policy_service.py
+  /home/yixiuhong/ghost_gripper_experiments/libero_runner.py
+  /home/yixiuhong/lerobot_src/src/lerobot/envs/{factory,libero}.py
+  robosuite controllers/robots/grippers
+  C3G action/provider/safety/contract sources
+
+# A3/A4 pure offline comparison and root-cause synthesis
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/compare_official_action_path.py \
+  --audit-dir outputs/action_contract_audit \
+  --output outputs/action_contract_audit/action_path_comparison.json
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/finalize_action_contract_root_cause.py \
+  --audit-dir outputs/action_contract_audit \
+  --json-output outputs/action_contract_audit/root_cause.json \
+  --report-output ACTION_CONTRACT_ROOT_CAUSE_REPORT.md
+
+# Service A5-A7 tests and commit
+cd /home/yixiuhong/c3g_policy_service
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_contract.py
+git diff --check
+git add README.md c3g_policy_service.py tests/test_contract.py
+git commit -m "fix: expose explicit LIBERO environment actions"
+
+# C3G targeted and full acceptance
+cd /home/yixiuhong/C3G
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q \
+  tests/test_policy_service_preflight.py tests/test_policy_providers.py \
+  tests/test_policy_service_registration.py tests/test_fresh_lineage.py \
+  tests/test_action_contract_audit.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/check_cpu_only.py
+git diff --check
+git status --short
+```
+
+**A1 exact action evidence:**
+- observation hash=`12c931947359467107f3e496460fa10fb1f408a627849f244557bdac4442beae`；
+  request hash=`a57d3ab11d83ec7a3c4156e578dc6db26685e00fa04c9f2fec9a8373e894c28e`。
+- raw action hash=`c85746e9eca74df524b54e4a39421fc524c6d1c69dfe4ce1dae31ac382d56c49`；
+  gripper min/max=`-1.0090601444244385 / 1.098827838897705`；31/50 越界。
+- postprocessed action hash=`a0b0bf70fb1db13bca6ed71a1aca55ffda8a5a0304a98a6379762e36c5fd2f1c`；
+  gripper min/max=`-1.008695363998413 / 1.0143258571624756`；28/50 越界；first index/value=`0 / -1.001417875289917`；
+  lower/upper excess=`0.008695363998413086 / 0.014325857162475586`。
+- postprocessed offending steps=`[0,1,2,3,4,5,6,9,11,12,13,15,16,18,22,23,24,27,32,34,38,40,41,45,46,47,48,49]`。
+- A1 Python 诊断已完整写出且只请求一次；`xvfb-run` 外层随后因 Xvfb 已退出而在 cleanup
+  `kill` 返回 1。该 cleanup 不改变已写 artifact；没有 retry 服务请求。
+
+**A2/A3 official path evidence:**
+- service v1 只执行 policy `postprocessor`，只返回 raw/post；无 environment transform。
+- LeRobot LIBERO environment postprocessor 是 identity；可信 runner 只在 `env._env.step` 前 cast float32。
+- official env-step input array hash 仍为 `a0b0...f2f1c`，仍有 28 个 gripper 值越界。
+- robosuite action spec 的 gripper 是 `[-1,1]`；Panda `format_action` 使用 `sign(action)`，
+  `-1=open`、`+1=close`、`0=hold direction`，再以 speed 0.01 更新并 clip 内部两指 actuator state。
+- 显式 sign 诊断数组 hash=`ac832320905231d19e01028fcf8d9fb6aae1388f554e223e9b6d408a0a1e1747`，
+  gripper 全部在 `[-1,1]`；未执行 stateful gripper update 或 simulator step。
+
+**Root cause / decision:**
+```text
+ACTION_CONTRACT_ROOT_CAUSE = MISSING_ENVIRONMENT_ACTION_TRANSFORM
+```
+- 不是 numerical epsilon：28/50 越界且 upper excess≈1.43e-2；官方语义是 sign mapping，不是 epsilon clip。
+- 不是 `[0,1]` range mismatch 或 polarity mismatch；不是 wrong postprocessor。
+- 不能放宽 validator：它正确保护 LIBERO/robosuite 的 `[-1,1]` environment contract，也保护 pose 维度。
+- v2 服务显式返回 raw/postprocessed/environment arrays、三个 hash、transform ID/hash；pose 超界 fail-closed，
+  gripper 只做有版本/哈希的 sign 映射；C3G 只执行 environment array 并保存三阶段证据。
+- v2 transform ID=`libero_panda_gripper_sign_v1`；transform hash=
+  `4e4252a6e99f822c5221f57c6ad9cfe42126e04033135556fa692f9f8801fabe`。
+
+**Test results:**
+- A1/A3 helper tests：`4 passed`。
+- service tests：`12 passed, 3 subtests passed`；boundary exact、observed small gripper overshoot sign mapping、
+  large source overshoot reject、pose overshoot reject、NaN/Inf reject、open/close/hold、hashes、deterministic transform 均覆盖。
+- C3G initial targeted run：`30 passed, 2 failed`；失败现场保留在本日志：
+  1) expected regex did not match the already-correct transform identity hard rejection；
+  2) old validator assumed executed prefix must equal policy-postprocessed prefix。
+  修复仅调整错误断言，并使 validator 在存在 after-safety/environment array 时以该显式 executable layer 验证；未放宽 action bounds。
+- C3G targeted rerun：`32 passed`。
+- C3G full regression：`128 passed in 94.30s`。
+- final acceptance rerun：`128 passed in 19.48s`；随后 CPU Guard、`git diff --check` 均 exit 0。
+- CPU Guard：exit 0，device=`cpu`、`CUDA_VISIBLE_DEVICES=""`、`torch_cuda_available=false`。
+- A3 启动初期的三个重复纯诊断进程曾卡在当时的 torch import；全部由本轮终止，未触碰 artifact。
+  随后纯 NumPy A3 明确使用无 torch probe，最终正常 torch-backed CPU Guard 已单独 PASS。
+- `git diff --check`：exit 0。
+
+**Artifacts / SHA256:**
+- `service_action_diagnostic.json`=`c15cc606defa7e9fa585430186fbd664303c9c220a9ffbdecdc74e292a8ce1bd`
+- `raw_action.npy`=`e8eb1445ed5ef8678f639da31d28a395cef94e94e84529aeb2691b4cca0a8b76`
+- `postprocessed_action.npy`=`e6c7b65ee6154ff7fd87f8fd847b02fc7615e38ef4b5f1338f5b7acd8a737b12`
+- `action_path_comparison.json`=`e91754b20cf46141b8ec4dfdf23c6acb7eab78a0c4606c846262fc94f1e21555`
+- `official_env_step_input.npy`=`2763c17226a3fc9f8ebf782ed479f00f43f217f0a2c7527e003df7ba73cfc53f`
+- `robosuite_gripper_direction.npy`=`01ce55ce2972af2783b34b409640286fc6693b5142a94cef679bf4c9f9deb9a3`
+- `root_cause.json`=`169de40ed57eb63bca6452d0f004a7994f429e440da1eeb9c128be32ee41e4be`
+- `ACTION_CONTRACT_ROOT_CAUSE_REPORT.md`=`4a7b26337578e0d0296b4f006b1f0b262cf688fae444cf4ff1c65afab114ac46`
+
+**Identity/restart boundary:**
+- current `configs/external_policy_identity.json` remains the truthful deployed v1 registration；未修改、未伪造 v2 PASS。
+- user-managed v2 restart must newly freeze/prove:
+  `policy_protocol_version=c3g_frozen_policy_v2`、
+  `response_schema_version=c3g_frozen_policy_response_v2`、
+  `server_code_commit=4520fe787178c47fa8797c76e95c90ce350f56e9`、
+  new `server_config_hash`、transform ID/hash above。
+- 用户需自行停止旧服务、按以下入口启动新冻结部署；C3G 不执行这些命令：
+```bash
+cd /home/yixiuhong/c3g_policy_service
+/home/yixiuhong/.conda/envs/lerobotpi0/bin/python server.py \
+  --config deployment/runtime_service_config.json \
+  --identity deployment/FROZEN_POLICY_DEPLOYMENT_IDENTITY.json
+```
+  其中 identity 必须先由用户按新 commit/config/transform 重新生成与冻结，不能复用当前 v1 文件。
+
+**Known limitations / hard stop:**
+- 正在运行的服务仍是 v1；patch 尚未 deployed、identity 尚未 re-register。
+- 没有执行 Fresh Lineage、readiness、CCD、Opportunity Audit、critic、候选、论文实验或任何 environment action。
+- 没有加载/训练本地 π0.5，没有使用 GPU，没有调用外部 provider 以外的服务，没有自动重启服务。
+
+**Next task:**
+- 用户完成 v2 user-managed restart 和权威 identity/deployment report 后，从 S1-D1 reachability 与 S1-D2 exact identity audit
+  全部重跑；随后才允许 S1-D3 v2 preflight/determinism。当前不得进入 Fresh Lineage 或后续实验。
+
+---
+
+### 2026-07-14 19:20 — Frozen Policy Service v2 Re-freeze and Deployment
+
+**Task ID:** Service v2 deployment only
+**Status:** `POLICY_SERVICE_READY_FOR_C3G_V2`
+**Goal:** 归档旧 v1 权威证据，在冻结 service commit 上重新计算 checkpoint/processor/config
+哈希，生成 v2 三阶段 action identity，停止旧 v1 单实例并在 GPU 2 启动用户管理的 v2 服务，完成
+在线 identity 与三次真实 observation 动作合同验证。不得执行 Fresh Lineage、CCD、Opportunity
+Audit 或其他 C3G 实验。
+
+**Service authority:**
+
+```text
+repo = /home/yixiuhong/c3g_policy_service
+service HEAD = 4520fe787178c47fa8797c76e95c90ce350f56e9
+protocol = c3g_frozen_policy_v2
+endpoint = http://127.0.0.1:8765
+service PID = 3302281
+tmux session = c3g_pi05_service_8765
+GPU = 2 / GPU-eb22e795-17aa-d14d-4ed6-dff343fbaaeb
+checkpoint hash = 279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c
+service config hash = bd8da6de58db23483939334dc9e06104e05f5a088cad4a317ea4a9bc5cf4f6b7
+transform ID = libero_panda_gripper_sign_v1
+transform SHA256 = 4e4252a6e99f822c5221f57c6ad9cfe42126e04033135556fa692f9f8801fabe
+v2 identity file SHA256 = 45ef75b50fa2a127b2c9942340f940075619572f722209fede9c3ad88f30a8b3
+live identity SHA256 = 067ebcf7869a5a3a2af77a84fe182023bef61f090fe6072e117239f0f5ebc945
+```
+
+**v1 preservation:**
+- 旧 PID=`963750`、tmux=`c3g_pi05_service_8765`、启动命令、旧日志和 live identity
+  在停止前完成记录。
+- v1 authority、deployment report、runtime config、source audit、live identity response 和
+  SHA256 表完整保存在
+  `/home/yixiuhong/c3g_policy_service/deployment/archive_v1/`。
+- archived v1 identity SHA256=
+  `88cfb8dac7ce26523fe5eb715f8683b38ed69fa7217319fa3be6018445e05559`。
+- 旧服务优雅停止并确认端口无监听后才启动 v2；没有两个进程争用 8765。
+
+**Commands run:**
+
+```bash
+cd /home/yixiuhong/c3g_policy_service
+git status --short
+git rev-parse HEAD
+git log --oneline -5
+
+export CUDA_VISIBLE_DEVICES=""
+export C3G_DEVICE=cpu
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+/home/yixiuhong/.conda/envs/lerobotpi0/bin/python -m pytest -q
+git diff --check
+
+# 全量重算 model/config/train-config/pre/postprocessor/runtime/service-code SHA256；
+# 全量读取 7.47 GB model.safetensors，而非复制旧 identity 值。
+
+# 记录旧 PID/tmux/start-command/log/identity 后，Ctrl-C 优雅停止旧 tmux 服务；
+# 确认 8765 无 listener，再原子安装 v2 authority 并启动唯一新实例。
+tmux new-session -d -s c3g_pi05_service_8765 \
+  "cd /home/yixiuhong/c3g_policy_service && \
+   export CUDA_VISIBLE_DEVICES=2 C3G_DEVICE=cpu OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
+          TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+          HF_DATASETS_OFFLINE=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 && \
+   exec /home/yixiuhong/.conda/envs/lerobotpi0/bin/python -u server.py \
+     --config deployment/runtime_service_config.json \
+     --identity deployment/FROZEN_POLICY_DEPLOYMENT_IDENTITY.json \
+     >> logs/policy_service_v2_8765.log 2>&1"
+
+curl --fail-with-body http://127.0.0.1:8765/health
+curl --fail-with-body http://127.0.0.1:8765/identity
+
+export CUDA_VISIBLE_DEVICES=""
+export C3G_DEVICE=cpu
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+export MUJOCO_GL=glx
+xvfb-run -a -s '-screen 0 1280x1024x24' \
+  /home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  deployment/validate_v2_real_observation.py \
+  --config deployment/external_policy_identity_v2.deployment_validation.json \
+  --output deployment/V2_REAL_OBSERVATION_ACTION_VALIDATION.json
+```
+
+**Identity/health results:**
+- `/health` HTTP 200，`healthy`、`policy_loaded=true`、
+  `service_started_by_c3g=false`。
+- `/identity` HTTP 200，返回字段集合和数值与 v2 `contract_identity` 精确一致；
+  missing=`[]`、extra=`[]`、mismatches=`{}`。
+- 首次本地辅助断言误用顶层名 `service_code_commit` 而非合同响应字段
+  `server_code_commit`，在完整 dict equality 已通过后触发 `KeyError`；修正字段名后完整 gate
+  exit 0。该记录是 validator helper typo，不是服务 identity failure。
+- 端口 listener count=1、service process count=1；新 PID 只使用 GPU 2。
+- 冷启动读取压缩依赖和 7.47 GB checkpoint 约 19 分钟；同一 PID 全程存活并最终监听，未启动
+  fallback 或第二服务。
+
+**Three-repeat real-observation action validation:**
+
+```text
+status = POLICY_SERVICE_V2_ACTION_VALIDATION_PASS
+observation SHA256 = 12c931947359467107f3e496460fa10fb1f408a627849f244557bdac4442beae
+identity SHA256 = 067ebcf7869a5a3a2af77a84fe182023bef61f090fe6072e117239f0f5ebc945
+raw hash x3 = c85746e9eca74df524b54e4a39421fc524c6d1c69dfe4ce1dae31ac382d56c49
+postprocessed hash x3 = a0b0bf70fb1db13bca6ed71a1aca55ffda8a5a0304a98a6379762e36c5fd2f1c
+environment hash x3 = ac832320905231d19e01028fcf8d9fb6aae1388f554e223e9b6d408a0a1e1747
+validation artifact SHA256 = 32b68db84e495030f29473aaee90df1a49382a1c6cbe17c89ed5b90d347e1176
+```
+
+- 同一 observation/instruction/seed=0 三次 raw/postprocessed/environment action hash 和
+  identity hash 全部 exact。
+- 三层 shape=`[50,7]`、dtype=`float64`、all finite；三个 stage hash 独立。
+- `environment[..., :6] == postprocessed[..., :6]` exact。
+- `environment[..., 6] == sign(postprocessed[..., 6])` exact。
+- environment action 全部位于 `[-1,1]`；未要求 postprocessed gripper 自身位于范围内，也未
+  对其静默裁剪。
+- CPU-only client 只 reset 一次环境以读取真实 observation，`env.step` 未调用；没有加载本地
+  policy、没有启动服务、没有运行 Fresh Lineage 或实验。
+- Python validator 已 exit 0 并原子写出 PASS JSON；随后 `xvfb-run` cleanup 尝试 kill 一个已退出
+  的 Xvfb PID，导致外层 exit 1。结果文件随后由独立断言命令完整重读并 exit 0；保留该包装器
+  cleanup 记录，不把它伪装为未发生。
+
+**Regression:**
+- service full tests：`12 passed, 3 subtests passed in 2.22s`，exit 0。
+- action-contract coverage 包括三阶段隔离、前六维不变、gripper sign、独立 hash、determinism、
+  large illegal value、pose overflow、NaN、Inf reject。
+- service `git diff --check`：exit 0。
+
+**Files/evidence:**
+- `/home/yixiuhong/c3g_policy_service/deployment/FROZEN_POLICY_DEPLOYMENT_IDENTITY.json`
+- `/home/yixiuhong/c3g_policy_service/deployment/FROZEN_POLICY_DEPLOYMENT_IDENTITY_V2.json`
+- `/home/yixiuhong/c3g_policy_service/deployment/POLICY_SERVICE_DEPLOYMENT_REPORT.md`
+- `/home/yixiuhong/c3g_policy_service/deployment/V2_REAL_OBSERVATION_ACTION_VALIDATION.json`
+- `/home/yixiuhong/c3g_policy_service/deployment/V2_DEPLOYMENT_RUNTIME_RECORD.json`
+- `FROZEN_POLICY_DEPLOYMENT_IDENTITY_V2.json`
+- `POLICY_SERVICE_DEPLOYMENT_REPORT_V2.md`
+
+**Hard boundary / next task:**
+- 本轮没有更新 `configs/external_policy_identity.json`；该文件仍真实记录旧 v1 client registration。
+- 本轮没有执行 S1-D1/S1-D2/S1-D3 client registration gates、Fresh Lineage、CCD、Opportunity
+  Audit、P5/P6/P7 或任何论文实验。
+- Next task：由后续单独任务从 S1-D1 reachability 开始，再做 S1-D2 authority exact registration
+  和 S1-D3 client preflight/determinism；当前到 v2 service deployment PASS 即停止。
+
+---
+
+### 2026-07-14 19:40 — F0-T0 Status Reconciliation
+
+**Task ID:** F0-T0
+**Status:** DONE
+**Goal:** 以 live v2 service、v2 frozen identity 和历史进度为证据同步顶部摘要，不删除旧失败记录。
+
+**Changes:**
+- 新增 Scientific Feasibility and Route-Lock Gate 顶部状态块：
+  `v2_service=READY`、`real_restore=PASS`、`real_fresh_lineage=0`、
+  `formal_opportunity=NOT_RUN`、`critic=NOT_STARTED`、`route_decision=PENDING`。
+- Base policy/Fresh Lineage/R001 从“等待 v2 restart”修正为“v2 service READY、client gate pending”。
+- G2/E010 正式改用 `strongest blind` / `TEMPORAL_RESIDUAL_K8`，不再把 temporal RBF residual 称为 SDE。
+
+**Evidence:**
+- live `/health`：PID `3302281`、protocol `c3g_frozen_policy_v2`、`policy_loaded=true`。
+- v2 identity SHA256：`45ef75b50fa2a127b2c9942340f940075619572f722209fede9c3ad88f30a8b3`。
+- real restore 历史 gate：`REAL_RESTORE_PASS`；real Fresh Lineage count 仍为 0。
+
+**Boundary:**
+- 未删除或改写 v1 mismatch、legacy cache negative result 或失败现场。
+- 未运行 Fresh Lineage、CCD、Opportunity 或 critic。
+
+**Next task:**
+- F0-T1：从 S1-D1 重跑 v2 reachability、authority registration 和三次真实 observation preflight。
+
+---
+
+### 2026-07-14 19:53 — F0-T1 V2 Client Registration and Real Preflight
+
+**Task ID:** F0-T1 / S1-D1–S1-D3
+**Status:** `C3G_POLICY_SERVICE_V2_PREFLIGHT_PASS`
+**Goal:** 不继承 v1 registration，从 live v2 reachability、frozen authority exact audit 开始，
+原子注册 v2 client config，并在同一真实 LIBERO observation/instruction/seed 上完成三次动作验证。
+
+**Required compatibility repair:**
+- 注册器原先只接受 v1 authority status/evidence，并会在 authority audit 前因诚实的旧 v1 config
+  与 live v2 不同而拒绝升级。
+- 新增 protocol-aware v2 mandatory evidence/status；仅允许 exact re-registration 或已经完整登记的
+  v1→v2 transition。其他 identity mismatch 继续 fail-closed。
+- canonical config 只在 v2 authority/live exact 通过后原子更新，记录
+  `registration_transition=registered_v1_to_v2` 和
+  `replaced_registration_protocol=c3g_frozen_policy_v1`。
+- 定向 registration/preflight/provider tests：`25 passed`。
+
+**S1-D1/S1-D2:**
+
+```text
+health HTTP = 200
+identity HTTP = 200
+reachability = S1_D1_REACHABILITY_PASS
+registration = S1_D2_IDENTITY_REGISTERED
+authority SHA256 = 45ef75b50fa2a127b2c9942340f940075619572f722209fede9c3ad88f30a8b3
+live identity SHA256 = 067ebcf7869a5a3a2af77a84fe182023bef61f090fe6072e117239f0f5ebc945
+registered config SHA256 = 1d2b6e19e4408e9e484a1492f7b996bd04c396b72234b4888a262c4194f4fa7a
+mandatory evidence all PROVEN = true
+```
+
+Frozen/live/config 的 checkpoint、revision、preprocessor、postprocessor、normalization、action space、
+chunk size、protocol、service commit/config、response schema 和 environment transform 全部 exact。
+
+**S1-D3 real three-repeat:**
+
+```text
+status = C3G_POLICY_SERVICE_V2_PREFLIGHT_PASS
+determinism status = EXTERNAL_POLICY_SERVICE_PASS
+observation hash = 12c931947359467107f3e496460fa10fb1f408a627849f244557bdac4442beae
+identity hash x3 = 067ebcf7869a5a3a2af77a84fe182023bef61f090fe6072e117239f0f5ebc945
+raw action hash x3 = c85746e9eca74df524b54e4a39421fc524c6d1c69dfe4ce1dae31ac382d56c49
+postprocessed action hash x3 = a0b0bf70fb1db13bca6ed71a1aca55ffda8a5a0304a98a6379762e36c5fd2f1c
+environment action hash x3 = ac832320905231d19e01028fcf8d9fb6aae1388f554e223e9b6d408a0a1e1747
+action validator x3 = PASS
+collection_authorized = true
+local_policy_loaded = false
+service_started_by_client = false
+```
+
+所有 action shape/dtype、transform ID/hash、observation echo、request ID、response identity 和
+normalization boundary 通过。CPU-only client 只 reset 环境读取 observation，未执行 `env.step`。
+
+**Artifacts / SHA256:**
+- `outputs/policy_service_registration_v2/reachability.json` =
+  `b4c329c8f70aeee173985babd4f3e3282d20b3dbdb29915e24fa1c3cc762e7ad`
+- `outputs/policy_service_registration_v2/registered_identity.json` =
+  `99fe4305ee379eb55c82a159cd93cbb583aa453a53f0afbba26a9aede2a58fa7`
+- `outputs/external_policy_preflight_v2_final.json` =
+  `a251a2babcb72eec09efa84485c24d480ab9330e07f103a98df578d84889dcae`
+- `outputs/external_policy_real_preflight_v2_final.json` =
+  `36f4010bd14cc16c58453b544413d17fa9986ce1f9c42efba7880e77e14b0acb`
+- `outputs/external_policy_real_determinism_v2_final.json` =
+  `143410901d930361eaa40f1c102c1883ed83d598dedb582c14ac5e54a20027cb`
+
+**Boundary / next:**
+- frozen service 未修改或重启；C3G 未加载本地 π0.5。
+- 未运行 Fresh Lineage、CCD、Opportunity 或 critic。
+- Next task：F0-T2，固定 1 task、2 parent、每 parent 4 candidates 的 real Fresh Lineage smoke。
+
+---
+
+### 2026-07-14 20:18 — F0-T2 Real Fresh Lineage first attempt
+
+**Task ID:** F0-T2
+**Status:** FAILED / RETRY AUTHORIZED AFTER CLIENT-TIMEOUT REPAIR
+**Goal:** 在 clean collector commit 上采集固定的 1 task × 2 parents × 4 candidates real Fresh Lineage smoke。
+
+**Pre-collection gates:**
+
+```text
+collector commit = 96adc792aceb920858fea7e378585fa87941d4e2
+readiness status = REAL_COLLECTION_READY
+readiness artifact SHA256 = fe8a7c177fbbc9f27b552d809f06e576772a03288cc358cb0c45675befcb3567
+restore gate = PASS
+v2 service preflight/determinism = PASS
+clean git = PASS
+atomic output precondition = PASS
+```
+
+**Failure:**
+
+```text
+c3g.policy.service_preflight.ExternalPolicyServiceUnavailable:
+external policy service unavailable: TimeoutError: timed out
+configured client timeout_seconds = 2.0
+```
+
+- 第一个 uncached real observation 的 `/actions` 请求超过 2 秒；服务随后完成请求并在写回已断开的
+  socket 时记录 `BrokenPipeError`。服务 PID、v2 identity 和 `/health` 继续正常。
+- 该失败发生在第一个 bundle 原子发布前；
+  `outputs/real_fresh_lineage_smoke_v2` 与 `.real_fresh_lineage_smoke_v2.tmp` 均不存在，未留下 half bundle。
+- 根因是 client network timeout 过短，不是 policy action、identity、restore 或 simulator gate 失败。
+- 只把 canonical client `timeout_seconds` 从 `2.0` 提高到 `120.0`；不修改 service、checkpoint、
+  observation、候选、prefix、task、seed 或成功定义。
+
+**Boundary / next:**
+- 未运行 CCD、Opportunity 或 critic。
+- 修复经测试并形成新的 clean commit 后，从 readiness 重新开始 F0-T2；保留本失败记录。
+
+---
+
+### 2026-07-14 20:24 — F0-T2 Real Fresh Lineage retry 1
+
+**Task ID:** F0-T2
+**Status:** DONE / `REAL_FRESH_LINEAGE_PASS`
+**Goal:** 用 frozen v2 service 采集 1 task、2 parent states、每 parent 四类固定候选的真实同谱系 bundle。
+
+**Commands:**
+
+```bash
+export CUDA_VISIBLE_DEVICES=""
+export C3G_DEVICE=cpu
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+export MUJOCO_GL=glx
+export PYOPENGL_PLATFORM=glx
+export LIBGL_ALWAYS_SOFTWARE=1
+export MESA_LOADER_DRIVER_OVERRIDE=llvmpipe
+
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/recheck_real_collection_readiness.py \
+  --config configs/real_fresh_lineage_smoke.json \
+  --output outputs/real_collection_readiness_f0_t2_retry1.json
+
+# 在临时 Xvfb :98 下运行；Xvfb 在命令退出时清理。
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/collect_real_fresh_lineage_smoke.py \
+  --config configs/real_fresh_lineage_smoke.json
+
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/validate_fresh_lineage_bundle.py \
+  --bundle outputs/real_fresh_lineage_smoke_v2 \
+  --strict --real
+```
+
+**Results:**
+
+```text
+readiness = REAL_COLLECTION_READY
+collector commit = 7c62bf1ecfff8c917383d3df8d2b657d3d38ce26
+bundle count = 2
+candidate count = 8
+single lineage = true
+lineage ID = 62d5c9df7d459feac2b33e0b904bf7b2299ec7a1cb84d245beb4223b0839d3c2
+strict real status = REAL_FRESH_LINEAGE_PASS
+local policy loaded = false
+mock/debug/not-for-paper labels = false/false/false
+UNKNOWN fields = 0
+half bundle = false
+```
+
+每个 parent 均包含：
+
+- base raw/postprocessed/environment action；policy action shape `[1,50,7]`；
+- `base`、`temporal_residual`、`structured_probe`、`gripper_timing` 四类候选；
+- `base_environment_action_hash`、`transform_family`、`transform_parameters`、
+  `before_safety_hash`、`after_safety_hash`、`executed_prefix_hash`；
+- candidate action `[4,50,7]`、executed prefix `[4,20,7]`；
+- v2 response schema、transform identity、snapshot closure、observation/request、environment、
+  collector commit/config 的完整 provenance。
+
+**Artifacts / hashes:**
+
+```text
+readiness retry SHA256 = 68a8b32fa0c9eb4483a5a12e1fc4b7a050dd966acb42e0822d6fffafd0120031
+REAL_FRESH_LINEAGE_REPORT.json SHA256 = 68b27144688446f84dfc763f039e9c9c35dc5fa92bc82c78a5b2453f79303461
+parent-0 manifest file SHA256 = 1153c1c06c605aaa30791cbd23686902e7f614179e3918a84ad6e33673e3b28d
+parent-1 manifest file SHA256 = e0b567d342d18a303d2fa6d40ab8a6eaeabbb74fb67a74a95e1ead7f90e9cc81
+collection tree SHA256 = 87431133688d3aec52978ab87480fe63a39964d8f247282819882c1003d026fe
+```
+
+**Validation change:**
+- `validate_fresh_lineage_bundle.py` 新增显式 `--real` 模式；通用 strict PASS 不能替代 real-only
+  v2 identity、三层 action 与 candidate lineage checks。定向 real validator tests `4 passed`。
+
+**Boundary / next:**
+- 本阶段只收集 Fresh Lineage；未执行任何 candidate rollout、CCD、Opportunity 或 critic。
+- Next task：F0-T3，先做 2 parents × 4 candidates × 3 repeats real CCD，再做
+  1 parent × base × 3 closed-loop terminal continuations。
+
+---
+
+### 2026-07-14 20:38 — F0-T3 protocol registration
+
+**Task ID:** F0-T3
+**Status:** IN PROGRESS / PROTOCOL FROZEN BEFORE OUTCOMES
+
+```text
+real CCD = 2 parents × 4 candidates × 3 repeats
+execution prefix = 20
+closed-loop = parent index 0 × base policy × 3 repeats
+closed-loop max steps = 400
+closed-loop policy seed = 0
+fresh lineage report SHA256 = 68b27144688446f84dfc763f039e9c9c35dc5fa92bc82c78a5b2453f79303461
+fresh lineage ID = 62d5c9df7d459feac2b33e0b904bf7b2299ec7a1cb84d245beb4223b0839d3c2
+F0-T3 config SHA256 = f66307d9a14b3aa4bb521b5a8583235fd14f12fa7fa57092ea2617d5a90730a7
+```
+
+CCD 每条 repeat 必须比较 initial/final state、initial/final observation、environment action、
+executed prefix、terminal/progress 及 contact/collision/failure signals。Closed-loop 每个 decision
+重新请求 frozen v2 service 并记录 raw/postprocessed/environment action 与 service identity；禁止
+original trajectory cache。只有 3 repeats 的 terminal outcome、action sequence 和 step count exact
+才允许写 `rollout_mode=closed_loop_terminal`。
+
+**Boundary:**
+- protocol/config 在查看任何 F0-T3 outcome 前冻结；未运行 Opportunity 或 critic。
+
+---
+
+### 2026-07-14 20:34 — F0-T3 first execution attempt
+
+**Task ID:** F0-T3
+**Status:** FAILED / RETRY AUTHORIZED AFTER SNAPSHOT SCALAR-TYPE REPAIR
+
+在 clean commit `8e268cab2a9dad8c129177f23da09b55ad64cace` 上从头执行注册的
+real CCD + closed-loop gate。第一个 parent、candidate 0、repeat 0 在 restore 后的第一个
+`env.step` 立即失败；closed-loop 尚未开始。
+
+```text
+TypeError: only integer scalar arrays can be converted to a scalar index
+
+robosuite/robots/single_arm.py:
+  gripper_action = action[self.controller.control_dim:]
+```
+
+失败现场：
+
+```text
+outputs/f0_t3_real_ccd_closed_loop = absent
+.f0_t3_real_ccd_closed_loop.tmp = absent
+.f0_t3_real_ccd_closed_loop.ccd-store.tmp = absent
+closed-loop provider calls = 0
+service health after failure = PASS
+```
+
+原子输出未发布，也没有 half CCD bundle。服务未修改或重启，未运行 Opportunity 或 critic。
+
+### 2026-07-14 20:47 — F0-T3 snapshot scalar encoding repair
+
+**Task ID:** F0-T3
+**Status:** IN PROGRESS / RETRY READY
+
+只读诊断比较了 F0-T2 immutable snapshot 与同 task/episode/seed 的当前 canonical capture：
+
+```text
+snapshot fields = 203 / 203 shared
+missing or extra fields = 0 / 0
+shape mismatches = 112
+historical scalar encoding = (1,)
+canonical runtime scalar encoding = ()
+```
+
+其中 `controller.control_dim/joint_dim/use_delta` 在 fresh runtime 分别是 Python
+`int/int/bool`，F0-T2 历史 snapshot bytes 中却被编码为 singleton vectors。恢复器因此把
+`control_dim` 写成 ndarray，触发上述 slice-index TypeError。
+
+修复边界：
+
+- F0-T2 原始 bytes、manifest 和 `snapshot_closure_sha256` 保持不变，先完成原始 SHA 校验；
+- 只在 F0-T3 runtime restore copy 中把历史 singleton scalar encoding 规范化为 shape `()`；
+- restore assignment 对现有 scalar target 要求 `size == 1` 并保留 `int/bool/float` 类型；
+- ndarray target 仍要求 shape exact，不允许静默 squeeze；
+- restore 后重新 capture 的完整 closure hash 必须 exact，否则 fail closed。
+
+验证：
+
+```text
+targeted scalar/CCD tests = 12 passed
+real parent-0 snapshot reset/restore/capture diagnostic = PASS (exit 0)
+CPU guard = PASS
+full test suite = 139 passed
+git diff --check = PASS
+```
+
+本修复没有调用 frozen policy、没有执行 candidate rollout、没有修改 F0-T2 证据、没有运行
+Opportunity 或 critic。下一步仅从头重跑 F0-T3；若任一 repeat、closed-loop 或 strict validator
+失败则立即停止。
+
+---
+
+### 2026-07-14 20:52 — F0-T3 retry 1
+
+**Task ID:** F0-T3
+**Status:** DONE / `F0_T3_REAL_CCD_AND_CLOSED_LOOP_PASS`
+
+**Frozen execution:**
+
+```text
+collector commit = a32ae5f3c4343e2da4f821f9f1b852c5f4c71730
+config SHA256 = f66307d9a14b3aa4bb521b5a8583235fd14f12fa7fa57092ea2617d5a90730a7
+parents = 2
+candidates = 4 per parent
+candidate repeats = 3
+execution prefix = 20
+closed-loop parent = real-libero_spatial-t0-e0-s20260713
+closed-loop repeats = 3
+max steps = 400
+```
+
+**Results:**
+
+```text
+CCD repeat rows = 24
+CCD comparisons = 8
+CCD all exact = true
+closed-loop repeats = 3
+terminal success = true / true / true
+step count = 69 / 69 / 69
+decision count = 4 / 4 / 4
+provider call rows = 12
+closed-loop all exact = true
+rollout_mode = closed_loop_terminal
+action sequence SHA256 = 3f0f268bb0f6497132e43576a96f4946a5d544d0ba8cdcb6d902f1bcde782812
+legacy cache used = false
+critic used = false
+local policy loaded = false
+service started by collector = false
+```
+
+每个 closed-loop decision 都从当时的真实 observation 重新调用 user-managed frozen v2 service，
+并保存 request、identity、raw/postprocessed/environment action 及 executed-prefix hash。三次 repeat
+没有复用 original trajectory cache。
+
+**Validation / artifacts:**
+
+```text
+strict validate-only = PASS
+independent file/hash/count audit = INDEPENDENT_F0_T3_AUDIT_PASS
+F0_T3_REPORT.json SHA256 = ca557e922af764fb770f365063d07e61ec3101d9ac54ec770859099eaaedd422
+F0_T3_MANIFEST.json SHA256 = ae58d0feef6067af458c794ae02e5fcca581e8728567a5c8939693f19f524134
+output tree digest = 5ca3cca5c425763bb35a2cc5e90e522bf9d19169bc64f8a09a2132fa40ea08e8
+CPU guard = PASS
+full tests = 139 passed
+git diff --check = PASS
+```
+
+**Boundary / next:**
+
+- formal Opportunity、candidate truth audit 和 critic 均未运行。
+- Next task：F0-T4 Base-only task screen；只运行 frozen base policy，不生成任何候选，也不读取
+  F0-T3 candidate outcomes 选择任务。
+
+---
+
+### 2026-07-14 20:58 — F0-T4 protocol registration
+
+**Task ID:** F0-T4
+**Status:** IN PROGRESS / PROTOCOL FROZEN BEFORE BASE OUTCOMES
+
+```text
+suite = libero_spatial
+task IDs = 0,1,2,3,4,5
+init states per task = 0..7 (8 states)
+environment seed = 20260720 + 100 * task_id + episode_index
+screen execution prefix = 10 (checkpoint-native)
+max steps = 400
+policy seed = 0
+candidate generation = false
+```
+
+Primary gate 在运行前锁定为：Base success rate `30%–75%`、至少 4 个 base failures、无环境
+异常、无“失败且所有非 gripper action 近零”的预注册粗粒度异常代理。多个 task 合格时选 success
+rate 最接近 50% 的 task，再按 task ID 决胜。该代理不能证明语言理解正确，只用于排除明显的
+no-action failure；所有原始 Base rollout 仍完整保留。
+
+F0-T4 不 import/call candidate generator，不读取 F0-T3 candidate outcome，不运行 critic。
+
+---
+
+### 2026-07-14 21:00 — F0-T4 first execution attempt
+
+**Task ID:** F0-T4
+**Status:** FAILED / `PIPELINE_BLOCKED`
+
+**Command:**
+
+```bash
+export DISPLAY=:94
+export CUDA_VISIBLE_DEVICES=""
+export C3G_DEVICE=cpu
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+export MUJOCO_GL=glx
+export PYOPENGL_PLATFORM=glx
+export LIBGL_ALWAYS_SOFTWARE=1
+export MESA_LOADER_DRIVER_OVERRIDE=llvmpipe
+
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/run_f0_t4_base_task_screen.py \
+  --config configs/f0_t4_base_only_task_screen.json
+```
+
+**Failure:**
+
+```text
+urllib.error.HTTPError: HTTP Error 422: Unprocessable Entity
+
+c3g.policy.service_preflight.ExternalPolicyServiceUnavailable:
+external policy service unavailable: HTTPError: HTTP Error 422: Unprocessable Entity
+```
+
+该错误发生在 task 0 / episode 0 的 base-only closed-loop 期间。此前同一 rollout 的若干
+`POST /actions` 返回 200，随后一次请求返回 422。当前 client 的 HTTPError 路径没有保留 422 JSON
+response body，因此不能把 rejection 原因进一步断言为 observation、policy output 或 action-transform
+中的某一项；不得据此猜测或静默放宽 action contract。
+
+**Hard-stop evidence:**
+
+```text
+service health after failure = healthy
+service PID = 3302281
+service protocol = c3g_frozen_policy_v2
+final output absent = true
+temporary output absent = true
+service log SHA256 = eb9485449116f5b0b9cb65c466a292a6e01da143b7cb9b638bfb10ac93461ce3
+candidate generation used = false
+critic used = false
+local policy loaded = false
+service modified/restarted = false
+```
+
+原子结果没有发布，未形成可用于 task selection 的 partial Base table。按总任务“真实实验 blocker
+立即停止”规则，本轮最终路线状态为 `PIPELINE_BLOCKED`。不重试该请求，不进入 F0-T5、F0-T6、
+F0-T7、Opportunity Pilot 或 critic。
+
+---
+
+### 2026-07-14 21:24 — F0-R1 T0–T2 evidence and diagnostic plumbing
+
+**Task ID:** F0-R1 T0 / T1 / T2
+**Status:** IN PROGRESS / REPLAY NOT YET RUN
+
+R1-T0 重新核对 clean HEAD `25fb767`、F0-T3/F0-T4 历史记录、live `/health` 与 `/identity`。
+服务仍为 PID `3302281`、`c3g_frozen_policy_v2`，C3G 未修改或重启服务。
+
+```text
+service log SHA256 at lock = 9e0cc63293bf57b29457d35db0c3e0bcfc254964910ac9294c311b4cfacc528a
+service log size at lock = 10703 bytes
+F0-T4 protocol config SHA256 = f80f2696088c70681b971e0b4744df41d3b8d53576bb17c128c58077ec67c658
+R1-T0 evidence lock SHA256 = 907fc12162645ea315cb4ebe57d3b5961fb964de11a4b54354184f35330a2e59
+R1-T3 replay config SHA256 = be08ebc0d688da28293f2bc6c9d0680ba94913c35c2081bcfb65ca680cb986dd
+```
+
+R1-T1 新增独立 `PolicyServiceHTTPError`，保留 status/reason、脱敏 headers、raw body、body SHA、
+parsed JSON、error code/stage、request/body/observation/identity hash 及 task/episode/decision/step context。
+HTTPError 不再被折叠成 `ExternalPolicyServiceUnavailable`。请求 observation bytes、instruction 和
+expected identity 不写入异常 evidence。
+
+R1-T2 新增逐 decision 原子 diagnostic journal：请求前写入 observation、state closure、request hash
+和 lineage context；成功后写三层 action hashes；失败后写 raw response body 和结构化 HTTP evidence。
+所有目录强制标记 `DIAGNOSTIC_ONLY / INCOMPLETE_SCREEN / NOT_FOR_TASK_SELECTION / NOT_FOR_PAPER`。
+
+```text
+HTTP/journal targeted tests = 20 passed
+replay task/episode = task 0 / episode 0 only
+replay executed = false
+candidate/critic used = false / false
+```
+
+下一步：形成 clean commit 后执行 R1-T3 attempt 0。若首次稳定复现 422，立即进入唯一根因分类，
+不重复 episode；若未复现，最多再运行两次完整 episode。
+
+---
+
+### 2026-07-14 21:45 — F0-R1 T3–T5 root cause and service-patch hard stop
+
+**Task ID:** F0-R1 T3 / T4 / T5
+**Status:** `SERVICE_PATCH_READY_RESTART_REQUIRED` — STOPPED BEFORE R1-T6
+
+**Goal:** 精确重放 F0-T4 首个 422，唯一分类根因，并只准备有证据的 service semantic patch；
+不重启 live service，不继续 Base screen、Opportunity 或 critic。
+
+**Preserved prior failure:** 先前 `F0-T4 first execution attempt` 的 hard-stop 记录未删除、未覆盖。
+本条日志仅追加 R1 诊断与修复证据。
+
+**R1-T3 exact replay:** 使用冻结的 task 0 / episode 0 / environment seed 20260720 /
+prefix 10 / max steps 400 / policy seed 0，只完整重放一次。首次即稳定复现，因此未重试单个请求，
+也未运行 attempt 1/2。
+
+```text
+replay status = F0_T4_422_REPRODUCED
+completed decisions = 2
+failure decision index = 2
+failure environment step = 20
+HTTP status = 422
+raw response = {"error":"postprocessed pose exceeds the LIBERO environment range"}
+observation SHA256 = 32f04f759d0f3a66d3ecf01a57e8cddd4c0292b6d9e816e0bfd8f0911172d640
+request-body SHA256 = 7eb96fe9f66cef4f07f384140a9de654d71a8cdba8ffb6aa76a87815b9a45e9e
+response-body SHA256 = ee93ecd1626498d4fab5ade6391fa273dab72985e499a536434d020ca9398847
+request_failure.json SHA256 = 1a3c81cfdd72b5e40bb04dccdf1729c7f24a3d0a0094ce9cdd49790fde37f7dc
+ATTEMPT_SUMMARY.json SHA256 = fe0f6e141dee7af9b11587f0dc4342c8294a266348e0850f3db6ceadaa7c9649
+service identity SHA256 = 067ebcf7869a5a3a2af77a84fe182023bef61f090fe6072e117239f0f5ebc945
+action executed after failure = false
+candidate generation / critic = false / false
+```
+
+逐 decision journal 在每次请求前保存 observation 与 state closure；decision 0/1 保存三层 action
+hash，decision 2 保存 raw response 与结构化 HTTP evidence。全部标记为
+`DIAGNOSTIC_ONLY / INCOMPLETE_SCREEN / NOT_FOR_TASK_SELECTION / NOT_FOR_PAPER`。
+
+**R1-T4 unique classification:** `ENVIRONMENT_ACTION_TRANSFORM_REJECTED`。
+
+live v2 只能在 request/identity/observation 校验、policy inference 和 postprocessor 全部完成后触发：
+
+```python
+np.any(np.abs(postprocessed_action_chunk[:, :6]) > 1.0)
+```
+
+因此 raw action 与 postprocessed action 已在服务内部形成，但 422 前没有形成 environment action；
+三层 action 均未返回 client。v2 body 没有暴露越界 component index/value，所以只可证明至少一个
+pose component 的绝对值大于 1.0；没有猜造具体索引或数值。
+
+installed robosuite official path 的 `Controller.scale_action()` 会对 OSC input 执行确定性
+`numpy.clip(action, input_min, input_max)`，Panda gripper 路径使用 `numpy.sign`。source SHA：
+
+```text
+base_controller.py = 61f99a2daeb4eb6e39bfb996d94c5a5689ef3bc771d030d070193ea56d6a8332
+osc.py             = cfa62a0e719bc53ef0c701efa66f7b3e2272d4fca2150ec73c05bb145eba85cb
+single_arm.py      = d233b1b785e8f88ffb5df1357666b02a397ae930ce98181b079e0496ab35fc57
+```
+
+Root-cause artifacts：
+
+```text
+F0_T4_422_ROOT_CAUSE_REPORT.md SHA256 = c91c472cdbe45090359c8c8e7f494ffdb030ae40ce5ff201533ee6e7486b6aa6
+outputs/f0_t4_422_root_cause/root_cause.json SHA256 = 7dcefc1efabe5095f1957f08b88e1e779dcceb1e7db2d09e9115ce2b19100917
+```
+
+**R1-T5 service patch:** 只修改 `/home/yixiuhong/c3g_policy_service`，未修改 C3G client validator。
+raw model output 与 exact postprocessor output 保持不变；独立 environment array 对 pose `0:6`
+执行 `clip[-1,1]`，对 gripper 执行 `sign`。shape、empty horizon、NaN/Inf 与超出 registered
+gripper source sanity bound 继续 fail-closed。
+
+```text
+service code commit = 88cd89391e001f01e907714f196de9764b0fd28a
+service freeze-artifact commit = 4cbb06b51e9969f7b8e847fac03c57c552ea9fc5
+new protocol = c3g_frozen_policy_v3
+new request schema = c3g_frozen_policy_request_v3
+new response schema = c3g_frozen_policy_response_v3
+new transform ID = libero_osc_pose_clip_panda_gripper_sign_v2
+new transform SHA256 = 0a10b74702f67f8c88664493df820bd78786c763cfe4964a1e624b3350efa883
+v3 config SHA256 = 7f1cda2d4ee163798e5404d63c3d693a78bb058b9d911326e7ef9fe74302b7a3
+v3 identity SHA256 = d9940a95a40020d59d95653b4076eba6cb639f42a1894057d738eee674816dc1
+checkpoint SHA256 recomputed = 279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c
+checkpoint changed = false
+pre/postprocessor and normalization changed = false
+```
+
+Service artifacts：
+
+```text
+/home/yixiuhong/c3g_policy_service/deployment/FROZEN_POLICY_DEPLOYMENT_IDENTITY_V3.json
+/home/yixiuhong/c3g_policy_service/deployment/runtime_service_config_v3.json
+/home/yixiuhong/c3g_policy_service/deployment/POLICY_SERVICE_PATCH_V3_REPORT.md
+/home/yixiuhong/c3g_policy_service/deployment/SERVICE_PATCH_V3_MANIFEST.json
+```
+
+旧 v1 archive、v2 identity/report/runtime/validation/log 全部保留。service repo 中已有的 untracked
+deployment evidence 也未删除或纳入无关提交。
+
+**Commands run (exact command families):**
+
+```bash
+# frozen replay, once only
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/replay_f0_t4_422_episode.py \
+  --config configs/f0_r1_replay_episode_0_attempt_0.json
+
+# checkpoint authority recomputation
+sha256sum \
+  /home/yixiuhong/outputs_old_backup/pi05_libero_finetune/checkpoints/050000/pretrained_model/model.safetensors
+
+# service verification
+python -m py_compile c3g_policy_service.py server.py tests/test_contract.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+git diff --check
+
+# read-only live-service verification
+curl --fail-with-body --silent http://127.0.0.1:8765/health
+curl --fail-with-body --silent http://127.0.0.1:8765/identity
+
+# C3G final checks
+export CUDA_VISIBLE_DEVICES=""
+export C3G_DEVICE=cpu
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+export MUJOCO_GL=glx
+export PYOPENGL_PLATFORM=glx
+export LIBGL_ALWAYS_SOFTWARE=1
+export MESA_LOADER_DRIVER_OVERRIDE=llvmpipe
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/check_cpu_only.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+git diff --check
+```
+
+**Verification:**
+
+```text
+service tests = 13 passed, 3 subtests passed
+v3 identity/config/transform exact validation = PASS
+C3G CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+C3G full tests = 153 passed
+git diff --check = PASS in both repositories
+```
+
+**Live service after patch preparation (read-only check):**
+
+```text
+PID = 3302281
+endpoint = http://127.0.0.1:8765
+health = healthy
+live protocol = c3g_frozen_policy_v2
+live code commit = 4520fe787178c47fa8797c76e95c90ce350f56e9
+live transform = libero_panda_gripper_sign_v1
+C3G started/restarted service = false
+```
+
+This is intentional: v3 code must not run under the v2 identity. R1-T5 的硬停止条件已经触发。
+R1-T6–T10、F0-T4 full screen、Opportunity Audit、critic 和任何论文实验均未运行。
+
+**Next task:** 用户管理方式停止 PID `3302281`，从 service code commit `88cd893…` 使用 v3
+config/identity 启动服务；随后从 service identity/preflight/determinism gate 重跑，并对失败状态做
+exact replay。完成用户重启前不得继续 scientific screen。
+
+---
+
+### 2026-07-14 22:35 — F0-R2 T0 v3 migration status synchronization
+
+**Task ID:** R2-T0
+**Status:** DONE
+**Goal:** 在 C3G client 触碰 v3 service 前，将进度文件的顶部事实摘要切换到 v3 migration
+pending 状态，同时保留全部 v1/v2 负结果和工程证据。
+
+**State synchronized:**
+
+```text
+v3_service=READY
+v3_client_registration=PENDING
+v3_fresh_lineage=0
+v3_real_ccd=NOT_RUN
+f0_t4_v3=NOT_RUN
+formal_opportunity=NOT_RUN
+critic=NOT_STARTED
+route_decision=PIPELINE_BLOCKED_PENDING_V3_MIGRATION
+```
+
+v1 gripper contract failure、v2 pose 422、v2 Fresh Lineage、v2 CCD、v2 F0-T3 PASS
+与 v2 F0-T4 hard stop 均未删除。v2 Fresh Lineage/CCD/closed-loop 统一标记为
+`V2_ENGINEERING_ARCHIVE / NOT_FOR_V3_FORMAL_ANALYSIS`。
+
+**Commands run:**
+
+```bash
+export CUDA_VISIBLE_DEVICES=""
+export C3G_DEVICE=cpu
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+export MUJOCO_GL=glx
+export PYOPENGL_PLATFORM=glx
+export LIBGL_ALWAYS_SOFTWARE=1
+export MESA_LOADER_DRIVER_OVERRIDE=llvmpipe
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/check_cpu_only.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+git diff --check
+git status --short
+```
+
+**Verification:**
+
+```text
+CPU Guard = PASS
+selected_device = cpu
+torch_cuda_available = false
+C3G full tests = 153 passed
+git diff --check = PASS
+simulation/policy/provider/experiment executed = false
+```
+
+**Next task:** R2-T1；从 C3G CPU-only namespace 独立保存 live v3 `/health` 与
+`/identity` 原始 response bytes 及 SHA256，并与实际 v3 authority 逐字段比对。
+
+---
+
+### 2026-07-14 22:41 — F0-R2 T1 v3 service reachability
+
+**Task ID:** R2-T1 / S1-D1 v3 Reachability
+**Status:** `SERVICE_REACHABLE`
+
+从 C3G CPU-only namespace 仅请求已配置 endpoint `http://127.0.0.1:8765`；未扫描
+其他端口，未猜测 endpoint，未启动/重启 service，未加载本地 policy。
+
+```text
+health HTTP = 200
+identity HTTP = 200
+health status = healthy
+policy_loaded = true
+policy_protocol_version = c3g_frozen_policy_v3
+service_started_by_c3g = false
+health PID (runtime evidence only) = 656874
+health raw SHA256 = 1335df4be37d3392baccd063c680b47c78a0dabcbe118fef4fa6d75285f97064
+identity raw SHA256 = ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64
+authority SHA256 = d9940a95a40020d59d95653b4076eba6cb639f42a1894057d738eee674816dc1
+```
+
+live identity 与实际 v3 authority 的 `contract_identity` 逐字段完全一致，包括：
+
+```text
+protocol = c3g_frozen_policy_v3
+checkpoint SHA256 = 279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c
+preprocessor SHA256 = f686c160c2004c981c09ef38e85cd2eb84fe9d1f7270d7931b7c85576595dd6f
+postprocessor SHA256 = 7a52cdcfbc09b2cd62f44988216c04da56b85ffccaea5534ac34c778c6c75a43
+normalization ID = lerobot-quantiles-sha256:e2007a17900c64a3992f8a3af45169815466131f6fcace8281e15db30cc22b37
+service code commit = 88cd89391e001f01e907714f196de9764b0fd28a
+transform ID = libero_osc_pose_clip_panda_gripper_sign_v2
+transform SHA256 = 0a10b74702f67f8c88664493df820bd78786c763cfe4964a1e624b3350efa883
+```
+
+Artifacts:
+
+```text
+outputs/f0_r2_v3_migration/r2_t1_reachability/health_response.raw.json
+outputs/f0_r2_v3_migration/r2_t1_reachability/identity_response.raw.json
+outputs/f0_r2_v3_migration/r2_t1_reachability/reachability.json
+POLICY_SERVICE_REACHABILITY_REPORT_V3.md
+```
+
+Verification:
+
+```text
+registration targeted tests = 6 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+C3G full tests = 153 passed
+git diff --check = PASS
+simulation/action request/experiment executed = false
+```
+
+**Next task:** R2-T2；在不使用 online identity 重写 authority 的前提下，增加 v3 fail-closed
+registration support，并将 `configs/external_policy_identity.json` 从已注册 v2 原子迁移到 v3。
+
+---
+
+### 2026-07-14 22:48 — F0-R2 T2 v3 identity registration
+
+**Task ID:** R2-T2 / S1-D2 v3 Identity Registration
+**Status:** `S1_D2_V3_IDENTITY_REGISTERED`
+
+在任何 config 写入前，已对以下三方做 fail-closed exact comparison：
+
+```text
+frozen authority = FROZEN_POLICY_DEPLOYMENT_IDENTITY_V3.json
+authority SHA256 = d9940a95a40020d59d95653b4076eba6cb639f42a1894057d738eee674816dc1
+live identity response SHA256 = ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64
+previous client registration = c3g_frozen_policy_v2
+new client registration = c3g_frozen_policy_v3
+registration transition = registered_v2_to_v3
+old v2 authority identity SHA256 = 45ef75b50fa2a127b2c9942340f940075619572f722209fede9c3ad88f30a8b3
+new registered config SHA256 = 9c50f2d5c785cd207ff507dfe979866224fe022b883afa9c9a3879843c41bd0a
+registered identity artifact SHA256 = 3d5a5b19837f4c0bb6e55fcda540a97c7b2edb0e9219ac33f9d1dd14d1bf4de4
+```
+
+Client registration layer 新增 v3 contract/evidence/status 的严格解析，仅允许已有完整
+v2 registration 显式迁移到 v3。v1→v2 和 v2 旧行为未放宽。v3 authority 是从
+service repository 按 bytes 复制，两份文件 SHA256 相同；online identity 没有反向重写
+authority。
+
+首次新增单测因 test helper 的 v2 return block 被插入到 v3 helper 后而失败：
+
+```text
+1 failed, 8 passed
+RegistrationError: frozen identity authority must be a JSON object
+```
+
+该问题仅存在于测试 fixture，未请求 service、未写入 config。将 v2 return block 恢复到
+`_authority_v2()` 后重跑通过，该失败记录保留。
+
+Commands:
+
+```bash
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/register_external_policy_service.py \
+  --config configs/external_policy_identity.json \
+  --authority FROZEN_POLICY_DEPLOYMENT_IDENTITY_V3.json \
+  --expected-authority-sha256 d9940a95a40020d59d95653b4076eba6cb639f42a1894057d738eee674816dc1 \
+  --health-response outputs/f0_r2_v3_migration/r2_t1_reachability/health_response.raw.json \
+  --identity-response outputs/f0_r2_v3_migration/r2_t1_reachability/identity_response.raw.json \
+  --output-dir outputs/f0_r2_v3_migration/r2_t2_registration \
+  --probe-time 2026-07-14T22:41:35+08:00 \
+  --health-http-status 200 \
+  --identity-http-status 200
+```
+
+Artifacts:
+
+```text
+FROZEN_POLICY_DEPLOYMENT_IDENTITY_V3.json
+configs/external_policy_identity_v2.registered.json
+configs/external_policy_identity.json
+outputs/f0_r2_v3_migration/r2_t2_registration/registered_identity.json
+POLICY_SERVICE_REGISTRATION_REPORT_V3.md
+POLICY_SERVICE_REACHABILITY_REPORT_V3_REGISTRATION.md
+```
+
+Verification:
+
+```text
+v3 registration targeted tests = 9 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+C3G full tests = 156 passed
+git diff --check = PASS
+service restart/local policy/simulation/action request/experiment = false
+```
+
+**Next task:** R2-T3；先将 HTTP client/request/response/action validator 迁移到严格 v3 协议，
+再对标准保存 observation 和原 F0-T4 422 observation 各请求三次。
+
+---
+
+### 2026-07-14 22:55 — F0-R2 T3 v3 three-stage action gate
+
+**Task ID:** R2-T3 / S1-D3 v3 Action Gate
+**Status:** `C3G_POLICY_SERVICE_V3_PREFLIGHT_PASS` /
+`F0_T4_FAILED_STATE_V3_REPLAY_PASS`
+
+Client 只扩展 v3 request/response schema 和三层 action semantic validation；服务未修改、
+未重启。正式请求前 targeted tests 曾发现新的 transform 检查改变了一个 v2
+negative test 的失败顺序：
+
+```text
+1 failed, 35 passed
+expected = gripper command exceeds
+observed = environment gripper transform mismatch
+```
+
+为不追溯改写 v2 行为，严格 pose clip/sign/range semantic gate 限定为 v3；v2 继续由
+原 EEF adapter 拒绝越界 environment action。修复后 targeted tests `36 passed`。
+
+Identity-only preflight:
+
+```text
+status = EXTERNAL_POLICY_IDENTITY_PASS
+live identity SHA256 = ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64
+identity preflight artifact SHA256 = 28e9d0624ec488d1206cba1db6746a4dbcca0dc233991c0c262d5101f071ce2b
+```
+
+Standard preserved observation, 3/3 HTTP 200:
+
+```text
+observation SHA256 = f2561fa6940e8090ea160216aeffd596278389f2ecd6611186b84d3868cfe241
+raw hash = 1957db519941949af28b4a55bca92c22b8b73d536a888ea0a55a0cf50eefc03e
+postprocessed hash = f4b3f6b4280f1bd2bb8864411e4482805f8815f02466f3723137b304d154dae9
+environment hash = 0010da3cf3bf211956eecaafc8addc8e0390ea335fed2a8981ec2effc2ed1dee
+pose clipped components = 0
+artifact SHA256 = 63d6f53610377559cc578203af00562d253a30ec22857687c88e99ce4aede9d3
+```
+
+Original F0-T4 failed observation, 3/3 HTTP 200 and 0/3 HTTP 422:
+
+```text
+observation SHA256 = 32f04f759d0f3a66d3ecf01a57e8cddd4c0292b6d9e816e0bfd8f0911172d640
+source request metadata SHA256 = 9329a6fb8eb16acfba1db25616b1ffbd1e1c8c66acd82379db214197605c91c9
+raw hash = c5e7d9d1c8b6cce20fc54477b7e8b869b20b2397fb599ac78b340e0cce772c1b
+postprocessed hash = f0ace77a9a97bfebc5bd998e7715187d306b0ae1833f16ff68ebd66d083c44e2
+environment hash = 888ed18bafa8c85927d5d06000203bdf2a6ef1f11ba7cfe8bbc042b02abade9b
+pose clipped components = 2
+artifact SHA256 = 88b8c61c7debc17e982c996d5afe9d1e00bfe1107dff9e8bcd2a352bdcaf25f9
+```
+
+两组的 request echo、shape `[50,7]`、dtype `float64`、finite、identity、raw/post/environment
+hash 和 bytes hash 均三次 exact。environment pose 精确等于 `clip(post pose,-1,1)`，
+gripper 精确等于 `sign(post gripper)`。
+
+Artifacts:
+
+```text
+scripts/validate_v3_action_gate.py
+outputs/f0_r2_v3_migration/r2_t3_action_gate/identity_preflight.json
+outputs/f0_r2_v3_migration/r2_t3_action_gate/standard_observation_validation.json
+outputs/f0_r2_v3_migration/r2_t3_action_gate/failed_observation_validation.json
+POLICY_SERVICE_V3_ACTION_GATE_REPORT.md
+```
+
+Verification:
+
+```text
+v3 policy/action targeted tests = 36 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+C3G full tests = 159 passed
+git diff --check = PASS
+service restart/local policy/simulation/Fresh Lineage/CCD/Opportunity/Critic = false
+```
+
+**Next task:** R2-T4；不复用 v2 bundle，从 v3 `base_environment_action_chunk` 重新采集
+1 task / 2 parents / 4 candidates 的 Fresh Lineage，然后运行 strict validator。
+
+---
+
+### 2026-07-14 23:05 — F0-R2 T4 v3 Fresh Lineage protocol registration
+
+**Task ID:** R2-T4 protocol registration
+**Status:** IN PROGRESS / COLLECTION NOT YET RUN
+
+新建 `configs/real_fresh_lineage_smoke_v3.json`，不修改 v2 config 或 bundle。冻结：
+
+```text
+suite/task = libero_spatial / 0
+parents/candidates = 2 / 4
+episodes = [0,1]
+environment seeds = [20260713,20260714]
+execution prefix = 20
+candidate families = base, temporal_residual, structured_probe, gripper_timing
+required protocol = c3g_frozen_policy_v3
+required identity SHA256 = ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64
+forbidden v2 lineage ID = 62d5c9df7d459feac2b33e0b904bf7b2299ec7a1cb84d245beb4223b0839d3c2
+output = outputs/real_fresh_lineage_smoke_v3
+config SHA256 = bc64b835f064aacbaa8ee8685d67beeb562655571067a2c839ca0ee5cabe939a
+```
+
+Validator 保留 v2 `c3g_real_fresh_lineage_v1` 行为，并新增独立
+`c3g_real_fresh_lineage_v3` schema / `REAL_FRESH_LINEAGE_V3_PASS` 状态，显式拒绝
+v2/v3 schema 交叉、protocol 混合和历史 lineage ID 复用。
+
+```text
+targeted tests = 32 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+C3G full tests = 161 passed
+git diff --check = PASS
+collection executed = false
+simulation started = false
+```
+
+**Next task:** 形成 clean protocol commit，然后运行 readiness；只有
+`REAL_COLLECTION_READY` 才启动 CPU-only LIBERO collector。
+
+---
+
+### 2026-07-14 23:06 — F0-R2 T4 collection attempt 0 display failure
+
+**Task ID:** R2-T4 collection attempt 0
+**Status:** FAILED BEFORE FIRST PARENT / RETRY AUTHORIZED
+
+Readiness 已通过：
+
+```text
+status = REAL_COLLECTION_READY
+collector commit = 5765810ca45aa83d7b074b2080398ba297f9866b
+readiness artifact SHA256 = c481af10f08fc81485d5f2b6fcf7eda630fe30f0d0f2206b261a189bb002f1f5
+restore/service/clean-git/atomic-output gates = PASS
+```
+
+首次 collector 命令未在 Xvfb wrapper 内运行，且当前 shell `DISPLAY` 为空。在第一个
+LIBERO environment 构造期间失败：
+
+```text
+GLFWError: X11: The DISPLAY environment variable is missing
+mujoco.FatalError: gladLoadGL error
+exit code = 1
+```
+
+失败发生在第一个 parent reset 之前，未请求 v3 base action，未写入 bundle。collector
+exception path 已清理 `.real_fresh_lineage_smoke_v3.tmp`，正式 output 不存在，没有 half bundle。
+
+该失败属于已知 GLX display wrapper 缺失，不是 v3 identity/action/Fresh Lineage strict
+failure。历史 REAL_RESTORE 与 v2 Fresh Lineage 均证明本机 CPU renderer 需要前台临时
+`xvfb-run` wrapper；允许一次仅增加该已验证 wrapper 的重试，不修改 config、
+collector、service、seed 或候选。
+
+**Next task:** 提交本失败记录，在 clean worktree 重跑 readiness，然后仅使用已验证
+`xvfb-run -a -s '-screen 0 1024x768x24'` 包装原 collector 命令。
+
+---
+
+### 2026-07-14 23:12 — F0-R2 T4 v3 Fresh Lineage retry 1
+
+**Task ID:** R2-T4 collection retry 1
+**Status:** `REAL_FRESH_LINEAGE_V3_PASS`
+
+失败记录提交后，readiness 从 clean commit `f4e6db453624985c5948899b2f9121502d2e24ec`
+重跑并再次通过：
+
+```text
+readiness = REAL_COLLECTION_READY
+readiness retry artifact SHA256 = 9e8e43cd155e9c5409e2eb24fd7234abf930e037b50c0b85527eb482e04a6efa
+```
+
+同一 collector 命令在历史已验证 software-GLX `xvfb-run` wrapper 中运行。Python
+collector 完成两个 parent 并原子发布，内部 strict validation 输出 PASS。随后
+`xvfb-run` cleanup 对已退出 Xvfb PID 执行 kill 而返回 1；该 wrapper cleanup
+现象与既有 restore/v2 collection 记录一致。独立 strict validator 完整重读所有
+19 个文件并 exit 0，因此不将 wrapper cleanup 误写成 bundle failure。
+
+Results:
+
+```text
+bundle count = 2
+candidate count = 8
+single lineage = true
+new v3 lineage ID = 590ede6f7d7cb059238cdc437638d0d225aadf59533e45f2b88a8c377868d508
+old v2 lineage ID = 62d5c9df7d459feac2b33e0b904bf7b2299ec7a1cb84d245beb4223b0839d3c2
+lineage IDs differ = true
+policy protocol = c3g_frozen_policy_v3
+schema = c3g_real_fresh_lineage_v3
+mock/debug/not-for-paper = false/false/false
+UNKNOWN JSON files = 0
+half bundle = false
+local policy loaded = false
+```
+
+每个 parent 都保存 v3 raw/postprocessed/environment base action、transform ID/hash、
+base environment hash、candidate transform family/parameters、before/after safety hash、executed-prefix
+hash、parent snapshot closure、observation/request hash、environment identity 和 collector commit/config。
+
+Hashes:
+
+```text
+REAL_FRESH_LINEAGE_REPORT.json SHA256 = ab40a2a74c43118dfcdd381745c6685b16a9367099c77d81dcdb7f6231864f9d
+collection tree SHA256 = 055bfd8e425a06e4dc21bf671cdad2d77493a3c23bda70c3be25c3ff3acde8d8
+parent 0 manifest SHA256 = 0531e80bb6a25aa531e8626d24028dfd977d890aca7e5c9a0bdb4988ccf46879
+parent 1 manifest SHA256 = ba132eae04bd21182351af2a2f2d1bc29b58fad662725dc383e808e6ec83bc4c
+```
+
+Strict command:
+
+```bash
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/validate_fresh_lineage_bundle.py \
+  --bundle outputs/real_fresh_lineage_smoke_v3 \
+  --strict --real \
+  --required-policy-protocol-version c3g_frozen_policy_v3 \
+  --forbidden-lineage-id 62d5c9df7d459feac2b33e0b904bf7b2299ec7a1cb84d245beb4223b0839d3c2
+```
+
+Stage-end verification:
+
+```text
+targeted tests = 12 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+C3G full tests = 161 passed
+git diff --check = PASS
+service identity drift = false
+local policy loaded = false
+```
+
+**Next task:** R2-T5；仅使用新 v3 lineage，重建 2 parents × 4 candidates × 3 repeats
+real CCD，然后重跑 1 parent × base × 3 full-terminal closed-loop smoke。
+
+---
+
+### 2026-07-14 23:25 — F0-R2 T5 v3 CCD protocol lock
+
+**Task ID:** R2-T5 protocol implementation
+**Status:** PROTOCOL READY / NOT EXECUTED
+
+新增独立 v3 配置 `configs/f0_t3_real_ccd_closed_loop_v3.json`，冻结输入为刚通过
+strict validator 的新 v3 Fresh Lineage，输出为独立 `_v3` 目录。旧 v2 lineage ID 被
+显式列入 forbidden list；legacy/original trajectory cache 均禁止。
+
+实现保持历史 v2 schema/status 兼容，同时为 v3 增加：
+
+```text
+result schema = c3g_f0_t3_real_ccd_closed_loop_v3
+pass status = F0_T3_V3_REAL_CCD_AND_CLOSED_LOOP_PASS
+required live identity SHA256 = ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64
+required Fresh report SHA256 = ab40a2a74c43118dfcdd381745c6685b16a9367099c77d81dcdb7f6231864f9d
+required lineage ID = 590ede6f7d7cb059238cdc437638d0d225aadf59533e45f2b88a8c377868d508
+```
+
+每个 continuation decision 都必须重新调用外部 v3 provider，并保存 protocol、identity、
+raw/postprocessed/environment/executed-prefix hashes。任何 live identity drift、非 v3 parent/
+response、Fresh schema 混用或 v2 lineage 复用均 fail closed。
+
+Pre-execution verification:
+
+```text
+py_compile = PASS
+targeted tests = 32 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+C3G full tests = 162 passed
+git diff --check = PASS
+simulation executed = false
+local policy loaded = false
+```
+
+**Next task:** 全量测试和 CPU Guard 通过后提交 clean protocol commit；随后才允许在
+software-GLX Xvfb 前台 wrapper 中运行 v3 Real CCD/closed-loop。
+
+---
+
+### 2026-07-14 23:34 — F0-R2 T5 v3 Real CCD and closed-loop
+
+**Task ID:** R2-T5 execution
+**Status:** `F0_T3_V3_REAL_CCD_AND_CLOSED_LOOP_PASS`
+
+运行前 gate：
+
+```text
+status = R2_T5_EXECUTION_READY
+collector commit = 9eaba03cf1ed42ecd99ecb05eb37c32aa5b0c440
+git clean = true
+live v3 identity SHA256 = ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64
+Fresh report SHA256 = ab40a2a74c43118dfcdd381745c6685b16a9367099c77d81dcdb7f6231864f9d
+lineage ID = 590ede6f7d7cb059238cdc437638d0d225aadf59533e45f2b88a8c377868d508
+```
+
+固定 workload 在 software-GLX Xvfb 前台 wrapper 中执行。Python collector 完成并原子发布
+`F0_T3_V3_REAL_CCD_AND_CLOSED_LOOP_PASS`；外层 `xvfb-run` 仅在清理已退出 Xvfb PID
+时返回 1。随后 validate-only 与独立 hash/semantic audit 均 exit 0。
+
+Results:
+
+```text
+CCD = 2 parents x 4 candidates x 3 repeats = 24 rows
+CCD comparisons = 8/8 all exact
+closed-loop = 1 parent x base x 3 terminal repeats
+terminal success = true / true / true
+steps = 69 / 69 / 69
+decisions = 4 / 4 / 4
+provider calls = 12 total
+action sequence SHA256 = 3f0f268bb0f6497132e43576a96f4946a5d544d0ba8cdcb6d902f1bcde782812
+state/observation/action/outcome exact = true
+provider identity always v3 = true
+v2 response used = false
+legacy/original trajectory cache used = false/false
+local policy loaded = false
+```
+
+Hashes:
+
+```text
+F0_T3_REPORT.json = 909229e24c4bfc0112c91df63d9b7eccfab0b80afaeb906129e29f6fac4b2382
+F0_T3_MANIFEST.json file = 16729c96e8ad2b81a3d1535a9bd83165a3f43e0877eca575836d2d6dd9e7c8e8
+manifest recorded SHA256 = 6d2d33cb378f38f3b39d2670cb17485968e9921894118a30b6ebb435a0524598
+result tree SHA256 = b2bc34d988c615bfe811e8854ffbba74d3649be233b7226721b73dddaebfc28d
+execution log SHA256 = c780dd5e7ce29659a182572ee52cdffd7209fa5eb50c8845466d21255ce31f04
+independent audit SHA256 = 79ce40e464390effb84d5f53405a0a4405995faae9685045186db96e61846286
+```
+
+未运行 F0-T4、Opportunity、Critic 或任何 v2 数据合并。
+
+Stage-end verification:
+
+```text
+targeted tests = 26 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+C3G full tests = 162 passed
+git diff --check = PASS
+service identity drift = false
+```
+
+**Next task:** R2-T6；保持原失败 episode 协议，完整运行三次并验证 v3 action sequence、
+decision count 和 terminal outcome 可重复。任何基础设施错误立即停止。
+
+---
+
+### 2026-07-14 23:43 — F0-R2 T6 original episode protocol lock
+
+**Task ID:** R2-T6 protocol implementation
+**Status:** PROTOCOL READY / NOT EXECUTED
+
+旧 `f0_r1_diagnostic` runner 只负责逐 decision 复现 HTTP 422，不能作为三次 terminal
+reproducibility gate。本轮新增独立 v3 runner/config，保持原失败 episode 协议：
+
+```text
+suite/task/episode = libero_spatial / 0 / 0
+environment seed = 20260720
+execution prefix = 10
+maximum steps = 400
+policy seed = 0
+repeats = 3
+candidate generation = false
+critic = false
+```
+
+每个 decision 必须重新请求 user-managed v3 provider，并记录三层 action hash、executed-prefix
+hash、transform ID/hash、pose clip、gripper sign、request/observation hash。三次必须在 initial
+state/observation、terminal outcome、steps、decisions、action sequence、final state/observation、
+failure signals 和 transform counts 上完全一致。
+
+Pre-execution verification:
+
+```text
+py_compile = PASS
+targeted tests = 25 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+C3G full tests = 164 passed
+git diff --check = PASS
+episode executed = false
+local policy loaded = false
+```
+
+**Next task:** 全量测试与 CPU Guard 通过后提交 clean protocol commit，再运行三次原 episode。
+
+---
+
+### 2026-07-14 23:49 — F0-R2 T6 original episode v3 reproducibility
+
+**Task ID:** R2-T6 execution
+**Status:** `F0_T4_EPISODE_0_V3_REPRODUCIBLE`
+
+运行前 gate `R2_T6_EXECUTION_READY` 通过，collector commit 为
+`18bf2501c35193381ebd5d4bddb4ad510fa4e547`，live identity 仍为
+`ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64`。
+
+三次原失败 episode 均完整运行并原子发布。Python runner 返回 PASS；外层 `xvfb-run`
+仍只在清理已退出 PID 时返回 1。validate-only 与独立 semantic/hash audit 均 exit 0。
+
+Results:
+
+```text
+terminal success = true / true / true
+steps = 69 / 69 / 69
+decisions = 7 / 7 / 7
+action sequence SHA256 = 635a802085c93d19e328ad7c7850474ea7103304668592f72491ad51592f8df5
+provider calls = 21 total
+HTTP 422 count = 0
+pose clipped components = 3 / 3 / 3
+gripper sign components = 350 / 350 / 350
+initial/final state and observation exact = true
+terminal outcome/action sequence exact = true
+v3 transform provenance complete = true
+candidate generation / critic / legacy cache = false / false / false
+```
+
+Hashes:
+
+```text
+R2_T6_REPORT.json = fcab7cc7b8b06b8643843cda5c29434ccb3187ddcf0c9fc7ca85e8b1c72e6459
+R2_T6_MANIFEST.json file = a27c59dece6ba72c5106a6bdc7d96deb7abe16378cb290f5f3681c1095b7c188
+manifest recorded SHA256 = eec3bd8377089c0b88458acb38307783e64de367eaae547991d6d486f5132c07
+result tree SHA256 = 1c3f34e3eb955be667f14a56118ba5103dd7e684a59ad6c6723428a0fd156be2
+execution log SHA256 = 3ef5ddf1bbba65a959a73c8f3de2303f089102f34e7cafca062798a70e576419
+independent audit SHA256 = 9745e781e3b899f577d94545287e77b33e602b35ac5560ba41384700641448bd
+```
+
+未运行完整 F0-T4、Opportunity、Critic。
+
+Stage-end verification:
+
+```text
+targeted tests = 22 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+C3G full tests = 164 passed
+git diff --check = PASS
+service identity drift = false
+```
+
+**Next task:** R2-T7；从头运行冻结的 6 tasks × 8 episodes v3 Base-only screen，禁止
+resume v2，逐 episode 原子保存，全部完成后才生成 screen manifest。
+
+---
+
+### 2026-07-15 00:02 — F0-R2 T7 full F0-T4 v3 protocol lock
+
+**Task ID:** R2-T7 protocol implementation
+**Status:** PROTOCOL READY / NOT EXECUTED
+
+新增独立 v3 full-screen config/runner，不修改、resume 或读取 v2 screen 输出。冻结协议：
+
+```text
+tasks = 0..5
+episodes = 0..7
+environment seed = 20260720 + 100*task_id + episode_index
+execution prefix = 10
+max steps = 400
+policy seed = 0
+candidate generation = false
+critic = false
+```
+
+每个 episode 在独立 work directory 中以临时目录写完后原子 rename；任何基础设施、provider、
+identity 或 transform 错误均保留 work/failure 现场且不生成最终 screen manifest。只有 48/48
+完成后才汇总并原子发布 `outputs/f0_t4_base_only_task_screen_v3`。
+
+总报告固定包含 per-task success/failure、pose clipping、action rejection、infrastructure
+failure、mean steps/decisions、provider requests 和完整 episode raw table；发生 v3 clipping 的
+episode 不删除。primary task 仍用原预注册 base-only 规则。
+
+Pre-execution verification:
+
+```text
+py_compile = PASS
+targeted tests = 25 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+C3G full tests = 166 passed
+git diff --check = PASS
+full F0-T4 executed = false
+local policy loaded = false
+```
+
+**Next task:** 全量测试与 CPU Guard 后提交 clean protocol commit；再从头执行 48 episodes。
+
+---
+
+### 2026-07-15 00:27 — F0-R2 T7 full F0-T4 v3 screen
+
+**Task ID:** R2-T7 execution
+**Status:** `F0_T4_V3_NO_ELIGIBLE_TASK`
+
+运行前 `R2_T7_EXECUTION_READY` 通过，collector commit 为
+`66501670777082de2de40b7dee5f22d567025fd2`。48 个 episode 从头顺序执行；每个 episode
+先原子提交，48/48 完成后才生成总报告/manifest 并发布正式输出。
+
+运行与独立 validator 均通过：
+
+```text
+parents / episode manifests = 48 / 48
+provider requests = 582
+infrastructure failures = 0
+policy action rejections = 0
+mean steps / decisions = 117.52083333333333 / 12.125
+pose clipped components = 73
+episodes with pose clipping = 22
+v3 identity/protocol exact for every step = true
+```
+
+Base results:
+
+| task | success | failure | rate | eligible |
+|---:|---:|---:|---:|---|
+| 0 | 8 | 0 | 1.000 | no |
+| 1 | 8 | 0 | 1.000 | no |
+| 2 | 8 | 0 | 1.000 | no |
+| 3 | 8 | 0 | 1.000 | no |
+| 4 | 8 | 0 | 1.000 | no |
+| 5 | 5 | 3 | 0.625 | no: failures < 4 |
+
+Task 5 落在预注册 success-rate 区间，但只有 3 个 base failures，低于最低 4；不放宽规则、
+不补选 task 5。task 0–4 success rate 为 1.0 且没有 failure。因此 primary gate task = null。
+
+Hashes:
+
+```text
+F0_T4_REPORT.json = f401cf08563ecc1c57ea0018b358e6a01ad10fc4243b76104920815cbf9aa315
+F0_T4_MANIFEST.json file = 02573cb81ee2d928bd177172066f57e60442dff76d6f4e77a63de863c27e2466
+manifest recorded SHA256 = a69409c0f475dcc345b3ebdb7789e8380c883d0e39563465d87ede76785c2f83
+result tree SHA256 = b55f722db21797b76ccea850be841eaab6df76d6001c7eecace2927b9f63beab
+execution log SHA256 = ab85ba9ab88fed424e2a7a65e5702dd822395797b8b6730b45cf7492fc52c687
+independent audit SHA256 = 7eab561bf15b0ff365f7e4aa3c83b919694fb7688d07641616fa9b74fa12f130
+```
+
+外层 `xvfb-run` 仍只在清理已退出 PID 时返回 1；Python runner 已完整发布，validate-only
+和独立 audit 均通过。这不是 infrastructure failure。
+
+Stage-end verification:
+
+```text
+targeted tests = 25 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+C3G full tests = 166 passed
+git diff --check = PASS
+service identity drift = false
+```
+
+**Next task:** R2-T8/F0-T9 route audit；由于没有合法 primary gate task，F0-T5–T8
+不得运行。按冻结最低 failure denominator 输出唯一路线结果，不训练 Critic。
+
+---
+
+### 2026-07-15 00:34 — F0-R2 T8 route decision protocol
+
+**Task ID:** R2-T8 / F0-T9 route implementation
+**Status:** ROUTE AUDITOR READY / NOT EXECUTED
+
+新增 fail-closed route auditor，只读取已冻结的完整 v3 F0-T4 report/manifest。判定顺序：
+
+```text
+infrastructure/action rejection > 0 -> PIPELINE_BLOCKED
+valid selected primary task -> CONTINUE_F0_T5
+no selected task and max failures < minimum failures -> INCONCLUSIVE_LOW_DENOMINATOR
+otherwise unresolved eligibility -> PIPELINE_BLOCKED
+```
+
+当前输入为 48/48 完整 screen、0 infrastructure failure、0 action rejection、primary=null、
+max failures=3、minimum=4，因此预期唯一路线为 `INCONCLUSIVE_LOW_DENOMINATOR`。该路线必须把
+F0-T5–T8 标为 `NOT_RUN_NO_PRIMARY_GATE_TASK`，G1/G2 不可估计，Critic training forbidden。
+
+Pre-execution verification:
+
+```text
+py_compile = PASS
+targeted tests = 5 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+C3G full tests = 169 passed
+git diff --check = PASS
+Opportunity executed = false
+Critic trained = false
+```
+
+**Next task:** 全量测试与 CPU Guard 后提交 clean route-auditor commit，再生成并验证最终 route。
+
+---
+
+### 2026-07-15 00:38 — F0-R2 T8/T9 final route disposition
+
+**Task ID:** R2-T8 / F0-T9
+**Status:** `INCONCLUSIVE_LOW_DENOMINATOR`
+
+route auditor 从 clean commit `d30f66b0951022d29841a730f41a96384b37224f` 读取冻结的完整
+v3 F0-T4 report/manifest，未调用 service、未运行仿真。生成后独立 validate-only 通过。
+
+Decision evidence:
+
+```text
+complete v3 F0-T4 parents = 48
+infrastructure failures = 0
+policy action rejections = 0
+primary gate task = null
+maximum base failure count = 3
+minimum required base failures = 4
+route = INCONCLUSIVE_LOW_DENOMINATOR
+```
+
+下游状态：
+
+```text
+F0-T5 execution-prefix calibration = NOT_RUN_NO_PRIMARY_GATE_TASK
+F0-T6 candidate truth audit = NOT_RUN_NO_PRIMARY_GATE_TASK
+F0-T7 Opportunity protocol freeze = NOT_RUN_NO_PRIMARY_GATE_TASK
+F0-T8 Opportunity pilot = NOT_RUN_NO_PRIMARY_GATE_TASK
+G1 evaluable = false
+G2_PRE evaluable = false
+Critic training authorized = false
+Opportunity experiment executed = false
+formal held-out executed = false
+```
+
+Hashes:
+
+```text
+F0_R2_ROUTE_DECISION.json = 592c3c1785c4d55ef94d622a4fe2201180492bcc0b6be769be40d6d6efcf2ab1
+F0_R2_ROUTE_MANIFEST.json file = 59c51d38ac4865d06dcd4a77bdf91a87ae308663ba90d8ed9964b0ebb0c9a06d
+route manifest recorded SHA256 = ceea5c27d6a6b15eed9ea69f54dc6df44233b47af49780d2071714e8ea8c2e71
+source F0-T4 report = f401cf08563ecc1c57ea0018b358e6a01ad10fc4243b76104920815cbf9aa315
+```
+
+按停止条件，本轮到路线结果后停止。不放宽 minimum failures，不运行 F0-T5–T8，不训练 Critic。
+
+Final verification:
+
+```text
+targeted route tests = 5 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+C3G full tests = 169 passed
+final live identity SHA256 = ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64
+final live protocol = c3g_frozen_policy_v3
+git diff --check = PASS
+```
+
+**Next task:** 等待用户审阅 `INCONCLUSIVE_LOW_DENOMINATOR`；任何新数据或协议修改需要新的明确授权。
+
+---
+
+### 2026-07-15 — F0-R2 final completion audit
+
+**Task ID:** F0-R2 completion audit
+**Status:** DONE at `INCONCLUSIVE_LOW_DENOMINATOR`
+
+只读复核 live v3 identity、T1–T3 action contract、Fresh Lineage、Real CCD、episode-0
+reproducibility、48-episode F0-T4 和最终 route。没有请求新 inference、运行仿真、生成候选、
+运行 Opportunity、训练 Critic 或执行 formal held-out。
+
+Audit results:
+
+```text
+live /health HTTP = 200
+live /identity HTTP = 200
+live identity SHA256 = ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64
+authority SHA256 = d9940a95a40020d59d95653b4076eba6cb639f42a1894057d738eee674816dc1
+authority copy exact = true
+Fresh Lineage strict validator = PASS
+Real CCD independent validator = PASS
+episode-0 reproducibility validator = PASS
+F0-T4 independent validator = PASS
+route independent validator = PASS
+F0-T4 episode manifests = 48/48 complete and hash-valid
+F0-T4 provider rows = 582/582 v3 identity/transform exact
+maximum base failures / required minimum = 3 / 4
+F0-T5–T8 = NOT_RUN_NO_PRIMARY_GATE_TASK
+final route = INCONCLUSIVE_LOW_DENOMINATOR
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+C3G full tests = 169 passed
+git diff --check = PASS
+final live identity HTTP = 200
+```
+
+完整审计记录：`F0_R2_COMPLETION_AUDIT.md`。
+
+**Next task:** 停止；等待用户审阅。任何扩数、任务选择、Opportunity 或 Critic 工作必须由新协议明确授权。
+
+---
+
+### 2026-07-15 — F1-T0 Hard Benchmark Protocol Freeze
+
+**Task ID:** F1-T0
+**Status:** `F1_BENCHMARK_PROTOCOL_FROZEN`
+
+冻结新的困难基准迁移协议；该协议独立于只读 F0-R2 结果，不改写其
+`INCONCLUSIVE_LOW_DENOMINATOR` 结论。
+
+Frozen benchmark roles:
+
+```text
+primary benchmark = LIBERO-PRO
+primary perturbation = Position
+secondary held-out = LIBERO-Plus Layout / Robot Initial State
+Base qualification = 20%–70%
+preferred Base qualification = 30%–60%
+minimum Base failures = 4
+Opportunity@8 >= 20%
+Oracle@8 - Base >= 8 pp
+mean effective K >= 5
+task selection evidence = Base policy only
+candidate-outcome task selection = forbidden
+maximum generator revision count = 1
+selector / Critic training authorized = false / false
+```
+
+Artifacts:
+
+```text
+HARD_BENCHMARK_SELECTION_PROTOCOL.json SHA256 = 54a1a3e8b2124aaba8b29b73c99e441dd4a56fcb0c6d4404fe02b4bebf854730
+HARD_BENCHMARK_SELECTION_PROTOCOL.md SHA256 = 7962f544e7a0510eb8fd3fea6e9b5d979d7a0f9f6d60856aa21f9047b7b40b4b
+protocol body SHA256 = df1d55e657d8a93b35b002a21086be5acf4dc31a1a89349cbcc17ad3e71e7fe2
+```
+
+Verification:
+
+```text
+py_compile = PASS
+F1-T0/T1 targeted tests = 6 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+C3G full tests = 175 passed
+git diff --check = PASS
+simulation / policy call / candidate experiment = NOT RUN
+```
+
+**Next task:** F1-T1；完成 checkpoint training-scope read-only audit，不能根据新 benchmark 结果反推训练范围。
+
+---
+
+### 2026-07-15 — F1-T1 Checkpoint Training-Scope Audit
+
+**Task ID:** F1-T1
+**Status:** `CHECKPOINT_SCOPE_AUDIT_COMPLETE_MULTI_SUITE`
+
+只读审计 frozen π0.5 checkpoint；没有加载 policy、调用 service、运行仿真或读取新 benchmark
+结果。流式重算 7.47 GB `model.safetensors` 后，SHA256 与 frozen v3 authority 完全一致：
+
+```text
+checkpoint SHA256 = 279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c
+checkpoint SHA recomputed in this audit = true
+training config SHA256 = 57c3b961f305f791e093b6d507ba5e9691a2274668ce349d741083b34ef8e784
+dataset repo = lerobot/libero
+episode filter = null
+dataset task count = 40
+suite task counts = libero_spatial 10 / libero_goal 10 / libero_object 10 / libero_10 10
+training scope = multi_suite
+```
+
+因此 F1 primary screen 允许：
+
+```text
+LIBERO-PRO Spatial Position
+LIBERO-PRO Goal Position
+```
+
+该结论来自 saved training config、训练前缓存的 40-task metadata 和 installed LIBERO task map，
+不来自新任务表现。重要 caveat：`train_config.dataset.revision=null`；缓存 ref
+`2e98211ba27db9322efbaa5ed108b34bb03ca163` 只能记作
+`CACHED_REFERENCE_ONLY_NOT_TRAINING_PIN`，精确训练 revision 保持
+`UNPROVEN_NOT_PINNED`，没有被伪装成已冻结 revision。
+
+Checkpoint contract：
+
+```text
+normalization = lerobot-quantiles-sha256:e2007a17900c64a3992f8a3af45169815466131f6fcace8281e15db30cc22b37
+visual/state/action normalization = IDENTITY / QUANTILES / QUANTILES
+observation keys = image, image2, state(8), empty_camera_0
+action space / dimension = eef_delta / 7
+chunk size / checkpoint-native n_action_steps = 50 / 10
+legacy execution prefix 20 = not checkpoint-native
+```
+
+Artifacts：
+
+```text
+CHECKPOINT_TASK_SCOPE_AUDIT.json SHA256 = 3a24ed336f3d4ba39b81bd26b259bd2ef110ab2b1f33f937606c5f7f196b4f9c
+CHECKPOINT_TASK_SCOPE_AUDIT.md SHA256 = 37f3024b9c45ef0da65abcd03d9ee4255904c14082ae0540cf263c4e055fde08
+audit body SHA256 = 4221e39b11e4465a2191888c659ae0cca7ff3d4ee7596f3eefc0012edaef121f
+```
+
+Hard boundaries：
+
+```text
+selector training authorized = false
+Critic training authorized = false
+local policy loaded = false
+service called = false
+benchmark outcome used for scope inference = false
+```
+
+Verification：
+
+```text
+py_compile = PASS
+targeted F1-T0/T1 tests = 6 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+C3G full tests = 175 passed
+git diff --check = PASS
+```
+
+**Next task:** F1-T2；只审计并隔离安装官方 LIBERO-PRO code 与运行 Base screen 必需的 BDDL/init files，下载前先锁定 commit、license、size 和兼容性。
+
+---
+
+### 2026-07-15 — F1-T2 LIBERO-PRO Official Source and Asset Isolation
+
+**Task ID:** F1-T2
+**Status:** `LIBERO_PRO_INSTALLATION_AUDIT_PASS`
+
+本阶段仅完成官方来源、许可、规模、文件哈希、依赖和隔离入口审计；没有运行 simulator、
+policy、service、candidate generator、selector、Critic 或任何论文实验。
+
+Locked official sources：
+
+```text
+code repository = https://github.com/Zxy-MLlab/LIBERO-PRO
+code commit = eafdb809426b13153aa1e4c42d6601844217dfec
+code tree = afa43e29238aab2e4bca08af028602291012494f
+tracked files / bytes = 2288 / 679112887
+dataset = zhouxueyang/LIBERO-Pro
+dataset revision = 3a33dc4cfbea7ff5eac6764e9c557500972b6259
+full dataset files / bytes = 322 / 1090523
+selected files / bytes = 42 / 152906
+selected BDDL / init = 20 / 20
+selected suites = libero_spatial_swap, libero_goal_swap
+demonstrations downloaded = false
+```
+
+License audit：code 的官方 `LICENSE` 为 MIT；官方 repository README 的 component table
+明确把 dataset 标为 CC-BY-4.0，而 Hugging Face metadata tag 标为 MIT。两份证据均保留，C3G
+按更严格且更明确的 CC-BY-4.0 attribution 处理；license 可用，不触发 hard stop。
+
+Isolation decision：官方 checkout 的 outer `libero/` 没有 `__init__.py`，实际执行
+`setuptools.find_packages()` 返回空列表，因此 README 中的 `pip install -e .` 不能作为可靠
+package entry。没有修改官方源码，也没有覆盖 `pi0lerobot` 中已有的 LIBERO。冻结入口为：
+
+```text
+mode = isolated_benchmark_subprocess_explicit_source_root
+code root = /home/yixiuhong/c3g_benchmarks/LIBERO-PRO
+data root = /home/yixiuhong/c3g_benchmarks/LIBERO-PRO-DATA
+runtime config = /home/yixiuhong/c3g_benchmarks/LIBERO-PRO-RUNTIME/config.yaml
+runtime config SHA256 = 65ec35eb5f9b996c452fe65012407b5223b28fc09a593933ce1c06a7dcd85932
+official source bootstrap = PASS
+libero_spatial_swap task count = 10
+libero_goal_swap task count = 10
+```
+
+Dependency audit：`robosuite==1.4.0` 与 `bddl==1.0.1` 精确匹配官方 core simulator pins；
+Python、NumPy、gym 和 utility/training packages 与官方 Python 3.8 recipe 存在漂移。T2 不把
+这些漂移解释成 runtime compatible；真实 simulator/action/restore 兼容性必须由 F1-T3 严格
+gate 验证，任一不一致即停止。
+
+Preserved negative operational evidence：
+
+```text
+repository git config contained stale proxy http://127.0.0.1:9999;
+the first ls-remote failed and was not hidden.
+Official GitHub access was retried with per-command proxy override only.
+The first selected-asset transfer stopped after 33 files;
+the resumable second pass verified all 42 files and retained the temporary retry directory.
+No unofficial mirror or guessed source was used.
+```
+
+Primary commands：
+
+```bash
+git -c http.proxy= -c https.proxy= clone --depth 1 --branch master \
+  https://github.com/Zxy-MLlab/LIBERO-PRO.git \
+  /home/yixiuhong/c3g_benchmarks/LIBERO-PRO
+
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/audit_libero_pro_installation.py \
+  --code-root /home/yixiuhong/c3g_benchmarks/LIBERO-PRO \
+  --data-root /home/yixiuhong/c3g_benchmarks/LIBERO-PRO-DATA \
+  --runtime-config-root /home/yixiuhong/c3g_benchmarks/LIBERO-PRO-RUNTIME \
+  --json-output LIBERO_PRO_INSTALLATION_AUDIT.json \
+  --identity-output LIBERO_PRO_BENCHMARK_IDENTITY.json \
+  --markdown-output LIBERO_PRO_INSTALLATION_AUDIT.md
+
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  -m pytest tests/test_libero_pro_installation.py \
+  tests/test_hard_benchmark_protocol.py tests/test_checkpoint_scope_audit.py -q
+
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/check_cpu_only.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+git diff --check
+```
+
+Artifacts：
+
+```text
+LIBERO_PRO_INSTALLATION_AUDIT.json file SHA256 = bbb86e2168942b81d4ec3d3bdec0cdf7e6b48efab02377acfb012bc412ee9013
+LIBERO_PRO_INSTALLATION_AUDIT.md file SHA256 = 43b134c0527ae8b7635e7761fd233006776753def085eb7847a42b86037657d9
+LIBERO_PRO_BENCHMARK_IDENTITY.json file SHA256 = 0671e2b36cbabae638531e9c176c69bc66b8a2633f389f1f11f3dde4a7adc02b
+installation audit body SHA256 = d678c8f413813285886b7332e5dbb49af7e55ff36907a25e61d4fc3811cee10c
+benchmark identity body SHA256 = 0559fc9294068ba34cb0f7635b15ca021e9a34c790e4bbf3dbf40ff06f103727
+selected asset manifest SHA256 = a405e7dd4d974f31aa339118ce2c1c0bf4df8c0c3ed905906b6944cb66b6776a
+```
+
+Verification：
+
+```text
+py_compile = PASS
+F1-T0/T1/T2 targeted tests = 10 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+C3G full tests = 179 passed
+git diff --check = PASS
+simulation / local policy / service / candidate experiment = NOT RUN
+```
+
+**Next task:** F1-T3；在锁定的 source/data identity 上实现 subprocess adapter，并执行真实
+LIBERO-PRO environment instantiate、task mapping、action contract、terminal success 与 snapshot
+restore consistency acceptance。该 gate 失败即停止，不能进入 Base screen。
+
+---
+
+### 2026-07-15 — F1-T3 LIBERO-PRO Adapter and Restore Gate
+
+**Task ID:** F1-T3
+**Status:** `BENCHMARK_INCOMPATIBLE`
+
+按冻结范围实现了 official-source subprocess adapter、Position task identity closure、final
+environment-action contract 与 1-task/2-parent restore audit。正式 gate 前的非仿真检查通过：
+
+```text
+py_compile = PASS
+targeted adapter / installation / state / restore tests = 18 passed
+official code/data identity = exact
+action input stage = environment_action_chunk
+local policy loaded = false
+external policy called = false
+candidate generated = false
+```
+
+随后只运行一次预注册正式 gate：
+
+```bash
+export CUDA_VISIBLE_DEVICES=""
+export C3G_DEVICE=cpu
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+export MUJOCO_GL=glx
+export PYOPENGL_PLATFORM=glx
+export LIBGL_ALWAYS_SOFTWARE=1
+export MESA_LOADER_DRIVER_OVERRIDE=llvmpipe
+
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -u \
+  scripts/run_libero_pro_restore_audit.py \
+  --config configs/libero_pro_restore_gate.json \
+  --tasks 1 \
+  --parents 2 \
+  --actions 2 \
+  --repeats 3 \
+  --output-dir outputs/libero_pro_restore_gate_20260715
+```
+
+Formal result：
+
+```text
+exit code = 2
+status = BENCHMARK_INCOMPATIBLE
+reason = ModuleNotFoundError: No module named 'gym'
+comparison count = 0
+base screen authorized = false
+simulation branch executed = false
+```
+
+该异常发生在第一个 LIBERO-PRO environment 完成创建前。它与 T2 dependency audit 中已记录的
+官方 pin `gym==0.25.2` 在当前 `pi0lerobot` 中缺失完全一致。按照 F1-T3 hard-stop 规则，本轮
+没有现场安装 gym、没有修改或卸载当前环境、没有重跑 formal gate，也没有进入 F1-T4 Base
+screen。若后续继续，必须由用户审阅并显式授权新的 isolated benchmark environment 修复；不能
+把本次失败目录覆盖为成功结果。
+
+Failure artifacts：
+
+```text
+outputs/libero_pro_restore_gate_20260715/LIBERO_PRO_RESTORE_REPORT.json
+  file SHA256 = 626bbf7bddfa59c08b9c139d139e5c440e5939ce66f27c357690a3feb7da9785
+outputs/libero_pro_restore_gate_20260715/LIBERO_PRO_RESTORE_MANIFEST.json
+  file SHA256 = cb665e519c3f3b8a285035797979033e06330a817d29f6e8eae3600a948fe127
+  manifest body SHA256 = 0ee9402597ae2a34c2e6bd804b7c33208bc5df60409510eca83dfcbe35d53154
+outputs/libero_pro_restore_gate_20260715/config.snapshot.json
+  SHA256 = 5f358323c135bea0e8b3d982fac771c80a9f6385425e162cdc0bb9d426f670f7
+outputs/libero_pro_restore_gate_20260715_raw_command.log
+  SHA256 = c6dd34e0e1b7d296a1fc2373d0daa61284580f463499f4b194dceec18b5a2e0d
+```
+
+Boundary decision：
+
+```text
+F1-T3 = STOP
+F1-T4 = NOT RUN
+F1-T5–F1-T11 = NOT RUN
+selector / Critic training = NOT AUTHORIZED
+current F1 terminating status = BENCHMARK_INCOMPATIBLE
+```
+
+Post-stop verification：
+
+```text
+py_compile = PASS
+targeted F1-T2/T3 + state/restore tests = 18 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+C3G full tests = 183 passed
+git diff --check = PASS
+```
+
+**Next task:** 停止并等待用户审阅。不得修补当前环境、重跑 F1-T3 或进入 Base screen。
+
+---
+
+### 2026-07-15 15:42 — F1-R1 T0 Evidence Lock
+
+**Task ID:** R1-T0
+**Status:** `EVIDENCE_LOCK_PASS`
+
+在任何环境修改前锁定原 F1-T3 负结果、clean C3G commit 与 live v3 service。原失败目录只读，
+未删除、覆盖或改名；service 只调用 `/health` 与 `/identity`，未重启、未请求 inference。
+
+```text
+C3G commit = c4042df6b0f4bcf33c61ed32e1c0a29050cb11d5
+pre-task git status = clean
+failed report SHA256 = 626bbf7bddfa59c08b9c139d139e5c440e5939ce66f27c357690a3feb7da9785
+failed manifest file SHA256 = cb665e519c3f3b8a285035797979033e06330a817d29f6e8eae3600a948fe127
+live health = healthy / policy_loaded=true / protocol=c3g_frozen_policy_v3
+live identity response SHA256 = ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64
+service modified/restarted = false
+policy inference requested = false
+```
+
+Artifacts：`F1_R1_T0_RAW_EVIDENCE.json`、`F1_R1_EVIDENCE_LOCK.md`。
+
+Verification：
+
+```text
+raw evidence JSON parse = PASS
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+C3G full tests = 183 passed
+git diff --check = PASS
+```
+
+**Next task:** R1-T1；只读提取 official runtime evidence，冻结冲突与缺失项。
+
+---
+
+### 2026-07-15 15:55 — F1-R1 T1 Official Runtime Lock
+
+**Task ID:** R1-T1
+**Status:** `OFFICIAL_RUNTIME_LOCK_PASS`
+
+从锁定 official commit/tree 只读解析 README、requirements 与 setup。仓库不存在
+`environment.yml` 或 Dockerfile；README 是 Python 和安装顺序依据，requirements 是 direct pins
+依据。没有根据当前环境猜版本。
+
+```text
+official commit = eafdb809426b13153aa1e4c42d6601844217dfec
+official tree = afa43e29238aab2e4bca08af028602291012494f
+Python = 3.8.13
+gym = 0.25.2
+NumPy = 1.22.4
+robosuite = 1.4.0
+bddl = 1.0.1
+opencv-python = 4.6.0.66
+direct official requirements = 15 exact pins
+mujoco / mujoco-py / imageio direct official pin = none
+```
+
+冲突被显式保留：README 的 CUDA torch recipe 与 C3G CPU-only 边界冲突，因此 simulator worker
+不安装 GPU torch；README 的 editable install 与 T2 已审计的空 package discovery 冲突，因此继续
+explicit source-root bootstrap。MuJoCo 不补造版本，只允许由 `robosuite==1.4.0` 的依赖解析并在
+R1-T2 记录最终版本。
+
+Artifacts：
+
+```text
+LIBERO_PRO_RUNTIME_LOCK.json SHA256 = 070b0e849da7bc071351a5a709056a96385e6b1e0e2d60656fd9a196fc6d3f0c
+LIBERO_PRO_RUNTIME_LOCK.md SHA256 = bdf112e43afbe850a93e3610e55bb856c017de26094ab20e7a67b09dbe856f78
+```
+
+Verification：
+
+```text
+targeted runtime/installation tests = 7 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+C3G full tests = 186 passed
+git diff --check = PASS
+official source modified = false
+simulation / policy / service inference / candidate = NOT RUN
+```
+
+**Next task:** R1-T2；创建 `/home/yixiuhong/.conda/envs/c3g_libero_pro`，安装 official CPU
+runtime，保存完整 package inventory 与哈希；不得修改 `pi0lerobot`。
+
+---
+
+### 2026-07-15 16:03 — F1-R1 T2 Isolated Environment Creation
+
+**Task ID:** R1-T2
+**Status:** `ISOLATED_RUNTIME_CREATION_PASS`
+
+在独立 prefix 创建 Python 3.8.13 simulator worker，并只安装 official evidence 支持的
+simulator direct pins 与其 resolver dependencies。C3G main process 保持 `pi0lerobot`；其中 gym
+仍为 absent，robosuite/bddl/mujoco 仍为原 1.4.0/1.0.1/3.6.0，未被修改。
+
+```text
+worker = /home/yixiuhong/.conda/envs/c3g_libero_pro/bin/python
+Python = 3.8.13
+gym / NumPy = 0.25.2 / 1.22.4
+robosuite / bddl = 1.4.0 / 1.0.1
+opencv-python = 4.6.0.66
+MuJoCo resolver result = 3.2.3
+pip check = No broken requirements found
+conda inventory entries = 72
+torch / torchvision / torchaudio = ABSENT
+local policy = ABSENT
+official editable install = false
+```
+
+保留的负操作证据：第一次错误地尝试绝对路径 `/home/yixiuhong/.conda/bin/conda`，该路径不存在，
+exit 127；随后只使用已存在的 base conda function 创建目标 prefix，没有改变任务边界。
+
+主要安装命令：
+
+```bash
+conda create -y -p /home/yixiuhong/.conda/envs/c3g_libero_pro python=3.8.13 pip
+/home/yixiuhong/.conda/envs/c3g_libero_pro/bin/python -m pip install \
+  numpy==1.22.4 easydict==1.9 opencv-python==4.6.0.66 robosuite==1.4.0 \
+  bddl==1.0.1 future==0.18.2 cloudpickle==2.1.0 gym==0.25.2
+```
+
+Artifacts：
+
+```text
+configs/f1_r1_isolated_runtime.json SHA256 = 5e82d7338a8ef338edca33a11add62abf7b8f2977ee4fcfb4ce862888a1ab714
+LIBERO_PRO_WORKER_ENV_AUDIT.json SHA256 = 2fc802b6abc12f56cea5a1621b5d19908da1679905c0cf8f827fab2b20bccfbb
+LIBERO_PRO_WORKER_ENV_AUDIT.md SHA256 = 53888063d06e62649ee3045a2aa20b5c1dbddecd17bf9fb88f0679c1abcc6765
+LIBERO_PRO_WORKER_CONDA_LIST.json SHA256 = 8e3431d7bd7c89f93e2ff9336a471fd8f192505ab788884f80412be2878df3d7
+LIBERO_PRO_WORKER_PIP_FREEZE.txt SHA256 = 32951ffa6a8c8e3633fb4e81199f13adc05cb98dd9c7457e1923f89a250f9606
+```
+
+每个关键 distribution 的 installed `RECORD` SHA256 已写入 audit JSON。
+
+Verification：
+
+```text
+py_compile = PASS
+targeted runtime/installation tests = 7 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+C3G full tests = 186 passed
+git diff --check = PASS
+official LIBERO-PRO source status = clean
+simulation / policy / service inference / candidate = NOT RUN
+```
+
+**Next task:** R1-T3；在新 worker 中按顺序执行 imports、official bootstrap、task/asset load、
+单环境 instantiate/reset/finite observation/close smoke。普通缺失依赖仅可基于 official evidence
+修复最多三次。
+
+---
+
+### 2026-07-15 16:13 — F1-R1 T3 Environment Import/Instantiate Smoke
+
+**Task ID:** R1-T3
+**Status:** `LIBERO_PRO_RUNTIME_SMOKE_PASS`
+
+由 `pi0lerobot` main process 启动 isolated worker subprocess；worker 完成 official imports、两套
+Position suite mapping、一个 BDDL/init asset load、单环境 instantiate/reset、finite observation 和
+close。没有调用 policy、生成 candidate 或运行论文实验。
+
+普通依赖修复严格使用 2/3 次额度，失败均保留：
+
+1. 初始 import/bootstrap：`termcolor` 缺失且 official benchmark 直接 `import torch`；依据
+   robosuite 1.4.0 import 与 official README Torch recipe，在 worker 中安装 `termcolor==2.4.0`
+   resolver result 和 `torch==1.11.0+cpu`。未安装 CUDA wheel，`torch.cuda.is_available=false`。
+2. 完整 smoke attempt 1：环境 wrapper 直接 import official pin `matplotlib==3.5.3`，输出
+   `LIBERO_PRO_RUNTIME_SMOKE_FAIL`；保留 report/raw 后安装该精确 pin。
+3. retry 通过，未使用第 3 次修复额度。
+
+robosuite 默认写共享 `/tmp/robosuite.log`，该文件由其他用户拥有。C3G 没有删除或改权限，
+也没有修改 installed robosuite；使用 robosuite 官方推荐的 private-macro 机制在内存中关闭 file
+logging、GPU rendering 与 numba。该行为有单元测试覆盖。
+
+Final smoke evidence：
+
+```text
+worker Python = /home/yixiuhong/.conda/envs/c3g_libero_pro/bin/python
+gym / robosuite / bddl / mujoco = 0.25.2 / 1.4.0 / 1.0.1 / 3.2.3
+torch = 1.11.0+cpu; CUDA available = false
+spatial_swap / goal_swap task counts = 10 / 10
+BDDL nonempty = true
+init table / selected shape / finite = 50 / [92] / true
+environment instantiated / reset = true / true
+observation finite = true
+agentview / eye-in-hand = [64,64,3] / [64,64,3]
+official code/data identity exact = true
+policy / candidate / paper experiment = NOT RUN
+```
+
+Artifacts：
+
+```text
+configs/f1_r1_runtime_smoke.json SHA256 = eee768916b11b6ce8fd2931b43357fbf97ce5efa998ee21c4f470647d1fcb8ff
+attempt-1 failure report SHA256 = 04619a1b1d0d0e5cd8d7f9b0434adf240e10f4f1ea3017e222b941eabce01dd8
+attempt-1 raw SHA256 = 21e2567aa652d4f749a56fa8e66dfb0f2809fdaab6e5cb521daf170b484840f2
+final report file SHA256 = 376bfae37da33d163fc4c54ae82af14c1b88bc39f67f07e65651185695a40538
+final report canonical SHA256 = 1c2cc206b208fe05782c60db57071a97cd1ec04c75b04a145758d2893058b18a
+final raw SHA256 = e7203c86ec59abb7acf6785b86745a67cf59639545f9a5c2cc034efbd5f03e4c
+```
+
+外层 `xvfb-run` 在 worker 成功退出并完成 report 后清理已退出 PID 返回 1；final report、raw
+returncode=0 和完整 environment evidence 均通过，因此不计为 infrastructure failure。
+
+Verification：
+
+```text
+py_compile = PASS
+targeted adapter/runtime/installation tests = 12 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+C3G full tests = 187 passed
+worker pip check = PASS
+git diff --check = PASS
+```
+
+**Next task:** R1-T4；从 clean protocol commit 使用 isolated worker 在新目录运行冻结的
+1 task × 2 parents × 2 safe actions × 3 repeats real restore gate；不得覆盖原 20260715 failure。
+
+---
+
+### 2026-07-15 16:18 — F1-R1 T4 Real Restore Gate Protocol Lock
+
+**Task ID:** R1-T4 protocol
+**Status:** `RESTORE_GATE_PROTOCOL_READY / NOT EXECUTED`
+
+新增 main→worker orchestration；main 固定为 `pi0lerobot`，真实 simulator 仅在
+`c3g_libero_pro` subprocess 中执行。注册规模严格为 1 task × 2 parents × 2 actions × 3 repeats，
+输出只能是 `LIBERO_PRO_REAL_RESTORE_PASS`、`LIBERO_PRO_REAL_RESTORE_FAIL` 或
+`BENCHMARK_INCOMPATIBLE_CONFIRMED`。新目录已冻结，原 F1-T3 failure 目录不会被覆盖。
+
+```text
+targeted adapter/state/restore tests = 16 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+C3G full tests = 188 passed
+git diff --check = PASS
+gate executed = false
+policy / candidate / selector / Critic = NOT RUN
+```
+
+**Next task:** 提交 clean protocol commit 后执行一次正式 R1-T4 gate。
+
+---
+
+### 2026-07-15 16:19 — F1-R1 T4 Restore Gate and Early T10 Route
+
+**Task ID:** R1-T4 execution / R1-T10 early hard-stop disposition
+**Status:** `BENCHMARK_INCOMPATIBLE_CONFIRMED`
+
+从 clean protocol commit `3d1c10d4746f0aac6fc8e494ff8d798914f46ff1` 运行一次正式
+isolated restore gate。worker 成功创建 official LIBERO-PRO environment、reset 并捕获一个
+203-field snapshot；第一次 `restore_state` 后 closure hash 与 snapshot 不一致，因此在任何 safe
+action comparison 前严格停止。
+
+Formal gate result：
+
+```text
+worker status = LIBERO_PRO_REAL_RESTORE_FAIL
+reason = LiberoStateError: restored state closure hash differs from captured snapshot
+snapshot inventories = 1
+snapshot field count = 203
+comparison count = 0
+action branch executed = false
+base screen authorized = false
+policy / candidate / selector / Critic = NOT RUN
+```
+
+该结果不再是缺依赖：R1-T3 已证明 imports、assets、instantiate、reset 和 finite observation 均通过。
+它属于冻结规则中的 core simulator/restore incompatibility，因此只读 disposition auditor 将唯一最终
+路线确定为 `BENCHMARK_INCOMPATIBLE_CONFIRMED`。没有修改 closure schema、放宽 exact hash、重跑
+gate 或继续修环境。
+
+Downstream：
+
+```text
+R1-T5 policy contract smoke = NOT_RUN_RESTORE_GATE_FAILED
+R1-T6 Base screen = NOT_RUN_RESTORE_GATE_FAILED
+R1-T7 recoverability = NOT_RUN_RESTORE_GATE_FAILED
+R1-T8 Candidate Truth Audit = NOT_RUN_RESTORE_GATE_FAILED
+R1-T9 Opportunity Pilot = NOT_RUN_RESTORE_GATE_FAILED
+Selector / Critic training = NOT_AUTHORIZED
+```
+
+Artifacts and hashes：
+
+```text
+formal report file SHA256 = 2aeba835cbdf8e6ecc6089020cd5cffe9a10c91b237e3147ed5b818865f76d7f
+formal report canonical SHA256 = 90a12295a78a40fccb6de65df7060e2a34431878b834a3df201d1a80b44aecdd
+formal manifest file SHA256 = 038716d7229ae86fae5ccb8728f939f6c00c6c9a2a81bd9fcf87012439467308
+formal manifest canonical SHA256 = b1a4ec6a955e085bfa7b211ac8c57a7f848ffcfb9381664c0c52b9e1a324ae8e
+raw orchestration SHA256 = f5e32c6197909febde6857ab1bc51596bebee46f0c72a4439d8dd13f5f593f4b
+F1_R1_RESTORE_DISPOSITION.json file SHA256 = aeaad450e3f6ca8f506b08788e99ad61346b6b5cd1612693430fb4fe59eb156f
+disposition canonical SHA256 = 0c7e968d184235e1bcf86995c88a129274d283719baf8985ecf3cb6482ba2a7d
+F1_R1_RESTORE_DISPOSITION.md SHA256 = 9c9d193cf2129b1de7b878c544afe33a705ac91b8f42c09ce6759275e90ee614
+```
+
+原 `outputs/libero_pro_restore_gate_20260715` 的 report/manifest SHA256 仍为
+`626bbf7b...9785` / `cb665e51...127`，未删除、覆盖或改名。新 formal output 保存在
+`outputs/f1_r1_libero_pro_restore_gate_20260715`。外层 `xvfb-run` 的已退出 PID cleanup 返回 1，
+worker returncode=2 与 formal fail status 精确匹配，不改变科学 gate 结果。
+
+Verification：
+
+```text
+targeted disposition/adapter/state/restore tests = 18 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+C3G full tests = 190 passed
+git diff --check = PASS
+```
+
+LIBERO-PRO 到此停止。仅准备了 `LIBERO_PLUS_FALLBACK_HANDOFF.md`，未安装、运行或用
+LIBERO-PRO outcome 选择任何 fallback task。
+
+**Next task:** 等待新的 LIBERO-Plus protocol authorization；不得进入 R1-T5–R1-T9 或训练
+Selector/Critic。
+
+---
+
+### 2026-07-15 16:24 — F2-T0 LIBERO-Plus Fallback Read-only Preflight
+
+**Task ID:** F2-T0 preparation
+**Status:** `FALLBACK_PREFLIGHT_BLOCKED`
+
+在不 clone、不下载资产、不安装依赖和不运行 simulator 的边界内，只读核对已有 hard-benchmark
+protocol、本机目录、官方 GitHub 与 Hugging Face 页面。现有协议只允许 LIBERO-Plus
+`Objects Layout` 与 `Robot Initial States`；本机没有 LIBERO-Plus checkout 或 assets。
+
+Locked remote evidence：
+
+```text
+official code repository = https://github.com/sylvestf/LIBERO-plus
+observed main HEAD = 4976dc30028e805ff8094b55501d532c48fec182
+official asset dataset = Sylvest/LIBERO-plus
+assets.zip size = 6395849578 bytes
+assets.zip published LFS SHA256 = 96764a4bfbdaea98d4411598caeab235458318fe0f549611b93d1a323027b3cf
+dataset card license tag = mit
+local checkout / assets = absent / absent
+```
+
+Fail-closed blockers：
+
+- official code root 未见可确认 LICENSE，不能把 dataset card 的 MIT tag 推断为 code license；
+- dataset current revision 未被精确证明，只有 asset LFS blob hash 已知；
+- 6.396 GB asset download 是尚未授权的 material external change；
+- official recipe 要求卸载已有 LIBERO、editable install 和安装四个系统包，与当前隔离边界冲突；
+- `usd-core>=25.5`、`wand`、`scikit-image` 没有完整 exact runtime lock。
+
+保留失败操作证据：官方 `git ls-remote` 首次出现 HTTP/2 stream error；随后 GitHub API 因匿名
+rate limit 返回 403。没有用镜像或猜测 SHA，改用官方 GitHub commit 页面和官方 Hugging Face
+asset commit 页面完成只读证据核对。
+
+Artifacts：
+
+```text
+LIBERO_PLUS_FALLBACK_PREFLIGHT.json SHA256 = f721b9ef4d2779d7c1ff4a685142819f9d8d03e64f7b7b927d83f188cea479f8
+LIBERO_PLUS_FALLBACK_PREFLIGHT.md SHA256 = 57ec07b39e119857029c5066782e6038355553299823e70307f9895bc1954c5d
+```
+
+Verification：
+
+```text
+JSON parse = PASS
+targeted fallback/disposition tests = 4 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+C3G full tests = 192 passed
+git diff --check = PASS
+code clone / asset download / package install / simulation / policy call = NOT RUN
+```
+
+**Next task:** 等待用户明确授权新的 F2 protocol，并解决 code license、dataset revision、6.4 GB
+asset acquisition 与 isolated system-dependency strategy；此前不得 clone、安装或运行 LIBERO-Plus。
+
+---
+
+### 2026-07-15 16:26 — F2-T0 Third Consecutive Blocked Audit
+
+**Task ID:** Active-goal blocked audit
+**Status:** `BLOCKED_PENDING_F2_AUTHORIZATION_AND_EXTERNAL_IDENTITY`
+
+这是同一阻塞条件的第三个连续 goal turn。只读复核确认没有新授权或外部状态变化：C3G worktree
+原始状态 clean，F1 disposition 与 F2 preflight JSON 均可解析，本机仍无 LIBERO-Plus checkout
+或 assets，CPU Guard 继续通过。不能在现有授权下安全执行 clone、6.396 GB asset download、系统
+包安装、code-license acceptance 或新 F2 simulator protocol。
+
+Unblock requirements 保持精确：
+
+1. 用户明确授权新的 F2 LIBERO-Plus protocol；
+2. 明确接受或解决 official code 缺少 LICENSE 的问题；
+3. 锁定 Hugging Face dataset revision，并授权 6.396 GB asset acquisition；
+4. 授权 isolated system-dependency strategy，不卸载或修改 `pi0lerobot`；
+5. 之后仍须依次通过 source/asset identity、runtime smoke 和 exact restore gate，才能运行 Base screen。
+
+Verification：
+
+```text
+F1 disposition JSON parse = PASS
+F2 preflight JSON parse = PASS
+targeted fallback/disposition tests = 4 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+C3G full tests = 192 passed
+git diff --check = PASS
+clone / download / install / simulation / policy / candidate = NOT RUN
+```
+
+**Next task:** 目标按连续阻塞规则标记 blocked；等待用户提供上述授权或外部身份决策后再恢复。
+
+---
+
+### 2026-07-15 16:33 — F2-T0 Restore Failure Disposition Lock
+
+**Task ID:** F2-T0
+**Status:** `F2_T0_RESTORE_FAILURE_LOCKED`
+
+只读核对 native isolated LIBERO-PRO formal report/manifest 与 F1 disposition；全部哈希和结论
+未漂移。没有启动 isolated worker、没有重跑 restore、没有修改 closure schema 或放宽 exact hash。
+
+```text
+native runtime route = BENCHMARK_INCOMPATIBLE_CONFIRMED
+native formal status = LIBERO_PRO_REAL_RESTORE_FAIL
+reason = restored state closure hash differs from captured snapshot
+action comparison count = 0
+native Base screen = NOT RUN
+task transplant = PENDING
+formal Opportunity = NOT RUN
+Critic = NOT_AUTHORIZED
+```
+
+Artifacts：
+
+```text
+F2_T0_RESTORE_FAILURE_LOCK.json SHA256 = 1da15c80f62d72290d680555cd23960e34d2077e8c6e59b24a54aeef9afda644
+F2_T0_RESTORE_FAILURE_LOCK.md SHA256 = 6afe18141e444b944b41f0ee46a62f76e32f486501f1fce99513bcfdbcc828e8
+```
+
+Verification：
+
+```text
+lock JSON parse = PASS
+targeted disposition tests = 2 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+C3G full tests = 192 passed
+git diff --check = PASS
+```
+
+**Next task:** F2-T1；实现独立 task-definition adapter，并对 BDDL、assets、language、init-state、
+success predicate、embodiment、camera/state/action/max-step contract 做完整 semantic audit。
+
+---
+
+### 2026-07-15 17:02 — F2-T1 Position Task Transplant Protocol Lock
+
+**Task ID:** F2-T1 protocol implementation
+**Status:** `PROTOCOL_READY_NOT_EXECUTED`
+
+已实现独立 task-definition adapter：官方 task map 通过 AST literal 读取，官方 Position BDDL、
+init-state table、language、goal 与文件哈希构成 task-definition identity；仿真类只允许来自
+canonical `pi0lerobot` 安装路径。没有导入 isolated LIBERO-PRO package，也没有修改 canonical
+环境或 203-field closure。
+
+审计协议注册两个且仅两个结论：
+
+```text
+POSITION_TASK_TRANSPLANT_COMPATIBLE
+TASK_TRANSPLANT_INCOMPATIBLE
+```
+
+它将逐一动态审计 `libero_spatial_swap` 与 `libero_goal_swap` 的全部 20 个任务，并独立检查
+BDDL parse、asset resolution、object/fixture/goal names、language、init-state dimensions、官方与
+canonical success-predicate source identity、Panda embodiment、双相机 keys、8D policy state、
+7D `eef_delta` action 与注册 horizon。reset 本身不作为任务等价证据。
+
+Files：
+
+```text
+c3g/sim/libero_pro_task_transplant.py
+scripts/audit_libero_pro_task_transplant.py
+tests/test_libero_pro_task_transplant.py
+```
+
+Verification：
+
+```text
+py_compile = PASS
+targeted transplant tests = 6 passed
+C3G full tests = 198 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false; scanned_python_files=2
+git diff --check = PASS
+simulation / policy / candidate / Selector / Critic = NOT RUN
+```
+
+**Next task:** 从 clean protocol commit 使用 canonical CPU runtime 执行 F2-T1 audit；任一 semantic
+mismatch 立即记录 `TASK_TRANSPLANT_INCOMPATIBLE` 并停止，不进入 F2-T2。
+
+---
+
+### 2026-07-15 17:12 — F2-T1 Attempt 1 Preserved / Audit Assertion Correction
+
+**Task ID:** F2-T1 attempt 1
+**Status:** `AUDIT_PROTOCOL_FALSE_POSITIVE_PRESERVED`
+
+Attempt 1 按 immediate-stop 规则在 `libero_spatial_swap/task0` 停止并原样保存。初始输出为
+`TASK_TRANSPLANT_INCOMPATIBLE`，触发项是 `fixture_names_exact` 与 `robot_embodiment_exact`；审计后
+静态/动态证据证明两项都是 audit assertion 错误，而非 task semantic mismatch：
+
+1. official 与 canonical tabletop problem source byte-exact；共同实现明确跳过 `table` category，
+   因此 parsed BDDL 中的 `main_table` 不应出现在 runtime `fixtures_dict`；
+2. robosuite 1.4.0 对 `robots=["Panda"]` 实例化的精确模型类名是 `MountedPanda`。
+
+同时发现官方 benchmark `Task.language` 通过 `grab_language_from_filename(task + ".bddl")` 产生，
+而 BDDL 内 `:language` 是单独的环境定义文本（本任务含 Akita asset name）。协议已改为分别锁定
+`task_language` 与 `bddl_language`，策略指令只使用前者，禁止把二者错误合并。
+
+失败记录永久保留：
+
+```text
+outputs/f2_t1_position_task_transplant_attempt1/POSITION_TASK_TRANSPLANT_AUDIT.json SHA256 = c4f17e127df7b99e7cadbac9047a834a06eff5f7be2a97e4988d2e89247e7cbf
+outputs/f2_t1_position_task_transplant_attempt1/F2_T1_MANIFEST.json SHA256 = 7fc5b3fcd7417cb792a419f964d364671f28ef2a200e1b578fe957d74ee88cd8
+outputs/f2_t1_position_task_transplant_attempt1/task_audit_rows.json SHA256 = a0a858755a5fb64f86c394c9d0a0bd5ff15ba8ab2c8cec913b460f2b407a3274
+```
+
+Verification：
+
+```text
+attempt 1 audited tasks = 1/20; immediate stop = PASS
+corrected targeted tests = 6 passed
+py_compile = PASS
+git diff --check = PASS
+policy / candidate / Selector / Critic = NOT RUN
+```
+
+**Next task:** 从修正后的 clean commit 执行 F2-T1 attempt 2；普通失败预算已用 1/3。
+
+---
+
+### 2026-07-15 17:23 — F2-T1 Attempt 2 Compatible / Auxiliary Evidence Correction
+
+**Task ID:** F2-T1 attempt 2
+**Status:** `POSITION_TASK_TRANSPLANT_COMPATIBLE_AUX_EVIDENCE_FIX_PENDING`
+
+Attempt 2 完成 20/20 tasks，全部 required semantic checks 为 true，正式状态为
+`POSITION_TASK_TRANSPLANT_COMPATIBLE`。独立复核确认 20 个 task-definition identity 唯一，
+policy state 全部为 finite 8D，action 全部为 7D `eef_delta`，horizon 全部为 400，且
+success-predicate problem file official/canonical byte-exact。
+
+发现一个不影响 required gate 或 PASS 状态的辅助报告错误：
+`base_domain_asset_resolution_only=false`。原始 `diff -u` 证明 base domain 的差异确实仅为
+canonical `get_assets_path()` import、说明注释与 asset-root assignment；审计 normalizer 使用了
+错误的旧字符串，导致该辅助字段假阴性。Attempt 2 PASS 记录原样保留，修正 normalizer 后进行
+最终 attempt 3，以使报告内部证据也完全一致。
+
+```text
+outputs/f2_t1_position_task_transplant_attempt2/POSITION_TASK_TRANSPLANT_AUDIT.json SHA256 = abc5f11740f3bb96953ea4ca36d0d774fcafd87c6e99c1beefc691235f26c41c
+outputs/f2_t1_position_task_transplant_attempt2/F2_T1_MANIFEST.json SHA256 = 835442ce7fa6ca71d86e61159b8a51bf2eb14b76764fbbd457d73d54ed3fd804
+attempt 2 status = POSITION_TASK_TRANSPLANT_COMPATIBLE
+attempt 2 audited tasks = 20/20
+all required checks = true
+```
+
+Verification：
+
+```text
+corrected normalizer targeted tests = 6 passed
+py_compile = PASS
+git diff --check = PASS
+policy / candidate / Selector / Critic = NOT RUN
+```
+
+**Next task:** clean commit 后执行最终 F2-T1 attempt 3；普通失败仍仅 1/3。
+
+---
+
+### 2026-07-15 17:34 — F2-T1 Official Position Task Transplant Audit Complete
+
+**Task ID:** F2-T1
+**Status:** `POSITION_TASK_TRANSPLANT_COMPATIBLE`
+
+最终 attempt 3 在 canonical `pi0lerobot` CPU runtime 完成两个官方 Position suites 的全部
+20/20 tasks。15 项 required checks 全部为 true；20 个 task-definition identity 唯一。任务定义
+来自锁定的 LIBERO-PRO code/data roots，仿真实现只来自 canonical installed LIBERO；
+`pi0lerobot` resolve 到同一个 `lerobotpi0` environment root，不存在混合 Python namespace。
+
+关键结论：
+
+```text
+BDDL parse = 20/20 PASS
+asset resolution = 20/20 PASS (existing local canonical asset cache)
+object / fixture / goal names = 20/20 exact
+official task-map language + BDDL language = separately exact
+init-state dimensions = 20/20 exact and finite; every table has >=6 rows
+success predicate problem source official/canonical = byte-exact
+base-domain difference after asset-root normalization = byte-exact
+robot embodiment = MountedPanda, 20/20 exact
+camera keys = agentview_image + robot0_eye_in_hand_image, 64x64x3
+policy state = finite 8D, 20/20
+action contract = eef_delta 7D / relative OSC, 20/20
+max episode steps = 400, registered 20/20
+policy called = false
+candidate / Selector / Critic = not run
+```
+
+正式 artifacts：
+
+```text
+POSITION_TASK_TRANSPLANT_AUDIT.json SHA256 = 9456a2f0fda770bea3aed440ebc9e23e23e117ab1e1233b6571ab50fbcf1f5e9
+POSITION_TASK_TRANSPLANT_AUDIT.md SHA256 = fbf3c35b4de923265c472b1b9021e56062b84a34ca36c3da4336f823f289b8d6
+outputs/f2_t1_position_task_transplant/F2_T1_REPORT.json SHA256 = 9456a2f0fda770bea3aed440ebc9e23e23e117ab1e1233b6571ab50fbcf1f5e9
+outputs/f2_t1_position_task_transplant/F2_T1_MANIFEST.json SHA256 = 4de5042df9092682dba9a00cad607950b1f06dbf35c66746ea8672dde5da52f4
+outputs/f2_t1_position_task_transplant/config.snapshot.json SHA256 = f52b055e549274bac3e9b9c56eefc40cca84b2c9726c529289870daab3363dfe
+outputs/f2_t1_position_task_transplant/task_audit_rows.json SHA256 = afd5c074b57b65bbf6c830fb3b20e4d23cbe6e8c1d566de6e877682b5aa547a5
+```
+
+Attempt 1 false-positive FAIL 与 attempt 2 PASS/auxiliary false-negative 均保留，未删除或改写。
+普通 adapter/audit 失败预算总计使用 1/3；没有发生 task-definition semantic mismatch。
+
+Verification：
+
+```text
+independent report assertions = PASS
+targeted transplant tests = 6 passed
+C3G full tests = 198 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false; scanned_python_files=2
+git diff --check = PASS
+isolated worker / policy / candidate / Selector / Critic = NOT RUN
+```
+
+**Gate decision:** F2-T1 PASS，F2-T2 canonical exact restore gate 获准但尚未执行。
+
+**Next task:** F2-T2；冻结 1 Spatial Position task、2 parents、2 deterministic safe actions、
+3 repeats、prefix=5，使用未修改的 canonical 203-field closure，任一 exact mismatch 立即停止。
+
+---
+
+### 2026-07-15 18:02 — F2-T2 Canonical Position Exact Restore Protocol Lock
+
+**Task ID:** F2-T2 protocol implementation
+**Status:** `F2_T2_PROTOCOL_LOCKED_NOT_EXECUTED`
+
+已冻结 formal gate 的全部前置身份与规模：`libero_spatial_swap/task0`、official init rows 0/1、
+environment seeds 20260715/20260716、两条 deterministic safe 7D `eef_delta` actions、3 repeats、
+prefix=5。config 同时锁定 task-definition identity、BDDL/init-table hashes、两个 init-row hashes、
+action hashes、canonical package versions、renderer identity、closure schema 与 203-field count。
+
+新 runner 直接使用未修改的 canonical `restore_libero_state` / `LiberoStateClosure.capture`，但在
+adapter 的 hash exception 之前独立生成完整 field-level mismatch inventory。formal exact mismatch
+只允许记录一次，不自动重试、不修改 closure、不进入 F2-T3。
+
+Files：
+
+```text
+F2_T2_POSITION_RESTORE_PROTOCOL.json
+F2_T2_POSITION_RESTORE_PROTOCOL.md
+configs/f2_t2_position_restore_gate.json
+c3g/experiments/position_restore_gate.py
+scripts/run_f2_t2_position_restore_gate.py
+tests/test_f2_t2_position_restore_gate.py
+```
+
+Verification：
+
+```text
+protocol input hashes = 6/6 exact
+targeted F2-T2 + transplant tests = 11 passed
+C3G full tests = 203 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false; scanned_python_files=4
+git diff --check = PASS
+simulation / restore / policy / candidate / Selector / Critic = NOT RUN
+```
+
+**Next task:** commit the locked protocol, then run exactly one formal F2-T2 gate from that clean commit.
+
+---
+
+### 2026-07-15 18:10 — F2-T2 Canonical Position Exact Restore Gate Complete
+
+**Task ID:** F2-T2
+**Status:** `POSITION_TASK_CANONICAL_RESTORE_PASS`
+
+从 clean protocol commit `919c62c4540a59b561ac9c296d70fa76dd1a6b00` 执行了唯一一次 formal
+gate。两个 official Position init-state parents、每 parent 两条 frozen safe actions、每 action 三次
+restore/execute，全部 exact；未发生 formal retry。
+
+```text
+comparison count = 4/4
+repeat rows = 12/12
+post-restore closure hashes exact = true
+post-restore observation hashes exact = true
+repeated final closure/observation/action/outcome exact = true
+closure field count = 203/203 for both parents
+closure mismatch fields = 0
+steps executed per row = 5
+task-definition identity exact = true
+Position init-state identity exact = true
+```
+
+正式 artifacts：
+
+```text
+POSITION_TASK_CANONICAL_RESTORE_REPORT.json SHA256 = 2ecf8e5c485ec9974ac7c66f337cf8a5d0b2a8f0f6019057e1be8eebc9a9594c
+POSITION_TASK_CANONICAL_RESTORE_REPORT.md SHA256 = f61005a1318d4ee6871914223af0df717ae00910d2e0271b6e9d3412a6d73d1d
+F2_T2_EXECUTION.log SHA256 = dceeba1cc70e9b994d05fbedd5bb4536a321a22965c1aa5c7905b96ee1ef341b
+outputs/f2_t2_position_restore_gate/F2_T2_RESTORE_REPORT.json SHA256 = 2ecf8e5c485ec9974ac7c66f337cf8a5d0b2a8f0f6019057e1be8eebc9a9594c
+outputs/f2_t2_position_restore_gate/F2_T2_RESTORE_MANIFEST.json SHA256 = 32710fb16450ed6ab157d3ca12b9e35a71886962460f1790bcf2cc952a95ce86
+outputs/f2_t2_position_restore_gate/restore_repeat_rows.jsonl SHA256 = d0bd92b618e7b1cc09fb7ca090d6b7db358d4e215d89fb7fc6689592af6fadbe
+outputs/f2_t2_position_restore_gate/closure_mismatches.json SHA256 = 37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570
+outputs/f2_t2_position_restore_gate/execution_events.jsonl SHA256 = 1b687bf963bbe5fcbddd0b6bf805594d9a1068e10efc1ddf2dd323400a6bb7b1
+```
+
+`xvfb-run` 在 successful report 已写入后仅报告虚拟显示进程已不存在的 cleanup warning；正式
+runner 状态、manifest 和独立断言均为 PASS，不能将该 cleanup warning 解释为 restore failure。
+
+Verification：
+
+```text
+independent report assertions = PASS
+manifest files = 8/8 hashes exact
+targeted F2-T2 + transplant tests = 11 passed
+C3G full tests = 203 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false; scanned_python_files=4
+git diff --check = PASS
+policy / local policy / candidate / Selector / Critic = NOT RUN
+native isolated worker = NOT RUN
+closure modification / relaxation = false
+```
+
+**Gate decision:** F2-T2 PASS，F2-T3 policy observation/action contract gate 获准但按本轮明确
+范围尚未执行。
+
+**Next task:** 等待/进入 F2-T3 时，先核对 frozen v3 service identity，使用一个 Position
+observation 验证 8D state 与 `[50,7]` 三层 action contract，再执行三次完整 Base episode。
+
+---
+
+### 2026-07-15 18:38 — F2-T3 Position Policy Contract Protocol Lock
+
+**Task ID:** F2-T3 protocol implementation
+**Status:** `F2_T3_PROTOCOL_LOCKED_NOT_EXECUTED`
+
+只读 live preflight 确认 frozen v3 service 仍 healthy，runtime PID 656874、policy loaded、完整
+identity SHA256 `ad2269...ee64` 精确匹配注册配置。C3G 未启动或重启 service，preflight 未调用
+inference。
+
+正式 gate 冻结到 F2-T2 parent `libero_spatial_swap/task0/episode0/seed20260715`、policy seed 0、
+prefix 10、max 400 steps、3 repeats。每个 decision 必须重新请求 live service，并检查双 64×64
+uint8 images、finite 8D state、official task-map instruction、v3 identity、三层 `[50,7]` actions、
+pose clip、gripper sign、finite/range 与 request/observation echo。三次完整 episode 的 13 个注册字段
+必须逐字节/逐值 exact。
+
+Files：
+
+```text
+F2_T3_POSITION_POLICY_CONTRACT_PROTOCOL.json
+F2_T3_POSITION_POLICY_CONTRACT_PROTOCOL.md
+configs/f2_t3_position_policy_contract.json
+c3g/experiments/position_policy_contract.py
+scripts/run_f2_t3_position_policy_contract.py
+tests/test_f2_t3_position_policy_contract.py
+```
+
+Verification：
+
+```text
+protocol source hashes = 7/7 exact
+targeted F2-T3/T2/transplant tests = 16 passed
+C3G full tests = 208 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false; scanned_python_files=5
+git diff --check = PASS
+simulation / inference / candidate / Selector / Critic = NOT RUN
+```
+
+**Next task:** commit clean protocol and execute one formal F2-T3 run with process/timeout monitoring；only
+`POSITION_TASK_POLICY_CONTRACT_PASS` authorizes F2-T4.
+
+---
+
+### 2026-07-15 18:45 — F2-T3 Position Policy Contract Gate Complete
+
+**Task ID:** F2-T3
+**Status:** `POSITION_TASK_POLICY_CONTRACT_PASS`
+
+从 clean protocol commit `37be4b914cd680ba2376cd932c0f0b6cf35c4831` 运行三次完整
+Position closed loop。每个 decision 均重新请求 frozen v3 service；三次均在 89 steps / 9
+decisions / 9 provider calls terminal success，总 provider calls=27。
+
+```text
+two image keys = PASS; shape=[64,64,3]; dtype=uint8
+policy state = finite [8]
+instruction = official task-map language
+BDDL language used as instruction = false
+policy protocol = c3g_frozen_policy_v3
+service/checkpoint/normalization identity exact = true
+raw/postprocessed/environment shapes = [50,7]
+pose clip / gripper sign / finite / valid range = exact
+request and observation echo = exact
+three terminal outcomes / steps / decisions / provider calls = exact
+three action sequences / final closures / final observations = exact
+service identity drift = false
+pose clipped component count = 11 per repeat
+failure evidence = empty
+```
+
+Artifacts：
+
+```text
+POSITION_TASK_POLICY_CONTRACT_REPORT.json SHA256 = 658bfb5c407c9c70a07c7a8bfc365bdea2e757719615cab8d50f00a8e5b7707a
+POSITION_TASK_POLICY_CONTRACT_REPORT.md SHA256 = 1945c64236427892f034552ad78fde719c297970ae7fddadf0b25d221ab91849
+F2_T3_EXECUTION.log SHA256 = a679ceffdab0ed07162a937a2ece836cad4265907559a0fd85673eef1127d624
+outputs/f2_t3_position_policy_contract/F2_T3_REPORT.json SHA256 = 658bfb5c407c9c70a07c7a8bfc365bdea2e757719615cab8d50f00a8e5b7707a
+outputs/f2_t3_position_policy_contract/F2_T3_MANIFEST.json SHA256 = 7be0e7249423ad7ffb65665581b1b8f9ed3e9013b2894c62500980f80bccac73
+outputs/f2_t3_position_policy_contract/closed_loop_step_rows.jsonl SHA256 = 2a021cd39b1d579040da7a2fbfc95d6eee1823420d2492626d4f9834c58f888e
+outputs/f2_t3_position_policy_contract/repeat_summaries.json SHA256 = b7a9bf35b5b72af85b9207a7634f907d6cb2ebafd4f3cbbb906eca74061ea2d3
+```
+
+Verification：
+
+```text
+independent report assertions = PASS
+manifest files = 11/11 exact
+targeted tests = 16 passed
+C3G full tests = 208 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false; scanned_python_files=5
+git diff --check = PASS
+candidate / Selector / Critic / legacy cache / local policy = NOT USED
+service started or restarted by collector = false
+```
+
+**Gate decision:** F2-T4 Base-only Difficulty Screen authorized；candidate outcomes remain unavailable and
+cannot influence task selection.
+
+**Next task:** freeze and execute 72 Base episodes over suite order
+`[libero_spatial_swap, libero_goal_swap]`, tasks 0..5, init states 0..5, prefix 10, seed 0.
+
+---
+
+### 2026-07-15 19:05 — F2-T4 Position Base-only Screen Protocol Lock
+
+**Task ID:** F2-T4 protocol implementation
+**Status:** `F2_T4_PROTOCOL_LOCKED_NOT_EXECUTED`
+
+已冻结 2 suites × 6 tasks × 6 init rows = 72 Base-only episodes。suite order、seed formula、
+prefix=10、policy seed=0、max steps=400、20%–70% eligibility、30%–60% preferred、failure>=4
+及 distance-to-45% / suite order / task ID tie-break 均在运行前锁定。
+
+每个 episode 将 task-definition/init-row identity、终局、steps/decisions/provider requests、clip、
+action rejection、infrastructure status、action sequence、final closure/observation 与 failure signals
+独立原子写入。只有 72 complete episode bundles 后才生成 formal manifest。candidate outcomes 不存在，
+selection code 只读取 Base rollout rows。
+
+Verification：
+
+```text
+protocol source hashes = 8/8 exact
+targeted F2-T4/T3 tests = 9 passed
+C3G full tests = 212 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false; scanned_python_files=5
+git diff --check = PASS
+Base simulation / candidate / Selector / Critic = NOT RUN
+```
+
+**Next task:** commit clean F2-T4 protocol and execute the monitored 72-episode screen；only a selected
+eligible primary task authorizes F2-T5.
+
+---
+
+### 2026-07-15 18:20 — F2-T4 Position Base-only Screen Hard Stop
+
+**Task ID:** F2-T4 formal execution
+**Status:** `PIPELINE_BLOCKED_EPISODE_TERMINATION_BOUNDARY`
+
+正式执行在 6/72 个原子 episode 完成后硬停。`libero_spatial_swap` task 0 的 6 个
+init rows 均为 terminal success，但 task 1 episode 0 在长 rollout 中报出
+`ValueError: executing action in terminated episode`。包装器按协议写出 `PIPELINE_BLOCKED`
+失败报告并以非零状态退出。
+
+不完整的 6/72 结果不得用于任务资格判定；未生成 formal screen manifest，未选出
+primary task，F2-T5 不授权。已完成 episode 的 summary/step rows/manifest 原样保留，
+不删除、不改写、不将失败包装为筛选结论。
+
+Evidence：
+
+```text
+formal episode bundles = 6/72
+completed task = libero_spatial_swap task 0
+terminal successes = 6/6
+steps = 811
+provider requests = 84
+policy action rejections = 0
+completed-episode infrastructure failures = 0
+completed bundle file hashes = 6/6 exact
+formal screen manifest = NOT CREATED
+selected primary task = NONE
+F2-T5 = NOT RUN / NOT AUTHORIZED
+failure report sha256 = 9af49780e63a3136177bea0489b42be91b377a7ad0f0397f91a2ff48cdce4f22
+execution log sha256 = fad696a7f3b8734aaa2fe8943a73084eaebda0aa1984d54f254b5d4b424e61ff
+protocol sha256 = 9039a21502772548809eeab0546b2c5c7806ae09d55a997058ec08b938a367b2
+config sha256 = 0531f16b6416f25a46920180275af816ecd46bab88106f52d9e6be963b99acf4
+```
+
+Live frozen v3 service 在失败后仍为原 PID `656874`，`policy_loaded=true`，identity response
+SHA256 精确为 `ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64`。
+本次 collector 未启动、重启或修改服务，故障与 service identity/action contract drift 无关。
+
+Post-stop verification：
+
+```text
+targeted F2-T4/T3 tests = 9 passed
+C3G full tests = 212 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false; scanned_python_files=5
+git diff --check = PASS
+```
+
+**Decision:** 按 F2-T4 hard-stop 边界停止，不进入 F2-T5。后续若需修复并重跑，必须保留
+本次失败记录，并以新的明确授权与新协议快照开始。
+
+---
+
+### 2026-07-15 18:35 — F2-R1-T0 Failure Evidence Lock Protocol
+
+**Task ID:** F2-R1-T0 protocol implementation
+**Status:** `F2_R1_T0_PROTOCOL_LOCKED_NOT_EXECUTED`
+
+已冻结旧 F2-T4 failure report、execution log、config、protocol、collector commit、6 个 episode
+bundle 及 live v3 service 身份。旧 episode 子目录为只读证据；只允许在旧 work 根目录新增归档状态
+标记，并在新 `outputs/f2_r1_episode_termination/evidence_lock` 目录发布重算结果。
+
+```text
+archive labels = FAILED_RUN_ARCHIVE / SCREEN_INCOMPLETE / NOT_FOR_TASK_SELECTION / NOT_FOR_PAPER_RESULT
+task selection = NOT AUTHORIZED
+paper result = NOT AUTHORIZED
+candidate / Selector / Critic = NOT USED
+service start / restart / modification = FORBIDDEN
+targeted tests = 3 passed
+C3G full tests = 215 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false; scanned_python_files=2
+git diff --check = PASS
+```
+
+**Next task:** full tests、CPU Guard、clean protocol commit 后执行只读 evidence lock。
+
+---
+
+### 2026-07-15 18:50 — F2-R1-T0 Failure Evidence Lock PASS
+
+**Task ID:** F2-R1-T0 formal execution
+**Status:** `F2_R1_FAILURE_EVIDENCE_LOCK_PASS`
+
+旧 F2-T4 work 已标记为 `FAILED_RUN_ARCHIVE / SCREEN_INCOMPLETE /
+NOT_FOR_TASK_SELECTION / NOT_FOR_PAPER_RESULT`。归档标记只新增在旧 work 根目录；6 个 episode
+子目录及其 18 个内容文件均未修改。config/protocol snapshot 与根锁定输入相同，6/6 episode
+manifest 的内容哈希及 canonical manifest hash 全部精确。
+
+```text
+collector commit = 62988fd9d3307d5b6f848f281dc9d3517829bb7b
+completed bundles = 6/6 exact
+completed steps = 811
+completed provider requests = 84
+completed successes = 6
+episode inventory sha256 = 405bc6b37c0f797919e834336c6ad8f4b716793bfae60801407babcfbd10cc14
+evidence manifest sha256 = 53ccd7160a7dc0f2e8638ebc581bae48393ff7100d9348b5791c627320f302fa
+root report sha256 = 9b93691544b5154d6036c43e9e3e905ec34cbe5e4462aa27e6e881d1a590dc92
+raw execution log sha256 = 85e1bb27dab6f0dcb05e006339142552efdf5c05fcece1ce0209899da6fc790a
+archive marker sha256 = ee94dc8c8690669b32cf711abf61227d4ff02911bebfbf32ef48ad00fb3f9266
+service PID = 656874
+service health = healthy; policy_loaded=true; service_started_by_c3g=false
+service identity raw sha256 = ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64
+action inference requested by T0 = false
+task selection / paper result = NOT AUTHORIZED
+termination root cause = PENDING
+formal screen restart = NOT RUN
+targeted tests = 3 passed
+C3G full tests = 215 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false; scanned_python_files=2
+git diff --check = PASS
+```
+
+**Gate decision:** R1-T0 PASS，允许在新诊断目录执行唯一指定的 R1-T1 task1/episode0 replay；
+不得修改 Base runner，直至 R1-T2 唯一根因成立。
+
+---
+
+### 2026-07-15 19:05 — F2-R1-T1 Exact Termination Replay Protocol
+
+**Task ID:** F2-R1-T1 protocol implementation
+**Status:** `F2_R1_T1_PROTOCOL_LOCKED_NOT_EXECUTED`
+
+只授权 `libero_spatial_swap/task1/episode0` 一次诊断重放。diagnostic journal 逐 environment action
+记录 before/after timestep、decision/prefix index、closure/observation/action hash、wrapper elapsed、
+原始 returned done/terminated/truncated、task success、info keys、internal robosuite done 与 horizon。
+
+canonical runtime 源码只读核对显示真实路径为 legacy 4-tuple：robosuite 在 horizon 将内部
+`done=true`；R1-T1 尚不据此发布根因分类，只冻结源码哈希并通过真实重放验证。Base runner 与
+adapter 未修改。
+
+```text
+authorized episode count = 1
+replay count = 1
+stop after first post-terminal exception = true
+candidate / Selector / Critic = NOT USED
+task selection / paper result = NOT AUTHORIZED
+targeted tests = 6 passed
+C3G full tests = 218 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false; scanned_python_files=4
+git diff --check = PASS
+```
+
+**Next task:** full tests、CPU Guard、clean protocol commit 后执行一次 exact replay；稳定复现后立即停止。
+
+---
+
+### 2026-07-15 19:15 — F2-R1-T1 Exact Termination Replay REPRODUCED
+
+**Task ID:** F2-R1-T1 formal diagnostic replay
+**Status:** `F2_R1_EXACT_TERMINATION_REPLAY_REPRODUCED`
+
+唯一授权的 `libero_spatial_swap/task1/episode0` 已一次稳定复现，随后立即停止。reset settle 后
+底层 timestep=10；390 个合法 policy actions 后，最后合法 action 位于 decision 38 / prefix index 9，
+使底层 timestep 399→400 且 `internal_done false→true`。同一步 legacy 4-tuple 返回
+`done=false`，独立解析的 terminated/truncated 均 false，task success=false，info keys 为空。
+
+runner 因未观察到返回 terminal flag 而请求了不必要的 decision 39 policy chunk；其 prefix index 0
+在调用前已 `internal_done=true`，首次调用精确抛出
+`ValueError: executing action in terminated episode`。非法调用只记录一次，未重试。
+
+```text
+legal environment actions = 390
+attempted environment actions = 391
+provider requests = 40
+termination environment step = 400
+environment horizon = 400
+runner elapsed at termination = 390
+runner max_steps reached = false
+task success at termination = false
+returned done / terminated / truncated = false / false / false
+underlying internal_done = true
+unnecessary post-terminal policy chunk = true (decision 39)
+post-terminal env.step attempts = 1 diagnostic reproduction only
+last terminal observation hash = dbb8e687996125f46a4b391dc005771931271a71e396dac87aa73fcdc5eba6a7
+last terminal closure hash = 6d7af601897c60db0198e1ed9993337f6658383cfcb13e415717f1b78c76ce8f
+action journal sha256 = 129ce8c5ddf7ab333f37d277b037f84dabefb9ac3ccbd2e3e4e62b14b0e2a27c
+policy journal sha256 = 808e1941c84791599153adb7c50188d9e4d2f78d4a1dcd90fe75ee064d838567
+artifact manifest canonical sha256 = cbcc7fc4da596b614ca9ef38e79217cf856eeb2e772cc63fee98d862de9b7f8a
+root report sha256 = 69f8d385a5439cc2c5a96618d4ed7c2e19656486893f5bf7ac1b37f74160e1b1
+raw log sha256 = 61e90ae2c9572db6d1ecf8df6be9869a3091d5b5a1324b28178396888acfba9a
+service identity sha256 = ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64
+candidate / Selector / Critic / task selection = NOT USED / NOT AUTHORIZED
+targeted tests = 6 passed
+C3G full tests = 218 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false; scanned_python_files=4
+git diff --check = PASS
+```
+
+Launcher anomaly：Python 已发布完整 report/manifest 后，`xvfb-run` 清理阶段报告 Xvfb PID 不存在并令
+外层 shell exit=1；该行原样保存在 raw log。诊断 report、journal 与 manifest 全部完整且交叉一致，
+不触发自动重跑。
+
+**Gate decision:** R1-T1 evidence sufficient for R1-T2 unique classification；Base runner 仍未修改。
+
+---
+
+### 2026-07-15 19:25 — F2-R1-T2 Root-Cause Classification Protocol
+
+**Task ID:** F2-R1-T2 protocol implementation
+**Status:** `F2_R1_T2_PROTOCOL_LOCKED_NOT_EXECUTED`
+
+分类器仅接受完整 horizon signature：底层 step 399→400、internal done=true、horizon=400、
+task success=false、returned terminated/truncated=false、下一次调用前 internal done=true 且精确出现原
+ValueError。任何字段漂移都 fail closed 为 `UNRESOLVED` 并禁止修改 runner。
+
+```text
+candidate primary classes = 7 frozen values
+exact replay report sha256 = 69f8d385a5439cc2c5a96618d4ed7c2e19656486893f5bf7ac1b37f74160e1b1
+action journal sha256 = 129ce8c5ddf7ab333f37d277b037f84dabefb9ac3ccbd2e3e4e62b14b0e2a27c
+policy journal sha256 = 808e1941c84791599153adb7c50188d9e4d2f78d4a1dcd90fe75ee064d838567
+targeted tests = 7 passed
+C3G full tests = 219 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false; scanned_python_files=2
+git diff --check = PASS
+Base runner / adapter modification = NONE
+```
+
+**Next task:** full tests、CPU Guard、clean protocol commit 后生成唯一 root-cause report；若
+`UNRESOLVED` 立即停止。
+
+---
+
+### 2026-07-15 19:35 — F2-R1-T2 Unique Root Cause PASS
+
+**Task ID:** F2-R1-T2 formal classification
+**Status:** `F2_R1_TERMINATION_ROOT_CAUSE_UNIQUE`
+
+唯一主分类为 `TIME_LIMIT_TERMINATION_NOT_HANDLED`。底层 robosuite 在 timestep=horizon=400
+正确设置 internal done；LIBERO BDDL legacy step 随后以 `_check_success()` 覆写返回 done，导致
+time-limit signal 未到达 adapter。adapter 确实在每个合法 step 后检查 returned done、success 与
+`info.is_success`，但未收到 terminal flag，且没有单独的 truncated/internal-done 检查。
+
+排除：事件不在 horizon 前，故非 ENV_TERMINATED_FAILURE；info 无显式 truncation；success=false；
+390 个 policy actions 均只计一次，reset settle 10 步解释底层 timestep 差值。wrapper done 覆写是
+signal-loss mechanism，但唯一 terminal source 是 TIME_LIMIT，因此不作为主分类。
+
+```text
+root-cause report md sha256 = 451e5417bd3f946d05ecabf28613b2ed6f0bddcd34b7bb25fd4d06457ef0560b
+root-cause json sha256 = 38738c6770ef78d7c14585949ad4daacfaf2b8e1545fa91a0146785a3e3306ba
+root-cause manifest canonical sha256 = a4b137f581ad097b0364b81d880bab87b787772f5a62660ec97fce0cf3261804
+raw log sha256 = 89e61e95f080e9d481df0d823174fdc2f1e7ccc132b68f04f7c7084afb7ec0c9
+R1-T3 patch authorized = true
+Base runner / adapter modified during T2 = false
+candidate / Selector / Critic = NOT USED
+targeted tests = 7 passed
+C3G full tests = 219 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false; scanned_python_files=2
+git diff --check = PASS
+```
+
+**Gate decision:** 根因不是 `UNRESOLVED`；允许进入 R1-T3 termination semantics patch。
+
+---
+
+### 2026-07-15 19:50 — F2-R1-T3 Termination Semantics Patch
+
+**Task ID:** F2-R1-T3 implementation
+**Status:** `F2_R1_T3_PATCH_IMPLEMENTED_PENDING_ACCEPTANCE`
+
+adapter 现逐 action 解析真实 4/5-tuple，保留 returned done/terminated/truncated，并在每个合法
+step 后读取底层 timestep/horizon/internal done。统一 reason 优先级为 SUCCESS→TIME_LIMIT→
+ENV_TERMINATED_FAILURE→ENV_TRUNCATED_FAILURE→OTHER_TERMINAL_FAILURE。
+
+episode_done 后立即截断 prefix；后续 `env.step` 在调用前 fail closed。Base runner 只 hash 实际执行
+actions，记录 terminal observation/closure、raw flags、time-limit 与零 post-terminal counters；达到 runner
+max_steps 也统一为 TIME_LIMIT。科学 config、prefix、policy seed、阈值与服务均未修改。
+
+```text
+targeted existing regression tests = 15 passed
+C3G full tests = 219 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false; scanned_python_files=4
+git diff --check = PASS
+candidate / Selector / Critic = NOT USED
+R1-T4 dedicated acceptance = NOT RUN
+```
+
+**Next task:** CPU Guard 与 clean patch commit 后进入 R1-T4 的 12 项 unit/integration acceptance。
+
+---
+
+### 2026-07-15 20:05 — F2-R1-T4 Unit and Integration Acceptance PASS
+
+**Task ID:** F2-R1-T4
+**Status:** `F2_R1_T4_ACCEPTANCE_PASS`
+
+专用 12-case matrix 全部通过：prefix 第 3 action success、terminated failure、truncated failure、
+success+terminated priority、prefix 中间 horizon、terminal 后不执行剩余/后续 action、terminal 后不请求
+新 policy chunk、step 单次计数、terminal observation/closure、TIME_LIMIT 为 Base failure 且非
+infrastructure、atomic episode writer、legacy 4-tuple 与 Gymnasium 5-tuple。
+
+```text
+dedicated acceptance = 12 passed
+failed acceptance cases = 0
+C3G full tests = 231 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false; scanned_python_files=5
+git diff --check = PASS
+patch commit = d5778ba5e36fa70318dcfed2f58862907cdd4e77
+acceptance test sha256 = 33948ea727b3159607209307e010b06b0939c776c5fd0c58ec1702fef6b1d13c
+scientific thresholds / policy / tasks = UNCHANGED
+candidate / Selector / Critic = NOT USED
+```
+
+**Gate decision:** R1-T4 PASS；允许锁定并执行 R1-T5 两类 episode 的 3-repeat deterministic acceptance。
+
+---
+
+### 2026-07-15 20:20 — F2-R1-T5 Deterministic Revalidation Protocol
+
+**Task ID:** F2-R1-T5 protocol implementation
+**Status:** `F2_R1_T5_PROTOCOL_LOCKED_NOT_EXECUTED`
+
+冻结 task0/episode0 成功 case 与 task1/episode0 recovered TIME_LIMIT case，各 3 repeats，共 6 runs。
+每 case 必须 exact match terminal success/reason、steps、decisions、provider requests、action sequence、
+final closure/observation；全部 post-terminal action/provider 计数必须为 0。
+
+```text
+cases = 2
+repeats per case = 3
+total runs = 6
+prefix = 10; max_steps = 400; policy seed = 0
+targeted tests = 17 passed
+C3G full tests = 236 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false; scanned_python_files=4
+git diff --check = PASS
+candidate / Selector / Critic = NOT USED
+```
+
+**Next task:** full tests、CPU Guard、clean protocol commit 后执行 6-run deterministic gate；任何
+non-determinism 均硬停。
+
+---
+
+### 2026-07-15 20:25 — F2-R1-T5 Pre-execution Pipeline Block
+
+**Task ID:** F2-R1-T5 formal execution attempt
+**Status:** `PIPELINE_BLOCKED_PRE_EXECUTION_INPUT_PATH`
+
+6-run gate 在任何 simulator reset、episode 或 policy inference 前失败。锁定 config 中
+`task_transplant_report` 误写为不存在的 `POSITION_TASK_TRANSPLANT_REPORT.json`；权威文件实际为
+`POSITION_TASK_TRANSPLANT_AUDIT.json`，其 SHA256 与协议所列目标值
+`9456a2f0…f5e9` 一致。该错误属于预执行 input-path mismatch，不是 termination nondeterminism。
+
+按照实验执行的 no-auto-retry 规则，本轮不静默修复或重跑。`.deterministic_revalidation.work` 中的
+config/protocol snapshots、failure marker 与 raw log 全部保留；R1-T6/R1-T7 科学路线不执行。
+
+```text
+repeat bundles = 0/6
+episodes started = 0
+provider requests = 0
+policy inference requested = false
+config sha256 = 26bf24ef9f22a8516407863b701f8e5de0e2a83e9e737e5c3d3b4e44cd3fdb58
+protocol sha256 = e8f9ead1dd4c73908b014a5d4bac31368662e54abcfacecb7271de3bcbbf3e1b
+raw log sha256 = 091c17b7d734049e618f488806e12980fef553988b877104a9326c4f10cf0563
+failed config snapshot sha256 = d391a678721be94c02c647d75aec83744b1481f23a6d8a1eb7edeee1f253e918
+failed protocol snapshot sha256 = 23db578e438aaa5ca4091ed8b64d6d37664fa5cf270b314c9168c19cd7461f18
+service PID = 656874; health = healthy
+service identity sha256 = ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64
+candidate / Selector / Critic = NOT USED
+formal screen restart = NOT RUN
+targeted tests = 17 passed
+C3G full tests = 236 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false; scanned_python_files=4
+git diff --check = PASS
+```
+
+**Route decision:** `PIPELINE_BLOCKED`。需新的明确恢复授权才能修正锁定路径并从新的 R1-T5 输出目录
+重新执行；不得覆盖本次 failed work。
+
+---
+
+### 2026-07-15 20:40 — F2-R1-R5-T0 Failure Evidence Lock Protocol
+
+**Task ID:** F2-R1-R5-T0 protocol implementation
+**Status:** `F2_R1_R5_T0_PROTOCOL_LOCKED_NOT_EXECUTED`
+
+已冻结上一轮 R1-T5 failure report、traceback、failed-work 3-file tree、failure commit `790426b`、
+termination patch `d5778ba`、当前 HEAD 与 live service identity。旧 failed work 只允许新增 archive
+marker，原 failure/config/protocol snapshot 不得修改。
+
+```text
+failed work pre-marker tree sha256 = 2ac1bc67e3b029eff19390ee1a97e4cf5b6509045b2a73003ddd1bb80f6413f1
+targeted tests = 3 passed
+C3G full tests = 239 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false; scanned_python_files=2
+git diff --check = PASS
+episodes / provider requests = 0 / 0
+targeted tests = 3 passed
+C3G full tests = 239 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false; scanned_python_files=2
+git diff --check = PASS
+```
+
+**Next task:** full tests、CPU Guard、clean protocol commit 后执行 R5-T0 evidence lock。
+
+Protocol note：`required_initial_head=790426b` 表示恢复开始前的权威边界；正式执行 HEAD 必须包含
+该提交为祖先并单独登记，不能要求在提交 recovery protocol 后 HEAD 仍等于 `790426b`。
+
+---
+
+### 2026-07-15 20:55 — F2-R1-R5-T0 Failure Evidence Lock PASS
+
+**Task ID:** F2-R1-R5-T0 formal execution
+**Status:** `F2_R1_R5_FAILURE_EVIDENCE_LOCK_PASS`
+
+旧 R1-T5 failed work 的 3 个原文件及其 pre-marker tree hash 全部精确；archive marker 仅新增于
+work 根目录，未改写 failure/config/protocol snapshot。服务只读 health/identity 精确。
+
+```text
+pre-marker tree sha256 = 2ac1bc67e3b029eff19390ee1a97e4cf5b6509045b2a73003ddd1bb80f6413f1
+failure report sha256 = deb0a0719cdbd1350f00210ba98c22f26380af3a61a3d894ff25f313450c437b
+failure log sha256 = 091c17b7d734049e618f488806e12980fef553988b877104a9326c4f10cf0563
+initial HEAD = 790426b3df69f9e58d6b66fb92ace7004bdee943
+execution HEAD = dc5ca525de9acea39797628bb0a53d914c7ba957
+termination patch = d5778ba5e36fa70318dcfed2f58862907cdd4e77
+evidence manifest canonical sha256 = bdb4660c7e0b2beb35d657fe4415e3e9c224acdc62f3c1c2c94b712abf1cd388
+root report sha256 = bc5da302c85e588c553e1d07891a58550b7de725c16ae64cb0920080adf0837e
+service PID = 656874; identity sha256 = ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64
+episodes / provider requests = 0 / 0
+```
+
+**Gate decision:** R5-T0 PASS；允许只修复 recovery config 的 authority path。
+
+---
+
+### 2026-07-15 19:45 — F2-R1-R5 T1/T2/T3 Locked-Input Path Recovery Protocol
+
+**Task ID:** F2-R1-R5-T1/T2/T3
+**Status:** `F2_R1_T5_PROTOCOL_LOCKED_NOT_EXECUTED`
+
+只在新的 versioned recovery config 中将不存在的
+`POSITION_TASK_TRANSPLANT_REPORT.json` 改为权威
+`POSITION_TASK_TRANSPLANT_AUDIT.json`。没有创建 fallback、glob、软链接或重复旧文件名；termination
+patch、Base runner、simulator、服务、task/episode/prefix/seed/max steps 均未修改。
+
+Pre-execution authority evidence：
+
+```text
+authority exists / JSON parse = true / PASS
+authority status = POSITION_TASK_TRANSPLANT_COMPATIBLE
+audited tasks = 20/20
+authority SHA256 = 9456a2f0fda770bea3aed440ebc9e23e23e117ab1e1233b6571ab50fbcf1f5e9
+canonical restore / policy contract / root cause hashes = exact
+termination patch / acceptance commits = present
+failed archive marker = FAILED_PRE_EXECUTION_ARCHIVE
+new output / new work directory = absent / fresh
+live service PID = 656874
+live service identity SHA256 = ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64
+```
+
+Frozen recovery scope：
+
+```text
+known success = libero_spatial_swap/task0/episode0 × 3
+recovered time limit = libero_spatial_swap/task1/episode0 × 3
+execution prefix / max steps / policy seed = 10 / 400 / 0
+candidate / Selector / Critic = false / false / false
+fresh output = outputs/f2_r1_episode_termination/deterministic_revalidation_recovery_v1
+scientific protocol changed = false
+termination semantics changed = false
+only authority path corrected = true
+```
+
+Verification：
+
+```text
+R5 locked-input tests = 11 passed (T0 evidence tests 3 + required path tests 8/8)
+targeted R5 + deterministic + termination tests = 28 passed
+C3G full tests = 247 passed
+py_compile = PASS
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false
+real repository preflight = F2_R1_R5_LOCKED_INPUT_PATH_PASS
+episodes started during T1/T2/T3 = 0
+provider requests during T1/T2/T3 = 0
+git diff --check = PASS
+```
+
+**Next task:** full tests、CPU Guard、clean protocol commit 后，从全新目录执行且仅执行 6 repeats；
+6/6 通过后独立验证并只授权 R1-T6，不在本任务启动 72 episodes。
+
+---
+
+### 2026-07-15 19:53 — F2-R1-R5 T4/T5 Deterministic Recovery PASS and Route
+
+**Task ID:** F2-R1-R5-T4/T5
+**Status:** `F2_R1_T5_DETERMINISTIC_REVALIDATION_PASS`
+
+从 protocol commit `dc610a0415422442c3f0924c11c9d91235920e11` 的 clean worktree，使用全新
+`deterministic_revalidation_recovery_v1` 目录执行且只执行预注册的 2 cases × 3 repeats。没有
+resume 原 failed work，没有重启 frozen v3 service，没有本地加载 policy，没有生成 candidate 或
+训练 Selector/Critic。
+
+Formal deterministic result：
+
+```text
+repeat bundles / episodes completed = 6/6
+known_success task0/episode0 = 3/3 exact PASS
+  terminal success / reason = true / SUCCESS
+  step / decision / provider requests = 89 / 9 / 9
+  termination environment steps = [99, 99, 99]
+recovered_time_limit task1/episode0 = 3/3 exact PASS
+  terminal success / reason = false / TIME_LIMIT
+  legal actions / decision / provider requests = 390 / 39 / 39
+  termination environment steps = [400, 400, 400]
+action sequence / final closure / final observation = exact for both cases
+ValueError observed = false
+infrastructure failure / policy action rejection = 0 / 0
+post-terminal step attempts / provider requests after terminal = 0 / 0
+service identity drift = false
+service identity SHA256 = ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64
+```
+
+Independent validation：
+
+```text
+source scientific status = F2_R1_DETERMINISTIC_EPISODE_REVALIDATION_PASS
+final recovery status = F2_R1_T5_DETERMINISTIC_REVALIDATION_PASS
+recovery manifest canonical SHA256 = a046165f931f0a94feb7e0072d04812707fc7edec1bcf5c0fb539778c1fc5255
+authorization = R1_T6_FULL_SCREEN_RESTART_AUTHORIZED
+r1_t6_started = false
+full-screen episodes = 0
+```
+
+Preserved negative evidence remains unchanged：
+
+```text
+old root failure report SHA256 = deb0a0719cdbd1350f00210ba98c22f26380af3a61a3d894ff25f313450c437b
+old traceback log SHA256 = 091c17b7d734049e618f488806e12980fef553988b877104a9326c4f10cf0563
+old archived failure JSON SHA256 = ee26e43ddf749fb8730e2578cd952e1fbf06f2de91dcfd7417cb46f52b9a7b86
+archive status = FAILED_PRE_EXECUTION_ARCHIVE
+```
+
+Artifacts：
+
+```text
+F2_R1_R5_AUTHORITY_PATH_REPORT.json SHA256 = 5e624b159530dbcb5429f1d27e7a281f013f36c5335b6c32396d1154a95df72e
+F2_R1_R5_DETERMINISTIC_REVALIDATION_REPORT.json SHA256 = 4e7ac5513d2a4a2bc6acafd72f0bd31b077012c29aa615d6fe3da7d80376f31b
+F2_R1_R5_INDEPENDENT_VALIDATION_REPORT.json SHA256 = 62cdddf6731d75755df3629006694bf4c3749c57901e9e35c4be0d79b65c71ba
+F2_R1_R5_ROUTE.json SHA256 = a96b612d878a94ae008d54766a786aa1d265c62d690cd8e7fbead81ed0b2475b
+recovery manifest file SHA256 = 914055b3663c993e8e99f3b74fd40cae55ae3782017ceb208a0bf7b143f42808
+execution raw log SHA256 = 418a0865e128529125808d32545183cd0dd920f65bd0abefa8a5f37faeec61d9
+independent validation log SHA256 = e8fb41de0a2234f4deaa10a55590f8da1da88db1c84945680c61c1daaf99bad9
+```
+
+`xvfb-run` 在 Python 已输出 PASS 且 recovery work 已原子 rename 后记录了清理已退出 Xvfb PID 的
+warning；该行保留在 raw log。它没有造成缺 bundle、manifest drift 或 infrastructure failure。
+
+Post-execution verification：
+
+```text
+targeted R5 + deterministic + termination tests = 28 passed
+C3G full tests = 247 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false; scanned_python_files=6
+git diff --check = PASS
+```
+
+**Route decision:** `R1_T6_FULL_SCREEN_RESTART_AUTHORIZED`。按 R5 边界立即停止；本任务未启动
+R1-T6，未执行 72-episode screen。
+
+---
+
+### 2026-07-15 20:40 — F2-R1-T6 T0/T1 Restart Evidence and Workload Lock
+
+**Task ID:** F2-R1-T6-T0/T1
+**Status:** `F2_T4_PROTOCOL_LOCKED_NOT_EXECUTED`
+
+在 episode 启动前完成只读恢复证据核验，并冻结新的 versioned 72-episode screen。既有
+`position_base_screen.py` termination patch 未修改；T6 只新增 preflight、fresh config、wrapper 与
+独立 validator。
+
+Locked authority：
+
+```text
+R1-T5 = F2_R1_T5_DETERMINISTIC_REVALIDATION_PASS; 6/6
+R1-T6 authorization = R1_T6_FULL_SCREEN_RESTART_AUTHORIZED
+transplant audit = POSITION_TASK_TRANSPLANT_COMPATIBLE; 20/20
+canonical restore = POSITION_TASK_CANONICAL_RESTORE_PASS
+policy contract = POSITION_TASK_POLICY_CONTRACT_PASS
+hard benchmark protocol = F1_BENCHMARK_PROTOCOL_FROZEN
+termination patch / acceptance = d5778ba / aae2250
+service PID = 656874
+service identity SHA256 = ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64
+```
+
+Old failed screen remains：
+
+```text
+path = outputs/.f2_t4_position_base_screen.work
+partial bundles = 6 (not reused)
+labels = FAILED_RUN_ARCHIVE / SCREEN_INCOMPLETE / NOT_FOR_TASK_SELECTION / NOT_FOR_PAPER_RESULT
+old failure report / log hashes = exact
+```
+
+Frozen new workload：
+
+```text
+suites = libero_spatial_swap, libero_goal_swap
+tasks = 0..5 per suite
+init rows = 0..5 per task
+episodes = 72
+prefix / max steps / policy seed = 10 / 400 / 0
+environment seed formula = 20260715 + suite_index*10000 + task_id*100 + episode_index
+fresh output = outputs/f2_r1_t6_position_base_screen_restart_v1
+candidate / Opportunity / Selector / Critic = false / false / false / false
+```
+
+Verification：
+
+```text
+initial targeted test attempt = 1 failed, 21 passed
+failure cause = test fixture used 3 successes/3 failures, violating frozen minimum 4 failures
+production threshold/algorithm changed = false
+corrected targeted tests = 22 passed
+C3G full tests = 253 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false; scanned_python_files=7
+protocol config/source hash lock = PASS
+git diff --check = PASS
+real repository preflight = F2_R1_T6_RESTART_EVIDENCE_LOCK_PASS
+episodes started during T0/T1 = 0
+provider requests during T0/T1 = 0
+```
+
+**Next task:** full tests、CPU Guard、protocol hash check、clean commit 后，使用前台 software-GLX
+Xvfb 从 episode 1/72 开始正式执行；不 resume 旧 6 bundles。
+
+---
+
+### 2026-07-15 22:41 — F2-R1-T6 Full Position Base-only Screen PASS
+
+**Task ID:** F2-R1-T6-T2/T3/T4
+**Status:** `F2_T4_BASE_SCREEN_PASS / PRIMARY_TASK_SELECTED / F2_T5_AUTHORIZED`
+
+从 protocol commit `f435c59f118b4eadfaf1fdc9ad3faa918f53e3d3` 的 clean worktree，使用前台
+software-GLX Xvfb 在全新目录从 episode 1/72 开始且只执行预注册的 Base-only workload。旧 6/72
+archive 未 resume、复制或合并；服务未启动、重启或修改；未加载本地 policy，未使用 legacy cache，
+未生成 candidate，未运行 Opportunity，未训练 Selector/Critic。
+
+Complete screen：
+
+```text
+atomic episode bundles = 72/72
+complete registered identity set = 72/72 exact
+success / TIME_LIMIT = 24 / 48
+ENV_TERMINATED_FAILURE / ENV_TRUNCATED_FAILURE / OTHER_TERMINAL_FAILURE = 0 / 0 / 0
+total steps / decisions / provider requests = 22353 / 2246 / 2246
+mean steps / decisions = 310.4583333333333 / 31.194444444444443
+pose clipped components = 270
+infrastructure failures / policy action rejections = 0 / 0
+post-terminal step attempts / provider requests after terminal = 0 / 0
+service identity drift = false
+service PID / identity SHA256 = 656874 / ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64
+```
+
+Suite summary：
+
+```text
+libero_spatial_swap = 36 episodes, 15 success, 21 failure, mean steps 278.0556, requests 1007
+libero_goal_swap = 36 episodes, 9 success, 27 failure, mean steps 342.8611, requests 1239
+```
+
+Per-task Base results：
+
+```text
+libero_spatial_swap task0 = 6/6 success, 0 failure, rate 1.0000
+libero_spatial_swap task1 = 0/6 success, 6 failure, rate 0.0000
+libero_spatial_swap task2 = 6/6 success, 0 failure, rate 1.0000
+libero_spatial_swap task3 = 0/6 success, 6 failure, rate 0.0000
+libero_spatial_swap task4 = 1/6 success, 5 failure, rate 0.1667
+libero_spatial_swap task5 = 2/6 success, 4 failure, rate 0.3333; ELIGIBLE
+libero_goal_swap task0 = 0/6 success, 6 failure, rate 0.0000
+libero_goal_swap task1 = 5/6 success, 1 failure, rate 0.8333
+libero_goal_swap task2 = 0/6 success, 6 failure, rate 0.0000
+libero_goal_swap task3 = 4/6 success, 2 failure, rate 0.6667
+libero_goal_swap task4 = 0/6 success, 6 failure, rate 0.0000
+libero_goal_swap task5 = 0/6 success, 6 failure, rate 0.0000
+```
+
+Selection route：
+
+```text
+selected suite / task = libero_spatial_swap / 5
+instruction = pick up the black bowl on the ramekin and place it on the plate
+success / failure / rate = 2 / 4 / 0.3333333333333333
+terminal reasons = SUCCESS 2 / TIME_LIMIT 4
+preferred range = true
+distance to 0.45 = 0.1166666666666667
+tie-break = absolute distance to 0.45, suite order, task ID
+eligible task count = 1
+candidate outcome used = false
+F2-T5 authorization = F2_T5_AUTHORIZED
+F2-T5 started = false
+```
+
+Independent validation：
+
+```text
+status = F2_R1_T6_INDEPENDENT_VALIDATION_PASS
+core status = POSITION_BASE_TASK_SELECTED
+formal status = F2_T4_BASE_SCREEN_PASS
+formal manifest canonical SHA256 = 2a4ba0958e838a5ae7b357d7eddab4063bf22a700219a63bc41ffdee068b4ec7
+all registered bundle/artifact hashes = exact
+```
+
+Artifacts：
+
+```text
+formal report SHA256 = 9dd3276447ac88a44b16b7e67d227332378eb3c98427515cde9a972fae800702
+formal report markdown SHA256 = ef44b09732226a4ef5dd8fbe306b5bc2f647dfe206b303da2a9ee640b6535177
+formal manifest file SHA256 = 25cd66fd6a5497ad9587d58795b612c816ed564a61abb5da441e50edd0f0a2d9
+independent validation report SHA256 = f780147624553a5823b201f39b61c5ea0d0825b32be39889234fe274e1f95b90
+route report SHA256 = bea1f3d8124b85289e2d78edea8740cf1bc9edafcf26182884cf1ddd204ee5a7
+execution raw log SHA256 = b2148497979e99b8210616d5e929a9aaea89b270a9bbc9605a426d2a003558ff
+independent validation log SHA256 = 2c1b36bff71463feae115433269fe7ed67b247f591f8c34571f33dfea698d4bb
+preflight manifest SHA256 = 0177aecc8d03e1c144c38074848a812eedbb10748e5f5a4ee40563d3ab53a255
+```
+
+Preserved negative evidence remains exact：
+
+```text
+old screen failure report SHA256 = 9af49780e63a3136177bea0489b42be91b377a7ad0f0397f91a2ff48cdce4f22
+old screen execution log SHA256 = fad696a7f3b8734aaa2fe8943a73084eaebda0aa1984d54f254b5d4b424e61ff
+old archive marker SHA256 = ee94dc8c8690669b32cf711abf61227d4ff02911bebfbf32ef48ad00fb3f9266
+```
+
+`xvfb-run` 在 Python 已完成 72 bundles、发布 core report/manifest 并退出后记录了清理已退出 Xvfb
+PID 的 warning；该行保留在 raw execution log。最终状态依据 Python reports、manifests 与独立
+validator，不把 cleanup warning 隐藏或计为 infrastructure failure。
+
+Post-execution verification：
+
+```text
+targeted T6 + Base screen + termination tests = 22 passed
+C3G full tests = 253 passed
+CPU Guard = PASS; selected_device=cpu; torch_cuda_available=false; scanned_python_files=7
+git diff --check = PASS
+```
+
+**Route decision:** `F2_T4_BASE_SCREEN_PASS / PRIMARY_TASK_SELECTED / F2_T5_AUTHORIZED`。按 T6
+边界立即停止；本任务未启动 F2-T5、Candidate Truth Audit、Opportunity 或 Critic。
+
+### 2026-07-15 22:58 — F2-T5 T0 Authority Lock and Offline Evidence Protocol
+
+**Task ID:** F2-T5-T0
+**Status:** `F2_T5_PROTOCOL_LOCKED_NOT_EXECUTED`
+
+已先修正顶部摘要冲突：旧的 `f2_r1_t6_full_screen_restart=AUTHORIZED_NOT_RUN` 明确改为
+stale historical field；最新 `f2_r1_t6_full_screen_restart=COMPLETE` 保持不变，详细历史日志未修改。
+
+T0 只读锁定并核对：T6 正式报告、正式 manifest、72 个 episode bundle、task5 路由、task
+definition identity、init rows 0..5、termination patch commit `d5778ba5...4e77`，以及 live frozen
+v3 service PID `656874` / identity `ad2269...e64`。选中任务仍为
+`libero_spatial_swap/task5`；success init rows 为 0/4，TIME_LIMIT failure init rows 为 1/2/3/5，
+计数 2/4，未重新选任务。
+
+协议冻结八阶段和 12 项必须数值/事件证据，且明确禁止环境补跑、候选生成、Truth Audit、
+Opportunity、Selector/Critic 或策略修改。保存证据的初步结构检查发现只有状态/观测/动作哈希与
+粗粒度 aggregate contact flags，没有对象级轨迹数值；正式离线审计尚未执行，不预写路线结果。
+
+验证记录：默认 shell 的 `pytest` 不存在，首轮 targeted test 在测试收集前失败；改用仓库既有
+`/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest` 后，F2-T5 targeted tests
+`4 passed`。`py_compile`、protocol JSON parse 与 `git diff --check` 均通过。
+
+### 2026-07-15 23:04 — F2-T5 Selected-Task Failure Recoverability Audit BLOCKED
+
+**Task ID:** F2-T5-T1/T2/T3/T4
+**Status:** `PIPELINE_BLOCKED_INSUFFICIENT_FAILURE_EVIDENCE`
+
+唯一正式离线分析执行一次，退出码 0；没有重跑 simulator/task screen，没有 policy `/actions`
+请求。正式 manifest 的 72/72 episode bundles（每个 manifest canonical hash 与 bundle 内文件哈希）
+全部复算通过；task5 的 task-definition identity、init rows 0..5、2 SUCCESS / 4 TIME_LIMIT、
+termination patch commit 和 live frozen v3 service PID/identity 全部精确匹配。
+
+冻结阶段：`APPROACH_BLACK_BOWL → CONTACT_BLACK_BOWL → GRASP_BLACK_BOWL →
+LIFT_FROM_RAMEKIN → TRANSPORT_TO_PLATE → PLACE_ON_PLATE → RELEASE → SUCCESS`。
+成功 init rows 0/4 只能由 environment terminal success predicate 直接确认 `SUCCESS`；保存数据不能
+重建中间阶段或阶段耗时。失败 init rows 1/2/3/5 的下列 12 项必要对象级证据全部缺失：
+
+```text
+eef_to_black_bowl_distance
+gripper_to_bowl_contact
+bowl_grasp_state
+bowl_height_relative_to_ramekin
+bowl_displacement_from_initial_pose
+bowl_to_plate_distance
+bowl_height_above_plate
+bowl_stable_on_plate_evidence
+drop_slip_event
+collision_contact_signals
+bowl_pose
+eef_pose
+```
+
+保存的 state/observation/action SHA256 不可逆；`contact_present` /
+`robot_collision_present` 是未做对象归因且非轨迹完整的 aggregate final signal，不能确定首次接触、
+抓取、抬升、运输、放置、drop/slip 或可局部回撤路径。故 4/4 failure 均保存
+`maximum_reached_stage=null`、`primary_failure_type=null`、`action_recoverable=null`、
+`confidence=0.0`、`label_status=INSUFFICIENT_EVIDENCE`；没有猜测唯一失败类型。
+
+```text
+evidence-complete failure labels = 0/4
+recoverability-assessed failures = 0/4
+recoverable count = null
+recoverable proportion = null
+failure type distribution = UNCLASSIFIED_INSUFFICIENT_EVIDENCE:4
+failure stage distribution = UNDETERMINED:4
+selected development parents = []
+infrastructure failures = 0
+```
+
+因此 3/4 与 0.60 继续门槛不可计算而非未达标，唯一路线为
+`PIPELINE_BLOCKED_INSUFFICIENT_FAILURE_EVIDENCE`。独立验证 `13/13` checks 通过，状态
+`F2_T5_INDEPENDENT_VALIDATION_PASS`；F2-T6 Candidate Truth Audit 不获授权。Candidate、Oracle /
+Opportunity、Selector、Critic 和 π0.5 修改均未执行。当前 6 个 Base episodes 仅保留为 task
+selection / failure-taxonomy development evidence，不得作为未来 held-out Opportunity 主结果。
+
+产物与 SHA256：
+
+```text
+F2_T5_FAILURE_RECOVERABILITY_PROTOCOL.json = 69c7265d2d201f4b7db7de60a8ee36baa1c2b9de014c997976b0ad68841cd9c6
+F2_T5_FAILURE_RECOVERABILITY_REPORT.json = 56034dede61b9e4e29e5ca55e79e117e856c10ed98be97e1d51d0605f6d5dfc5
+F2_T5_FAILURE_RECOVERABILITY_REPORT.md = 098a8a93651c867f093889f715007889a909eae43a6998632c9a95f34939845e
+failure_episode_rows.json = 6fc78aff48d542a41c8bc780bd19cd64448b6da9ffa135fe132e8ab370e1a1bc
+stage_evidence_rows.jsonl = 6971bca9b7d6c6a917ecde2c7f5513f66050afdf152becdbff5575cc3abf1dfb
+independent_validation_report.json = 35e4e9c73e85bc6c64b260642cb8c4732d57d337faebdf28d22165f202330fb0
+route_decision.json = 9a5f5a6bcb2f42c1fea3f97328d135cb42df57b3037a9d51098839a0b296bc01
+F2_T5_FAILURE_RECOVERABILITY_ANALYSIS.log = 1c0a0d10f0843a1bd5fae06e13ba0784aa7c11647d8ee2aac11d710085299f7a
+```
+
+发布验证：targeted tests `26 passed`；C3G full tests `257 passed`（3 个既有 robosuite
+DeprecationWarning）；CPU Guard PASS（device=cpu、CUDA_VISIBLE_DEVICES empty、
+torch_cuda_available=false、scanned_python_files=4）；`git diff --check` PASS。
+
+### 2026-07-16 15:14 — F2-R2-T0 Evidence Lock and Protocol Freeze PASS
+
+**Task ID:** F2-R2-T0
+**Status:** `F2_R2_T0_EVIDENCE_LOCK_PASS`
+
+**Goal:** 在不执行 simulator、不请求策略 inference、不生成 candidate 的条件下，复算并锁定
+F2-R1-T6、F2-T5、selected task、failure init rows、termination patch、canonical restore、policy
+contract 与 frozen v3 service identity，同时冻结 F2-R2 的阈值、字段、重复次数和 versioned 输出路径。
+
+**Exact command:**
+
+```bash
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/lock_f2_r2_evidence.py \
+2>&1 | tee F2_R2_T0_EVIDENCE_LOCK.log
+```
+
+**Tests and input verification:**
+
+```text
+old formal screen bundles and manifests verified = 72/72
+old evidence hashes exact = true
+service identity exact = true
+selected task unchanged = true
+failure init rows = [1, 2, 3, 5]
+protocol/schema JSON parse = PASS
+CPU-only environment = cpu; CUDA_VISIBLE_DEVICES empty; OMP/MKL threads 4
+```
+
+**Execution counts:**
+
+```text
+simulation rollouts = 0
+provider inference requests = 0
+candidate generations = 0
+critic training runs = 0
+```
+
+**Artifacts and SHA256:**
+
+```text
+F2_R2_OBSERVABILITY_CANDIDATE_TRUTH_PROTOCOL.json = 5f40abb5c99f1f84962ec7f81a81124d2cc2ceb9bdc6780b9ceb72671a8939fe
+F2_R2_OBSERVABILITY_CANDIDATE_TRUTH_PROTOCOL.md = ba33ccf2b80069852ccc25e113e526e5c11c87191cbc317e46ca8e3f8d935d23
+F2_R2_OBSERVABILITY_SCHEMA.json = 2dac6cbdae8bd35695cb8d527c813cc27490145be25346ce37413b873fa2d91f
+outputs/f2_r2_observability_candidate_truth_v1/t0/F2_R2_T0_EVIDENCE_LOCK.json = 7d29261f4c5658b32a7ead3f9519e768d9b8323ee10280e56830ca8b795bda37
+outputs/f2_r2_observability_candidate_truth_v1/t0/F2_R2_T0_MANIFEST.json = c4e8a5c441a3fe89ba4b48c4f976f0e5fab825a5f92fa81a3e642a4a0c269b11
+F2_R2_T0_EVIDENCE_LOCK.log = d5e66bcd0045445e8f56f78e12bc025a97e13b8f5194d19e3a8472211bb579f6
+```
+
+**Scientific result:** selected suite/task 仍为 `libero_spatial_swap/task5`，instruction 与 Base
+success rows `[0,4]`、failure rows `[1,2,3,5]` 均未改变。旧 Candidate 结果未用于重选任务。
+
+**Infrastructure result:** live frozen v3 service 保持用户管理状态，PID `656874`，identity SHA256
+`ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64`；未启动、停止、重启或修改服务。
+
+**Known limitations:** T0 仅锁证据和协议，不提供新的对象级失败标签或可恢复性结论。
+
+**Route decision:** T0 PASS；允许实现并验证 F2-R2-T1，但不授权跳过 T1 直接运行候选。
+
+**Next authorized task:** F2-R2-T1 object-level observability and logging module。
+
+### 2026-07-16 15:19 — F2-R2-T1 Object-level Observability Module PASS
+
+**Task ID:** F2-R2-T1
+**Status:** `F2_R2_OBSERVABILITY_MODULE_PASS`
+
+**Goal:** 实现 decision-boundary 对象级数值、对象归因 contact/collision、八阶段迁移、失败事件、
+last eligible parent、原子 episode bundle 与 hash 篡改检测；privileged 字段不得进入 provider request
+或 future Critic schema。本小任务不运行正式 episode。
+
+**Exact commands:**
+
+```bash
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q \
+tests/test_f2_r2_observability.py tests/test_f2_r1_termination_semantics.py \
+tests/test_f2_r1_termination_recovery.py tests/test_f2_r1_t6_position_screen_restart.py \
+tests/test_f2_t4_position_base_screen.py
+
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python - <<'PY'
+import json
+from c3g.utils.cpu_guard import assert_cpu_only
+paths = [
+    'c3g/experiments/f2_r2_observability.py',
+    'c3g/experiments/f2_r2_instrumented_replay.py',
+    'scripts/lock_f2_r2_evidence.py',
+    'scripts/run_f2_r2_instrumented_base_replay.py',
+    'tests/test_f2_r2_observability.py',
+]
+print(json.dumps(assert_cpu_only(config_device='cpu', source_paths=paths).to_dict(), sort_keys=True))
+PY
+```
+
+**Tests:** 首次新增测试为 `7 passed, 1 failed`：fixture 把 bowl-to-plate distance 放在严格
+`0.12 m` 边界，浮点表示略高于阈值；只将 fixture 改为 `0.11 m`，production threshold 与比较语义
+均未修改。修正后 observability tests `8 passed`；当前跨模块 targeted tests `37 passed`；全量
+`265 passed, 3 warnings`，warnings 为既有 robosuite DeprecationWarning。`py_compile`、protocol/schema
+JSON parse、`git diff --check` 均 PASS。CPU Guard PASS：device=`cpu`、CUDA empty、torch CUDA=false、
+scanned Python files=`5`。
+
+**Execution counts:**
+
+```text
+simulation rollouts = 0
+provider inference requests = 0
+candidate generations = 0
+critic training runs = 0
+post-terminal extra env.step in tests = 0
+```
+
+**Artifacts and SHA256:**
+
+```text
+F2_R2_OBSERVABILITY_TEST_REPORT.json = df78b05d094c1527e57c374a32769627d0c60c7cee36428368adf68200f28a8b
+c3g/experiments/f2_r2_observability.py = 3f52ef01a8e9f3e1d52ac052fd4fde5eb1c38df97a8e8c2077bc61ff2c55c4ba
+c3g/experiments/f2_r2_instrumented_replay.py = e4c26069250d06c27d6427955410a0df1bbc018cbb433824b702aa03214f47b5
+scripts/lock_f2_r2_evidence.py = 5b047d75fab5214184b7833aa600040ff694155556c831fcc10468ed582537c4
+scripts/run_f2_r2_instrumented_base_replay.py = ee61c5a284c292c69615a4bfdfeb575e0b1dc9371a0cbcc3c8689c538e5861b3
+tests/test_f2_r2_observability.py = 2d6bbea1bd3cb53c04147930d37a88e2d18838d345b3d2325683236104b4b078
+```
+
+**Scientific result:** 对象不存在和非 finite pose 均 fail closed；contact 必须对象归因；grasp、lift、
+place、release 边界和 drop 分类通过；所有 required numerical fields 可保存而不是仅保存 hash。
+
+**Infrastructure result:** 原子写入与 manifest hash 复算通过，篡改被拒绝；terminal 后 observer 不会
+触发额外 `env.step`。未触碰 frozen v3 service。
+
+**Known limitations:** 模块测试不证明正式 simulator replay 能完成；T2 仍须恰好执行 4 rows × 2
+repeats，并对 initial/action/outcome/stage/event/final-state 做确定性验证。
+
+**Route decision:** T1 PASS；授权 F2-R2-T2，Candidate、Opportunity 与 Critic 仍未授权。
+
+**Next authorized task:** F2-R2-T2 instrumented Base failure replay，固定 8 rollouts，不得自动重试。
+
+### 2026-07-16 15:23 — F2-R2-T2 Attempt 1 FAILED before Policy Inference
+
+**Task ID:** F2-R2-T2-ATTEMPT-1
+**Status:** `F2_R2_T2_ATTEMPT_1_FAILED_PRE_INFERENCE_INIT_IDENTITY_CHECK`
+
+**Goal:** 从 clean collector commit `729822c087c64b3a753d7b09b020fe122a7b4e8c` 执行固定
+failure rows `[1,2,3,5]` × 2 repeats 的对象级 Base replay。该正式 attempt 已硬停止并永久保留，
+不得把它计为完成 rollout 或科学结果。
+
+**Exact command:**
+
+```bash
+set -o pipefail
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
+MUJOCO_GL=glx PYOPENGL_PLATFORM=glx LIBGL_ALWAYS_SOFTWARE=1 \
+MESA_LOADER_DRIVER_OVERRIDE=llvmpipe \
+xvfb-run -a /home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+scripts/run_f2_r2_instrumented_base_replay.py \
+2>&1 | tee F2_R2_INSTRUMENTED_BASE_REPLAY.log
+```
+
+**Tests / offline diagnosis:** command exit code `1`。程序完成 pre-replay evidence/service gate、创建第一个
+task5/init-row-1 adapter 并执行一次 reset，随后在 policy inference 之前抛出
+`F2R2ReplayError: failure init-row identity drift`。离线复算证明四行 locked SHA256 全部与仓库既有
+`position_restore_gate.array_identity_hash` 一致，但与 T2 runner 新增的 local helper 全部不一致：
+
+```text
+row 1 canonical = 417043b56659ff0542f549bf1974f6094f146244701db8d413282c326c7b99c8
+row 1 local     = 9e4380b0feb8fbc89bc7384c1c27ed4a3a277e0caabc7fe23534c44f4ee54b92
+row 2 canonical = 3cd2156211def1e20d44ebbf7b59f34288aade8f36c438890fb49496d8510c81
+row 2 local     = 73e7d7dbfa3956242718b9b6103af6e6bf308ce026f447f673bd957b3402d9a4
+row 3 canonical = e3a1bcf4e7e056b0c2aa806bbe935c6dc3badf26992460576b848e1e94b43ef9
+row 3 local     = 1fdb6e6bfa52273b410a1df5984424f3c452f97f18430c0cc5f6968373f35459
+row 5 canonical = 8b7e4374de8975f347a818e2753f75de9d54d599d13f93557bc6cb1cd40e030b
+row 5 local     = 94a5f7ea2e12018d7edbb82a6f095cd3ed908ef949f315479a31ba737bce623a
+```
+
+唯一根因是 instrumentation 的重复 hash 实现错误：canonical helper 绑定
+`dtype + shape + original contiguous bytes`；local helper 强制 float64 后仅绑定 `shape + bytes`，漏掉
+dtype tag。init table 本身为 float64 `[50,92]`，locked input、task identity 和旧 Base evidence 未漂移。
+
+**Execution counts:**
+
+```text
+environment resets = 1
+completed Base rollouts = 0/8
+provider inference requests = 0
+candidate generations = 0
+critic training runs = 0
+automatic retries = 0
+```
+
+**Artifacts and SHA256:**
+
+```text
+F2_R2_INSTRUMENTED_BASE_REPLAY.log = 877c575b61a311f0a6ce46eb2a4c1b7c8d6c2814b69e1fbd6d4dd83dc7a2d837
+outputs/f2_r2_observability_candidate_truth_v1/instrumented_base_replay/F2_R2_T2_ATTEMPT_1_FAILURE_REPORT.json = 078f2873f167e04d4860eb5dbb9441f9f59c5a02e68dab227e2caef83bf9934e
+outputs/f2_r2_observability_candidate_truth_v1/instrumented_base_replay/F2_R2_T2_ATTEMPT_1_MANIFEST.json = 2b3df861cacde6c2dc09b204df475b3101596857c5e7a58972fa4f71bd45c016
+attempt-1 manifest canonical SHA256 = 3a02ddb05a9483020b5698289c42317320617b2bb6718a1cff29c5c8233684ca
+```
+
+**Scientific result:** 无。没有完成 Base rollout，没有得到 terminal outcome、stage/event sequence 或
+recoverability evidence；不得用本 attempt 支持任何 Candidate/Opportunity 判断。
+
+**Infrastructure result:** hash gate fail closed 生效。失败后 frozen v3 service 仍 healthy，PID
+`656874`、identity SHA256 `ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64`，
+identity drift=false，服务未被 C3G 修改。`xvfb-run` 的 cleanup warning 保留在 raw log。
+
+**Known limitations:** 当前 formal output path 已包含失败证据，不能删除或覆盖。按 experiment-agent
+规则不得静默修改后自动重试；恢复必须使用 canonical hash helper、增加回归测试，并在新的 attempt
+路径从 0/8 开始，不能 resume 或计入 attempt 1。
+
+**Route decision:** T2 未通过；T3/T4/T5 继续不授权。最终四路线尚不能决定。
+
+**Next authorized task:** 等待用户决定是否授权一次受限 T2 recovery：修复 instrumentation-only hash
+helper、保留 attempt 1、冻结新的 attempt-2 路径并从头执行恰好 8 rollouts。
+
+### 2026-07-16 15:31 — F2-R2-T2 Restricted Recovery Preparation PASS / NOT EXECUTED
+
+**Task ID:** F2-R2-T2-R1
+**Status:** `F2_R2_T2_RECOVERY_PROTOCOL_LOCKED_NOT_EXECUTED`
+
+**Goal:** 在不重跑 simulator、不请求 policy inference 的前提下，准备一次受限 attempt-2：保留
+attempt 1 全部失败证据；删除重复 hash 实现并直接复用 canonical Position init identity helper；新增
+dtype-bound hash 与失败证据防篡改测试；冻结新的 fresh output path。该准备不构成重跑授权。
+
+**Exact commands:**
+
+```bash
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q \
+tests/test_f2_r2_observability.py
+
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q \
+tests/test_f2_r2_observability.py tests/test_f2_r1_termination_semantics.py \
+tests/test_f2_r1_termination_recovery.py tests/test_f2_r1_t6_position_screen_restart.py \
+tests/test_f2_t4_position_base_screen.py
+
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+```
+
+另执行 `py_compile`、protocol JSON parse、real repository recovery-authority validator、CPU Guard 和
+`git diff --check`；没有调用 attempt-2 runner。
+
+**Tests:** observability/recovery targeted `10 passed`；跨模块 targeted `39 passed`；全量
+`267 passed, 3 warnings`（既有 robosuite DeprecationWarning）。recovery-authority validator PASS：
+base protocol hash exact、attempt-1 三个文件 hash exact、frozen implementation hash exact、attempt-2
+output fresh。CPU Guard PASS：device=`cpu`、CUDA empty、torch CUDA=false、scanned Python files=`6`。
+
+**Execution counts:**
+
+```text
+simulation rollouts = 0
+environment resets = 0
+provider inference requests = 0
+candidate generations = 0
+critic training runs = 0
+attempt-2 started = false
+```
+
+**Artifacts and SHA256:**
+
+```text
+F2_R2_T2_RECOVERY_PROTOCOL.json = 502f11c91e2303f4c319826b7b55945684e21bab5ad0f41a0ef30833cf0a9dcd
+F2_R2_T2_RECOVERY_PROTOCOL.md = aacc5d289a46af98cad7e2e3174606d6f552e784e46aad0684410588a9aa47c8
+c3g/experiments/f2_r2_instrumented_replay.py = 14ae801fd29cea850398802343293dbc0d81726e1efc45118ee16406f2b16eaa
+scripts/run_f2_r2_instrumented_base_replay_attempt_2.py = 10d598f0522b1ad7707e35c292db878ffdabe1474e44e53f9b8d73fd1ec36551
+tests/test_f2_r2_observability.py = 9577f072643dfb81b73faf601b350e3f9baf117c7da3ecef16fbf1afe08f8399
+```
+
+**Scientific result:** 无。准备阶段没有观察任何新的 Base outcome 或候选 outcome；task、failure rows、
+policy seed、execution prefix、horizon、success definition 和所有科学门槛均未改变。
+
+**Infrastructure result:** 原 attempt-1 入口仍因旧 output path 已存在而 fail closed；新入口只有在
+recovery protocol、base protocol、attempt-1 evidence、implementation hashes 和 fresh output 全部精确时
+才可进入正式 runner。frozen v3 service 仍由用户管理，未启动、停止、重启或修改。
+
+**Known limitations:** attempt 2 尚未获用户明确授权，`instrumented_base_replay_attempt_2` 不存在；
+T2 仍为未通过状态，T3/T4/T5 继续不授权。
+
+**Route decision:** 只完成 recovery preparation；不改变最终路线，也不把 attempt 1 或准备测试计入
+8 个正式 Base rollouts。
+
+**Next authorized task:** 等待用户明确授权后，使用冻结命令从 0/8 执行 attempt 2；若未授权则不得运行。
+
+### 2026-07-16 15:35 — F2-R2-T2 Attempt-2 Offline Four-row Preflight PASS / NOT EXECUTED
+
+**Task ID:** F2-R2-T2-R2
+**Status:** `F2_R2_T2_ATTEMPT_2_PREFLIGHT_PASS_NOT_EXECUTED`
+
+**Goal:** 在 simulator 创建和 environment reset 之前，离线加载 locked Position task definition 与
+init table，并用 canonical helper 一次性复算 rows `[1,2,3,5]`；任一行漂移都在正式 attempt-2 前
+fail closed。本小任务不构成重跑授权。
+
+**Exact commands:**
+
+```bash
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q \
+tests/test_f2_r2_observability.py
+
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python - <<'PY'
+import json
+from c3g.experiments.f2_r2_instrumented_replay import verify_locked_failure_init_identities
+r = verify_locked_failure_init_identities(
+    repo_root='.',
+    protocol_path='F2_R2_OBSERVABILITY_CANDIDATE_TRUTH_PROTOCOL.json',
+)
+print(json.dumps(r, sort_keys=True))
+PY
+
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q \
+tests/test_f2_r2_observability.py tests/test_f2_r1_termination_semantics.py \
+tests/test_f2_r1_termination_recovery.py tests/test_f2_r1_t6_position_screen_restart.py \
+tests/test_f2_t4_position_base_screen.py
+
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+```
+
+**Tests:** pure canonical-row gate 同时覆盖四行与 tamper rejection；observability/recovery targeted
+`11 passed`；跨模块 targeted `40 passed`；全量 `268 passed, 3 warnings`（既有 robosuite
+DeprecationWarning）。`py_compile`、recovery authority、manifest independent validation、CPU Guard
+和 `git diff --check` 全部 PASS；CPU Guard 扫描 6 个 Python files，torch CUDA=false。
+
+**Execution counts:**
+
+```text
+simulation rollouts = 0
+environment resets = 0
+provider inference requests = 0
+candidate generations = 0
+critic training runs = 0
+attempt-2 started = false
+```
+
+**Offline identity result:** task identity
+`0c63b5ce16374ff83d2b46f9a06e4406cfb1386927e6288f514e878d80c23dd0` exact；init file SHA256
+`06bcf32eb88b0f3b51faf19d5cd4f0a8149024699f695f81673cb99113b32977`；table float64 `[50,92]`；
+四个 row canonical hashes 均与 frozen protocol exact。
+
+**Artifacts and SHA256:**
+
+```text
+current F2_R2_T2_RECOVERY_PROTOCOL.json = bf4b9355a2c926eda01fba7a3b284eeb5bf5a4afa8aa5c4a7d37767acf4b61e4
+current F2_R2_T2_RECOVERY_PROTOCOL.md = 8e4ed30bf7f5b6d19272a2d7172d8c4d26fde28fcf01458d2ebd5be2d5042612
+c3g/experiments/f2_r2_instrumented_replay.py = fd8eb9ad05d010d1389587275fb0ee1df07f8056138bfdd0893e1110623b89f6
+scripts/run_f2_r2_instrumented_base_replay_attempt_2.py = 10d598f0522b1ad7707e35c292db878ffdabe1474e44e53f9b8d73fd1ec36551
+tests/test_f2_r2_observability.py = 5ff7634c18c1950073cdb0e085b24cf4ef15ea1d66fa0232e6d48dac90379ed2
+outputs/f2_r2_observability_candidate_truth_v1/t2_attempt_2_preflight/F2_R2_T2_ATTEMPT_2_PREFLIGHT_REPORT.json = 2c552d62183b8f664a9bdbf505489e93044ba70fb7b487f0d1d9ce14885b3d8e
+outputs/f2_r2_observability_candidate_truth_v1/t2_attempt_2_preflight/F2_R2_T2_ATTEMPT_2_PREFLIGHT_MANIFEST.json = 631681c6f501ad9edf3e3732c02035bb76b8793d85ba0775f7aabb5b50bcdb40
+preflight manifest canonical SHA256 = 935b59bd7ec3629a262804aebd607189bbf033712dccc99c810227e9eb356484
+```
+
+前一条 recovery preparation 记录的 protocol/source hashes 对应 clean commit `0a8c6b6` 的冻结快照，
+未删除；本条记录的是加入 four-row preflight 后的当前 hashes。两者均未执行 simulator。
+
+**Scientific result:** 无新的 Base outcome；只证明所有 locked failure inputs 在 simulator 前可被 canonical
+算法精确识别，不能支持 recoverability 或 Candidate/Opportunity 结论。
+
+**Infrastructure result:** attempt-2 formal output 仍 fresh，frozen v3 service PID `656874` 仍在且未被
+C3G 修改。正式 runner 将再次在每个 episode 内复核对应 init row，形成 offline + runtime 双重 gate。
+
+**Known limitations:** attempt 2 尚未授权/运行；T2 仍未通过，T3/T4/T5 不授权。
+
+**Route decision:** 保持等待用户授权；不自动重跑，不改变最终四路线。
+
+**Next authorized task:** 用户明确授权后才可从 0/8 执行 attempt 2；否则没有可运行的下游科学任务。
+
+### 2026-07-16 15:42 — F2-R2-T2 Attempt-2 Explicit Authorization Lock
+
+**Task ID:** F2-R2-T2-R3
+**Status:** `F2_R2_T2_ATTEMPT_2_EXPLICITLY_AUTHORIZED`
+
+**Goal:** 将用户原文授权锁为可审计 artifact，并在正式运行前确认授权仅覆盖 attempt-2 的
+rows `[1,2,3,5]` × 2 repeats = 8 个 Base rollouts；Candidate、Critic 和自动重试不在授权范围。
+
+**Exact user authorization:** `授权执行 F2-R2-T2 attempt-2 的 8 次正式 Base rollout`
+
+**Checks:** recovery protocol SHA256 exact；attempt-2 preflight manifest exact；attempt-2 output path fresh；
+collector parent commit `0dbce5b18419ae5ea0b31abe8a72e62b443258e4` clean；frozen v3 service PID
+`656874` 在运行且仍由用户管理。
+
+**Execution counts:**
+
+```text
+attempt-2 Base rollouts = 0/8
+attempt-2 provider inference requests = 0
+candidate generations = 0
+critic training runs = 0
+```
+
+**Artifacts and SHA256:**
+
+```text
+outputs/f2_r2_observability_candidate_truth_v1/t2_attempt_2_authorization/F2_R2_T2_ATTEMPT_2_AUTHORIZATION.json = 7bbdda9b4d6f598340a95d1d1120bd091943653eb00982244a18c7fe68259236
+outputs/f2_r2_observability_candidate_truth_v1/t2_attempt_2_authorization/F2_R2_T2_ATTEMPT_2_AUTHORIZATION_MANIFEST.json = 7156604ef063c2244ac81159d94bbad485bed0b3536c66f2aeafa1ae75de6459
+authorization manifest canonical SHA256 = e8e843c323ff8c21ea8f2d1ae40b9f0038602d07b2bef347bd50411b1c1b5239
+```
+
+**Scientific result:** 无；仅记录执行授权，未观察 Base 或 Candidate outcome。
+
+**Infrastructure result:** PASS；没有启动 simulator 或调用 policy inference，服务未修改。
+
+**Known limitations:** T2 仍须完成正式 8-run deterministic gate；任何 hard-stop failure 均不得自动重试。
+
+**Route decision:** attempt 2 获准执行；T3 仍需等待 T2 PASS。
+
+**Next authorized task:** 从新路径执行 attempt 2 恰好一次，并按 30 秒间隔监控。
+
+### 2026-07-16 16:03 — F2-R2-T2 Attempt-2 Raw Rollout PASS / Independent Validation Attempt-1 FAILED
+
+**Task ID:** F2-R2-T2 attempt-2 + validation attempt-1
+**Status:** `RAW_PASS_8_OF_8_VALIDATION_ATTEMPT_1_FAILED_PRESERVED`
+
+**Goal:** 按用户明确授权，从 fresh attempt-2 路径恰好执行 rows `[1,2,3,5]` × 2 repeats 的
+8 次正式 Base rollout，并在不生成 Candidate、不训练 Critic 的条件下发布 object-level evidence。
+
+**Exact rollout command:**
+
+```bash
+set -o pipefail
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
+MUJOCO_GL=glx PYOPENGL_PLATFORM=glx LIBGL_ALWAYS_SOFTWARE=1 \
+MESA_LOADER_DRIVER_OVERRIDE=llvmpipe \
+xvfb-run -a /home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+scripts/run_f2_r2_instrumented_base_replay_attempt_2.py \
+2>&1 | tee F2_R2_INSTRUMENTED_BASE_REPLAY_ATTEMPT_2.log
+```
+
+**Execution/monitoring:** 8/8 rollout 在约 14 分钟内完成；约 2、4、7.5、10.8、14 分钟观察到
+1/8、2/8、4/8、6/8、8/8 进度。RSS 约 2.5–3.5 GiB，无 stall、OOM 或服务身份漂移。
+Python runner 发布 `F2_R2_INSTRUMENTED_BASE_REPLAY_PASS` 后，外层 `xvfb-run` 因 Xvfb 已退出而在
+cleanup `kill` 返回 code 1；原始日志保留该 warning。该 warning 发生在完整 report/manifest 原子发布后，
+不是 simulator、policy 或 rollout infrastructure failure。
+
+**Scientific result:** 8 个 episode 均为 390 steps、39 decision boundaries、`TIME_LIMIT`、terminal
+success=false。row 1/3/5 两次均止于 `S0_APPROACH_BLACK_BOWL / NO_CONTACT`；row 2 两次均止于
+`S1_CONTACT_BLACK_BOWL / FAILED_GRASP`。每行预注册的 10 个 exact-repeat fields 全部一致；312 个
+provider requests，0 post-terminal step attempts，0 post-terminal provider calls，0 infrastructure failures。
+每个 episode 均保存 candidate-parent snapshot、observation、Base 三层 actions、decision rows、object events、
+stage transitions 和 episode manifest；candidate generation=false，critic=false。
+
+**Independent validation attempt-1:**
+
+```bash
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+scripts/validate_f2_r2_instrumented_base_replay.py \
+2>&1 | tee F2_R2_INSTRUMENTED_BASE_REPLAY_VALIDATION.log
+```
+
+验收器在第一个 snapshot 的 `controller/0/new_update` 处抛出 `RuntimeError`：实现错误地要求所有
+snapshot arrays 都是 `np.number`，而 MuJoCo closure 合法包含 `np.bool_`。只读诊断确认 8 个 snapshots
+各有 203 arrays（166 numeric、37 bool、0 unsupported、0 non-finite）；3 个 zero-length arrays 是模型中
+维度为零的 `act/mocap` 合法状态。失败日志已重命名并永久保留，未自动重试验收，也未重跑 rollout。
+修正版 validator 仅放宽 snapshot 对 bool 与合法 zero-length state 的接受，尚未执行。
+
+**Recovery verification (no validator retry):** 新增 validator 边界测试并通过 `14 passed` targeted；
+全量 `271 passed, 3 warnings`（既有 robosuite DeprecationWarning）；`py_compile`、`git diff --check`
+均 PASS。CPU Guard PASS：device=cpu、CUDA empty、torch CUDA=false、scanned Python files=7。
+这些检查没有读取 live inference endpoint、没有 reset environment，也没有创建新的 validation output。
+
+**Artifacts and SHA256:**
+
+```text
+F2_R2_INSTRUMENTED_BASE_REPLAY_REPORT.json = eb44ae5fb9f8c9d1fb887fa07ffd58f8d395e56278f8ebcf4f0b84b74ad91173
+F2_R2_INSTRUMENTED_BASE_REPLAY_REPORT.md = ee54f36a870a5e68fcdeb229b644985fcd6df5fc2471fd8d0ec02973bcbb8913
+F2_R2_INSTRUMENTED_BASE_REPLAY_ATTEMPT_2.log = 47bc81d84eb2268020001c2e888643587e85c815e36c882899cd374a51120e39
+outputs/f2_r2_observability_candidate_truth_v1/instrumented_base_replay_attempt_2/F2_R2_INSTRUMENTED_BASE_REPLAY_MANIFEST.json = df7d5214e15e28d6fea7534031d9636386dc47e6df89990ab5c9a01f5d47d87c
+formal manifest canonical SHA256 = 7b75cf4a924970e2c3354ad2d1a51d60d76c0a3b5be8d95624c32599a4cf3add
+F2_R2_INSTRUMENTED_BASE_REPLAY_VALIDATION_ATTEMPT_1.log = e80050d4a9ab81f09cb9faa15de6dcba927615436a32b39022dc41c03097d2a5
+outputs/f2_r2_observability_candidate_truth_v1/t2_independent_validation_attempt_1_failed/F2_R2_INSTRUMENTED_BASE_REPLAY_VALIDATION_ATTEMPT_1_FAILURE.json = e5a79d3b5059a7f9f27ccc6d4706bddeb45ffc21f505786ecf23838e4aa7ca90
+validator SHA256 at failure = 7d1ea02ed8ef0cfafab1b544a37dac1fcb8cd5fc7421360645b1fab9b63a4a89
+corrected validator SHA256, not run = b0e83d5cc9c5bb64f2fddaf6e7eceab7f2211db5382cd7bdfbcbffb9b4d02d02
+tests/test_f2_r2_t2_validator.py = 71bbededc90bd5ba8d029cfb27451c6e4f0db44c605e1eb423071f4d3c88c278
+```
+
+**Route decision:** 正式 Base 数据层为 raw PASS，但 T2 尚不能升级为 accepted PASS；T3 继续未授权。
+验收失败属于 validator implementation error，不否定或改变 8 次已发布 rollout，也不构成重跑理由。
+
+**Next authorized task:** 等待用户明确授权后，仅执行 corrected independent validator attempt-2；
+不得重跑任何 Base rollout。验收通过后才可进入 T3 offline recoverability audit。
+
+### 2026-07-16 17:43 — F2-R2-T2-V2 Authorization Lock and Corrected Validator Preflight
+
+**Task ID:** F2-R2-T2-V2-P0
+**Status:** `CORRECTED_VALIDATOR_ATTEMPT_2_AUTHORIZED_READY_NOT_RUN`
+
+**Goal:** 锁定用户对 corrected independent validator attempt-2 的单次授权，补齐对 18 项 V2 gate
+的显式、fail-closed 检查；本准备步骤不得启动 validator main、simulator、environment、policy、
+Candidate、Opportunity、Selector 或 Critic。
+
+**Authorization scope:** 只允许读取并验收既有 `instrumented_base_replay_attempt_2`；禁止重跑
+rows `[1,2,3,5]` 的任何 Base rollout。validation attempt-1 的失败日志/JSON、8 个 episode bundles、
+原 report/manifest/events/transitions/snapshots 及已有 SHA256 均须保留。
+
+**Evidence lock:** tracked worktree 起点为 clean commit
+`445b32a24474b23f474658da3f1e114da632dc16`。以下既有 SHA256 在修改 validator 前再次精确：
+
+```text
+F2_R2_INSTRUMENTED_BASE_REPLAY_REPORT.json = eb44ae5fb9f8c9d1fb887fa07ffd58f8d395e56278f8ebcf4f0b84b74ad91173
+F2_R2_INSTRUMENTED_BASE_REPLAY_REPORT.md = ee54f36a870a5e68fcdeb229b644985fcd6df5fc2471fd8d0ec02973bcbb8913
+F2_R2_INSTRUMENTED_BASE_REPLAY_ATTEMPT_2.log = 47bc81d84eb2268020001c2e888643587e85c815e36c882899cd374a51120e39
+formal manifest file SHA256 = df7d5214e15e28d6fea7534031d9636386dc47e6df89990ab5c9a01f5d47d87c
+formal manifest canonical SHA256 = 7b75cf4a924970e2c3354ad2d1a51d60d76c0a3b5be8d95624c32599a4cf3add
+F2_R2_INSTRUMENTED_BASE_REPLAY_VALIDATION_ATTEMPT_1.log = e80050d4a9ab81f09cb9faa15de6dcba927615436a32b39022dc41c03097d2a5
+validation attempt-1 failure JSON = e5a79d3b5059a7f9f27ccc6d4706bddeb45ffc21f505786ecf23838e4aa7ca90
+```
+
+**Corrected validator coverage:** 对每个 bundle 的 file set、episode manifest canonical hash 与全部
+file hashes；每个 snapshot 恰好 203 fields、166 numeric、37 bool，并只允许 canonical zero-length
+closure fields `sim/data/act[0]`、`sim/data/mocap_pos[0,3]`、`sim/data/mocap_quat[0,4]`；unsupported
+dtype/non-finite 必须为 0；四行 × 两 repeats、10 个 exact-repeat fields、TIME_LIMIT、locked stage/failure
+labels、312 requests、三个 terminal/infrastructure zero、candidate=false、critic=false 均显式验证。
+privileged/provider 隔离由 recorded collector commit 的 AST call schema + frozen observability schema 共同证明；
+privileged/future-Critic 隔离要求 schema set intersection 为空。validator 不访问 live service。
+
+**Preflight tests:** `py_compile` PASS；validator + observability targeted `16 passed`；全量
+`273 passed, 3 warnings`（既有 robosuite DeprecationWarning）；CPU Guard PASS（device=cpu、CUDA empty、
+torch CUDA=false、scanned Python files=6）；`git diff --check` PASS。未执行 validator main，未创建
+attempt-2 validation output。
+
+**Prepared source SHA256:**
+
+```text
+scripts/validate_f2_r2_instrumented_base_replay.py = 76e57d6d20a409b937bac065014763fc2c964287caa9f6ad6088a7ee4dfc9e56
+tests/test_f2_r2_t2_validator.py = 331d29bcd594618d624485cccb59585849a9144af251e7b46c5fd095f06ab086
+```
+
+**Execution counts:** simulator rollouts=0；environment resets=0；policy inference requests=0；
+candidate/Opportunity/Selector/Critic runs=0；validation attempt-2 started=false。
+
+**Next authorized task:** clean commit 锁定 validator source 后，仅运行一次 corrected validator
+attempt-2。若失败，保留 console failure log 并停止；若成功，只发布四类指定 artifacts、独立复核、
+更新 E012=PASS 与 F2-R2-T3=`AUTHORIZED_NOT_RUN`，不得运行 T3。
+
+### 2026-07-16 17:45 — F2-R2-T2-V2 Corrected Independent Validation PASS
+
+**Task ID:** F2-R2-T2-V2
+**Status:** `F2_R2_T2_INDEPENDENT_VALIDATION_PASS`
+
+**Goal:** 在不重跑任何 simulator rollout、不 reset environment、不调用 policy inference 的前提下，
+对既有 `instrumented_base_replay_attempt_2` 完成独立、完整、fail-closed 验收，决定 E012 是否可由
+RAW_PASS 升级为 accepted PASS。
+
+**Exact command (executed exactly once):**
+
+```bash
+set -o pipefail
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+scripts/validate_f2_r2_instrumented_base_replay.py \
+2>&1 | tee F2_R2_INSTRUMENTED_BASE_REPLAY_INDEPENDENT_VALIDATION_ATTEMPT_2_CONSOLE.log
+```
+
+**Validator provenance:** clean git commit
+`6f709b04d9e01aa059629dc63db1d9b078b071c2`；validator SHA256
+`76e57d6d20a409b937bac065014763fc2c964287caa9f6ad6088a7ee4dfc9e56`。运行耗时约 1.9 秒，
+exit code 0；没有 retry。
+
+**Gate result:** 用户规定的 18/18 requirements 全部 PASS，validator 内部 25/25 checks 全部 true。
+8/8 episode bundles 与各自 canonical manifest/file hashes exact；四行各有 repeats `{0,1}`；10 个
+preregistered exact-repeat fields 全部一致；8 个 termination reason 均为 `TIME_LIMIT`。row 1/3/5
+均为 `S0_APPROACH_BLACK_BOWL / NO_CONTACT`，row 2 均为
+`S1_CONTACT_BLACK_BOWL / FAILED_GRASP`。provider requests=312；post-terminal env.step=0；
+post-terminal provider requests=0；infrastructure failures=0；candidate generation=false；critic=false。
+
+**Snapshot closure result:** 8 个 snapshots 各恰好 203 fields：166 numeric、37 bool、3 个 canonical
+zero-length closure states；unsupported dtype=0，non-finite values=0；8 个 key sets exact。
+
+**Leakage gates:** recorded collector commit 的 provider context/infer AST keyword schema 与 frozen
+observability schema 均未包含任何 privileged label field；provider/privileged intersection=`[]`。
+future Critic feature schema/privileged intersection=`[]`。本次 validator 不访问 live policy service。
+
+**Validation execution counts:**
+
+```text
+simulator rollouts = 0
+environment resets = 0
+policy inference requests = 0
+candidate generations = 0
+Opportunity runs = 0
+Selector runs = 0
+Critic training runs = 0
+```
+
+**Published artifacts and SHA256:**
+
+```text
+F2_R2_INSTRUMENTED_BASE_REPLAY_INDEPENDENT_VALIDATION_ATTEMPT_2.json = dbfc1bd6be873f885654ff51044f07989a8bf55d52ff30c5b8fa52142a95e5db
+F2_R2_INSTRUMENTED_BASE_REPLAY_INDEPENDENT_VALIDATION_ATTEMPT_2.md = 00a5331ed2458f54691ad2ce9068ff73327a2f59a31a9647bad3d203d6922a53
+F2_R2_INSTRUMENTED_BASE_REPLAY_INDEPENDENT_VALIDATION_ATTEMPT_2.log = fd3430fe884a29ad064877adf08ba5ca0ffb5353c5e4386acb53ad5bf98fa3dd
+F2_R2_INSTRUMENTED_BASE_REPLAY_INDEPENDENT_VALIDATION_ATTEMPT_2_MANIFEST.json = 099c7bc90a40f8f92639ecca166efdee75561739d7c3349c7257a0c86ac5132b
+attempt-2 validation manifest canonical SHA256 = f33f6785e4676239916b6e50f6313317174dec995a83b0b757a9f3d7639c83c5
+F2_R2_INSTRUMENTED_BASE_REPLAY_INDEPENDENT_VALIDATION_ATTEMPT_2_CONSOLE.log = 99a7d28a37eb384fb799ac816889c0a11ddb05a7c0b740c0dc5c473d75a48dd1
+```
+
+Root/output copies 对上述四个正式文件逐字节一致；post-publication independent check 重新计算
+manifest canonical hash、全部 manifest file hashes、18 个 requirement flags、validation execution zeros，
+并复核 6 个 pre-existing evidence hashes，全部 PASS。validation attempt-1 的失败日志/JSON 与所有
+8 个 Base bundles 均保留且未覆盖。
+
+**Scientific decision:** E012 从 raw PASS 升级为正式 accepted `PASS`。这只证明 Base failure evidence
+的完整性、确定性与隔离边界；不构成 recoverability、Candidate、Opportunity、Selector 或 Critic 结果。
+
+**Route decision:** F2-R2-T3=`AUTHORIZED_NOT_RUN`。依照本任务授权边界立即停止，不自动运行 T3。
+
+### 2026-07-16 18:15 — F2-R2-T3 T0 Input Lock PASS / T1 Classifier Prepared
+
+**Task ID:** F2-R2-T3-P0
+**Status:** `T0_INPUT_LOCK_PASS_T1_IMPLEMENTED_NOT_FORMALLY_EXECUTED`
+
+**Goal:** 只读锁定 accepted E012/V2/8 bundles/身份与 fresh T3 output，并在不创建正式产物的
+前提下冻结 `last_valid_recoverable_parent` 规则、gate 算术和独立 validator。
+
+**T3-T0 result:** E012=`PASS`、V2=`PASS 18/18`；formal report SHA256
+`eb44ae5fb9f8c9d1fb887fa07ffd58f8d395e56278f8ebcf4f0b84b74ad91173`；formal manifest file
+SHA256 `df7d5214e15e28d6fea7534031d9636386dc47e6df89990ab5c9a01f5d47d87c`、canonical SHA256
+`7b75cf4a924970e2c3354ad2d1a51d60d76c0a3b5be8d95624c32599a4cf3add`；8/8 bundle manifests 与
+全部文件 exact。task/init-row/service identities 和 collector commit
+`1bc676af567f97f6edb04c32b005fe82eb31740f` 未漂移；T3 output fresh。
+
+**Frozen parent rule:** E012 每个 repeat 只有 `candidate_parent_snapshot.npz` 可恢复；较早 decision rows
+只有不可逆 closure hashes，不得冒充 snapshots。NO_CONTACT 的 saved parent 必须位于 minimum-distance
+decision 当时或之前；FAILED_GRASP 的 saved parent 必须早于 gripper-close onset 或 first bowl contact。
+同时要求 snapshot/observation identity exact、非 terminal、remaining horizon≥100、object state recoverable、
+repeat exact、numeric/event evidence complete、confidence≥0.90。
+
+**Read-only T1 preflight (not formal publication):** 四行 saved parent 均为 decision 29 / step 300 / remaining
+100。row 1/3 的 minimum-distance decision=2，saved parent 已越过 approach correction window；row 2 的
+first close decision=1、first contact step=87，saved parent 已越过 gripper-timing window；row 5 的
+minimum-distance decision=32，saved parent 位于窗口内。该预检只用于验证 deterministic implementation，
+正式状态仍由 clean-commit audit + independent validator 决定。
+
+**Tests:** `py_compile` PASS；新 classifier/gate unit tests `4 passed`；T3-T0 read-only integration
+PASS（bundle_count=8、output_fresh=true）；全量 `277 passed, 3 warnings`（既有 robosuite
+DeprecationWarning）；CPU Guard PASS（device=cpu、CUDA empty、torch CUDA=false、scanned Python
+files=4）；`git diff --check` PASS。
+
+**Prepared source SHA256:**
+
+```text
+c3g/experiments/f2_r2_recoverability.py = 53ba57ba09aa17bf39d2e76f99f0b357ca2add6138a272cfc662459ac245138d
+scripts/run_f2_r2_recoverability_audit.py = f99c812a7a4fb8cee3927ce238cab20984225350f2da29e6098a03030256fc02
+scripts/validate_f2_r2_recoverability.py = f09cab8b2b3b618f4761f92d88254398d6bfc275c7155629c41a6e4e447cd395
+tests/test_f2_r2_recoverability.py = ce7f1442cbe86bfcb3d82ad931bb2f8237e34ea98769e2705d403a1c0d9418a0
+```
+
+**Execution boundaries:** simulator rollouts=0；environment resets/steps=0；policy inference=0；
+Base reruns=0；candidate/Opportunity/Selector/Critic=0；formal T3 audit started=false。
+
+**Next authorized task:** full tests、CPU Guard 和 clean source commit 后执行一次正式 offline audit；
+成功发布 core artifacts 后执行一次独立 validator。任一进程失败均保留现场并停止，不自动重试。
+
+### 2026-07-16 18:18 — F2-R2-T3 Failure Recoverability Audit STOPPED LOW RECOVERABILITY
+
+**Task ID:** F2-R2-T3
+**Status:** `STOP_CANDIDATE_ROUTE_LOW_RECOVERABILITY`
+
+**Goal:** 完全离线从 accepted E012 的 decision rows、stage transitions、object events 和唯一保存的
+parent snapshots 判断四个 Base failures 是否存在合法局部纠偏 parent，并按冻结 3/4、3/4、0.60
+门槛决定是否授权 K=8 Candidate Protocol。
+
+**Exact audit command (executed once):**
+
+```bash
+set -o pipefail
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+scripts/run_f2_r2_recoverability_audit.py \
+2>&1 | tee F2_R2_RECOVERABILITY_AUDIT_CONSOLE.log
+```
+
+**Exact independent-validation command (executed once):**
+
+```bash
+set -o pipefail
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+scripts/validate_f2_r2_recoverability.py \
+2>&1 | tee F2_R2_RECOVERABILITY_VALIDATION_CONSOLE.log
+```
+
+两次进程均 exit code 0；audit 约 1.0 秒，validator 约 1.1 秒，无 retry。source lock commit：
+`69f02e0bc0fa1cb70c6bab97a86295516be8f07e`。
+
+**Per-failure result:**
+
+| Row | Failure | Saved parent | Window evidence | Recoverable | Correction interpretation |
+|---:|---|---:|---|---|---|
+| 1 | `S0 / NO_CONTACT` | decision 29 / step 300 | minimum decision 2；saved parent 已晚于 approach window | false | approach correction 需要未保存的早期 snapshot |
+| 2 | `S1 / FAILED_GRASP` | decision 29 / step 300 | close decision 1；first contact step 87；saved parent 已晚于两者 | false | 机械上属于 gripper timing，但缺合法 pre-close/pre-contact snapshot |
+| 3 | `S0 / NO_CONTACT` | decision 29 / step 300 | minimum decision 2；saved parent 已晚于 approach window | false | approach correction 需要未保存的早期 snapshot |
+| 5 | `S0 / NO_CONTACT` | decision 29 / step 300 | minimum decision 32；saved parent 位于 approach window 内 | true | 合法 approach correction parent |
+
+四行 snapshot/observation identities 均 exact、非 terminal、remaining horizon=100、object state
+recoverable、repeat consistent、evidence complete。负标签不是证据缺失：它们由 saved parent 已越过
+对应 correction window 的对象级轨迹/事件证据支持；较早 closure hashes 不可逆，禁止冒充 snapshot。
+
+**Frozen gate:**
+
+```text
+evidence-complete failures = 4/4          PASS (threshold >= 3/4)
+recoverability-assessed failures = 4/4    PASS (threshold >= 3/4)
+recoverable failures = 1/4
+recoverable proportion = 25%              FAIL (threshold >= 60%)
+NO_CONTACT recoverable = 1/3
+FAILED_GRASP recoverable = 0/1
+snapshot identities valid = 4
+selected valid recoverable parents = 1
+insufficient-evidence failures = 0
+```
+
+**Independent validation:** `F2_R2_RECOVERABILITY_INDEPENDENT_VALIDATION_PASS`；12/12 checks true。
+post-publication check 再次验证 7-file exact set、manifest canonical/self hash、全部 registered hashes、
+raw parent-window recomputation、1/4 gate arithmetic、输入 authority hashes 与零执行边界，全部 PASS。
+
+**Artifacts and SHA256:**
+
+```text
+outputs/f2_r2_observability_candidate_truth_v1/recoverability/F2_R2_RECOVERABILITY_REPORT.json = f145f3b28efc2bee3c9ceba647728382bd737213146da4fcc6e5f556428474ea
+outputs/f2_r2_observability_candidate_truth_v1/recoverability/F2_R2_RECOVERABILITY_REPORT.md = afd1740d4ce05f565ac9c121bb6eed7c584d959ce155bf8d0fffc35e997e0b86
+outputs/f2_r2_observability_candidate_truth_v1/recoverability/recoverability_rows.json = cac56d11297be320e37165734f9614d03acece44ef2172b594797c55e1ed0963
+outputs/f2_r2_observability_candidate_truth_v1/recoverability/parent_selection_rows.json = 78afaad7d56044c957f7318c06808c3ab63c8b56d5102a951cf69b7d3efb75da
+outputs/f2_r2_observability_candidate_truth_v1/recoverability/F2_R2_RECOVERABILITY_INDEPENDENT_VALIDATION.json = 4b95af6e1d263be94be06eace51577a8fad3d722175af4224d2bdd7761d13645
+outputs/f2_r2_observability_candidate_truth_v1/recoverability/F2_R2_RECOVERABILITY_EXECUTION.log = e45537dba8d3dddb5550748b01493861c62464da76b94dc79d6fac9bb01a8f5f
+outputs/f2_r2_observability_candidate_truth_v1/recoverability/F2_R2_RECOVERABILITY_MANIFEST.json = c5f790a898f72a91d4e4df179fce5be67ecbc41f1c8c24a2d106ba7af3571a6c
+recoverability manifest canonical SHA256 = 49a96380f2d73e30453f42225cd2c91420405ec67f9309e77a6f7e65f09a5519
+F2_R2_RECOVERABILITY_AUDIT_CONSOLE.log = 587cf67730631919d4ac44d4a5c791480be38d71135ea3a7b044b759e8a72791
+F2_R2_RECOVERABILITY_VALIDATION_CONSOLE.log = 2064689dfe6455b5ebf938062ba491f6ae0a9f14088785a5b018625b6c4af3b6
+```
+
+**Execution boundaries:** simulator rollouts=0；environment resets=0；env.step=0；policy inference=0；
+Base reruns=0；candidate generated=false；Candidate Truth/Opportunity=false；Selector/Critic trained=false；
+frozen policy/task selection 未修改；formal held-out 未访问。
+
+**Route decision:** E013=`STOPPED_LOW_RECOVERABILITY`；T4/E014/Candidate Pilot/Critic 均不授权。
+当前 task5 candidate route 停止；没有下一自动获准任务。
+
+### 2026-07-16 20:25 — F3-A Stage-aware Multi-parent Failure Replay PREPARED
+
+**Task ID:** F3-A
+**Status:** `IN PROGRESS — PROTOCOL AND COLLECTOR PREPARED, FORMAL ROLLOUTS NOT YET STARTED`
+
+**Goal:** 依据用户新授权，仅重放 `libero_spatial_swap/task5` 的 failure init rows
+`[1,2,3,5]`，每行两次；在每个 policy decision boundary 保存独立可恢复的完整 203-field
+snapshot、observation、对象/接触/抓取/stage/event、Base raw/postprocessed/environment action、
+remaining horizon 与 terminal 信息。禁止 Candidate、Opportunity、Critic。
+
+**Prepared files:**
+
+- `F3_A_STAGE_AWARE_MULTI_PARENT_PROTOCOL.json/.md`
+- `c3g/experiments/f3_a_multi_parent_replay.py`
+- `scripts/run_f3_a_multi_parent_replay.py`
+- `scripts/validate_f3_a_multi_parent_replay.py`
+
+**Pre-execution boundaries:** simulator rollouts=0；environment resets/steps=0；policy inference=0；
+Candidate/Opportunity/Critic=0。F2-R2 accepted attempt-2 evidence is referenced by exact SHA256 and
+is not modified. Formal execution requires clean source commit, one eight-rollout collection process,
+then one independent exact-restore validator process；失败时保留现场并停止，不自动重试。
+
+### 2026-07-16 20:40 — F3-A ATTEMPT 1 FAILED BEFORE EXECUTION; RECOVERY PREPARED
+
+**Task ID:** F3-A attempt 1 / F3-A recovery preparation
+**Status:** `FAILED_PRE_IMPORT_PRE_EXECUTION / ATTEMPT_2_AWAITING_EXPLICIT_AUTHORIZATION`
+
+Formal attempt-1 command was started once from source-lock commit `9be9859` and exited code 1 while
+importing the collector. Unique root cause: `closure_mismatch_fields` was imported from
+`c3g.sim.libero_state`, but the canonical existing implementation is in
+`c3g.experiments.position_restore_gate`.
+
+**Preserved failure evidence:**
+
+```text
+F3_A_MULTI_PARENT_REPLAY_CONSOLE.log SHA256 = fc7a672b3c8dff0fa46226cbb258937c9181d44a86953e9eecce5380496d49eb
+```
+
+**Attempt-1 execution counts:** completed Base rollouts=0；environment resets=0；env.step=0；
+policy inference=0；saved parent snapshots=0；Candidate/Opportunity/Critic=0。没有科学结果产生，
+没有创建 attempt-1 output directory。
+
+最小恢复补丁已准备并通过 import/py_compile；新鲜 attempt-2 output path 与 source hashes 已锁入
+`F3_A_ATTEMPT_2_RECOVERY_PROTOCOL.json`。按照禁止自动重试规则，attempt 2 未启动，必须等待用户
+新的明确授权。
+
+### 2026-07-16 21:05 — F3-A ATTEMPT-2 PRE-EXECUTION COVERAGE AUDIT PASS
+
+**Task ID:** F3-A attempt-2 preflight
+**Status:** `PREPARED / AWAITING EXPLICIT RETRY AUTHORIZATION`
+
+只读 preflight 已验证 accepted Base authority、observability schema、task5 definition、failure init
+rows `[1,2,3,5]`、prefix=10、configured max steps=400、frozen v3 service PID/identity 以及 fresh
+attempt-2 output path；没有创建 simulator，policy inference=0。
+
+为增强“独立验证”的证据强度，validator 已拆分为不导入 collector 的独立模块，并将在实际输出上：
+
+- 对四行各自的两次 rollout summary 逐字段比较；
+- 对每个 decision 的 snapshot payload、observation bytes、三层 Base action 与完整 parent metadata
+  做内容级 repeat 比较；
+- 对 312 个 snapshots 分别验证 203-field canonical key set、closure exact restore、observation tree
+  hash 与 observation bytes hash；
+- 检查实际 312 个 provider request contexts 以及 provider/future-Critic schema 无 privileged 字段；
+- 输出 validated parent JSONL 和按 failure 汇总的完整时间序列。
+
+Tests: targeted 19 passed；full suite 280 passed（3 existing robosuite DeprecationWarning）；CPU Guard
+PASS（4 Python files，device=cpu，CUDA empty/false）；`git diff --check` PASS。attempt-2 仍未启动。
+
+### 2026-07-16 — F3-A ATTEMPT-2 EXPLICIT AUTHORIZATION RECEIVED
+
+**Task ID:** F3-A attempt 2
+**Status:** `AUTHORIZED / NOT YET STARTED`
+
+用户已明确授权从 fresh output 执行 attempt-2 的 8 次正式 Base rollout。授权范围保持原 F3-A：
+failure init rows `[1,2,3,5]`，每行两次；逐 policy decision boundary 保存完整 multi-parent bundle；
+成功采集后运行独立 exact-restore validator。Candidate、Opportunity、Critic、Candidate Pilot 均禁止；
+frozen policy/task/success definition/prefix/horizon 不得修改；automatic retry=false。
+
+Launcher preflight: 当前 shell `DISPLAY` 为空，`xvfb-run=/usr/bin/xvfb-run` 可用；正式命令采用
+与 accepted LIBERO-PRO runs 相同的 `MUJOCO_GL=glx`、software GL 与 `xvfb-run -a`。这仅提供
+headless renderer，不改变任何冻结科学输入。
+
+### 2026-07-17 01:02 — F3-A ATTEMPT-2 FORMAL COLLECTION PASS
+
+**Task ID:** F3-A attempt 2 collection
+**Status:** `F3_A_STAGE_AWARE_MULTI_PARENT_REPLAY_PASS / VALIDATION PENDING`
+
+**Exact command (executed once, no retry):**
+
+```bash
+set -o pipefail
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
+MUJOCO_GL=glx PYOPENGL_PLATFORM=glx LIBGL_ALWAYS_SOFTWARE=1 \
+MESA_LOADER_DRIVER_OVERRIDE=llvmpipe \
+xvfb-run -a /home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+scripts/run_f3_a_multi_parent_replay_attempt_2.py \
+2>&1 | tee F3_A_MULTI_PARENT_REPLAY_ATTEMPT_2_CONSOLE.log
+```
+
+Python runner 从 collector commit `b7effe209f98d7be0ad405f496a31a4994956b14` 完成并发布 PASS；
+外层 `xvfb-run` 仅在 Python 完成和 manifest 发布后报告已知的 Xvfb PID cleanup warning，未重试。
+
+**Collection result:** 8/8 Base rollouts；rows `[1,2,3,5]` 各 2 repeats；每条 39 decisions、
+390 env steps、39 independently bundled parents；总计 provider requests=312、parents=312。
+四组 collection-level repeat checks 全 exact。row 1/3/5=`S0 / NO_CONTACT`；row 2=`S1 /
+FAILED_GRASP`；全部 `TIME_LIMIT`、terminal success=false。post-terminal step attempts=0；
+provider calls after terminal=0；service identity 前后均为
+`ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64`。
+
+Candidate generated=false；Opportunity=false；Critic=false；Candidate Pilot=false。独立 312-snapshot
+restore validation 尚未执行，因此本阶段不把 collection-level checks 冒充最终验证。
+
+**Core hashes:**
+
+```text
+F3_A_MULTI_PARENT_REPLAY_ATTEMPT_2_CONSOLE.log = 950fcd84a9b279f6e4ae7d0babeee35daeeb9b9d6c9ddf60f73917059bcc6cc0
+F3_A_COLLECTION_REPORT.json = 10a181e86b62a834bbb6cfcd3b117325b7e4a4241707c858dfb32f88d5363008
+F3_A_COLLECTION_MANIFEST.json = 530e2cbd0b05626fc660034542a9598cc4c7cf8ce985f8f52f9933cd0d102901
+```
+
+### 2026-07-17 01:18 — F3-A INDEPENDENT VALIDATION PASS / TASK COMPLETE
+
+**Task ID:** F3-A
+**Status:** `F3_A_STAGE_AWARE_MULTI_PARENT_REPLAY_COMPLETE`
+
+**Exact independent-validation command (executed once):**
+
+```bash
+set -o pipefail
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
+MUJOCO_GL=glx PYOPENGL_PLATFORM=glx LIBGL_ALWAYS_SOFTWARE=1 \
+MESA_LOADER_DRIVER_OVERRIDE=llvmpipe \
+xvfb-run -a /home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+scripts/validate_f3_a_multi_parent_replay_attempt_2.py \
+2>&1 | tee F3_A_INDEPENDENT_VALIDATION_ATTEMPT_2_CONSOLE.log
+```
+
+独立 validator 不导入 collector。Python 发布 `F3_A_INDEPENDENT_VALIDATION_PASS` 后，外层
+`xvfb-run` 仅产生已知 cleanup warning；没有 retry。
+
+**Requirement-by-requirement result:**
+
+1. 8/8 rollouts deterministic：四个 failure 的两次 repeats 在 summary 15 fields 及每次 39 个
+   parent 的 snapshot payload、observation bytes、三层 action 和 normalized metadata 上全 exact。
+2. 312/312 snapshots：canonical field count=203；closure mismatch=0；state closure、observation tree、
+   observation bytes 均 exact restore。validator resets=4、policy requests=0、env.step=0。
+3. post-terminal step attempts=0；provider calls after terminal=0。
+4. 312 个实际 provider contexts、provider schema、future-Critic schema 均无 privileged field overlap。
+5. raw/validated/restore JSONL 均为 312 rows；每个 failure 每 repeat 39 parents，decision `0..38`，
+   actual environment timestep `10..390`，remaining horizon `390..10`，全部 pre-terminal/exact restore。
+
+Completion audit=`F3_A_COMPLETION_AUDIT_PASS`（5/5 requirements）。审计发现原 validator 的 compact
+`parents_by_failure` summary 把 environment timestep 硬编码成 `0..380`，遗漏 reset 的 10 settle
+steps；逐 parent rows 自始正确。原验证 report/manifest 保留不改，并追加
+`F3_A_VALIDATION_TIMESERIES_ERRATUM.json/.md`，正确轴为 `10..390`；这只是报告摘要修正，未重跑
+simulator/policy。
+
+**Final execution boundaries:** formal Base rollouts=8；formal env steps=3120；provider requests=312；
+saved/validated parents=312；Candidate generated=false；Opportunity=false；Critic=false；Candidate
+Pilot=false；frozen policy/task/success definition/prefix/horizon unchanged。attempt-1 import failure
+仍保留且计入 scientific rollouts=0。
+
+**Validation and final artifacts:**
+
+```text
+F3_A_INDEPENDENT_VALIDATION_ATTEMPT_2_CONSOLE.log = bfa61f69eda13f4c737be386a1c3c068c8dea57b082d2e5c92f0edcf6a18b06f
+F3_A_INDEPENDENT_VALIDATION.json = 6b134032e2dc4a66e588a723f4035bc55e74e59a9913dd1c6dc12af96e395900
+F3_A_INDEPENDENT_VALIDATION_MANIFEST.json = 79b34dd9d2c50cc79e0a80f3eaf4aeb235444eea930704a74006899e7c558cd5
+validated_parent_timeseries_rows.jsonl = 864cb20a940d425dae0c8a6cd1a2b643576d980f3eb6bea34507bf9a2ebaae07
+F3_A_VALIDATION_TIMESERIES_ERRATUM.json = 557c3bd6abc0a590796b99e224c3cf779cc067dc2055fd44e9d6af2b4b947004
+F3_A_STAGE_AWARE_MULTI_PARENT_REPLAY_REPORT.json = 64ae1b8fd7a6b894267048b2282752d4365da5f2d2b5dfd61a7e2b1a20732130
+F3_A_STAGE_AWARE_MULTI_PARENT_REPLAY_REPORT.md = 0b76103b6d0b68bbb2b0a8dd7dc8dcd3311abf2d5201b071be53a4fa1a7845c6
+```
+
+**Route:** F3-A 仅完成 multi-parent Base data collection；未授权且未执行 Candidate Pilot。后续任务
+必须另行授权。
+
+### 2026-07-17 — F3-B PROTOCOL AND T0 READ-ONLY PREFLIGHT PREPARED
+
+**Task ID:** F3-B
+**Status:** `IN PROGRESS — PROTOCOL LOCKED, FORMAL OFFLINE AUDIT NOT YET RUN`
+
+**Goal:** 仅使用 F3-A 已独立验收的 312 个 parent bundles，重新计算四个 task5 failures 的
+correction windows，为每个可恢复 failure 结果盲地选择唯一 canonical parent，并按冻结门槛决定
+是否授权但不执行 F3-C。
+
+F3-A COMPLETE report、collection/validation manifests、312-row validated parent list、time-series
+erratum 及 historical F2-R2-T3 report/validation/manifest 已由 SHA256 锁定。F2 的 1/4、25%
+negative result 保留并标记为 `HISTORICAL_SINGLE_PARENT_PROTOCOL_RESULT`，没有覆盖或改写。
+
+只读预计算从实际执行的 environment-action prefixes 定位 gripper close onset，避免使用 50-step
+chunk 未执行尾部。预计算结果仅用于检查协议实现，尚未发布为正式 F3-B 结论：
+
+```text
+row 1 NO_CONTACT: minimum decision=2, persistent deviation=3, provisional canonical=2
+row 2 FAILED_GRASP: executed close onset=step 48 in decision 3; first contact=87; provisional canonical=3
+row 3 NO_CONTACT: minimum decision=2, persistent deviation=3, provisional canonical=2
+row 5 NO_CONTACT: minimum decision=32, persistent deviation=33; horizon>=100 caps provisional canonical at 29
+provisional gate = 4/4 recoverable, proportion 1.00, 4 canonical parents
+```
+
+这些值必须由 clean-commit formal audit 和不导入 audit implementation 的独立 validator 各自重算后
+才可接受。Preparation execution boundaries：simulator resets/steps=0；Base reruns=0；policy requests=0；
+candidate/Candidate Truth/Opportunity/Selector/Critic=0；F3-C not run。
+
+Preparation checks：targeted 11 passed；full suite 284 passed（3 existing robosuite
+DeprecationWarning）；CPU Guard PASS（5 locked Python sources，CUDA empty/false）；source hashes exact；
+`git diff --check` PASS。
+
+### 2026-07-17 — F3-B FORMAL OFFLINE AUDIT PASS / VALIDATION PENDING
+
+**Task ID:** F3-B T0–T3
+**Status:** `F3_B_MULTI_PARENT_RECOVERABILITY_GATE_PASS / T4 VALIDATION PENDING`
+
+**Exact command (executed once, exit code 0):**
+
+```bash
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+scripts/run_f3_b_recoverability_audit.py
+```
+
+Input lock 重新验证 F3-A COMPLETE、8/8 rollouts、312/312 exact parents、collection/validation
+manifests 及全部 registered files、156 个跨-repeat parent payload comparisons、time-series erratum，
+并验证 historical F2-R2-T3 report/validation/manifest SHA256 未漂移。output path fresh。
+
+**Formal canonical selections (repeat 0 bytes; repeat 1 validation only):**
+
+| Row | Failure | Window end | Selected decision / timestep | Remaining | Snapshot SHA256 |
+|---:|---|---:|---:|---:|---|
+| 1 | `NO_CONTACT` | decision 2 | 2 / 30 | 370 | `5d33b700500a15afad63c30aabbe2aac3c6eee13d19eb757649b9678074266ba` |
+| 2 | `FAILED_GRASP` | decision 3 | 3 / 40 | 360 | `595cc4b0aff23702df5652ae2b4569afc01de63b753bd7064360376818445c62` |
+| 3 | `NO_CONTACT` | decision 2 | 2 / 30 | 370 | `8e17ffc93509b4db8db00d5549193b77b5adcfdb1a8122e7f7a2e96538438bcd` |
+| 5 | `NO_CONTACT` | decision 32；horizon cap | 29 / 300 | 100 | `149c744c25926f8b7a414177dbe32f1e8cd39b06585499b44e5c905cd1c23c47` |
+
+row 2 的 first executed close onset=48（decision 3 prefix offset 7），first contact=87；selected
+snapshot timestep 40 严格早于较早事件。四个 selected parent 均 repeat exact、object state recoverable、
+local action change sufficient、confidence=0.95；selection 未使用 candidate outcome。
+
+Gate：evidence complete=4/4；assessed=4/4；recoverable=4/4；proportion=1.00；valid canonical
+parents=4；所有门槛 PASS。正式路线暂记
+`F3_C_STAGE_CONDITIONED_K8_PROTOCOL_AUTHORIZED_NOT_RUN`，必须等 T4 独立验证后接受，且本任务不执行 F3-C。
+
+Historical F2-R2-T3 `1/4`、25% negative result 原样保留并标记为 single-parent protocol result。
+本次 execution boundaries：simulator resets/steps=0；Base reruns=0；policy requests=0；candidate/
+Candidate Truth/Opportunity/Selector/Critic=0。
+
+**Core artifact hashes:**
+
+```text
+F3_B_RECOVERABILITY_REPORT.json = c1586ae7c1d30fc11bce99f6b8ac3691655fced8c707b5a8f832b510d5c231fd
+F3_B_RECOVERABILITY_REPORT.md = 551f9bdbcdbfc2d61262634f955c1bed7da2ff22ae1a158d1b723cc46a2ac2aa
+parent_window_rows.jsonl = 3a214530e3e14a32f3d04863b984babc2fb0a147ad5d3b25e287a620a8e8e1bb
+canonical_parent_rows.json = b58e177c54733d5da4970878bd84b60a1f7eac8c49294fd91dd5e5e10df69dab
+rejected_parent_rows.jsonl = 498a884388b855de5f7d18eb3fac88f2a3273b1d12f99849c78e04246597e4b2
+F3_B_EXECUTION.log = 7227203113e67a448e0b990c9800c0a2d93329522863c07143074820e26c4b78
+```
+
+### 2026-07-17 — F3-B INDEPENDENT VALIDATION PASS / TASK COMPLETE
+
+**Task ID:** F3-B T4
+**Status:** `F3_B_MULTI_PARENT_RECOVERABILITY_GATE_PASS / F3-B COMPLETE`
+
+**Exact independent-validation command (executed once, exit code 0):**
+
+```bash
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+scripts/validate_f3_b_recoverability.py
+```
+
+独立 validator 明确不导入 audit implementation，并从 F3-A 只读输入重新计算 inventory、窗口、
+canonical decision、remaining horizon、repeat exact、gate arithmetic 与隔离边界。11/11 checks PASS：
+312 parents、312 window rows、4 canonical parents、308 rejected parents 均精确；selected decisions
+为 row 1/2/3/5 = `2/3/2/29`，environment timesteps=`30/40/30/300`，remaining
+horizons=`370/360/370/100`。全部 selected confidence=0.95。
+
+最终 gate：evidence complete=4/4；assessed=4/4；recoverable=4/4；proportion=1.00；valid
+canonical parents=4。`NO_CONTACT` 3/3 可恢复，`FAILED_GRASP` 1/1 可恢复。结果为
+`F3_B_MULTI_PARENT_RECOVERABILITY_GATE_PASS`；授权状态为
+`F3_C_STAGE_CONDITIONED_K8_PROTOCOL_AUTHORIZED_NOT_RUN`，本任务按边界停止，没有执行 F3-C。
+
+Historical F2-R2-T3 仍为 `STOP_CANDIDATE_ROUTE_LOW_RECOVERABILITY`、1/4、25%，并继续标记为
+`HISTORICAL_SINGLE_PARENT_PROTOCOL_RESULT`；F3-B 结果没有覆盖或改写该历史负结果。
+
+**Independent-validation artifacts:**
+
+```text
+F3_B_INDEPENDENT_VALIDATION.json = 626fdb05cdd03ca8e8b2f01c75bae8e6d08fa27a7f471f8e345820d5a1e5b0cb
+F3_B_MANIFEST.json file SHA256 = 4878ece1edebcff8435e356e048340e51a0f3152f95e8cd0b293d1c317bc66fe
+F3_B_MANIFEST.json canonical manifest_sha256 = 3a20a037b288d71e0310cb9a181bce14e1165971a786993dde40bb868ba8aeba
+```
+
+Completion audit=`F3_B_COMPLETION_AUDIT_PASS`：8/8 required files；manifest canonical hash 与 7 个
+registered file hashes exact；11/11 independent checks；312/4/308 row counts exact；gate 与路线 exact。
+
+**Final execution boundaries:** simulator rollouts/resets/env steps=0；Base reruns=0；provider/policy
+requests=0；candidate generated=false；Candidate Truth/Opportunity/Selector/Critic=0；Critic
+trained=false；F3-C executed=false；frozen setting 未修改。
+
+| Final item | Result |
+|---|---|
+| Evidence-complete failures | 4/4 |
+| Assessed failures | 4/4 |
+| Recoverable failures | 4/4 |
+| Recoverable proportion | 1.00 |
+| Valid canonical parents | 4 |
+| NO_CONTACT recoverable | 3/3 |
+| FAILED_GRASP recoverable | 1/1 |
+| Selected decisions | row 1/2/3/5 = 2/3/2/29 |
+| Simulator rollouts | 0 |
+| Provider requests | 0 |
+| Candidate generated | false |
+| Critic trained | false |
+| Final route | F3_C_STAGE_CONDITIONED_K8_PROTOCOL_AUTHORIZED_NOT_RUN |
+
+### 2026-07-17 — F3-C T0 READ-ONLY PREFLIGHT PASS
+
+**Task ID:** F3-C T0
+**Status:** `IN PROGRESS — INPUT/STATE PREFLIGHT PASS, SOURCE LOCK PENDING`
+
+只读预检确认 F3-A completion 与 312/312 exact restore 权威状态、F3-B gate PASS 与独立验证
+11/11、三份 F3-A/F3-B manifests 的 canonical self-hash 和全部 registered file SHA256 均 exact。
+F3-B 的四个 canonical parent identities 精确为 row/decision `1/2, 2/3, 3/2, 5/29`，对应
+snapshot closure 与 observation hashes 均与 F3-A repeat-0 parent bytes 一致。F2-R2-T3 historical
+single-parent `1/4, 25%` 结果继续保留；F3-B multi-parent `4/4, 100%` 结果未改写。
+
+预检时 `outputs/f3_c_stage_conditioned_k8/` 不存在且 Git worktree clean。candidate generation、
+Candidate Truth、Opportunity、Selector、Critic、simulator reset/env.step/Base rerun/policy inference
+均未运行。本记录只完成 T0 read-only preflight；F3-C source hashes、协议和正式输出仍待冻结。
+
+### 2026-07-17 — F3-C PROTOCOL/IMPLEMENTATION PREPARED / SOURCE LOCK READY
+
+**Task ID:** F3-C preparation
+**Status:** `IN PROGRESS — FORMAL OFFLINE AUDIT NOT RUN`
+
+冻结文件已准备：F3-C JSON/Markdown protocol、NO_CONTACT/FAILED_GRASP 专用 K=8 generator、
+formal audit、独立 validator、两条 CPU-only launcher，以及 F3-D mixed pilot 和三组 equal-budget
+baseline protocol。F3-D workload 固定为 `4 × 8 × 3 = 96`，全部协议状态仍为 NOT RUN。
+
+候选只读取 Base environment action、failure type、冻结参数和动作 frame；generator source 不含
+bowl pose、EEF-to-bowl distance、contact truth 或 terminal outcome 读取。before-safety、after-safety
+和 executed-prefix 数组将在正式审计中分别保存；safety 为 fail-closed，无裁剪、无 family fallback。
+
+开发 action-contract preflight 的第一次检查发现 row 1 `approach_lateral_positive` 使用全局 headroom
+系数时退化为 Base duplicate（7 unique / 8 registered）。该失败记录保留。修复仅将已冻结的 residual
+构造改为逐元素 headroom-limited，并明确其属于候选生成公式而非 safety 后裁剪；没有使用 outcome。
+第二次开发检查对 rows 1/2/3/5 均得到 8/8 safety-valid、8/8 unique、全部 non-Base hash 与 Base
+不同。正式 output path 仍 fresh，formal audit/validation 尚未运行。
+
+Preparation acceptance：F3-C targeted tests=6/6；ActionAdapter/Candidate/F3-B regressions=21/21；
+full suite=290 passed（3 个既有 robosuite DeprecationWarning）；CPU guard PASS，CUDA empty、
+torch CUDA unavailable；JSON parse 与 `git diff --check` PASS。audit/validator/test source SHA256 已写入
+F3-C protocol，等待 clean commit 建立 source identity。
+
+### 2026-07-17 — F3-C FORMAL OFFLINE CANDIDATE AUDIT PASS / VALIDATION PENDING
+
+**Task ID:** F3-C T1–T2
+**Status:** `F3_C_STAGE_CONDITIONED_K8_PROTOCOL_PASS / T3 VALIDATION PENDING`
+
+Source identity commit=`44ae446`。正式审计严格执行一次，exit code 0，未 retry：
+
+```bash
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f3_c_candidate_audit.py
+```
+
+四个 canonical parents 各注册 K=8，共 32 slots；32/32 safety-valid、每个 parent 8 unique valid
+action hashes、mean effective K=8.0、duplicate ratio=0、safety rejection rate=0、rejected=0、
+unsupported dtype=0、NaN/Inf=0。四个 Base index-0 before/after actions 均与冻结 Base bytes exact。
+全部 32 组 before-safety、after-safety 与 10-step executed-prefix 数组已分别保存，共 96 个 action
+array files；没有 clipping 或 family fallback。
+
+审计路线为 `F3_D_CANDIDATE_TRUTH_PILOT_AUTHORIZED_NOT_RUN`，在独立验证前仅作 provisional
+acceptance；F3-D/simulator branch 未执行。simulator reset/env.step/Base rerun/provider request/policy
+inference/candidate outcome/Opportunity/Selector/Critic/formal held-out 均为 0 或 false。
+
+**Core formal artifact SHA256:**
+
+```text
+candidate_set_rows.jsonl = 14cb2977b2839e0499557862b687fae22cf7f909dc314d2d348404b51f287fb0
+candidate_family_summary.json = 7a14789568eee236c374cc4c37fd38fb9239c1e6c089beb2098bfc704605a376
+candidate_safety_audit.json = ebc51d637b116a0ad62041d1193f409dddf4d940e3386ec62e45bc1f26b0045b
+candidate_diversity_audit.json = 90ee153a2723fc55c28dc6978897481409fd8be5459833ca1903a235bd640f09
+F3_C_REPORT.json = 4792eed23ca2cec5b47044668f3e9dc975ef9a3fc0ca35b7108902167b3ac170
+F3_C_REPORT.md = d83d2f67adaee56152555dcdc4b05b3c334f422233a6d366afb60a5d362b6ee3
+F3_C_EXECUTION.log = 988248f0e11198717690ed1af87a68a4543cc514acaaae85fd9052a568e0ab80
+```
+
+### 2026-07-17 — F3-C T3 PRE-VALIDATION SOURCE-LOCK RECOVERY
+
+**Task ID:** F3-C T3 preparation
+**Status:** `PREPARED — INDEPENDENT VALIDATOR NOT YET RUN`
+
+启动 validator 前的静态预检查发现原实现错误要求 current HEAD 必须等于 formal audit commit
+`44ae446`；但按进度文件规则，T1/T2 结果已在后继 commit `c535738` 记录，因此 HEAD 合法前移。
+该问题在正式 validator 命令执行前发现，没有产生 failed validation artifact，也没有 retry。
+
+恢复方案采用双 source lock：generator/audit/launcher 必须在 `44ae446` 与冻结 SHA256 精确匹配；
+validator/launcher/test 必须在新的 validation commit 与冻结 SHA256 精确匹配；`44ae446` 必须是
+validation commit 的祖先；两个 protocol 版本的 action contract、canonical parents、candidate slots、
+input/downstream hashes、gate、privileged scope 与 selected task 必须逐项完全相同。预检查结果为
+`F3_C_DUAL_SOURCE_LOCK_PREFLIGHT_PASS`，scientific protocol drift=0；targeted tests 6/6 PASS。
+没有重跑 formal candidate generation，现有正式输出保持只读。
+
+### 2026-07-17 — F3-C INDEPENDENT VALIDATION ATTEMPT-1 FAILED / RECOVERY PREPARED
+
+**Task ID:** F3-C T3 attempt-1
+**Status:** `FAILED_VALIDATOR_IMPLEMENTATION_ERROR — PRESERVED / ATTEMPT-2 NOT AUTHORIZED`
+
+独立 validator 正式命令执行一次后 exit code 1；没有自动 retry。唯一失败 check 为
+`f3_d_workload_and_metrics_frozen`。根因是 validator 将用户要求的 F3-D metric 数量错误硬编码为
+12，而冻结 protocol 正确包含 13 项（包含 `successful candidate count`）。失败发生在所有独立动作、
+hash、安全、effective-K、隔离、baseline 与 zero-execution 重算后的最终 check 汇总；没有生成
+`F3_C_INDEPENDENT_VALIDATION.json` 或 `F3_C_MANIFEST.json`，这两个 attempt-2 路径仍 fresh。
+
+Exact error：
+
+```text
+F3CValidationError: independent F3-C checks failed: ['f3_d_workload_and_metrics_frozen']
+```
+
+恢复补丁仅把脆弱的 `len(metrics) == 12` 改为对 13 个预注册 metric 名称做 exact-set 验证，并在
+targeted test 中加入相同协议覆盖；未修改 candidate generator、audit、32 个动作、参数、输入、
+gate 或任何正式 T1/T2 输出。Preparation checks：targeted 6/6、py_compile、JSON parse、source hashes、
+`git diff --check` PASS；`F3_C_VALIDATOR_ATTEMPT_2_PREP_PASS`。依照 no-auto-retry 规则，attempt-2
+等待用户单独授权。
+
+### 2026-07-17 — F3-C VALIDATION ATTEMPT-2 AUTHORIZATION PREFLIGHT PASS
+
+**Task ID:** F3-C T3 attempt-2 preflight
+**Status:** `READY_NOT_AUTHORIZED`
+
+在未执行 validator 的前提下再次确认：formal report/candidate rows SHA256 仍分别为
+`4792eed23ca2cec5b47044668f3e9dc975ef9a3fc0ca35b7108902167b3ac170` 与
+`14cb2977b2839e0499557862b687fae22cf7f909dc314d2d348404b51f287fb0`；32/32 valid、
+mean effective K=8.0、duplicate ratio=0。audit sources 在 `44ae446` exact，validation sources 在
+current commit exact，scientific protocol 无漂移；worktree clean，attempt-2 validation/manifest
+路径 fresh。状态=`F3_C_ATTEMPT_2_AUTHORIZATION_PREFLIGHT_PASS`。本小任务没有运行 validator、
+candidate generation、simulator、provider 或 F3-D；仍等待用户明确重试授权。
+
+### 2026-07-17 — F3-C GOAL BLOCKED AFTER THREE AUTHORIZATION-WAIT TURNS
+
+**Task ID:** F3-C T3 attempt-2 authorization wait
+**Status:** `GOAL_BLOCKED_EXTERNAL_AUTHORIZATION_REQUIRED`
+
+同一阻塞条件已连续出现三个目标回合：independent validation attempt-1 失败后，experiment-agent
+no-auto-retry 规则要求用户明确授权 attempt-2，但尚未收到授权。技术准备仍为 PASS：worktree clean，
+formal F3-C report status=`F3_C_STAGE_CONDITIONED_K8_PROTOCOL_PASS`，32/32 candidate actions valid，
+attempt-2 validation/manifest 路径 fresh，双 source lock exact。缺失的唯一必需证据仍是 attempt-2
+独立验证与其 manifest；因此 F3-C 不标记 COMPLETE，F3-D 仍只是 provisional authorization 且 NOT RUN。
+
+恢复条件：用户明确回复授权执行 `F3-C T3 independent validation attempt-2`。恢复后只允许运行
+冻结的 validator 命令一次，不重跑 candidate generation，不执行 F3-D/simulator/provider。
+
+### 2026-07-17 — F3-C VALIDATION ATTEMPT-2 AUTHORIZED / REPORTING CONTRACT COMPLETE
+
+**Task ID:** F3-C T3 attempt-2 authorization
+**Status:** `AUTHORIZED_NOT_RUN`
+
+用户已明确授权执行修正版 independent validator attempt-2，授权范围仅限一次 validation；禁止重跑
+candidate generation、修改 32 个动作/参数/parents/gate，禁止 simulator/provider/F3-D/Opportunity/
+Selector/Critic/formal held-out。
+
+新授权要求成功时同时生成 JSON、Markdown、attempt-2 log 与 manifest。运行前检查发现 validator
+原实现仅生成 JSON/manifest；已完成纯 reporting-layer 补全，使 validator 在 manifest 之前原子生成
+`F3_C_INDEPENDENT_VALIDATION.md` 与 `F3_C_INDEPENDENT_VALIDATION_ATTEMPT_2.log`，并将全部文件递归
+登记。candidate/action/scientific protocol 无修改，scientific protocol drift=0。targeted tests=6/6，
+py_compile、JSON parse、source hashes 与 `git diff --check` PASS；四个 attempt-2 输出路径仍 fresh。
+正式 attempt-2 尚未运行。
+
+### 2026-07-17 — F3-C INDEPENDENT VALIDATION ATTEMPT-2 PASS / TASK COMPLETE
+
+**Task ID:** F3-C T3 attempt-2
+**Status:** `F3_C_STAGE_CONDITIONED_K8_PROTOCOL_COMPLETE`
+
+用户明确授权后，attempt-2 input lock 重新验证 9/9 PASS：formal audit source commit=`44ae446`；
+它是 validation commit `0c9aa6b` 的祖先；audit/validation 双 source hashes exact；scientific
+protocol drift=0；worktree clean；attempt-1 失败记录保留；四个 attempt-2 路径 fresh；formal report
+和 candidate rows SHA256 未漂移。
+
+**Exact independent-validation command（executed once, exit code 0, no retry）：**
+
+```bash
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/validate_f3_c_candidate_audit.py
+```
+
+独立 validator 未导入 generator 或 formal audit implementation，16/16 checks PASS。它独立重算
+4 个 parent identities、32 slots、Base index 0、before/after/prefix actions 与 hashes、shape/dtype/
+finite/range、安全与 uniqueness、effective K/duplicate ratio、family/parameter assignment、privileged
+isolation、zero-execution boundaries、三组 equal-budget baseline 及 F3-D workload。F3-D 的 13 个
+metric names exact-set=13/13，不使用数量替代名称检查。
+
+Completion audit=`F3_C_COMPLETION_AUDIT_PASS`：11/11 required top-level outputs；107 total files；
+manifest 注册除自身外 106 files，全部 file SHA256 exact，canonical manifest self-hash exact；32 组
+before/after shape=`[50,7]`、prefix shape=`[10,7]`，全部 float64/finite/`[-1,1]` 且 before=after、
+prefix exact。attempt-1 validator failure 与三回合 authorization block 记录均原样保留。
+
+**Final validation artifact SHA256:**
+
+```text
+F3_C_INDEPENDENT_VALIDATION.json = 0381ec5fdeb25c5c2606ada6cf3d85febd487faabe5f451ea8a897310ae73c62
+F3_C_INDEPENDENT_VALIDATION.md = 84bef01e9c5a3188bf3ef75501f910a9720e37a59a0f0fedcc40d3ea4ad30de1
+F3_C_INDEPENDENT_VALIDATION_ATTEMPT_2.log = 449f41f068259f7efd3fc4976d113fa9ed91f9c425737e000e089c89147676b9
+F3_C_MANIFEST.json file SHA256 = a7a49f40851768eb2f115951562428bfa19aba927e090fe3f4812a0bb787c854
+F3_C_MANIFEST.json canonical manifest_sha256 = 9c494ac0ed8882c46984ffd9e7cd8ed174e43f3ff607b0f6a65531755ff14ad3
+```
+
+| Final item | Result |
+|---|---:|
+| Canonical parents | 4 |
+| Registered candidate slots | 32 |
+| Safety-valid candidates | 32/32 |
+| Mean effective K | 8.0 |
+| Duplicate ratio | 0 |
+| Safety rejection rate | 0 |
+| Rejected candidates | 0 |
+| Base preservation exact | true |
+| Independent checks | 16/16 |
+| F3-D metrics exact set | 13/13 |
+| Simulator rollouts | 0 |
+| Provider requests | 0 |
+| Candidate outcomes | 0 |
+| Critic trained | false |
+| F3-C complete | true |
+| F3-D authorized | true, NOT RUN |
+| Final status | F3_D_CANDIDATE_TRUTH_PILOT_AUTHORIZED_NOT_RUN |
+
+Final route：`F3_C_INDEPENDENT_VALIDATION_PASS` / `F3_C_STAGE_CONDITIONED_K8_PROTOCOL_COMPLETE` /
+`F3_D_CANDIDATE_TRUTH_PILOT_AUTHORIZED_NOT_RUN`。formal Opportunity 继续 NOT RUN，Critic 继续
+NOT AUTHORIZED。按任务边界立即停止，没有执行 F3-D 或任何 simulator branch。
+
+### 2026-07-17 — F3-D EXECUTION LAYER PREPARED / FORMAL PILOT NOT STARTED
+
+**Task ID:** F3-D T0 / implementation preparation
+**Status:** `IN_PROGRESS_PRE_OUTCOME_SOURCE_LOCK`
+
+已根据用户对完整 F3-D Candidate Truth Pilot 的明确授权，实现 same-parent exact-restore branch
+collector、稳定性与 development Go/No-Go 聚合器、独立 validator、正式 launcher 和合成指标测试。
+科学输入未修改：canonical parents 仍为 rows `1,2,3,5`，K=`8`，repeats=`3`，candidate prefix=`10`，
+continuation seed=`0`，max environment timestep=`400`，Critic/Selector/formal held-out 均未授权。
+
+T0 read-only external checks：live v3 `/health` healthy，PID=`656874`；`/identity` 与 frozen authority
+exact；4 个 F3-A canonical parent metadata 与 F3-B hashes exact；F3-C manifest/32 candidate arrays
+待由 source-locked formal preflight 再次全量核验；F3-D output/work paths fresh；未发现 Critic checkpoint。
+
+实现验证：`py_compile` PASS；F3-A/F3-C/F3-D targeted tests=`11/11 PASS`；`git diff --check` PASS。
+本小任务没有 simulator reset、env.step、provider inference 或 candidate outcome。下一步是在新提交中
+冻结 execution protocol/source hashes，确认 clean worktree 后才允许启动唯一一次 96-branch 正式运行。
+
+### 2026-07-17 — F3-D T0 EXECUTION PROTOCOL FROZEN PRE-OUTCOME
+
+**Task ID:** F3-D T0
+**Status:** `SOURCE_LOCK_READY_FORMAL_RUN_NOT_STARTED`
+
+执行器 source-lock 基点已提交为 `64a644d0b15d699da858c4e726a5aee98f974213`。新增
+`F3_D_EXECUTION_PROTOCOL.json`，在任何 candidate terminal outcome 前冻结 4×8×3=96 branches、
+执行顺序、3/3 stable-success 定义、14 个 exact repeat fields、13 个 metric names、Go/No-Go 门槛、
+CPU-only exact commands、F3-A/F3-B/F3-C authority hashes、F3-C canonical manifest self-hash、源码
+SHA256、fresh output/work paths、automatic retry=false、Critic/formal-heldout=false。正式 pilot 仍未启动。
+
+### 2026-07-17 — F3-D FORMAL PILOT PIPELINE BLOCKED / NO RETRY
+
+**Task ID:** F3-D Candidate Truth Pilot
+**Status:** `F3_D_PIPELINE_BLOCKED`
+
+正式运行前 T0=`24/24 PASS`，live frozen v3 service PID=`656874`、identity SHA256=
+`ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64`，F3-C 106 个
+registered non-self files、32 candidate arrays、4 canonical parents、源码、协议、fresh paths 与无
+Critic checkpoint 全部 exact。正式命令仅执行一次，automatic retry=false。
+
+正式进程按冻结顺序原子完成 `45/96` branches（row1 全部 24 branches；row2 candidates 0..6 全部
+21 branches），累计 16,440 个 environment steps、1,599 个成功 provider requests。row2 candidate7
+repeat0 的下一次 provider inference 在 120 秒 frozen client timeout 后抛出
+`ExternalPolicyServiceUnavailable: TimeoutError: timed out`。collector 立即停止并保存 partial work，
+未发布不完整 branch，未自动 retry。失败后只读 `/health` 仍为 healthy 且 PID/identity exact；这不改变
+已触发的预注册 infrastructure-failure route。
+
+失败现场审计：45 个 branch manifests/self-hashes/files SHA256 全部 exact，坐标严格等于 frozen order
+的前 45 项；root manifest 注册 272 个 files，全部 SHA256 exact 且 canonical self-hash PASS；未生成
+`F3_D_METRICS.json`、Oracle/Opportunity、pair stability、family summary 或正式 report；完成 branches 的
+post-terminal env.step=0、post-terminal provider requests=0、identity drift=false。partial temporary work
+`row-02/candidate-07/.repeat-0.tmp` 与 work failure evidence 保留，未删除失败记录。
+
+```text
+F3_D_EXECUTION.log SHA256 = 01776a17a79e7d17e46df5389f9e1dcc265b7cfe93794b6eda44b4af26e5552b
+F3_D_ROUTE.json SHA256 = 30288bc05934e72cff36b0581b9871cc9e8dbab8f08272cba82975758b0aa4b5
+F3_D_MANIFEST.json SHA256 = c4df2b8a4c2f137c86091787d68b0c6642e3663c319fbb39cd3c33aba5a80da1
+F3_D_FAILURE.json SHA256 = a0d7194961038452994cedd43f15fb8bcc5ac6a89ad972165dcc4d4be1ac70c5
+```
+
+Final route=`F3_D_PIPELINE_BLOCKED`；formal Opportunity=`NOT_COMPUTABLE`；Critic=`NOT_AUTHORIZED`；
+active goal=`NONE_BLOCKED`。依照路线 D 停止，不运行独立正式 metrics validator，不自动重试，不授权
+F3-E、generator revision、Selector 或 Critic。
+
+### 2026-07-17 — F3-D-R0 READ-ONLY AUDIT IMPLEMENTATION PREPARED
+
+**Task ID:** F3-D-R0 Provider Timeout Root-Cause Audit
+**Status:** `IN_PROGRESS_SOURCE_LOCK_PENDING`
+
+用户授权仅限锁定 45/96 partial evidence、只读重建 provider timeout、审计既有 1,599 个成功请求、
+判断 resume eligibility 并在合格时冻结 R1 protocol。严禁 simulator reset/env.step/new branch/provider
+inference/retry/service lifecycle change/outcome tuning/partial metrics/Selector/Critic/formal held-out。
+
+只读初查定位权威服务日志与源代码：PID `656874` 的 stdout/stderr 均为
+`policy_service_v3_8765.log`。失败末端证据是 `GET /identity 200` 后在写 identity response body 时
+`BrokenPipeError`；client `infer()` 在构造/发送 action POST 前先调用 `/identity`，故失败 action POST
+未被证明发送。1,599 个 completed provider rows 没有 timestamp/duration/payload-size 字段，禁止从 branch
+duration 反推 latency；分位数和趋势必须保留 null/NOT_PROVEN。
+
+已实现 read-only collector、独立 validator、launchers 和 missingness/coordinate tests；py_compile PASS，
+targeted tests=`4/4 PASS`，尚未生成 R0 output。下一步提交 source lock，在 clean worktree 上执行一次
+审计和一次独立验证；新 simulator/provider activity 必须保持 0。
+
+### 2026-07-17 — F3-D-R0 COLLECTOR PASS / VALIDATOR ATTEMPT-1 IMPLEMENTATION FAILURE
+
+**Task ID:** F3-D-R0 validation attempt-1
+**Status:** `AWAITING_EXPLICIT_ATTEMPT_2_AUTHORIZATION`
+
+R0 read-only collector 在 source-lock commit `8d98c5b` 上完成：evidence lock=`20/20 PASS`；45 个
+immutable branches、1,599 provider rows、single partial temp、原 manifests 与零 partial metrics 全部 exact；
+根因路线 B=`SERVICE_QUEUE_OR_PROCESS_STALL`；失败发生在 client `infer()` 的 pre-action identity GET，
+action POST 未发送，service PID/identity 未漂移，action semantics 未受影响；specific stall mechanism 与
+全部 latency quantiles 均保持 NOT_PROVEN。resume eligibility=`9/9 PASS`，R1 51-coordinate protocol 已
+冻结为 NOT AUTHORIZED / NOT RUN，timeout 保持 120s，automatic retry=false。
+
+independent validator attempt-1 在 18/19 checks PASS 后失败于唯一 implementation error：validator
+错误要求整个 client source 不出现 `identity = client.identity()`，但该表达式合法存在于无关 preflight
+helper；正确检查应只作用于 `ExternalPolicyServiceClient.infer()`，验证 `identity = self.identity()`
+先于 `build_inference_payload`。科学证据、root cause、eligibility 与 R1 protocol 未漂移；attempt-1
+failure JSON/manifest hashes 已锁定。
+
+已准备 `F3_D_R0_VALIDATION_ATTEMPT_2_RECOVERY_PROTOCOL.json`：只允许函数作用域检查修复和 attempt-1
+failure preservation，targeted tests=`3/3 PASS`。依照 experiment-agent no-auto-retry 规则，attempt-2
+尚未执行，等待用户明确授权。R0 期间 simulator reset/env.step/provider request/R1 branches/Critic 均为 0。
+
+### 2026-07-17 — F3-D-R0 VALIDATION ATTEMPT-2 AUTHORIZATION PREFLIGHT PASS / WAIT 2
+
+**Task ID:** F3-D-R0 validation attempt-2 authorization preflight
+**Status:** `AWAITING_EXPLICIT_AUTHORIZATION`
+
+第二次 authorization audit：Git clean；recovery protocol status 仍为
+`LOCKED_AWAITING_AUTHORIZATION` 且 `execution_authorization=NOT_RECEIVED`；5 个 attempt-2 source hashes、
+4 个 immutable R0 artifact hashes、attempt-1 failed validation JSON 与 failed manifest hashes 全部 exact。
+attempt-2 未执行，新 simulator branches/provider requests 均为 0。继续等待用户明确授权，不自动重试。
+
+### 2026-07-17 — F3-D-R0 GOAL BLOCKED AFTER THREE AUTHORIZATION-WAIT TURNS
+
+**Task ID:** F3-D-R0 validation attempt-2 authorization
+**Status:** `BLOCKED_AWAITING_EXPLICIT_AUTHORIZATION`
+
+连续第三个目标回合仍无 attempt-2 explicit authorization。recovery protocol 继续为
+`execution_authorization=NOT_RECEIVED`；attempt-1 failure hash exact，修正版 validator 与 immutable R0
+artifacts 保持可恢复，attempt-2 executed=false。依照 no-auto-retry 与 blocked-audit 规则，本目标标记
+blocked；新 simulator branches/provider requests/R1 execution/Critic 均为 0。用户明确授权后可从同一
+source-locked attempt-2 command 恢复，不需重跑 R0 collector。
+
+### 2026-07-17 — F3-D-R0 VALIDATION ATTEMPT-2 EXPLICITLY AUTHORIZED
+
+**Task ID:** F3-D-R0 validation attempt-2
+**Status:** `AUTHORIZED_NOT_RUN`
+
+用户已明确授权执行一次修正版 independent validator attempt-2。授权只解除 validator retry gate；
+R0 collector 不重跑，attempt-1 failure 必须保留，simulator reset/env.step/provider request/service lifecycle
+change/R1 branches/Selector/Critic/formal held-out 继续禁止。正式执行前重新核对 source hashes、immutable
+R0 artifacts、attempt-1 failure 与 Git clean；automatic retry=false。
+
+### 2026-07-17 — F3-D-R0 INDEPENDENT VALIDATION ATTEMPT-2 PASS / TASK COMPLETE
+
+**Task ID:** F3-D-R0 validation attempt-2
+**Status:** `F3_D_R0_RESUME_PROTOCOL_READY`
+
+用户明确授权后，attempt-2 authorization preflight PASS：source hashes=`5/5`、immutable R0 artifacts=
+`4/4`、attempt-1 failure JSON/manifest exact、preservation path fresh、Git clean。修正版 validator 仅执行
+一次，exit code=0，automatic retry=false；attempt-1 failure JSON 已另存并登记，未覆盖失败记录。
+
+independent validation=`19/19 PASS`（JSON 内 20 个 true values 包含汇总字段 `all_checks_pass`）。它独立
+重算 45 branch manifests/coordinates、failed temp isolation、1,599 provider request counts/by-parent/
+by-candidate/last-20 IDs、latency/payload missingness、identity GET + BrokenPipe 源码闭环、same PID、路线 B、
+resume eligibility、51 remaining coordinates、科学/transport locks 与零执行边界。
+
+唯一根因分类为 `SERVICE_QUEUE_OR_PROCESS_STALL`：失败发生于 client `infer()` 前置 identity GET 的
+response body write；failed action POST 未发送，server 记录 BrokenPipe，PID before/after 均为 656874，
+service identity drift=false，action semantics affected=false。具体 stall mechanism 仍 NOT_PROVEN。既有
+provider rows 无 timestamp/duration/payload-size，故 latency p50/p95/p99/max、趋势与 payload correlation
+必须为 null/NOT_PROVEN；未用 branch duration 补造 latency。
+
+resume eligibility=`9/9 PASS`。R1 protocol 冻结 45 original read-only + 51 recovery coordinates，从
+row2/candidate7/repeat0 开始；K=8、prefix=10、seed=0、horizon=400、success definition 均不变；无证据
+支持 timeout 修改，故 client timeout 保持 120s；automatic retry=false。R1 仍 NOT AUTHORIZED / NOT RUN。
+
+```text
+F3_D_R0_EVIDENCE_LOCK.json = 01ea959867e35830eb7ed82c81df6f6c4d664ed8cee5d3f8471e963011f5c0d1
+F3_D_R0_PROVIDER_LATENCY_AUDIT.json = 67062112f1eb6756083ed34d88c3fea545f24e870481611d4a2d7eafa3944782
+F3_D_R0_TIMEOUT_ROOT_CAUSE.json = 52fecb229602c871d9a14ae481ef913d94087cc699d09e1520a6e3886a6546e9
+F3_D_R0_RESUME_ELIGIBILITY.json = 396c283b9f6863e7166d9839cb886cfa42ea92758ff5096f83f88a58249658b7
+F3_D_R1_RESUME_PROTOCOL.json = bd6375077a67781f86e2ae9b4e6e86074a118be55402a59137c8454013926d2f
+F3_D_R0_INDEPENDENT_VALIDATION_ATTEMPT_1_FAILED.json = a678fb7c3f27abd2e3e2f6613b77c8b4e722de77bbcb1235191e7d0b66725544
+F3_D_R0_INDEPENDENT_VALIDATION.json = 9ed0e3aabe9e8ad6b2aa82ff863412cb3350ba5105c28ea6582572fc43849bdb
+F3_D_R0_MANIFEST.json file SHA256 = 480239f9e1b2c14852d7d883db2f054e22a88b2cb00ed072d2e1dd836d6ca0d0
+F3_D_R0_MANIFEST.json canonical manifest_sha256 = 8880908042b42e8c19067942fae924dbbdbcbe9c6e0c72db086fd4c51c7f24cf
+```
+
+R0 期间 new simulator branches=0、new provider requests=0、Critic trained=false、formal held-out=false。
+Final route=`F3_D_R0_RESUME_PROTOCOL_READY`。按任务边界立即停止，不自动执行 R1。
+
+### 2026-07-17 — F3-D-R1 ATTEMPT-2 AUTHORIZED / EXECUTOR PREPARED
+
+**Task ID:** F3-D-R1 Resume Remaining 51 Branches
+**Status:** `AUTHORIZED_PREPARING_SOURCE_LOCK_NOT_RUN`
+
+用户已明确授权一次 F3-D-R1 attempt-2。新增隔离的 R1 collector、launcher、独立 validator 与断点
+registry 测试；原 F3-D collector/source、45 个 completed branches、failure evidence、failed temporary
+directory 与 R0 frozen protocol 均未修改。R1 collector 从 row2/candidate7/repeat0 开始，只执行冻结 96
+coordinates 的后 51 项；automatic retry=false。统一 registry 只引用并哈希闭合原 45 + recovery 51，
+独立 validator 不导入 collector 或 R1 collector module 的 aggregation implementation。
+
+准备期直接测试通过：Python compile PASS、恢复 suffix 51 coordinate test PASS、原 45 manifests/hash
+read-only closure PASS、validator import boundary PASS、git diff check PASS。环境未安装 pytest 命令，记录
+`pytest: command not found`，未把该失败删除或伪写为通过；等价的小型断言由当前项目 Python 成功运行。
+截至本记录 simulator branches=0、provider requests=0、正式 metrics 未计算、Critic 未训练、F3-E 未运行。
+
+首次 R1 T0 只读检查未进入 simulator，结果为 BLOCKED：R0 validation JSON 实际包含 19 个独立检查
+加 1 个 `all_checks_pass` 汇总字段，而新 T0 错把 JSON 总字段数要求为 19。其余检查与 service preflight
+全部通过；该失败属于 T0 实现计数错误，不是输入、科学协议或服务失败。现保留此记录并仅修正离线计数
+断言；正式 rollout 仍为 NOT RUN，automatic retry 规则尚未触发。
+
+修正并重新锁定后，第二次 R1 T0=`PASS 22/22`：R0 route/19 checks、R1/R0/original protocols、
+F3-C 106-file manifest 与 32 candidates、4-parent/original 45 branch closure、failed temp、exact 51 suffix、
+fresh paths、Git clean、Critic absent 均通过。只读 service preflight：PID=656874、policy_loaded=true、
+protocol=`c3g_frozen_policy_v3`、identity=`ad226920...b3ee64` exact。仍无 simulator branch 或 `/actions`。
+
+正式锁定命令 `python scripts/run_f3_d_r1_recovery.py` 执行一次后 exit=1，失败发生在 collector import
+之前：`ModuleNotFoundError: No module named 'c3g'`。根因是直接脚本 launcher 未把 repository root 加入
+`sys.path`。现场核验 recovery/complete/work 三个路径仍全部 absent，故 simulator created=false、provider
+requests=0、completed recovery branches=0、partial metrics=NOT COMPUTED。失败证据保存在
+`F3_D_R1_ATTEMPT_2_LAUNCH_FAILURE.json`，未自动重试。launcher 已作路径修正，但因本消息为单次执行
+授权，修正版正式执行必须等待新的明确授权。
+
+在不消耗新授权的离线完备性审计中，进一步修正并验证：顶层 launcher 成功采集后会自动调用独立
+validator；第二次 live `/identity` 已纳入 failure-report 保护区；T0 新增 source-lock ancestry、固定 endpoint/
+paths/120s timeout、partial-tuning=false 与 4 canonical parent manifests/hashes；input drift 与 service preflight
+分别 fail-closed 到冻结状态。PASS route 仅登记 F3-E `AUTHORIZED_NOT_RUN`，不执行 F3-E。独立 validator
+仍不导入 collector/R1 collector，现逐 branch 独立验证 provider raw/post/environment shape、finite、transform、
+action hashes、identity、candidate prefix、restore、terminal boundary 与 manifest closure。现有原 45 branches
+全部通过增强后的独立 branch-contract 检查；launcher orchestration import、Python compile、import boundary、
+git diff check 均 PASS。正式 R1 recovery 仍未重跑，0/51，等待新的明确授权。
+
+增强源码重新锁定后执行了无网络的 authorization-gate check：状态按设计为
+`F3_D_R1_BLOCKED_INPUT_OR_PROTOCOL_DRIFT`，唯一 pre-service false 项为 `authorization_exact`；因 attempt-2
+authorization 已消费，函数在 `/health`、`/identity` 前立即返回，service_health/service_identity 均为 null。
+这证明未授权状态不会产生新的 service 请求。当前 execution protocol SHA256=
+`b14bd43e2be9a0d486a7e1cd10ee3eabe6e9470f4ddf1ae4c2f94a32cc585e08`；工作树在记录提交后清洁。
+
+### 2026-07-17 — F3-D-R1 REAUTHORIZATION BLOCKED AUDIT
+
+**Task ID:** F3-D-R1 Resume Remaining 51 Branches
+**Status:** `BLOCKED_AWAITING_EXPLICIT_REAUTHORIZATION`
+
+相同阻塞条件已连续出现三轮：attempt-2 单次授权在 collector import 前的 launcher failure 中消费，且用户
+尚未授权新的正式执行。依照 no-auto-retry 与 experiment-agent 规则，不得自行执行修正版 command。
+最终权威核验：original manifest SHA=`c4df2b...0da1`、原 completed branches=`45`；recovery/complete/work
+路径全部 absent；attempt-2 failure SHA=`ae06fc...1084`；execution protocol SHA=`b14bd43...85e08`；
+automatic_retry=false。Recovery=`0/51`、total=`45/96`、正式 metrics=NOT COMPUTED、Critic=false、
+F3-E=false。解除阻塞所需的唯一外部条件是用户明确授权一次新的 F3-D-R1 recovery attempt。
+
+### 2026-07-17 — F3-D-R1 ATTEMPT-3 EXPLICITLY AUTHORIZED
+
+**Task ID:** F3-D-R1 Resume Remaining 51 Branches attempt-3
+**Status:** `AUTHORIZED_NOT_RUN`
+
+用户已明确授权一次修正版 attempt-3。授权范围仅为冻结后 51 coordinates 的一次正式恢复、随后统一
+96-branch 哈希闭包和独立验证；原 45 branches 继续只读。automatic retry=false；service lifecycle
+change、科学输入/阈值修改、F3-E execution、Critic training 继续禁止。正式执行前必须重新通过 T0；
+截至本记录 attempt-3 simulator branches=0、provider requests=0、output paths fresh。
+
+attempt-3 T0=`PASS 26/26`：authorization/source hashes/source-lock、R0 19-check closure、original protocol/
+45 branch manifests、F3-C 106 files/32 candidates、4 canonical parents、exact remaining 51 suffix、failed temp、
+fresh paths、120s/endpoint authority、no tuning/Critic 均通过。Service GET preflight：PID=656874、
+policy_loaded=true、protocol=`c3g_frozen_policy_v3`、identity=`ad226920...b3ee64` exact。尚无 simulator
+或 `/actions`；下一步仅执行已锁定 attempt-3 command 一次。
+
+### 2026-07-17 — F3-D-R1 ATTEMPT-3 RUNTIME IMPORT FAILURE / NO RETRY
+
+**Task ID:** F3-D-R1 Resume Remaining 51 Branches attempt-3
+**Status:** `F3_D_R1_PIPELINE_BLOCKED`
+
+正式命令按授权仅执行一次，进入第一个 coordinate `row2/candidate7/repeat0` 的 `adapter.reset()` 后，
+在 simulator construction/env.step 前因 `/opt/miniconda3/bin/python` 无 `libero` 抛出
+`ModuleNotFoundError`。Recovery completed=`0/51`、env.step=`0`、provider requests=`0`；当前 branch
+`.repeat-0.tmp`、failure JSON、route、log、manifest 均保存，formal metrics 未计算，未自动重试。
+
+只读定位确认原 F3-D execution protocol 的冻结 runtime 为 `xvfb-run -a` +
+`/home/yixiuhong/.conda/envs/pi0lerobot/bin/python`，该 interpreter 可导入 LIBERO。attempt-3 recovery/work
+证据已分别原子归档至 `outputs/f3_d_candidate_truth_recovery_r1_attempt_3_failed` 与
+`work/f3_d_candidate_truth_recovery_r1_attempt_3_failed`，文件哈希登记在
+`F3_D_R1_ATTEMPT_3_FAILURE_ARCHIVE.json`；没有删除失败记录。规定的 recovery/complete/work 正式路径
+重新 fresh。T0 已补充 frozen interpreter、LIBERO import、CPU/GL env 与 exact command fail-closed 检查。
+attempt-4 未获授权、未运行；Critic/F3-E/service lifecycle change 均为 0。
+
+冻结 runtime 下的未授权 gate check 已通过预期行为：interpreter+LIBERO=true、CPU/GL env=true、exact
+command=true；唯一 pre-service false 为 `authorization_exact`，状态=
+`F3_D_R1_BLOCKED_INPUT_OR_PROTOCOL_DRIFT`，service_health=null，证明没有额外 GET 或 rollout。当前修正版
+execution protocol SHA=`1bdd75fe7d513edbfbe9d49d6e611162a1ba6f140f9557aeb7d845e0506417bc`，
+工作树在证据提交后 clean。下一次正式执行必须由用户重新明确授权。
+
+### 2026-07-17 — F3-D-R1 ATTEMPT-4 EXPLICITLY AUTHORIZED
+
+**Task ID:** F3-D-R1 Resume Remaining 51 Branches attempt-4
+**Status:** `AUTHORIZED_NOT_RUN`
+
+用户明确授权一次 attempt-4。唯一正式 command 使用原 F3-D 冻结 CPU/GL 环境、`xvfb-run -a` 与
+`/home/yixiuhong/.conda/envs/pi0lerobot/bin/python`。范围仍仅为 exact remaining 51 coordinates、统一
+96-branch closure 与独立验证；原 45 branches 只读，automatic retry=false，service lifecycle/F3-E/
+Critic 均不执行。截至本记录 output/work paths fresh，attempt-4 simulator/provider requests=0。
+
+attempt-4 frozen-runtime T0=`PASS 29/29`：新增 interpreter+LIBERO、CPU/GL env 与 exact command locks
+均 true；其余 R0/original45/F3-C/canonical parents/exact suffix/fresh paths/no tuning/no Critic checks 全部
+通过。Live service PID=656874、policy_loaded=true、protocol=`c3g_frozen_policy_v3`、identity=
+`ad226920...b3ee64` exact。尚未创建 simulator 或发 `/actions`。
+
+### 2026-07-17 — F3-D-R1 ATTEMPT-4 COMPLETE / FINAL ROUTE
+
+**Task ID:** F3-D-R1 Resume Remaining 51 Branches attempt-4
+**Status:** `STOP_CANDIDATE_ROUTE_LOW_OPPORTUNITY`
+
+唯一正式 command 在冻结 runtime 下执行一次，严格从 row2/candidate7/repeat0 到 row5/candidate7/repeat2
+原子完成 recovery=`51/51`。原 45 branches 未重跑且 root manifest file SHA 仍为 `c4df2b...0da1`。
+统一 registry=`96/96`、coordinates 唯一且顺序 exact、32 pairs×3 repeats；recovery/complete manifests
+及所有注册文件 SHA256 全部 exact。独立 validator 未导入 collector aggregation，重算并通过全部检查，
+status=`F3_D_R1_INDEPENDENT_VALIDATION_PASS`。
+
+```text
+Original immutable branches = 45
+Planned recovery branches = 51
+Completed recovery branches = 51/51
+Total completed branches = 96/96
+Stable candidate pairs = 32/32
+Nondeterministic pairs = 0
+Base stable success = 0/4
+Oracle@8 = 0.0%
+Opportunity@8 = 0.0%
+Oracle@8 - Base = 0.0 pp
+Mean successful candidates = 0.0
+Structured rescue parents = 0
+Structured unique rescue = 0
+Blind rescue parents = 0
+Blind unique rescue = 0
+Mean effective K = 8.0
+Infrastructure failures = 0
+Post-terminal env.step = 0
+Provider requests after terminal = 0
+Service identity drift = false
+Partial outcomes used for tuning = false
+Critic trained = false
+Final route = STOP_CANDIDATE_ROUTE_LOW_OPPORTUNITY
+```
+
+Service before/after均为 healthy PID=656874，identity=`ad226920...b3ee64`。automatic retry=false，未运行
+F3-E/Critic/formal held-out。Python collector 与独立 validator 完成并打印最终状态后，`xvfb-run` 清理一个
+已退出的 Xvfb PID 导致外层 exit=1；该 post-validation cleanup anomaly 单独登记于
+`F3_D_R1_ATTEMPT_4_COMPLETION.json`，不影响 branch、manifest、metric 或 validator closure，且未重跑。
+
+Artifact file SHA256：recovery manifest=`b702d9fe...9eb84`；complete manifest=`5edfed67...b2aca`；
+independent validation=`c2b43ded...38d20`。按路线 C 立即停止。
+
+---
+
+### 2026-07-17 23:23 — F4-A0 T0 / offline audit preparation
+
+**Task ID:** F4-A0-T0
+**Status:** DONE
+**Goal:** 锁定 F3-D 完整证据面并确认 F4-A0 可以在严格零新执行边界下进入离线机理审计。
+**Files changed:**
+- `C3G_PROGRESS.md`
+- `c3g/experiments/f4_a0_zero_opportunity.py`
+- `c3g/experiments/f4_a0_validation.py`
+- `scripts/run_f4_a0_zero_opportunity.py`
+- `scripts/validate_f4_a0_zero_opportunity.py`
+- `tests/test_f4_a0_zero_opportunity.py`
+- `protocols/F4_OCS_C3G_METHOD_PROTOCOL.json`
+- `protocols/F4_A1_SUCCESS_SKILL_COLLECTION_PROTOCOL.json`
+- `protocols/F4_A2_PRIVILEGED_OCS_C3G_UPPER_BOUND_PROTOCOL.json`
+- `protocols/F4_B_VISUAL_KEYPOINT_GENERATOR_PROTOCOL_DRAFT.json`
+
+**Commands run:**
+```bash
+python -m py_compile c3g/experiments/f4_a0_zero_opportunity.py c3g/experiments/f4_a0_validation.py scripts/run_f4_a0_zero_opportunity.py scripts/validate_f4_a0_zero_opportunity.py
+python -c "from c3g.experiments.f4_a0_zero_opportunity import _episodes,_max_run; v=[False,True,True,False,True,True,True,False]; assert _episodes(v)==2 and _max_run(v)==3"
+git diff --check
+```
+
+**Test results:**
+- T0 read-only audit PASS: 96 coordinates = 32 parents x 3 repeats; branch/pair registries and F3-B/F3-C/F3-D identities agree.
+- F3-D independent validation PASS; infrastructure failures=0; nondeterministic pairs=0; partial outcomes used for tuning=false.
+- Collector/independent-validator direct 96-row parity PASS; protocol JSON parse PASS; direct helper assertion PASS; `git diff --check` PASS. Base Python environment does not install `pytest`, so the one helper test was executed directly.
+
+**Artifacts:**
+- F4-A0 execution output is still fresh/not created; no candidate outcome or simulator event was produced.
+
+**Decisions:**
+- F4-A0 is a pure offline audit. Frozen boundaries forbid simulator reset/step, provider inference, new branches, Critic, F3-E, and formal held-out evaluation.
+- Source and input hashes must be frozen in `F4_A0_EXECUTION_PROTOCOL.json` before formal execution.
+
+**Known limitations:**
+- This entry records preparation and T0 only; formal offline recomputation and independent validation have not run yet.
+
+**Blockers:**
+- None.
+
+**Next task:**
+- Commit the source lock, freeze `F4_A0_EXECUTION_PROTOCOL.json`, then execute the one-shot offline collector and independent validator.
+
+---
+
+### 2026-07-17 23:26 — F4-A0 formal offline audit closure
+
+**Task ID:** F4-A0
+**Status:** DONE
+**Goal:** 对 F3-D 零机会结果进行 96-branch 离线机理重算，独立验证失败机理并冻结 OCS-C3G 后续协议。
+
+**Files changed:**
+- `F4_A0_EXECUTION_PROTOCOL.json`
+- `F4_A0_COMPLETION.json`
+- `C3G_PROGRESS.md`
+- `outputs/f4_a0_zero_opportunity_audit/*` (gitignored experiment artifacts)
+
+**Commands run:**
+```bash
+python scripts/run_f4_a0_zero_opportunity.py
+python scripts/validate_f4_a0_zero_opportunity.py
+```
+
+**Test results:**
+- Formal collector exit=0: `F4_A0_MECHANISM_AUDIT_PASS`.
+- Independent validator exit=0: `F4_A0_INDEPENDENT_VALIDATION_PASS`; 13/13 checks true.
+- 96/96 branch behavior rows and 96/96 candidate-vs-Base rows independently exact.
+- Parent primary mechanisms are unique and independently exact: rows 1/3/5=`LOCAL_RESIDUAL_SKILL_CLASS_INVALID`; row 2=`TEMPORARY_IMPROVEMENT_THEN_POLICY_REVERSION`.
+- Non-Base branches=84; behaviorally distinct=84; object/EEF threshold-reconverged=75; local improvement=6; temporary progress lost after handoff=3.
+- Existing negative result is preserved: Oracle@8=0.0%, conditional Opportunity@8=0.0%.
+- New simulator branches=0, provider requests=0, candidate outcomes=0, Critic runs=0; automatic retry=false.
+
+**Artifacts:**
+- `outputs/f4_a0_zero_opportunity_audit/F4_A0_REPORT.json` SHA256=`e26bd565...1bd70`
+- `outputs/f4_a0_zero_opportunity_audit/F4_A0_INDEPENDENT_VALIDATION.json` SHA256=`8aecfd5e...c6b59`
+- `outputs/f4_a0_zero_opportunity_audit/F4_A0_MANIFEST.json` file SHA256=`1563d004...17c1`; embedded canonical manifest SHA256=`76005db2...b61d`
+- `outputs/f4_a0_zero_opportunity_audit/parent_failure_mechanisms.json` SHA256=`7af23492...8ee`
+- Four frozen protocols under `protocols/F4_*`.
+
+**Decisions:**
+- Final route=`F4_A0_MECHANISM_AUDIT_PASS`.
+- Next status=`F4_A1_SUCCESS_SKILL_COLLECTION_AUTHORIZED_NOT_RUN`.
+- The audit supports an object-centric, segment-wise, closed-loop residual skill class; it does not turn the F3-D negative result into a positive efficacy claim.
+
+**Known limitations:**
+- Mechanism labels are based on offline privileged object evidence from the existing 96 branches; no new causal intervention was executed.
+- F4-A1 currently has 0/4 source rows and remains authorized-not-run; F4-A2/F4-B/Critic/F3-E/formal held-out remain not run.
+
+**Blockers:**
+- None for F4-A0 closure.
+
+**Next task:**
+- Stop here. Run no collection or upper bound automatically; await separate authorization for F4-A1.
+
+---
+
+### 2026-07-17 23:38 — F4-A1 protocol preflight hard stop
+
+**Task ID:** F4-A1-PREFLIGHT
+**Status:** BLOCKED / DONE-AS-PRESCRIBED
+**Goal:** 在任何成功轨迹采集前，核验 F4-A1/F4-OCS-C3G 冻结协议、F4-A0 授权链和所有必需科学阈值。
+
+**Files changed:**
+- `F4_A1_PROTOCOL_PREFLIGHT.json`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+python <read-only protocol/hash audit>
+rg -n 'quaternion|tolerance|threshold|workspace|translation|rotation|stable.*consecutive|lift.*threshold|drop|slip|policy_seed|execution_prefix|maximum.*timestep|automatic_retry|repeat_exact|sign.continuity|axis|handed|HANDOFF' protocols/F4_*.json
+```
+
+**Test results:**
+- F4-A1 protocol exists and its SHA256 exactly matches the F4-A0 manifest: PASS.
+- F4-A0 report and independent validation statuses: PASS/PASS.
+- Source rows `[0,4]`, repeats `[0,1,2]`, action safety margin `20`, and pi0.5 continuation reserve `100` are frozen.
+- Numeric segmentation thresholds: FAIL/INCOMPLETE.
+- SE(3)/quaternion conventions and validation tolerances: FAIL/INCOMPLETE.
+- Offline workspace/path/translation/rotation limits: FAIL/INCOMPLETE.
+- Repeat-exact comparison field set: FAIL/INCOMPLETE.
+- Seven-stage contract exactness: FAIL/CONFLICT (`HANDOFF_TO_PI05` versus required `S6 HANDOFF_CONTINUATION`).
+
+**Artifacts:**
+- `F4_A1_PROTOCOL_PREFLIGHT.json`
+
+**Decisions:**
+- Primary stop status=`F4_A1_BLOCKED_PROTOCOL_INCOMPLETE`; umbrella route=`F4_A1_BLOCKED_INPUT_OR_PROTOCOL_DRIFT`.
+- The authorization explicitly forbids guessing missing parameters or silently rewriting the frozen protocol, so no collector implementation or formal rollout may start.
+- Existing F3-D Oracle@8=0% and Opportunity@8=0% remain unchanged.
+
+**Known limitations:**
+- No empirical F4-A1 result exists because the mandatory pre-collection gate failed.
+- This is a protocol completeness result, not an infrastructure failure or an incomplete-skill-template result.
+
+**Blockers:**
+- Missing numeric pregrasp/alignment/contact/stable-grasp/lift/drop-slip thresholds.
+- Missing quaternion ordering, axes/handedness, transform direction/sign continuity and numeric SE(3) validity tolerances.
+- Missing workspace, path continuity, translation-step and rotation-step limits.
+- Unresolved stage-6 contract mismatch.
+
+**Next task:**
+- Await explicit authorization of a separate protocol-amendment task that freezes the missing fields and resolves S6. Do not run F4-A1, F4-A2, Critic, Selector, F4-B, F3-E, or held-out evaluation.
+
+---
+
+### 2026-07-18 00:06 — F4-A1-R0 authority audit and source preparation
+
+**Task ID:** F4-A1-R0
+**Status:** IN PROGRESS / SOURCE PREPARED / NOT EXECUTED
+**Goal:** 保留 F4-A1 历史阻塞事实，将原单体协议拆分为 A1a raw collection、A1b offline calibration、A1c skill-bank build，并冻结 authority、S6、SE(3)、repeat-exact 和 deterministic calibration 合同。
+
+**Files changed:**
+- `protocols/F4_A1_R0_PROTOCOL_REPAIR.{json,md}`
+- `protocols/F4_A1A_RAW_SUCCESS_COLLECTION_PROTOCOL.{json,md}`
+- `protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.{json,md}`
+- `protocols/F4_A1C_SKILL_BANK_BUILD_PROTOCOL.{json,md}`
+- `c3g/experiments/f4_a1_r0_protocol_repair.py`
+- `c3g/experiments/f4_a1_r0_validation.py`
+- `scripts/run_f4_a1_r0_protocol_repair.py`
+- `scripts/validate_f4_a1_r0_protocol_repair.py`
+- `tests/test_f4_a1_r0_se3.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+python -m py_compile c3g/experiments/f4_a1_r0_protocol_repair.py c3g/experiments/f4_a1_r0_validation.py scripts/run_f4_a1_r0_protocol_repair.py scripts/validate_f4_a1_r0_protocol_repair.py
+python <direct pure-math SE(3) assertions>
+git diff --check
+```
+
+**Test results:**
+- Historical preflight artifact and commit preserved; legacy F4-A1 protocol remains byte-exact SHA256=`8c8af455...b8edd`.
+- Read-only authority audit confirms: MuJoCo object quaternion=`wxyz`; robosuite EEF observable converts to `xyzw`; controller frequency=20 Hz; OSC_POSE input=`[-1,1]`, output increment bounds=`0.05 m / 0.5 rad`.
+- Pure-math tests PASS: matrix/quaternion round trips, sign equivalence, inverse composition, bowl/world frame round trip, known 90-degree rotations, and non-orthogonal/det=-1/NaN/Inf rejection.
+- Protocol JSON parse, Python compile and `git diff --check`: PASS.
+
+**Artifacts:**
+- Versioned protocol sources prepared; formal `outputs/f4_a1_r0_protocol_repair/` remains absent/not executed.
+
+**Decisions:**
+- The old protocol is marked superseded in the versioned repair while remaining byte-identical, preserving F4-A0 manifest history.
+- Canonical identity authority is a right-handed row-major 4x4 matrix; auxiliary quaternion is active `xyzw`, Hamilton-composed, normalized and sign-continuous.
+- Stable grasp duration is preregistered as 0.25 s; all data-derived numerical thresholds use frozen deterministic algorithms, quantiles and fixed margins before any A1a data exist.
+- Unique final stage enum=`S6_HANDOFF_TO_PI05`, semantic role=`HANDOFF_CONTINUATION`.
+
+**Known limitations:**
+- The formal protocol repair builder and independent validator have not run; current status is not yet R0 PASS.
+- A1a/A1b/A1c/F4-A2 remain NOT RUN.
+
+**Blockers:**
+- None in source preparation.
+
+**Next task:**
+- Lock source hashes, execute the two offline protocol-repair/validation commands once, inspect all required artifacts, and stop at A1a authorized-not-run.
+
+---
+
+### 2026-07-18 00:11 — F4-A1-R0 attempt-1 launcher import failure
+
+**Task ID:** F4-A1-R0 attempt-1
+**Status:** PIPELINE BLOCKED / NO RETRY
+**Goal:** 一次性执行已锁定的离线 protocol-repair builder，然后进入独立 validator。
+
+**Files changed:**
+- `F4_A1_R0_ATTEMPT_1_LAUNCH_FAILURE.json`
+- `scripts/run_f4_a1_r0_protocol_repair.py`
+- `scripts/validate_f4_a1_r0_protocol_repair.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+python scripts/run_f4_a1_r0_protocol_repair.py
+```
+
+**Test results:**
+- Formal command exit=1 before collector entry: `ModuleNotFoundError: No module named 'c3g'`.
+- `outputs/f4_a1_r0_protocol_repair/` remains absent; no partial report or protocol result exists.
+- Simulator resets=0, env.step=0, provider requests=0, successful rollouts=0, candidate branches=0, F4-A2 branches=0, Critic training=0.
+- automatic retry=false; independent validator was not invoked.
+
+**Artifacts:**
+- `F4_A1_R0_ATTEMPT_1_LAUNCH_FAILURE.json`
+
+**Decisions:**
+- This is a launcher import-path failure, not `F4_A1_R0_PROTOCOL_STILL_INCOMPLETE`, not a scientific contract conflict, and not an OCS-C3G result.
+- Direct script execution put `scripts/` rather than the repository root on `sys.path`. Both launchers now insert their resolved repository root before importing `c3g`.
+- The corrected command is not rerun under the consumed attempt-1 authorization.
+
+**Known limitations:**
+- Formal R0 report, independent validation and manifest are still NOT RUN.
+- Source/execution hashes must be relocked after the launcher correction.
+
+**Blockers:**
+- A new explicit one-shot authorization is required by the no-auto-retry contract.
+
+**Next task:**
+- Relock the corrected launchers and wait for explicit authorization of F4-A1-R0 attempt-2. Do not run A1a.
+
+---
+
+### 2026-07-18 00:16 — F4-A1-R0 continuation completion audit
+
+**Task ID:** F4-A1-R0 read-only completion audit
+**Status:** DONE / ATTEMPT-2 STILL NOT AUTHORIZED
+**Goal:** 在不重试 formal command 的前提下，逐项审计 A1a source authority 继承链、independent-validator 覆盖面和报告闭包。
+
+**Files changed:**
+- `protocols/F4_A1A_RAW_SUCCESS_COLLECTION_PROTOCOL.{json,md}`
+- `c3g/experiments/f4_a1_r0_protocol_repair.py`
+- `c3g/experiments/f4_a1_r0_validation.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+python -m py_compile c3g/experiments/f4_a1_r0_protocol_repair.py c3g/experiments/f4_a1_r0_validation.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f4_a1_r0_se3.py
+python <read-only Base-screen source identity and validator import-boundary audit>
+```
+
+**Test results:**
+- Accepted Base-screen manifest/report/per-episode file hashes exact: PASS.
+- Preexisting successful sources exact: row0 seed=`20261215`, init identity=`d9b6961b...1584`; row4 seed=`20261219`, init identity=`1cae7d17...5a54`; both terminal success=true and service identity=`ad226920...b3ee64`.
+- Independent validator still imports no repair-builder implementation: PASS.
+- Pure-math test suite: 2 passed.
+- Python compile and `git diff --check`: PASS.
+
+**Artifacts:**
+- No formal output created; `outputs/f4_a1_r0_protocol_repair/` remains absent.
+
+**Decisions:**
+- A1a now registers the exact accepted Base-screen source files, init identities, initial closure/observation hashes and service identity; future A1a outcomes may not change source rows.
+- Independent validation now recomputes this source authority and adds a VERIFIED Material Passport; final validator will also update report Markdown verification status before manifest hashing.
+- Automatic continuation is not attempt-2 authorization; no builder or validator main command ran.
+
+**Known limitations:**
+- Execution hashes require relocking after these evidence-strengthening changes.
+- Formal R0 outcome remains NOT RUN after attempt-1 failure.
+
+**Blockers:**
+- Explicit F4-A1-R0 attempt-2 authorization is still absent.
+
+**Next task:**
+- Relock the strengthened source and continue waiting for explicit attempt-2 authorization; do not run A1a.
+
+---
+
+### 2026-07-18 12:41 — F4-A1-R0 attempt-2 explicitly authorized
+
+**Task ID:** F4-A1-R0 attempt-2
+**Status:** AUTHORIZED NOT RUN
+**Goal:** 一次性运行已修复 launcher 的离线 protocol-repair builder，然后一次性运行独立 validator。
+
+**Files changed:**
+- `F4_A1_R0_EXECUTION_PROTOCOL.json`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+# authorization record only; formal command not yet run
+```
+
+**Test results:**
+- User authorization exact=`授权执行 F4-A1-R0 protocol repair attempt-2。`
+- Authorization scope is one offline builder plus one independent-validator execution; automatic retry=false.
+- A1a, simulator, provider, successful rollout, candidate, F4-A2 and Critic remain unauthorized.
+
+**Artifacts:**
+- Updated frozen execution protocol; formal output path remains fresh.
+
+**Decisions:**
+- attempt-1 failure remains preserved and is not rewritten.
+- Formal commands may run only after a fresh all-green T0 from a clean committed worktree.
+
+**Known limitations:**
+- No attempt-2 formal result exists yet.
+
+**Blockers:**
+- None after T0, if all checks pass.
+
+**Next task:**
+- Commit authorization, run T0, then execute the two exact offline commands once each.
+
+---
+
+### 2026-07-18 12:42 — F4-A1-R0 attempt-2 complete
+
+**Task ID:** F4-A1-R0 attempt-2
+**Status:** DONE / PASS
+**Goal:** 完成三阶段 skill-bank 协议修复、authority 审计、pure-math SE(3) 验证、独立协议完整性验证和 manifest 闭包，停在 A1a authorized-not-run。
+
+**Files changed:**
+- `F4_A1_R0_ATTEMPT_2_COMPLETION.json`
+- `C3G_PROGRESS.md`
+- `outputs/f4_a1_r0_protocol_repair/*` (gitignored formal artifacts)
+
+**Commands run:**
+```bash
+python scripts/run_f4_a1_r0_protocol_repair.py
+python scripts/validate_f4_a1_r0_protocol_repair.py
+```
+
+**Test results:**
+- Fresh T0: 23/23 checks true.
+- Builder exit=0: `F4_A1_R0_PROTOCOL_REPAIR_PASS`.
+- Independent validator exit=0: `F4_A1_R0_INDEPENDENT_VALIDATION_PASS`; 21/21 independent checks true.
+- Pure-math checks all pass: matrix/quaternion round trips, quaternion sign equivalence, inverse composition, bowl/world round trip, 90-degree rotations, and invalid rotation/NaN/Inf rejection.
+- Required artifact inventory complete: 13/13 files present; manifest registers all 12 non-manifest files plus four protocol hashes.
+- Manifest embedded canonical SHA256 recomputed exact=`649fa93d...60c5`.
+- Simulator resets=0, env.step=0, provider requests=0, successful rollouts=0, candidate branches=0, F4-A2 branches=0, Critic training=0.
+
+**Artifacts:**
+- `outputs/f4_a1_r0_protocol_repair/F4_A1_R0_REPORT.json` SHA256=`2b6a3d77...b2d9c`
+- `outputs/f4_a1_r0_protocol_repair/F4_A1_R0_INDEPENDENT_VALIDATION.json` SHA256=`1a99ebc1...1f077`
+- `outputs/f4_a1_r0_protocol_repair/F4_A1_R0_MANIFEST.json` file SHA256=`78da93a8...2891b`
+- All required field inventory, inherited authority, S6, SE(3), repeat-exact, threshold algorithm, workspace/continuity and dependency-graph artifacts.
+
+**Decisions:**
+- Old `F4_A1_BLOCKED_PROTOCOL_INCOMPLETE` and attempt-1 launcher failure remain preserved; neither is rewritten as PASS.
+- Three-stage order is frozen as A1a raw collection -> independent validation -> A1b offline calibration -> independent validation -> A1c bank build -> independent validation.
+- S6 is uniquely `S6_HANDOFF_TO_PI05` with semantic role `HANDOFF_CONTINUATION`.
+- Matrix remains canonical SE(3) identity authority; failure/candidate outcomes are excluded from calibration.
+- Final route=`F4_A1_R0_PROTOCOL_REPAIR_PASS`; next=`F4_A1A_RAW_SUCCESS_COLLECTION_AUTHORIZED_NOT_RUN`.
+
+**Known limitations:**
+- No raw success trajectories or data-derived threshold values exist yet; A1a/A1b/A1c have not run.
+- This is a protocol-repair result, not evidence that OCS-C3G succeeds.
+
+**Blockers:**
+- None for R0 closure.
+
+**Next task:**
+- Stop. Do not automatically execute A1a, simulator, provider, F4-A2 or Critic; await a separate A1a authorization.
+
+---
+
+### 2026-07-18 13:31 — F4-A1a authorization and T0 preparation
+
+**Task ID:** F4-A1a Raw Success Trajectory Collection
+**Status:** IN PROGRESS / AUTHORIZED NOT RUN
+**Goal:** 冻结且仅执行 rows `[0,4]`、每行 3 repeats 的六次成功 Base 原始轨迹采集，并进行独立验证。
+
+**Files changed:**
+- `F4_A1A_EXECUTION_PROTOCOL.json`
+- `c3g/experiments/f4_a1a_raw_success.py`
+- `c3g/experiments/f4_a1a_validation.py`
+- `scripts/run_f4_a1a_raw_success_collection.py`
+- `scripts/validate_f4_a1a_raw_success_collection.py`
+- `tests/test_f4_a1a_raw_success.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+python -m py_compile c3g/experiments/f4_a1a_raw_success.py c3g/experiments/f4_a1a_validation.py scripts/run_f4_a1a_raw_success_collection.py scripts/validate_f4_a1a_raw_success_collection.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f2_r2_observability.py tests/test_f2_t4_position_base_screen.py tests/test_libero_state_schema.py
+```
+
+**Test results:**
+- User authorization attachment SHA256=`a5298c89...d7e8`; automatic retry=false.
+- R0 report/validation/manifest file hashes and canonical manifest self-hash recomputed exact.
+- R0 final commit `f60f5f7...` is current HEAD before preparation.
+- Live read-only service check PASS: PID=656874, frozen v3, identity=`ad226920...ee64`, service_started_by_c3g=false.
+- Pure-math SE(3) smoke PASS; inherited regression tests 22/22 PASS.
+
+**Artifacts:**
+- Formal output path `outputs/f4_a1a_raw_success_collection` remains fresh.
+
+**Decisions:**
+- Collector records only `DEVELOPMENT_TEACHER_RAW_EVIDENCE`; it does not import the old stage classifier for aggregation.
+- Frozen repeat fields are byte-exact; raw lift signal is additionally compared because the explicit authorization requires it.
+- Collector has no service start/stop/restart capability and no automatic retry path.
+
+**Known limitations:**
+- No formal simulator rollout has run yet.
+
+**Blockers:**
+- None after a clean committed T0.
+
+**Next task:**
+- Commit preparation, rerun clean T0, then execute the collector once and independent validator once.
+
+---
+
+### 2026-07-18 13:34 — F4-A1a T0 attempt-1 stopped before rollout
+
+**Task ID:** F4-A1a T0 attempt-1
+**Status:** FAILED / NO FORMAL ROLLOUT CONSUMED
+**Goal:** 在正式执行前从 clean commit 重算全部锁定输入。
+
+**Files changed:**
+- `c3g/experiments/f4_a1a_raw_success.py`
+- `F4_A1A_EXECUTION_PROTOCOL.json`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+python -c 'from c3g.experiments.f4_a1a_raw_success import _verify_inputs; _verify_inputs(...)'
+```
+
+**Test results:**
+- T0 fail-closed at `sha256:F4_A1_R0_MANIFEST.json` before simulator reset or inference.
+- Root cause: collector expected hash contained a transcription error (`78da93a8c7...`) while the registered and independently recomputed file hash is `78da93a88a...`.
+- Formal rollouts=0, provider inference requests=0, candidate/F4-A2/Critic=0.
+
+**Artifacts:**
+- No formal output/work directory was created.
+
+**Decisions:**
+- Correct only the transcription and relock the collector source hash; do not weaken any check.
+
+**Known limitations:**
+- Formal A1a remains not run.
+
+**Blockers:**
+- None after correction, tests, and clean commit.
+
+**Next task:**
+- Commit the fail-closed correction and run T0 attempt-2.
+
+---
+
+### 2026-07-18 13:38 — F4-A1a formal attempt-1 pipeline blocked
+
+**Task ID:** F4-A1a Raw Success Trajectory Collection attempt-1
+**Status:** FAILED / `F4_A1A_PIPELINE_BLOCKED`
+**Goal:** 在 T0 42/42 PASS 后执行一次正式 collector 和一次独立 validator。
+
+**Files changed:**
+- `F4_A1A_ATTEMPT_1_FAILURE.json`
+- `scripts/run_f4_a1a_raw_success_collection.py`
+- `scripts/validate_f4_a1a_raw_success_collection.py`
+- `C3G_PROGRESS.md`
+- `outputs/f4_a1a_raw_success_collection/*`（pipeline-blocked publication only）
+
+**Commands run:**
+```bash
+MUJOCO_GL=glx PYOPENGL_PLATFORM=glx LIBGL_ALWAYS_SOFTWARE=1 MESA_LOADER_DRIVER_OVERRIDE=llvmpipe python scripts/run_f4_a1a_raw_success_collection.py
+```
+
+**Test results:**
+- Formal command exit=1 before collector import: `ModuleNotFoundError: No module named 'c3g'`.
+- Root cause is launcher `sys.path` setup; both launcher scripts now resolve repository root explicitly.
+- No output/work existed after the failure; simulator resets=0, env.step=0, provider inference=0, completed rollouts=0.
+- Automatic retry=false; no collector rerun and no independent validator run.
+- Candidate branches=0, F4-A2 branches=0, Critic training=0, policy service lifecycle changes=0.
+
+**Artifacts:**
+- `F4_A1A_ATTEMPT_1_FAILURE.json` preserves the tracked failure.
+- Pipeline-blocked formal publication records zero rollout/step/decision inventories.
+
+**Decisions:**
+- Do not treat a repaired launcher rerun as part of attempt-1.
+- Final route for this attempt is uniquely `F4_A1A_PIPELINE_BLOCKED`.
+
+**Known limitations:**
+- No raw success trajectory was collected; repeat exactness, object evidence, SE(3) inventory and snapshot inventory are not evaluable.
+
+**Blockers:**
+- A new explicit F4-A1a recovery/attempt-2 authorization is required before executing the repaired launcher.
+
+**Next task:**
+- Stop after committing the repair and failure publication; do not run A1b or any simulator/provider command.
+
+---
+
+### 2026-07-18 13:50 — F4-A1a attempt-2 recovery path prepared offline
+
+**Task ID:** F4-A1a recovery preparation
+**Status:** DONE / RECOVERY AUTHORIZATION REQUIRED
+**Goal:** 在不重跑 collector 的前提下，补齐保留 attempt-1 失败发布并释放 canonical 输出路径的 fail-closed 恢复机制。
+
+**Files changed:**
+- `F4_A1A_RECOVERY_PROTOCOL.json`
+- `c3g/experiments/f4_a1a_recovery.py`
+- `scripts/run_f4_a1a_raw_success_collection_attempt_2.py`
+- `tests/test_f4_a1a_recovery.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+# read-only authority and manifest audit only
+python -m pytest -q tests/test_f4_a1a_recovery.py tests/test_f4_a1a_raw_success.py
+```
+
+**Test results:**
+- Original authorization attachment SHA256 recomputed exact=`a5298c89...d7e8`.
+- Attempt-1 failure record, report, manifest file hashes, canonical manifest self-hash and all 8 registered files recomputed exact.
+- Recovery launcher remains blocked while status=`F4_A1A_RECOVERY_ATTEMPT_2_AUTHORIZATION_REQUIRED`.
+- No archive move, simulator reset, provider inference, rollout or validator execution occurred.
+
+**Artifacts:**
+- Recovery protocol freezes an atomic non-overwriting archive from the canonical output path to `outputs/f4_a1a_raw_success_collection_attempt_1_pipeline_blocked`.
+
+**Decisions:**
+- Attempt-1 evidence must be archived, never deleted or overwritten.
+- Attempt-2 retains six fresh rollouts in the originally required canonical output directory and reuses zero attempt-1 rollouts.
+
+**Known limitations:**
+- Recovery launcher has not run; formal evidence remains absent.
+
+**Blockers:**
+- Explicit F4-A1a recovery attempt-2 authorization is absent.
+
+**Next task:**
+- Await `授权执行 F4-A1a recovery attempt-2。`; only then relock authorization, run clean T0, execute attempt-2 once, and independently validate once.
+
+---
+
+### 2026-07-18 14:03 — F4-A1a recovery attempt-2 explicitly authorized
+
+**Task ID:** F4-A1a recovery attempt-2
+**Status:** AUTHORIZED NOT RUN
+**Goal:** 原子归档 attempt-1 pipeline-blocked 发布，在 canonical 输出路径执行六次 fresh rollout，并执行一次独立验证。
+
+**Files changed:**
+- `F4_A1A_RECOVERY_PROTOCOL.json`
+- `F4_A1A_EXECUTION_PROTOCOL.json`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+# authorization record and read-only hash audit only
+```
+
+**Test results:**
+- Explicit authorization exact=`授权执行 F4-A1a recovery attempt-2。`
+- Attempt-1 canonical output present; archive target fresh.
+- Execution protocol registered sources 12/12 exact before authorization relock.
+- Automatic retry remains false.
+
+**Artifacts:**
+- No attempt-2 rollout artifact exists yet.
+
+**Decisions:**
+- Attempt-2 will reuse zero attempt-1 rollouts and preserve all attempt-1 failure evidence.
+- Formal scope is one recovery collector command plus one independent validator command.
+
+**Known limitations:**
+- Formal execution has not started.
+
+**Blockers:**
+- None after clean committed T0.
+
+**Next task:**
+- Commit authorization, run T0, then execute the two authorized commands exactly once each.
+
+---
+
+### 2026-07-18 14:07 — F4-A1a recovery attempt-2 pipeline blocked
+
+**Task ID:** F4-A1a recovery attempt-2
+**Status:** FAILED / `F4_A1A_PIPELINE_BLOCKED`
+**Goal:** 原子归档 attempt-1 后执行六次正式 rollout 与一次独立验证。
+
+**Files changed:**
+- `F4_A1A_ATTEMPT_2_FAILURE.json`
+- `F4_A1A_RECOVERY_PROTOCOL.json`
+- `F4_A1A_EXECUTION_PROTOCOL.json`
+- `scripts/run_f4_a1a_raw_success_collection_attempt_2.py`
+- `C3G_PROGRESS.md`
+- `outputs/f4_a1a_raw_success_collection/*`（attempt-2 pipeline-blocked publication）
+
+**Commands run:**
+```bash
+MUJOCO_GL=glx PYOPENGL_PLATFORM=glx LIBGL_ALWAYS_SOFTWARE=1 MESA_LOADER_DRIVER_OVERRIDE=llvmpipe python scripts/run_f4_a1a_raw_success_collection_attempt_2.py
+```
+
+**Test results:**
+- Pre-command T0: recovery 13/13 PASS; collector 42/42 PASS; service PID=656874 and identity=`ad226920...ee64` exact.
+- Formal command exit=1 at first adapter reset import: `ModuleNotFoundError: No module named 'libero'`.
+- Root cause: shell `python` is not `/home/yixiuhong/.conda/envs/pi0lerobot/bin/python`; canonical interpreter independently imports LIBERO successfully.
+- Attempt-1 archive completed and remains canonical/files-exact; attempt-2 work contained only its execution protocol and was archived.
+- Simulator resets=0, env.step=0, provider inference=0, completed rollouts=0; independent validator not run.
+- Automatic retry=false; no retry performed; Candidate/F4-A2/Critic=0.
+
+**Artifacts:**
+- Attempt-1 archive: `outputs/f4_a1a_raw_success_collection_attempt_1_pipeline_blocked`.
+- Attempt-2 failed work: `outputs/f4_a1a_raw_success_collection_attempt_2_failed_work`.
+- Canonical attempt-2 pipeline-blocked publication records zero evidence inventory.
+
+**Decisions:**
+- Future formal command is pinned to the canonical interpreter and the launcher now imports/verifies LIBERO before any archive mutation.
+- Do not execute attempt-3 without a separate explicit authorization.
+
+**Known limitations:**
+- No raw trajectories exist; repeat exactness, object evidence, SE(3) and snapshot inventories remain unevaluable.
+
+**Blockers:**
+- Explicit F4-A1a recovery attempt-3 authorization is absent.
+
+**Next task:**
+- Stop after failure publication and repair; await `授权执行 F4-A1a recovery attempt-3。`.
+
+---
+
+### 2026-07-18 14:13 — F4-A1a recovery attempt-3 path prepared offline
+
+**Task ID:** F4-A1a recovery attempt-3 preparation
+**Status:** DONE / AUTHORIZATION REQUIRED
+**Goal:** 固化 attempt-2 失败闭包，并将 canonical interpreter 检查提前到任何 archive mutation 之前。
+
+**Files changed:**
+- `F4_A1A_RECOVERY_ATTEMPT_3_PROTOCOL.json`
+- `c3g/experiments/f4_a1a_recovery_attempt_3.py`
+- `scripts/run_f4_a1a_raw_success_collection_attempt_3.py`
+- `tests/test_f4_a1a_recovery_attempt_3.py`
+- `tests/test_f4_a1a_recovery.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f4_a1a_recovery_attempt_3.py tests/test_f4_a1a_recovery.py tests/test_f4_a1a_raw_success.py tests/test_f2_r2_observability.py tests/test_f2_t4_position_base_screen.py tests/test_libero_state_schema.py
+```
+
+**Test results:**
+- 30/30 tests PASS.
+- Attempt-1 archive and attempt-2 canonical failure publication manifests are independently canonical and files-exact.
+- Attempt-3 recovery authority audit covers 13/13 evidence checks and remains fail-closed without new authorization.
+- Canonical interpreter imports LIBERO before any archive mutation; formal command is pinned to that interpreter.
+
+**Artifacts:**
+- Attempt-2 failure publication manifest canonical SHA256=`78179379...4ce3`; file SHA256=`758aaa07...aa4c4`.
+- Attempt-3 archive target remains fresh; no formal attempt-3 work exists.
+
+**Decisions:**
+- Preserve attempt-1 archive, attempt-2 failed work, and attempt-2 canonical failure publication independently.
+- Attempt-3 reuses zero previous rollouts and remains unauthorized.
+
+**Known limitations:**
+- No successful raw trajectory has been collected.
+
+**Blockers:**
+- Explicit attempt-3 authorization is absent.
+
+**Next task:**
+- Await `授权执行 F4-A1a recovery attempt-3。`; do not run simulator/provider before that authorization.
+
+---
+
+### 2026-07-18 14:24 — F4-A1a recovery attempt-3 explicitly authorized
+
+**Task ID:** F4-A1a recovery attempt-3
+**Status:** AUTHORIZED NOT RUN
+**Goal:** 在 canonical runtime、显式 CPU/GL 环境和 frozen foreground Xvfb wrapper 下执行六次 fresh rollout，成功后运行一次独立 validator。
+
+**Files changed:**
+- `F4_A1A_ATTEMPT_3_AUTHORIZATION_LOCK.json`
+- `F4_A1A_RECOVERY_ATTEMPT_3_PROTOCOL.json`
+- `F4_A1A_EXECUTION_PROTOCOL.json`
+- `c3g/experiments/f4_a1a_recovery_attempt_3.py`
+- `scripts/run_f4_a1a_raw_success_collection_attempt_3.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+CUDA_VISIBLE_DEVICES= C3G_DEVICE=cpu OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MUJOCO_GL=glx PYOPENGL_PLATFORM=glx LIBGL_ALWAYS_SOFTWARE=1 MESA_LOADER_DRIVER_OVERRIDE=llvmpipe /home/yixiuhong/.conda/envs/pi0lerobot/bin/python - <<'PY'
+import sys, libero, robosuite, mujoco
+print(sys.executable, libero.__file__, robosuite.__version__, mujoco.__version__)
+PY
+```
+
+**Test results:**
+- Authorization attachment SHA256=`6cab6d79...de23`.
+- Pre-mutation runtime preflight PASS: exact interpreter, LIBERO, robosuite 1.4.0, mujoco 3.6.0.
+- Attempt-3 archive target and work path fresh; no path move/create/cleanup occurred during preflight.
+- Recovery protocol hash locked=`f3d6ecf...b9fee`; automatic retry=false.
+
+**Artifacts:**
+- Exact collection and validation commands now freeze all eight environment variables, `xvfb-run -a`, and the absolute canonical interpreter.
+
+**Decisions:**
+- Runtime/env/Xvfb checks execute before any attempt-2 archive mutation.
+- Attempt-1 and attempt-2 evidence remain read-only; attempt-3 reuses zero rollout data.
+
+**Known limitations:**
+- Formal attempt-3 has not run.
+
+**Blockers:**
+- None after clean committed T0.
+
+**Next task:**
+- Commit authorization lock, run the complete T0, then execute collector once and validator once.
+
+---
+
+### 2026-07-18 14:37 — F4-A1a attempt-3 collection pass / independent validation fail
+
+**Task ID:** F4-A1a recovery attempt-3
+**Status:** FAILED / `F4_A1A_PIPELINE_BLOCKED`
+**Goal:** 执行六次 raw success rollout，并运行一次独立 validator。
+
+**Files changed:**
+- `F4_A1A_ATTEMPT_3_VALIDATION_FAILURE.json`
+- `F4_A1A_EXECUTION_PROTOCOL.json`
+- `c3g/experiments/f4_a1a_validation.py`（仅修复未来 validator coordinate reconstruction）
+- `tests/test_f4_a1a_validation.py`
+- `F4_A1A_VALIDATION_RECOVERY_PROTOCOL.json`
+- `c3g/experiments/f4_a1a_validation_recovery.py`
+- `scripts/run_f4_a1a_independent_validation_recovery_attempt_4.py`
+- `tests/test_f4_a1a_validation_recovery.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+CUDA_VISIBLE_DEVICES= C3G_DEVICE=cpu OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MUJOCO_GL=glx PYOPENGL_PLATFORM=glx LIBGL_ALWAYS_SOFTWARE=1 MESA_LOADER_DRIVER_OVERRIDE=llvmpipe xvfb-run -a /home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f4_a1a_raw_success_collection_attempt_3.py
+CUDA_VISIBLE_DEVICES= C3G_DEVICE=cpu OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MUJOCO_GL=glx PYOPENGL_PLATFORM=glx LIBGL_ALWAYS_SOFTWARE=1 MESA_LOADER_DRIVER_OVERRIDE=llvmpipe xvfb-run -a /home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/validate_f4_a1a_raw_success_collection.py
+```
+
+**Test results:**
+- Complete T0 PASS: authority 15/15, runtime 9/9, collector 42/42, extra service/path/boundary 8/8.
+- Collector Python result=`F4_A1A_RAW_SUCCESS_COLLECTION_PASS`: completed=6/6, successes=6/6, row0 exact=true, row4 exact=true.
+- Object/SE(3): 1194 step rows, valid SE(3)=1194/1194; snapshots=123; infrastructure/action/post-terminal/provider-after-terminal/service-drift all zero/false.
+- Independent validator executed once: 100/101 checks PASS; sole failure=`global_steps_match_bundles`.
+- Diagnosis: global rows contain `source_row/repeat_index`; per-bundle rows derive those coordinates from directory paths. Counts are 1194=1194 and rows become byte-exact after independently reconstructing the two path coordinates.
+- No formal validator retry; overall route remains `F4_A1A_PIPELINE_BLOCKED` despite collector PASS.
+- Candidate=0, F4-A2=0, Critic=0; A1b not run.
+
+**Artifacts:**
+- Collector report SHA256=`60b2937c...3473`.
+- Failed independent validation SHA256=`af6b9309...fd2e`.
+- Final failure manifest file SHA256=`10a0dda6...42e9`; canonical and 654 registered files exact.
+- Attempt-1 and attempt-2 archives remain preserved.
+
+**Decisions:**
+- Do not rewrite attempt-3 as PASS and do not rerun its validator under the same authorization.
+- Corrected validator now reconstructs bundle path coordinates before global comparison; recovery protocol is validator-only and reuses the six immutable completed bundles.
+
+**Known limitations:**
+- Formal independent PASS is absent; A1b is therefore not authorized to run.
+
+**Blockers:**
+- Explicit validator-only recovery attempt-4 authorization is absent.
+
+**Next task:**
+- Await `授权执行 F4-A1a independent validation recovery attempt-4。`; do not rerun simulator/provider.
+
+---
+
+### 2026-07-18 14:46 — F4-A1a independent validation recovery attempt-4 authorized
+
+**Task ID:** F4-A1a independent validation recovery attempt-4
+**Status:** AUTHORIZED NOT RUN
+**Goal:** 归档 attempt-3 独立验证失败证据，仅对六个 immutable rollout bundles 运行一次修正版独立 validator。
+
+**Files changed:**
+- `F4_A1A_VALIDATION_RECOVERY_PROTOCOL.json`
+- `F4_A1A_EXECUTION_PROTOCOL.json`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+# authorization record only
+```
+
+**Test results:**
+- Authorization exact=`授权执行 F4-A1a independent validation recovery attempt-4。`
+- Scope is validator-only; simulator resets=0 and provider inference=0 by protocol.
+- Automatic retry=false.
+
+**Artifacts:**
+- Attempt-3 failed validation and manifest remain unchanged pending archival.
+
+**Decisions:**
+- Execute one archive-plus-validator command only; do not rerun any rollout.
+
+**Known limitations:**
+- Corrected formal validation has not run.
+
+**Blockers:**
+- None after clean committed T0.
+
+**Next task:**
+- Commit authorization, run T0, then execute the validator-only recovery command once.
+
+---
+
+### 2026-07-18 14:49 — F4-A1a complete after independent validation recovery attempt-4
+
+**Task ID:** F4-A1a Raw Success Trajectory Collection
+**Status:** DONE / PASS
+**Goal:** 完成 rows `[0,4]`、每行 3 repeats 的 raw success collection，并获得独立验证 PASS。
+
+**Files changed:**
+- `F4_A1A_COMPLETION.json`
+- `F4_A1A_VALIDATION_RECOVERY_PROTOCOL.json`
+- `F4_A1A_EXECUTION_PROTOCOL.json`
+- `C3G_PROGRESS.md`
+- `outputs/f4_a1a_raw_success_collection/F4_A1A_INDEPENDENT_VALIDATION.json`
+- `outputs/f4_a1a_raw_success_collection/F4_A1A_MANIFEST.json`
+- `outputs/f4_a1a_raw_success_collection/validation_failures/attempt-3/*`
+
+**Commands run:**
+```bash
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f4_a1a_independent_validation_recovery_attempt_4.py
+```
+
+**Test results:**
+- Validator-only T0: authority 12/12 plus six-rollout/collector/clean/zero-runtime checks all PASS.
+- Corrected independent validator exit=0: `F4_A1A_INDEPENDENT_VALIDATION_PASS`, 101/101 checks true.
+- Independently recomputed step rows=1194 and decision snapshots=123; all six coordinates, terminal outcomes, repeat fields, action/observation/closure hashes, raw events, SE(3), isolation and terminal boundaries PASS.
+- Final manifest canonical=true, files exact=true, registered files=657; all six rollout manifests canonical.
+- Attempt-3 failed validator/manifest/failure record archived with its own canonical 3-file manifest.
+- Recovery simulator resets=0, provider inference=0; Candidate/F4-A2/Critic=0; A1b not run.
+
+**Artifacts:**
+- Collector report SHA256=`60b2937c...3473`.
+- Independent validation SHA256=`9871d70c...12ef`.
+- Final manifest file SHA256=`9e074663...cbc0`; embedded canonical SHA256=`d941d579...e3e57`.
+- Completion record=`F4_A1A_COMPLETION.json`.
+
+**Decisions:**
+- Historical attempt-1, attempt-2 and attempt-3 validation failures remain preserved and are not rewritten as PASS.
+- Final route=`F4_A1A_RAW_SUCCESS_COLLECTION_PASS`.
+- Next=`F4_A1B_THRESHOLD_CALIBRATION_AUTHORIZED_NOT_RUN`; do not automatically execute A1b.
+
+**Known limitations:**
+- A1b threshold calibration and A1c skill-bank build have not run.
+
+**Blockers:**
+- None for F4-A1a closure.
+
+**Next task:**
+- Stop and await a separate explicit A1b authorization.
+
+---
+
+### 2026-07-18 15:02 — F4-A1b offline threshold calibration blocked by incomplete protocol
+
+**Task ID:** F4-A1b Offline Threshold Calibration
+**Status:** BLOCKED / `F4_A1B_BLOCKED_PROTOCOL_INCOMPLETE`
+**Goal:** 仅使用 A1a 两条独立成功源和冻结算法解析全部 A1b 数值，并执行独立验证。
+
+**Files changed:**
+- `F4_A1B_EXECUTION_PROTOCOL.json`
+- `F4_A1B_PROTOCOL_INCOMPLETE.json`
+- `F4_A1B_BLOCKED_RESULT.json`
+- `C3G_PROGRESS.md`
+- `outputs/f4_a1b_threshold_calibration/*`（blocked publication, no calibrated values）
+
+**Commands run:**
+```bash
+# read-only input/authority/manifest/protocol completeness audits only
+sha256sum <A1a authority files> <R0/A1b protocols>
+python - <<'PY'
+# independently recompute A1a manifest closure, authority hashes,
+# required-output definition coverage, and blocked publication closure
+PY
+```
+
+**Test results:**
+- A1a input gate PASS: 6/6 rollouts and successes, row0/row4 repeat exact, SE(3)=1194/1194, snapshots=123, independent validation=101/101 PASS, manifest 657 files canonical/files-exact.
+- Authority commit `26895d2` is an ancestor of current HEAD; six registered input SHA256 values and 11/11 external authority files are exact.
+- A1b protocol completeness FAIL with 16 unresolved deterministic definitions.
+- Key missing rules: handoff boundary; alignment vertical/approach-axis errors and thresholds; relative-jitter reference; stable-lift interval end; minimum lift progress; handoff clearance; numeric workspace extraction; connector velocity; S0-S5 boundary mapping and non-circular skill-budget authority.
+- Blocked publication audit PASS: required inventory 16/16, manifest registers 15 non-manifest files, canonical/files-exact, no resolved threshold values.
+- Simulator reset/env.step/provider/failure-parent/rescue/Candidate/F4-A2/Selector/Critic/heldout all 0; A1c not run.
+
+**Artifacts:**
+- `outputs/f4_a1b_threshold_calibration/F4_A1B_REPORT.json` SHA256=`cb4636b1...84d9`.
+- Independent block validation SHA256=`7450a6df...2491`.
+- Manifest file SHA256=`58e91161...1fb7`; canonical SHA256=`ad8ae06e...f381`.
+- Detailed 16-item audit=`F4_A1B_PROTOCOL_INCOMPLETE.json`.
+
+**Decisions:**
+- Do not read canonical trajectory rows or resolve partial thresholds after the protocol completeness gate fails.
+- Do not guess missing formulas, reinterpret A1c templates as A1b authority, or adapt constants from outcomes.
+- Final route=`F4_A1B_BLOCKED_PROTOCOL_INCOMPLETE`; A1c remains unauthorized and not run.
+
+**Known limitations:**
+- No event landmark, pregrasp anchor, threshold, workspace bound, continuity limit, or skill budget was calibrated.
+
+**Blockers:**
+- A new protocol-repair task must freeze all 16 missing definitions before A1b can be re-authorized.
+
+**Next task:**
+- Stop. Await explicit F4-A1b protocol-repair authorization; do not execute calibration or A1c.
+
+---
+
+### 2026-07-18 — F4-A1b-R0 deterministic calibration definition completion
+
+**Task ID:** F4-A1b-R0 Deterministic Calibration Definition Completion
+**Status:** DONE / `F4_A1B_R0_DETERMINISTIC_DEFINITION_COMPLETION_PASS`
+**Goal:** 在不读取 A1a 数值轨迹、不计算阈值的前提下，逐项修复并冻结 A1b 的 16 项确定性定义。
+
+**Files changed:**
+- `F4_A1B_R0_EXECUTION_PROTOCOL.json`
+- `c3g/experiments/f4_a1b_r0_protocol_completion.py`
+- `scripts/run_f4_a1b_r0_independent_validation.py`
+- `tests/test_f4_a1b_r0_protocol_completion.py`
+- `protocols/F4_A1B_R0_DETERMINISTIC_DEFINITION_COMPLETION.{json,md}`
+- `protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL_V2.{json,md}`
+- `outputs/f4_a1b_r0_protocol_completion/*`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f4_a1b_r0_protocol_completion.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m c3g.experiments.f4_a1b_r0_protocol_completion
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f4_a1b_r0_independent_validation.py
+```
+
+**Test results:**
+- 权威 incomplete JSON 的不可变 1-based 顺序映射为 `F4-A1B-GAP-01` 至 `F4-A1B-GAP-16`；16/16 一一保留原始缺口文本，resolved=16，unresolved=0，replacement=0。
+- 单元测试 3/3 PASS；独立 validator 未导入 builder 聚合实现，21/21 checks PASS。
+- controller/action 量子由冻结 OSC 输入输出范围独立推导：translation=0.05 m，rotation=0.5 rad；这两项是 authority constants，不是 calibration thresholds。
+- S0-S5、handoff、stable-lift A-E、SE(3) jitter、workspace fallback/labels、translation/rotation connector 及 skill-budget 合同均唯一；dependency DAG 无环。
+- R0 skill safety margin=20 actions、π0.5 continuation reserve=100 actions authority 均存在。
+- A1a numerical trajectory rows read=0；threshold calculated=0；simulator/env.step/provider/policy/Candidate/failure-parent/A1c/F4-A2/Critic 全部为 0。
+- 输出目录恰好包含 14 个要求文件；manifest 登记 13 个非 manifest 文件且 SHA256/files-exact/canonical PASS。
+
+**Artifacts:**
+- R0 completion protocol SHA256=`af11a812...0403a7`；A1b calibration V2 protocol SHA256=`66ceb9c5...a4b7b`。
+- R0 report SHA256=`5a388c12...ca4df`；independent validation SHA256=`a8c36e96...614293`；manifest SHA256=`046d3117...d80e3`。
+- 历史 incomplete/result/V1 protocol hashes 仍为 `c40e3cef...e3678` / `a910ddd8...4799c` / `2744d7b0...9102e`。
+- 历史 blocked report/validation/manifest hashes 仍为 `cb4636b1...84d9` / `7450a6df...2491` / `58e91161...1fb7`。
+
+**Decisions:**
+- 旧 V1 protocol 与 blocked publication 永久保持 `PRESERVED / NOT_EXECUTED_FOR_CALIBRATION / SUPERSEDED_AFTER_PROTOCOL_INCOMPLETE_GATE`；未覆盖任何历史文件。
+- 原 authority JSON 没有显式 `gap_id` 字段；为避免改写历史，以原数组位置生成稳定 ID，并在 inventory/protocol 中显式登记该派生规则。
+- Final route=`F4_A1B_R0_DETERMINISTIC_DEFINITION_COMPLETION_PASS`。
+
+**Known limitations:**
+- 本任务只完成定义合同；没有解析任何 source landmark、workspace 数值、connector 数值或 calibration threshold。
+
+**Blockers:**
+- None for protocol-definition completion.
+
+**Next task:**
+- `F4_A1B_CALIBRATION_ATTEMPT_2_AUTHORIZED_NOT_RUN`。立即停止；不得自动运行 calibration attempt-2 或 A1c。
+
+---
+
+### 2026-07-18 — F4-A1b-R0 completion-proof recovery audit
+
+**Task ID:** F4-A1b-R0 Completion Audit Recovery
+**Status:** DONE / `F4_A1B_R0_DETERMINISTIC_DEFINITION_COMPLETION_PASS`
+**Goal:** 对上一条 R0 PASS 做附件逐项完成性复核；补足 authority、anti-cycle、最终 report 与 manifest 的证明链后重新正式验证。
+
+**Files changed:**
+- `F4_A1B_R0_EXECUTION_PROTOCOL.json`
+- `c3g/experiments/f4_a1b_r0_protocol_completion.py`
+- `scripts/run_f4_a1b_r0_independent_validation.py`
+- `tests/test_f4_a1b_r0_protocol_completion.py`
+- `protocols/F4_A1B_R0_DETERMINISTIC_DEFINITION_COMPLETION.{json,md}`
+- `protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL_V2.{json,md}`
+- `outputs/f4_a1b_r0_protocol_completion/*`（正式重建）
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f4_a1b_r0_protocol_completion.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m c3g.experiments.f4_a1b_r0_protocol_completion
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f4_a1b_r0_independent_validation.py
+python - <<'PY'
+# independently reload final manifest, compare exact 14-file set,
+# and recompute all 13 registered non-manifest SHA256 values
+PY
+```
+
+**Test results:**
+- 完成性复核发现上一版 21-check validator 的最终文件/公式覆盖过弱，且 final report 仍写 `PENDING_SEPARATE_VALIDATOR`；该历史记录保留，不再作为最终证明。
+- 修正版在 clean T0 commit `39d7d16` 上正式重建；tracked protocol 输出与锁定版本完全一致，工作树无漂移。
+- 单元测试 5/5 PASS；独立 validator 不导入 builder 聚合实现，44/44 checks PASS，failed checks=0。
+- authority inventory=16，resolved=16，unresolved=0，replacement=0；原 16 项文本、稳定派生 ID 和每项十个必需字段均一一精确。
+- OSC action quantum 独立推导仍为 0.05 m / 0.5 rad；controller/action hashes exact；R0 safety margin=20 与 continuation reserve=100 均追溯到冻结 V1 JSON path 和原文。
+- workspace authority audit 明确确认 `position_limits=null`、`orientation_limits=null`、无显式 robot/controller hard Cartesian workspace；唯一 fallback 为 expanded successful-source AABB，带 `DEVELOPMENT_TEACHER_WORKSPACE_ONLY / NOT A ROBOT_GLOBAL_WORKSPACE CLAIM`。
+- stable-lift endpoint E 只消费冻结 `drop_slip_raw_signals`，final calibrated self-contradiction 不允许反馈移动 endpoint；skill-budget dependency DAG 的 14 条预期边全部精确且无环，4 条禁止反馈边均不存在。
+- A1a 只读取 manifest/file inventory：manifest SHA exact、657 项登记；numerical member opened=false，trajectory rows read=0，threshold calculated=0。
+- simulator reset/env.step/provider/policy/Candidate/failure-parent/A1c/F4-A2/Critic 全部为 0。
+- 外部 manifest 复算 PASS：目标目录 exact 14 files；manifest 登记 13 个非 manifest 文件，13/13 SHA256 精确；report 已闭合为 independent validation PASS，不再是 pending。
+- 六项历史 incomplete/result/V1/blocked report/blocked validation/blocked manifest 哈希全部保持不变。
+
+**Artifacts:**
+- R0 completion protocol SHA256=`f64c0a1d...de2d3`；A1b calibration V2 protocol SHA256=`4f90c69e...6ef79`。
+- R0 report SHA256=`b09e1f2d...7ce4d`；independent validation SHA256=`3eb5e2c8...fa562`；manifest SHA256=`0c291de3...bd033`。
+- Manifest canonical payload SHA256=`256e706a6c18edaa776ffac40628abd53c912487f6b234828a6f17315274dbb5`。
+- 历史 hashes 仍为 incomplete=`c40e3cef...e3678`、blocked result=`a910ddd8...4799c`、V1=`2744d7b0...9102e`、blocked report=`cb4636b1...84d9`、blocked validation=`7450a6df...2491`、blocked manifest=`58e91161...1fb7`。
+
+**Decisions:**
+- 上一条 R0 记录不删除；其 21/21 结果标记为完成性证据不足，最终 authority 由本条 44/44 重验与外部 manifest 复算替代。
+- 最终路线仍为 `F4_A1B_R0_DETERMINISTIC_DEFINITION_COMPLETION_PASS`。
+
+**Known limitations:**
+- 本恢复审计仍只处理协议定义；没有解析 A1a event landmark 或计算任何 calibration threshold。
+
+**Blockers:**
+- None.
+
+**Next task:**
+- `F4_A1B_CALIBRATION_ATTEMPT_2_AUTHORIZED_NOT_RUN`。立即停止；不得自动执行 calibration attempt-2 或 A1c。
+
+---
+
+### 2026-07-18 — F4-A1b Calibration Attempt-2 blocked at frozen pregrasp gate
+
+**Task ID:** F4-A1b Calibration Attempt-2
+**Status:** BLOCKED / `F4_A1B_BLOCKED_SOURCE_SKILL_EVENT_UNRESOLVED`
+**Goal:** 将已独立验证的 A1b-R0 冻结算法应用到 row0/row4 canonical success trajectories；全部 gate 通过才发布阈值，否则 fail-closed 并停止。
+
+**Files changed:**
+- `F4_A1B_ATTEMPT_2_EXECUTION_PROTOCOL.json`
+- `c3g/experiments/f4_a1b_attempt_2.py`
+- `scripts/run_f4_a1b_attempt_2_independent_validation.py`
+- `tests/test_f4_a1b_attempt_2.py`
+- `outputs/f4_a1b_threshold_calibration_attempt_2/*`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f4_a1b_r0_protocol_completion.py tests/test_f4_a1b_attempt_2.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m c3g.experiments.f4_a1b_attempt_2
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f4_a1b_attempt_2_independent_validation.py
+python - <<'PY'
+# external 19-file, SHA256, canonical manifest, zero-counter and locked-input audit
+PY
+```
+
+**Test results:**
+- Formal T0 commit=`db8eff627ef4f218f647da22afc3bfa1be7ac1e6`；R0+Attempt-2 单元测试 9/9 PASS（R0 5/5、Attempt-2 4/4）。
+- Input lock PASS：A1a manifest 657/657 hashes exact、canonical=`d941d579...e3e57`、independent validation 101/101；R0 13/13 hashes exact、2/2 external protocols exact、canonical=`256e706a...dbb5`、independent validation 44/44、gaps 16/16、dependency DAG acyclic；commits `26895d2` 与 `c8871e3` 均为 ancestors。
+- 样本计数严格保持：independent source trajectories=2、repeat trajectories=6、canonical numerical trajectories=2；只数值解码 row0/repeat0 与 row4/repeat0，noncanonical numerical rows decoded=0。
+- Primitive raw landmarks 独立复算一致：row0 close/contact/left/right/bilateral/release timesteps=`38/37/48/37/48/135`；row4=`36/46/46/46/46/115`。
+- Frozen pregrasp rule：row0 first contact=37，10-step lookback=27–36，10 个合法候选，latest anchor=36；row4 first contact=46，lookback=36–45，但 close command 从 36 已执行，因此合法 open-command/no-contact candidates=0。最近 open candidate timestep=35，index distance=11，明确位于冻结窗口之外，未扩窗。
+- 正式路线=`F4_A1B_BLOCKED_SOURCE_SKILL_EVENT_UNRESOLVED`；独立 blocked-result validator 28/28 PASS，failed checks=0。
+- 原子性 PASS：resolved thresholds={}、threshold count=0、publication=`WITHHELD_GATE_FAILURE`；alignment/stable-grasp/stable-lift/drop-slip/workspace/continuity/stages/budget 均标记为 upstream gate 后未计算，没有部分 PASS。
+- 规定的 19 个文件全部存在；manifest 登记 18 个非 manifest 文件，18/18 SHA256 exact，canonical self-hash PASS；landmark rows=22，stage rows=12。
+- simulator reset/env.step/provider/policy/failure-parent/Candidate/A1c/F4-A2/Selector/Critic/heldout/rescue/noncanonical access/threshold calculation 共 14/14 counters 为 0；automatic retry=false。
+
+**Artifacts:**
+- Report SHA256=`40644734da5060385fc9e4136414404343d02959a8d9e2f196d6defda57d336f`。
+- Independent validation SHA256=`56819eadc0cc0577004ca5969cc76752cd05c8b4f0e509dad3832a053074d0c8`。
+- Manifest file SHA256=`5a8e6b4d164e00305022264450c419a2f4f326ae34a86bb3713108b641350be8`；embedded canonical SHA256=`92736cb23a60669ca4476737fda96e9f4c3f6a55fe3817e73a080fe1a7b58835`。
+
+**Decisions:**
+- 不把 timestep 35 纳入冻结的 row4 10-step pregrasp window；不修改 lookback、open-command 语义、quantile 或 margin 来追求 PASS。
+- 本结果表示 frozen pregrasp contract 无法覆盖 row4 source，不表示 A1a success trajectories、OCS-C3G 方法或 simulator 失败。
+- 不计算后续 threshold，不发布 A1b PASS，不授权 A1c，不自动 retry。
+
+**Known limitations:**
+- 由于必要 pregrasp anchor 仅 1/2 resolved，alignment、stable-grasp/lift、handoff、workspace、continuity、stage duration 与 skill budget 均未进入正式计算。
+
+**Blockers:**
+- row4 的 frozen 10-step pre-contact window 内没有 executed-open-command/no-contact pregrasp pose。若要继续，需要新的、明确授权的协议恢复任务；不得在本 attempt 内自适应修改。
+
+**Next task:**
+- `F4_A1C_OBJECT_CENTRIC_SKILL_BANK_BUILD_NOT_AUTHORIZED`。立即停止；等待新的显式授权。
+
+---
+
+### 2026-07-18 — F4-A1b-R1 event-factorized pregrasp and skill-mode protocol revision
+
+**Task ID:** F4-A1b-R1 Event-Factorized Pregrasp and Skill-Mode Protocol Revision
+**Status:** DONE / `F4_A1B_R1_EVENT_FACTORIZED_PROTOCOL_PASS`
+**Goal:** 在不读取 A1a 数值轨迹、不计算阈值的前提下，修复 Attempt-2 无法表达 `PRECLOSE_THEN_CONTACT` 的技能抽取合同，并预注册但不执行 Attempt-3。
+
+**Files changed:**
+- `F4_A1B_R1_EXECUTION_PROTOCOL.json`
+- `c3g/experiments/f4_a1b_r1_protocol.py`
+- `scripts/run_f4_a1b_r1_independent_validation.py`
+- `tests/test_f4_a1b_r1_protocol.py`
+- `protocols/F4_A1B_R1_EVENT_FACTORIZED_PROTOCOL.{json,md}`
+- `protocols/F4_A1B_CALIBRATION_ATTEMPT_3_PROTOCOL.{json,md}`
+- `outputs/f4_a1b_r1_event_factorized_protocol/*`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f4_a1b_r1_protocol.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m c3g.experiments.f4_a1b_r1_protocol
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f4_a1b_r1_independent_validation.py
+python - <<'PY'
+# external output/protocol/manifest/history/source-hash and zero-boundary audit
+PY
+```
+
+**Test results:**
+- Clean T0 commit=`7cc3b6e0af85cda327f25f06ddde34d573d99c8c`；R1 unit tests 6/6 PASS。
+- Attempt-2 historical blocker lock PASS：report/validation/manifest 文件哈希保持 `40644734...d336f` / `56819ead...d0c8` / `5a8e6b4d...0be8`；manifest canonical=`92736cb2...8835`；resolved thresholds 仍为 `{}`、calculated=0。
+- A1a 只读取 completion/manifest/inventory metadata：6/6 terminal success、row0/row4 repeat exact、1194/1194 valid SE(3)、inventory=657；numerical trajectory rows read=0。
+- Fixed N-step lookback 已取消 authority；geometric pregrasp 不再要求 open command。唯一 search-end 公式=`min(first_close_onset, first_contact)-1`；preclosed-at-start 与 simultaneous edge cases 均已冻结。
+- 三种 mode 精确且互斥：`OPEN_CONTACT_THEN_CLOSE`、`PRECLOSE_THEN_CONTACT`、`SIMULTANEOUS_CLOSE_CONTACT`；equality 优先判 simultaneous，tie-break 不改变真实时间关系。
+- 几何 G0–G5 与夹爪 H0–H4 分离并共享时间轴；G2 可与 H1/H2 重叠，禁止要求 G2 结束后才 close；zero-duration 有冻结原因，负时长禁止。
+- Workspace fallback 使用非反馈两阶段合同：先锁定 geometry candidate，后生成 `DEVELOPMENT_TEACHER_WORKSPACE_ONLY` 并做 coverage validation；validation 只能 PASS/block，不能移动 anchor 或修改 mode。
+- Shared fields 9 项、mode-specific allowed 6 项、mode-specific forbidden safety/success fields 5 项均精确；旧 S0–S6 到 G/H 映射 7/7 完整，旧合同标为 preserved/superseded/not-used-by-Attempt-3。
+- Dependency DAG 14 nodes/24 edges 独立验证无环；6 条禁止反馈边不存在。Skill budget 使用 `handoff-pregrasp` critical-path elapsed time，禁止把重叠 G/H duration 相加；继承 R0 +20/+100 authority。
+- Independent validator 不导入 builder，33/33 checks PASS，failed checks=0。
+- 15 个要求文件精确；manifest 登记 14/14 非 manifest 文件与 4/4 protocol 文件哈希，canonical self-hash PASS。
+- A1a numerical rows/threshold/simulator/env.step/provider/Candidate/A1c/F4-A2/Critic/failure-parent/rescue 共 11/11 counters 为 0；Attempt-3 executed=false。
+
+**Artifacts:**
+- R1 protocol SHA256=`2d82a7d1b5709d770bb4bb062370ef0dbe1d0323772f032ff51e4f24056f3927`。
+- Attempt-3 protocol SHA256=`c3c309bb00273fe7f19a252b6eb4ed602f13e6bf60a6f5c0dd88c1beb13979b6`。
+- R1 report SHA256=`1d868735fafc27aeb4bceb4ba38b8650c205a33618a5f44464dbc11c78c1ed7e`。
+- Independent validation SHA256=`3ee804bd0a9b76d11b195285031e0836d78a228bd1007b8d0d3ab0121007b759`。
+- Manifest file SHA256=`afd8a5cf77c87b2546cc354ca7bf1b984e7b8cc18833a1f8da80b304b353053b`；embedded canonical SHA256=`78a353cde45b4985b6f036034c0d029ed99a7d7fede196f3816cdea55a7b1df5`。
+
+**Decisions:**
+- Attempt-2 blocker 永久保留，不重写为 PASS；其结论被解释为旧串行/open-command pregrasp contract 不支持成功的 preclose 模式，而不是 A1a 或 OCS-C3G 失败。
+- Mode classification 只由原始 first-close/first-contact 时间关系决定；pregrasp、threshold、failure-parent、rescue 与 skill budget 均不得反馈修改 mode 或事件。
+- Final route=`F4_A1B_R1_EVENT_FACTORIZED_PROTOCOL_PASS`。
+
+**Known limitations:**
+- R1 只冻结协议；没有验证 row0/row4 的实际 mode、geometric anchor、stable grasp/lift 或任何共享阈值。
+
+**Blockers:**
+- None for R1 protocol revision.
+
+**Next task:**
+- `F4_A1B_CALIBRATION_ATTEMPT_3_AUTHORIZED_NOT_RUN`。立即停止；不得自动执行 Attempt-3 或 A1c。
+
+---
+
+### 2026-07-18 — F4-A1b Calibration Attempt-3 blocked by drop/slip self-contradiction
+
+**Task ID:** F4-A1b Calibration Attempt-3
+**Status:** BLOCKED / `F4_A1B_BLOCKED_CALIBRATION_SELF_CONTRADICTION`
+**Goal:** 立即应用 R1 event-factorized protocol 到 row0/row4 canonical sources；共享规则全部覆盖才发布阈值并授权 A1c。
+
+**Files changed:**
+- `F4_A1B_ATTEMPT_3_EXECUTION_PROTOCOL.json`
+- `c3g/experiments/f4_a1b_attempt_3.py`
+- `scripts/run_f4_a1b_attempt_3_independent_validation.py`
+- `tests/test_f4_a1b_attempt_3.py`
+- `outputs/f4_a1b_threshold_calibration_attempt_3/*`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f4_a1b_attempt_3.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m c3g.experiments.f4_a1b_attempt_3
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f4_a1b_attempt_3_independent_validation.py
+```
+
+**Test results:**
+- Formal T0 commit=`45e1f739e0a9a433764a020fd623ae8e74fa872f`；Attempt-3 unit tests 3/3 PASS。
+- Input/source lock PASS：A1a 657-file manifest canonical/files exact；R1 report/validation/manifest/protocol hashes exact；只数值解码 row0/repeat0 与 row4/repeat0，noncanonical/failure-parent=0。
+- Mode resolved=2/2：row0=`OPEN_CONTACT_THEN_CLOSE`（contact=37, close=38），row4=`PRECLOSE_THEN_CONTACT`（close=36, contact=46）。
+- Event-factorized geometric pregrasp resolved=2/2：row0 search-end/anchor=36/36；row4=35/35。移除 open-command requirement 后 row4 blocker 已解除。
+- Stable grasp/initial lift/stable-lift endpoint/handoff 均 2/2：row0=`54/54/70/80`，row4=`53/53/70/80`；两者 endpoint reason 均为 transport onset B；G3 zero-duration 合法登记。
+- 冻结 jitter calibration interval=`first stable grasp → stable-lift endpoint`；最终 replay interval=`first stable grasp → handoff`。共享 provisional tolerance：translation=`0.008393272735025327 m`、rotation=`0.13919085162388603 rad`、vertical regression=`0.002 m`、contact loss=3 steps。
+- Final replay 发现 row0 timesteps 73–80 共 8 个 false-positive intervals：73 为 rotation；74–80 为 translation+rotation。row4 false positives=0。
+- 正式路线=`F4_A1B_BLOCKED_CALIBRATION_SELF_CONTRADICTION`；独立实现复算 modes、anchors、landmarks、quantiles 与 false-positive timesteps，15/15 checks PASS。
+- 原子发布 gate PASS：10 个 provisional diagnostic thresholds 被保存用于诊断，但 formal thresholds published=0，`resolved_thresholds={}`；workspace/continuity/skill budget 未继续计算，A1c authorized=false，automatic retry=false。
+- 20 个产物精确；manifest 登记 19/19 non-manifest hashes，canonical self-hash PASS；12/12 simulator/provider/failure-parent/Candidate/A1c/F4-A2/Critic/heldout/rescue/noncanonical runtime counters 为 0。
+
+**Artifacts:**
+- Report SHA256=`ca65e2c3d281cfdf5f7ee7492fc341c352652c4a54d4f47164fa23824a6ceb1b`。
+- Independent validation SHA256=`946c259feffb4fd83e21e4feda46efa832f53d68a5edbbdf424c2452a54ef8d2`。
+- Manifest file SHA256=`b3d59842b4d38420e7ed78dabb7f3ff146c82d1fcef1c1c2a60a5d05d7875f2b`；embedded canonical SHA256=`f15adf07dec3eb746fb2575af101eef0f3509e70f012b5f3541452adc8c7af2b`。
+
+**Decisions:**
+- 不扩大 calibration interval、不调整 quantile/margin、不删除 row0 73–80 区间来追求 PASS。
+- R1 已成功解决 preclose mode 与 geometric pregrasp；当前 blocker 是 calibration-support（止于 endpoint）与 validation-support（延伸至 handoff）不一致，不是 event-factorization、A1a success 或 simulator failure。
+- 不构建 A1c skill graphs，不进入 task5 Generator，不训练 Critic。
+
+**Known limitations:**
+- Workspace、continuity、skill budget 和正式 thresholds 未发布；月底 C3G-ESG 总目标仍在途。
+
+**Blockers:**
+- 继续需要一次显式、有限的 drop/slip support-consistency recovery authority；必须预先冻结 calibration/replay support，不能基于 row0 数值调 margin。
+
+**Next task:**
+- 等待是否授权一次有限恢复：保持 quantile/margins 不变，仅使成功 jitter calibration support 与最终 replay support 一致；未经授权不得运行 Attempt-4、A1c 或 Generator。
+
+---
+
+### 2026-07-18 17:18 — F4-A1a independent validation recovery attempt-4 duplicate-authorization audit
+
+**Task ID:** F4-A1a independent validation recovery attempt-4
+**Status:** DONE / PASS（既有正式执行未重复运行）
+**Goal:** 核对当前授权是否尚待消费；若已消费，则禁止重复正式 validator，并复核完成证据完整性。
+
+**Files changed:**
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f4_a1a_validation_recovery.py tests/test_f4_a1a_validation.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python - <<'PY'
+# read-only schema-aware completion / validation / manifest / failure-archive audit
+PY
+```
+
+**Test results:**
+- 当前权威事实表明 attempt-4 已于 2026-07-18 14:49 正式执行并消费授权；未再次运行正式 validator、simulator 或 provider。
+- 仓库回归测试=`3/3 PASS`。
+- schema-aware 外部只读审计=`10/10 PASS`：completion status、attempt-4 protocol status、101/101 独立 checks、最终 manifest canonical/files exact、attempt-3 failure archive canonical/files exact、历史失败保留、recovery simulator/provider 均为 0。
+- 第一次临时审计因误用 `checks_passed/checks_total` 顶层字段和 provider 计数字段路径得到 7/9；检查表达式按实际 schema 修正后为 10/10。该临时结果不是正式 validator 结果、未修改任何 artifact，也未触发重跑。
+
+**Artifacts:**
+- 继续沿用 immutable `F4_A1A_COMPLETION.json`、`outputs/f4_a1a_raw_success_collection/F4_A1A_INDEPENDENT_VALIDATION.json`、`F4_A1A_MANIFEST.json` 与 `validation_failures/attempt-3/`；未产生新的正式实验 artifact。
+
+**Decisions:**
+- 一次授权不得被重复消费；本次消息视为对已完成任务的重复授权，不创建 attempt-5，也不覆盖 attempt-4。
+- F4-A1a 最终状态保持 `F4_A1A_RAW_SUCCESS_COLLECTION_PASS`，其后已完成的 F4-A1b 工作不回滚。
+
+**Known limitations:**
+- 月底总目标尚未完成；F4-A1b Attempt-3 仍因 `DROP_SLIP_SELF_CONTRADICTION` fail-closed。
+
+**Blockers:**
+- F4-A1a 无 blocker。当前路线 blocker 仍是尚未获得显式授权的 F4-A1b 有限 support-consistency recovery。
+
+**Next task:**
+- 等待是否授权一次 F4-A1b-R2：仅把成功 jitter calibration support 与 final replay support 统一为 first stable grasp→handoff，保持 0.99 quantile 和全部 margins 不变；若仍失败则停止该本地 skill-graph 路线。
+
+---
+
+### 2026-07-18 17:19 — F4-A1b-R2 authorization gate blocked audit
+
+**Task ID:** F4-A1b-R2 support-consistency recovery
+**Status:** BLOCKED / AUTHORIZATION REQUIRED
+**Goal:** 在不越权修改 Attempt-3 冻结协议的前提下，判断能否继续正式恢复和下游 C3G-ESG 路线。
+
+**Files changed:**
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+git status --short --branch
+git log -3 --oneline
+```
+
+**Test results:**
+- Worktree clean；HEAD=`40b3834`。
+- F4-A1b Attempt-3 的 `DROP_SLIP_SELF_CONTRADICTION` 证据与前两次授权请求保持不变；本回合仍无 F4-A1b-R2 明确授权。
+- 未运行 Attempt-4、A1c、Generator、Critic、simulator 或 provider。
+
+**Artifacts:**
+- 无新实验 artifact；仅记录授权门状态。
+
+**Decisions:**
+- support interval 属于 Attempt-3 的冻结科学合同；即使建议修改很小，也不得把 F4-A1a 的重复授权解释为 F4-A1b-R2 授权。
+- 同一阻塞条件已连续三个 goal turns 出现；按 goal blocked audit 规则将当前总目标标记为 blocked，等待用户恢复授权。
+
+**Known limitations:**
+- 这不是方法负结果，也不是 F4-A1b-R2 执行失败；只是尚未获准执行恢复。
+- C3G-ESG 月底总目标未完成。
+
+**Blockers:**
+- 缺少精确授权：`授权执行 F4-A1b-R2 support-consistency recovery：仅将成功 jitter calibration support 与 final replay support 统一为 first stable grasp → handoff，保持 0.99 quantile 和全部 margins 不变，并运行一次 Attempt-4；若仍失败，立即停止该本地 skill-graph 路线。`
+
+**Next task:**
+- 收到上述授权后，将 resumed blocked audit 视为新起点，先冻结 R2 source/protocol hashes，再只运行一次 Attempt-4 并独立验证。
+
+---
+
+### 2026-07-18 17:33 — F4-A1b-R2 support-consistency recovery authorized and T0 prepared
+
+**Task ID:** F4-A1b-R2 Support-Consistency Recovery Attempt-4
+**Status:** AUTHORIZED NOT RUN / T0 PREPARED
+**Goal:** 仅把 success jitter calibration support 与 replay support 统一为 first stable grasp→handoff，保持 0.99 quantile 与全部 margins 不变，并冻结单次 Attempt-4。
+
+**Files changed:**
+- `protocols/F4_A1B_R2_SUPPORT_CONSISTENCY_RECOVERY.{json,md}`
+- `F4_A1B_ATTEMPT_4_EXECUTION_PROTOCOL.json`
+- `c3g/experiments/f4_a1b_attempt_4.py`
+- `scripts/run_f4_a1b_attempt_4_independent_validation.py`
+- `tests/test_f4_a1b_attempt_4.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m py_compile c3g/experiments/f4_a1b_attempt_4.py scripts/run_f4_a1b_attempt_4_independent_validation.py tests/test_f4_a1b_attempt_4.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f4_a1b_attempt_4.py
+```
+
+**Test results:**
+- Explicit authorization exact；resumed blocked audit 从本回合重新计数。
+- Pre-T0 unit tests=`3/3 PASS`：R2 frozen-statistic contract exact、两 source support 均为 stable→handoff inclusive、相同 support replay 在无 threshold/margin adaptation 下为 0/0 triggers。
+- Numeric allowlist 仍仅 row0/repeat0 与 row4/repeat0；failure parent、candidate、rescue outcome、simulator/provider 均未访问。
+- Fresh Attempt-4 final/tmp output paths required；automatic retry=false。
+
+**Artifacts:**
+- R2 protocol SHA256=`bb0a5f7e...99ffc0`。
+- Attempt-4 builder SHA256=`ce87dbba...44bddf`；independent validator SHA256=`87c37ef7...c490d`；tests SHA256=`e0c97627...2914f`。
+- Attempt-3 report/validation/manifest hashes固定为 `ca65e2c3...ceb1b` / `946c259f...ef8d2` / `b3d59842...75f2b`，历史失败不覆盖。
+
+**Decisions:**
+- 唯一科学合同变更是 calibration support endpoint 从 stable-lift endpoint 改为 handoff；reference、quantile method、0.001 m / 1 degree / 0.002 m margins 与 3-step contact-loss window 均不变。
+- PASS 后发布冻结的 10 thresholds、development-teacher workspace、continuity 与 event-factorized skill budget；A1c 仍不在本次授权内。
+- FAIL 时发布 `STOP_C3G_LOCAL_SKILL_GRAPH_ROUTE`，阈值 withheld，A1c/Generator/Critic=0。
+
+**Known limitations:**
+- 本记录仅是 T0；正式 Attempt-4 和 independent validation 尚未运行。
+
+**Blockers:**
+- 无；待 clean committed T0 后执行唯一正式命令序列。
+
+**Next task:**
+- 提交 T0，随后依次运行 formal unit tests、Attempt-4 builder 和独立 validator；任何 crash/fail 均不自动重试。
+
+---
+
+### 2026-07-18 17:35 — F4-A1b-R2 Attempt-4 calibration pass
+
+**Task ID:** F4-A1b-R2 Support-Consistency Recovery Attempt-4
+**Status:** DONE / `F4_A1B_THRESHOLD_CALIBRATION_PASS`
+**Goal:** 单次执行 support-consistent calibration；若仍失败则停止本地路线，否则发布完整 A1b calibration closure。
+
+**Files changed:**
+- `F4_A1B_COMPLETION.json`
+- `outputs/f4_a1b_threshold_calibration_attempt_4/*`（20 files）
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f4_a1b_attempt_4.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m c3g.experiments.f4_a1b_attempt_4
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f4_a1b_attempt_4_independent_validation.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f4_a1b_attempt_4.py tests/test_f4_a1b_attempt_3.py tests/test_f4_a1b_r1_protocol.py
+```
+
+**Test results:**
+- Formal sequence executed exactly once from T0 commit `2cb82b39fd6720b6659b58bd1fda6d599426bf51`; no retry，exit=0；formal unit tests=`3/3 PASS`。
+- Calibration/replay closed support 均为 first stable grasp→handoff；0.99 linear quantile、translation 0.001 m、rotation 1 degree、vertical 0.002 m margins 与 contact loss=3 steps 全部未变；adaptation performed=false。
+- Drop/slip replay triggers：row0=`0`，row4=`0`；Attempt-3 的 row0 timesteps 73–80 历史 false-positive 证据仍保留。
+- Formal thresholds published=`10`；两 source modes、pregrasp、stable grasp、stable lift、handoff 与 cross-source coverage 全部 PASS。
+- Independent validator 不 import Attempt-4 builder，独立复算 landmarks、thresholds、support replay、workspace、continuity 与 budget：`17/17 PASS`。
+- 外部 manifest/source-lock/runtime audit=`13/13 PASS`；相关回归=`12/12 PASS`；runtime zero counters=`12/12`。
+- Manifest exact：20 total files，19/19 non-manifest hashes exact，canonical self-hash PASS。
+
+**Artifacts:**
+- Report SHA256=`e3e0d2f54a807b1d94408199f40749b1f2a323f05f1c9d75ee80847ba7e1777c`。
+- Independent validation SHA256=`fc63ec8b0160e69f3e01245b0346752ea10ac092bb6451ba09fec98edb8d37bf`。
+- Manifest file SHA256=`1ec7dfc937949bcbfbb7c187506a3381e74001b9773af824b3c90c33ad80615a`；embedded canonical SHA256=`bd2acfffbd021a29e64ddb8174e026f0e5c9d81b0e821d4b99a838f058a537e4`。
+- Resolved thresholds SHA256=`d20d8678...5b64b`；workspace=`7e381325...3e56d`；continuity=`38b25329...9f171`；skill budget=`2348006a...c008`。
+- Development-teacher workspace diagonal=`0.4395074201231617 m`；connector upper bound=`161`，maximum mode duration=`45`，corrective skill=`206`，required remaining horizon=`326` actions。
+
+**Decisions:**
+- R2 PASS，故不触发 `STOP_C3G_LOCAL_SKILL_GRAPH_ROUTE`。
+- 10 thresholds 正式发布；A1b closure 完成。support-consistency change 没有修改任何 quantile/margin，也没有读取 failure parent/candidate/rescue outcome。
+- 本次授权只覆盖 Attempt-4；A1c templates built=0，Generator=0，Critic=0。不得把 A1b PASS 自动解释为 A1c execution authorization。
+
+**Known limitations:**
+- Workspace 仅为 `DEVELOPMENT_TEACHER_WORKSPACE_ONLY`，不是 robot-global workspace claim。
+- 稀疏 row0/row4 skill graphs 尚未构建；月底 C3G-ESG 总目标仍在途。
+
+**Blockers:**
+- F4-A1b 无 blocker。下一阶段需要显式 F4-A1c object-centric sparse skill-bank build 授权。
+
+**Next task:**
+- 等待授权 F4-A1c：仅从 row0/row4 已锁定 landmarks 建立两个稀疏 source skill graphs，保留 pregrasp/alignment/contact/stable grasp/initial lift/handoff 与 close onset/closing/hold/release，不复制 dense actions、不运行 Generator。
+
+---
+
+### 2026-07-18 17:48 — F4-A1c sparse skill-bank authorized and T0 prepared
+
+**Task ID:** F4-A1c sparse object-centric skill-bank build
+**Status:** AUTHORIZED NOT RUN / T0 PREPARED
+**Goal:** 从 row0/row4 锁定 landmarks 构建两个严格稀疏、对象中心、事件因子化图，并禁止 dense actions、Generator 与 Critic。
+
+**Files changed:**
+- `protocols/F4_A1C_SPARSE_SKILL_BANK_PROTOCOL.{json,md}`
+- `F4_A1C_EXECUTION_PROTOCOL.json`
+- `c3g/experiments/f4_a1c_sparse_skill_bank.py`
+- `scripts/run_f4_a1c_sparse_skill_bank_independent_validation.py`
+- `tests/test_f4_a1c_sparse_skill_bank.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m py_compile c3g/experiments/f4_a1c_sparse_skill_bank.py scripts/run_f4_a1c_sparse_skill_bank_independent_validation.py tests/test_f4_a1c_sparse_skill_bank.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f4_a1c_sparse_skill_bank.py
+```
+
+**Test results:**
+- Explicit authorization exact；pre-T0 tests=`3/3 PASS`。
+- 每 graph exact geometry nodes=`6`、gripper nodes=`4`；row0/row4 coupling 分别为 CONTACT_THEN_CLOSE / PRECLOSE_THEN_CONTACT；combined DAG 2/2 acyclic。
+- 两 template skill-parameter fingerprints distinguishable；stored numeric actions=0，stored source steps=0。
+- Numeric allowlist 仅 row0/repeat0 与 row4/repeat0；A1a repeat exact 是输入门，非 canonical repeat 不数值解码。
+
+**Artifacts:**
+- Sparse protocol SHA256=`6a8b3424...5f004`；legacy dense A1c protocol SHA256=`138cc985...fc5d` 保留不改写。
+- Builder SHA256=`a22cb560...cb67d`；independent validator=`2c01fbc4...66975`；tests=`9b28183d...be824`。
+
+**Decisions:**
+- 最新明确授权 supersede 旧协议中 `executed_action_row_indices`、`event_aligned_object_frame_trajectory` 与 S0–S6 dense segmentation 字段；旧协议作为历史合同永久保留。
+- 每个 geometry node 只存一个 event-locked `T_bowl_eef`；edge 只存 closed-loop target intent、event termination 与 sparse timeout。
+- 本授权 Generator/Critic runs=0；A1c PASS 也不得自动执行 task5 branches。
+
+**Known limitations:**
+- 本记录仅 T0 preparation；formal builder/validator 尚未运行。
+
+**Blockers:**
+- 无；待 clean committed T0 后单次执行。
+
+**Next task:**
+- 提交 T0，运行 formal tests、builder、independent validator 各一次；不得 retry。
+
+---
+
+### 2026-07-18 17:50 — F4-A1c sparse object-centric skill bank pass
+
+**Task ID:** F4-A1c sparse object-centric skill-bank build
+**Status:** DONE / `F4_A1C_SPARSE_OBJECT_CENTRIC_SKILL_BANK_PASS`
+**Goal:** 建立 row0/row4 两个 sparse source graphs，严格限制节点和 payload，并完成独立验证。
+
+**Files changed:**
+- `F4_A1C_COMPLETION.json`
+- `outputs/f4_a1c_sparse_object_centric_skill_bank/*`（9 files）
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f4_a1c_sparse_skill_bank.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m c3g.experiments.f4_a1c_sparse_skill_bank
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f4_a1c_sparse_skill_bank_independent_validation.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f4_a1c_sparse_skill_bank.py tests/test_f4_a1b_attempt_4.py tests/test_f4_a1b_r1_protocol.py
+```
+
+**Test results:**
+- Formal build sequence exactly once from T0=`54cc8b951e2f0dc7649991bc1dd4c9a2c3f3ca9a`；no retry，exit=0；formal tests=`3/3 PASS`。
+- Templates=`2/2`；每图 exact geometry nodes=`6`（pregrasp/alignment/contact/stable grasp/initial lift/handoff）和 gripper nodes=`4`（close onset/closing/hold/release）；total sparse nodes=`20`。
+- 12/12 isolated object-frame `T_bowl_eef` targets valid SE(3)，landmark values 与 canonical raw rows exact；object frame=bowl。
+- row0 mode/coupling=`OPEN_CONTACT_THEN_CLOSE` / CONTACT_THEN_CLOSE；row4=`PRECLOSE_THEN_CONTACT` / PRECLOSE_THEN_CONTACT。
+- 两 combined graphs 2/2 acyclic；template fingerprints distinct；bank fingerprint=`5a32c746...a2701`。
+- Dense payload audit：forbidden keys absent，numeric actions=0，stored source steps=0，dense pose trajectory=false。
+- Independent validator 不 import builder：`20/20 PASS`；外部 source-lock/manifest/schema/dense audit=`17/17 PASS`；相关回归=`12/12 PASS`；runtime zero counters=`11/11`。
+- Manifest exact：9 total files，8/8 non-manifest hashes exact，canonical self-hash PASS。
+
+**Artifacts:**
+- Report SHA256=`272026dde85f69d932b5d0164ba559c02a20b1b57713c869ac1e544fdd23bf49`。
+- Independent validation SHA256=`0ad3c84dcbfe2ee7927ff77f0b0d931fdf9d8a0374873d2c582feba124a559d6`。
+- Manifest file SHA256=`148b0e14afcbcadc4c0a2afaf8a5eab786fff0b4756b904d3acfc5f0679d262a`；embedded canonical=`8a85e4fcd2279ca25e5023f9958a5212ef870b864c11c084d1a4df62d12cd22a`。
+- row0 graph SHA256=`ea066ee2...edaab`；row4=`983b5f9d...1bb1a`；bank index=`1ba41a4b...1233b`。
+
+**Decisions:**
+- F4-A1c sparse bank 正式 PASS；旧 dense A1c protocol 保留，但被本次明确授权在冲突字段上 supersede。
+- Graph 只表达 sparse targets、closed-loop SE(3) intent、event termination、symbolic gripper phases 与 event dependencies，不是完整动作重放。
+- Generator runs=0、candidate branches=0、Critic runs=0；不得自动开始 task5。
+
+**Known limitations:**
+- 目前只证明 source graph extraction 完整性与稀疏性，尚未证明对 failure parents 的可执行 rescue opportunity。
+- 月底 C3G-ESG 总目标仍在途。
+
+**Blockers:**
+- A1c 无 blocker。task5 Generator Go/No-Go 需要单独授权，并须预注册 4 parents × K8 × 3 repeats=96 branches 与硬门。
+
+**Next task:**
+- 等待 task5 Generator protocol/rollout 授权：Base retained；2 source templates 与 mode/pregrasp/contact/wrist/hold/lift variants；same-parent 4×8×3；hard gates stable rescue≥1/4、Opportunity@8≥25%、mean effective K≥5；0/4 则 `STOP_C3G_LOCAL_RECOVERY_ROUTE` 且 Critic 禁止。
+
+---
+
+### 2026-07-18 18:07 — task5 Generator Go/No-Go preregistration and implementation
+
+**Task ID:** task5 Generator Go/No-Go
+**Status:** IN PROGRESS / PREREGISTERED / T0 PENDING
+**Goal:** 冻结 4 个已验证 failure parents × K=8 × 3 repeats，建立 development-only privileged object-pose closed-loop SE(3) executor、硬门复算与独立验证路径。
+
+**Files changed:**
+- `protocols/F4_TASK5_GENERATOR_GO_NO_GO_PROTOCOL.{json,md}`
+- `c3g/experiments/f4_task5_generator.py`
+- `scripts/run_f4_task5_generator.py`
+- `scripts/validate_f4_task5_generator.py`
+- `tests/test_f4_task5_generator.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m py_compile c3g/experiments/f4_task5_generator.py scripts/run_f4_task5_generator.py scripts/validate_f4_task5_generator.py tests/test_f4_task5_generator.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f4_task5_generator.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f4_task5_generator.py tests/test_f4_a1c_sparse_skill_bank.py tests/test_f4_a1b_attempt_4.py
+git diff --check
+```
+
+**Test results:**
+- task5 unit tests=`4/4 PASS`；task5+A1c+A1b Attempt-4 regression=`10/10 PASS`；py_compile 与 whitespace audit PASS。
+- K8 在读取任何 task5 outcome 前冻结；Base 固定 index 0；其余 7 个候选只来自 row0/row4 两个已锁定 sparse graphs 及 mode/pregrasp/contact/wrist/hold/lift variants。
+- 合成 hard-gate tests 覆盖 1/4 rescue PASS、0/4 `STOP_C3G_LOCAL_RECOVERY_ROUTE`、repeat 漂移 fail-closed；Opportunity@8 分母固定为全部 4 个预注册 verified-failure parents。
+- Closed-loop action unit test 验证 translation/rotation 单步上界；执行器每 environment step 重算 `T_world_bowl_current @ T_bowl_eef_node_variant`，contact/stable grasp/lift/handoff 均事件终止。
+
+**Artifacts:**
+- Scientific protocol SHA256=`b935590f89fc1f40982db8c51931e2bec8ef8d79f84eabb64a20f3f4ac975b03`。
+- Runner SHA256=`c6f5cae808d85c26541b15a421a2c1985d5fcfcb9b3cfd21abdc0039a20e8c23`；independent validator=`4603d71f618114e6f74512516a67e473f5599c221e43b27ffcd0d1472d0bb901`；tests=`d6a3534709897119ef254aaa8ce2228a95666b524b5200ca787d3e788b637d16`。
+
+**Decisions:**
+- Exact execution order frozen: parent `[1,2,3,5]` → candidate `[0..7]` → repeat `[0,1,2]`，共 96 branches；禁止 outcome-guided tuning 与 automatic retry。
+- Stable success 定义为同 parent/candidate 的 3/3 terminal success 且预注册 exact fields 全相同；hard gates 为 stable rescue≥1/4、Opportunity@8≥25%、mean effective K≥5。
+- Critic authorization=false。若 stable rescue=0/4，正式路线必须立即发布 `STOP_C3G_LOCAL_RECOVERY_ROUTE`。
+
+**Known limitations:**
+- 本记录仅 preregistration/implementation；尚未生成 execution lock，也未运行任何正式 branch。
+
+**Blockers:**
+- 无；下一小任务是 source-lock commit、execution protocol、clean T0 preflight。
+
+**Next task:**
+- 提交 preregistered sources，生成 execution lock，完成 clean T0；T0 全绿后仅执行一次 96-branch workload。
+
+---
+
+### 2026-07-18 18:11 — task5 Generator Go/No-Go T0 input/code/service lock
+
+**Task ID:** task5 Generator Go/No-Go T0
+**Status:** DONE / PASS
+**Goal:** 在任何正式 branch 前锁定 scientific protocol、33 个输入/源码文件、4 个 canonical parents、A1c bank 与 live frozen π0.5 service。
+
+**Files changed:**
+- `F4_TASK5_GENERATOR_EXECUTION_PROTOCOL.json`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+python - <<'PY'
+# recompute all locked_input_sha256 and locked_source_sha256
+PY
+git diff --check
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 /home/yixiuhong/.conda/envs/pi0lerobot/bin/python - <<'PY'
+from pathlib import Path
+from c3g.experiments.f4_task5_generator import verify_t0
+print(verify_t0(Path.cwd()))
+PY
+```
+
+**Test results:**
+- T0=`18/18 PASS`；locked files=`33/33 exact`；worktree clean；formal output/work paths fresh。
+- Four canonical parents exact；A1c completion PASS、manifest canonical、8/8 non-manifest files exact；K8 Base-first descriptors unique。
+- Workload exact=`4×8×3=96`；hard gates exact；automatic retry=false；Critic forbidden。
+- Frozen policy health=healthy，PID=`656874`，protocol=`c3g_frozen_policy_v3`，identity SHA256=`ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64`。
+
+**Artifacts:**
+- Source-lock commit=`26bfc5dbb9c0fa9a5f2aa52c75e128f842d5f6d7`；execution-lock commit=`eb1ffd2f02c889b77a8318459b78d480033b99e6`。
+- Execution protocol=`F4_TASK5_GENERATOR_EXECUTION_PROTOCOL.json`。
+
+**Decisions:**
+- 下一次 formal command 是本授权唯一一次运行；任何异常都 fail-closed，禁止自动 retry。
+- T0 未调用 inference，formal branch count 仍为 0。
+
+**Known limitations:**
+- T0 只证明执行资格与输入完整性，不是 rescue 结果。
+
+**Blockers:**
+- 无。
+
+**Next task:**
+- 提交本 T0 记录，重新确认 clean T0，然后执行 96 branches exactly once；完成后运行独立 validator。
+
+---
+
+### 2026-07-18 20:20 — task5 formal 96 branches complete; independent validation attempt-1 failed
+
+**Task ID:** task5 Generator Go/No-Go formal run + independent validation attempt-1
+**Status:** IN PROGRESS / RAW PASS / VALIDATION ATTEMPT-1 FAILED PRESERVED
+**Goal:** 执行唯一一次 96-branch workload 并独立复算完整性与 hard gates。
+
+**Files changed:**
+- `outputs/f4_task5_generator_go_no_go/*`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MUJOCO_GL=glx PYOPENGL_PLATFORM=glx LIBGL_ALWAYS_SOFTWARE=1 MESA_LOADER_DRIVER_OVERRIDE=llvmpipe xvfb-run -a /home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f4_task5_generator.py
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 /home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/validate_f4_task5_generator.py
+```
+
+**Test results:**
+- Formal branches=`96/96 COMPLETE`；runner report/route/manifest 原子发布，work temp removed；runner infrastructure failures=0、nondeterministic pairs=0、service drift=false、post-terminal env/provider counts=0。
+- Raw metrics：stable rescue=`2/4`，Opportunity@8=`0.5`，mean effective K=`8.0`，全部 3 个 hard gates raw PASS；Base stable success=`0/4`，Oracle@8=`2/4`。
+- Parent raw outcomes：row1 rescue（candidate1/2/5/7）；row2 no rescue；row3 rescue（candidate6）；row5 no rescue。32/32 candidate pairs stable。
+- 外层 `xvfb-run` 在 Python runner 完整发布后清理已退出 Xvfb PID，报 `kill: No such process` 并返回 wrapper exit=1；formal Python artifacts、completion log 与 96 manifests 均完整，未重跑。
+- Independent validation attempt-1：15 substantive checks PASS；`closed_loop_controller_bounds=false`，并连带 `route_and_critic_prohibition_exact=false`；validation FAIL preserved。
+- Root cause diagnosis：执行后的 float32 environment action 重构产生最大 relative overshoot=`5.026e-8`（translation absolute overshoot约 `6.65e-10 m`），而 validator 错用 `1e-12` absolute tolerance；runner 的 float64 bounded controller intent 未越界。这是 validator numeric-tolerance implementation error，不是 rollout/controller protocol drift。
+
+**Artifacts:**
+- Raw route=`TASK5_GENERATOR_GO_NO_GO_PASS`；attempt-1 validation SHA256=`ae225f7945abfb9c7f789bf4b8f65dca08786099d9dc6b6113fe58418957489a`。
+- Attempt-1 failure preserved as `F4_TASK5_INDEPENDENT_VALIDATION_ATTEMPT_1.json`；pre-recovery manifest SHA256=`8978f679ea2c57870c15a436247a57f65fd87b7a5e26381b14da23e50a4b9bac`。
+
+**Decisions:**
+- 不重跑任何 formal branch，不改 candidate/outcome/metrics；Critic remains false。
+- 只允许修复 independent validator：用 IEEE float32 execution quantization envelope 复核已执行 actions，并保留 attempt-1 failure。
+
+**Known limitations:**
+- Raw PASS 尚未独立验证，因此本记录不宣告 task5 final PASS。
+
+**Blockers:**
+- Independent validator attempt-1 tolerance bug；可在不触碰 rollout 的前提下恢复。
+
+**Next task:**
+- 锁定 validator-only recovery source，运行 attempt-2 once；若仍失败则 fail-closed，不重跑 formal workload。
+
+---
+
+### 2026-07-18 20:24 — task5 Generator Go/No-Go independently validated PASS
+
+**Task ID:** task5 Generator Go/No-Go
+**Status:** DONE / `TASK5_GENERATOR_GO_NO_GO_PASS`
+**Goal:** 完成 4 verified failure parents × K8 × 3 repeats，并独立验证 stable rescue、Opportunity@8 与 effective K hard gates。
+
+**Files changed:**
+- `F4_TASK5_COMPLETION.json`
+- `outputs/f4_task5_generator_go_no_go/*`（492 files including manifest）
+- `F4_TASK5_GENERATOR_VALIDATION_RECOVERY_PROTOCOL.json`
+- `scripts/validate_f4_task5_generator.py`
+- `tests/test_f4_task5_validator_recovery.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m py_compile scripts/validate_f4_task5_generator.py tests/test_f4_task5_validator_recovery.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f4_task5_validator_recovery.py tests/test_f4_task5_generator.py
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 /home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/validate_f4_task5_generator.py
+python - <<'PY'
+# independent final root-manifest canonical/self/file audit
+PY
+```
+
+**Test results:**
+- Validator recovery tests + task5 gate regressions=`6/6 PASS`；independent validation attempt-2=`22/22 PASS`，不 import formal runner。
+- Formal inventory exact=`96/96 branches`，coordinates/order exact；same-parent restores=`96/96`；candidate pairs=`32/32 stable`，nondeterministic=`0`。
+- Stable rescue parents=`2/4`（row1、row3）；Opportunity@8=`50%`；mean effective K=`8.0`；hard gates=`3/3 PASS`。
+- Base stable success=`0/4`；Oracle@8=`2/4`；stable-success candidate pairs=`5`：row1 candidates 1/2/5/7，row3 candidate6；terminal-success branches=`15/96`。
+- Safety/integrity：controller executed-action bounds PASS under registered IEEE float32 quantization envelope；privileged pose→policy request intersection empty；service drift=false；post-terminal env/provider counts=0；infrastructure failures=0。
+- Manifest final exact：492 total files，491/491 non-manifest hashes exact，canonical self-hash PASS。
+
+**Artifacts:**
+- Report SHA256=`8fa7c0508ea37fef5c94d4043b391d46c3cc4e523d3a0084ba33fb1002944b58`。
+- Independent validation Attempt-2 SHA256=`52bfc464004582a37fcb0ce637a787ac92d4a940d7ff0607291769d1b69cd702`；Attempt-1 failure preserved SHA256=`ae225f7945abfb9c7f789bf4b8f65dca08786099d9dc6b6113fe58418957489a`。
+- Manifest file SHA256=`0e068b96b2f105f54817cd97fbf4c428c0c1430f690db5544d91ab1a6276d8cd`；embedded canonical=`6160571e49e9fbcfde0ec274b9b1854db5b888e3cc4d34a00297fb2e76cab5f8`。
+- Metrics SHA256=`a123e479d216a8cb2ee8d9c234be3d8b824bcece6d7ef488b7a4e4e348d0f86b`；route SHA256=`51f77a657e2df593c4db25c5ff086f013e8d2bc0d8d0ee2e03bc68301358a338`。
+
+**Decisions:**
+- `STOP_C3G_LOCAL_RECOVERY_ROUTE` 不触发；task5 development Generator gate PASS。
+- `multi_task_expansion_ready_awaiting_authorization=true` 只表示下一阶段科学资格，不构成自动执行授权。
+- Critic trained=false，仍禁止训练；没有 outcome-guided tuning，也没有重跑 96 formal branches。
+
+**Known limitations:**
+- 15 个成功 branches 的 sparse skill stage 均以 TIMEOUT fail-closed，随后 frozen π0.5 continuation 达成任务；`skill_completed=0/96`。因此本结果证明的是“已注册 graph-conditioned intervention + Base continuation”具有 recovery opportunity，不证明 sparse graph 自身完成了 stable-grasp→handoff。
+- Privileged current object pose 仅为 development teacher input；本结果不是 deployable/held-out 或 multi-task claim。
+- row2、row5 的 7 个 alternatives 全部失败；rescue coverage 是 2/4，不是普遍恢复。
+
+**Blockers:**
+- task5 无 blocker。下一阶段需新的显式授权；Critic 不得由本 PASS 自动启动。
+
+**Next task:**
+- 等待 multi-task expansion 或其他后续协议授权；先处理 `skill_completed=0/96` 的科学解释/门槛，再决定是否进入 Critic 或更广评估。
+
+---
+
+### 2026-07-18 20:57 — F4-Task5 mechanism attribution preregistration and M0 implementation
+
+**Task ID:** F4-Task5 Mechanism Attribution and Matched-Control Experiment / M0
+**Status:** IN PROGRESS / M0 IMPLEMENTED NOT RUN
+**Goal:** 在不运行 simulator 的前提下审计 15 个 frozen success branches，排除 detector false negative、分类 graph progress，并仅在 repeats 一致时解锁 matched-control protocol preparation。
+
+**Files changed:**
+- `protocols/F4_TASK5_MECHANISM_ATTRIBUTION_PROTOCOL.{json,md}`
+- `c3g/experiments/f4_task5_mechanism_m0.py`
+- `tests/test_f4_task5_mechanism_m0.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m py_compile c3g/experiments/f4_task5_mechanism_m0.py tests/test_f4_task5_mechanism_m0.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f4_task5_mechanism_m0.py tests/test_f4_task5_generator.py tests/test_f4_task5_validator_recovery.py
+git diff --check
+```
+
+**Test results:**
+- M0 + task5 regressions=`9/9 PASS`；formal success inventory exact=`15 branches / 5 pairs`。
+- 15/15 success branches 仅执行 pregrasp 并在该 node TIMEOUT；timeout boundary 无 contact、无 bilateral grasp、无 stable grasp、vertical displacement `<1e-8 m`，因此冻结 physical-handoff 必要条件不成立。
+- 15/15 的 recorded pregrasp translation/rotation controller errors 均相对 parent 初始 boundary 单调降低；M0 可用该预注册 alignment metric 判断 partial graph steering。
+- M0 parser 只读取 frozen artifacts；simulator resets=0、provider requests=0。
+
+**Artifacts:**
+- Mechanism protocol SHA256=`5765379f3c0e59147f8107ddcc7d4a7a83fc2ba0b770012dc7074ad7550ffbb4`。
+- M0 source SHA256=`90ba7c02c7232ece938e39469d7c0fe19528a8efa081ac0888a2788144657b24`；tests=`92e2b1ee951e4f0ad5f6e5f770067b9affa6532ab4def62f1a85359b2ec9a1c4`。
+
+**Decisions:**
+- Boundary full EEF/bowl poses、`T_bowl_eef`、EEF distance、gripper qpos 与 bowl–ramekin contact 未存于 frozen task5 step artifacts；M0 必须明确写 `NOT_RECORDED_IN_FROZEN_TASK5_ARTIFACT`，禁止 simulator 重建或插值伪造。
+- 即使上述字段缺失，stable-grasp=false、lift≈0、handoff-clearance=false 已足以排除 physical handoff；detector false-negative 不可成立。
+- 四类 controls、blind seed base、world-frame source timestep、neutral gripper rule 与禁止项已在读取任何 control outcome 前冻结。
+
+**Known limitations:**
+- M0 尚未正式运行；本记录不发布 mechanism classification 或 M1 workload。
+
+**Blockers:**
+- 无；待 source commit 后运行一次 simulator-free M0。
+
+**Next task:**
+- 提交 M0 source，执行 M0 once；若 5 pairs 的 3 repeats mechanism label 不一致，立即发布 `TASK5_MECHANISM_NONDETERMINISTIC` 并停止 M1。
+
+---
+
+### 2026-07-18 20:59 — F4-Task5 M0 mechanism audit PASS
+
+**Task ID:** F4-Task5 Mechanism Attribution / M0
+**Status:** DONE / `TASK5_MECHANISM_M0_PASS`
+**Goal:** 只读分类 15 个成功 branches，并检验 5 个 candidate pairs 的 repeat-level mechanism consistency。
+
+**Files changed:**
+- `outputs/f4_task5_mechanism_attribution/successful_branch_inventory.jsonl`
+- `outputs/f4_task5_mechanism_attribution/successful_pair_inventory.json`
+- `outputs/f4_task5_mechanism_attribution/timeout_boundary_state_rows.jsonl`
+- `outputs/f4_task5_mechanism_attribution/mechanism_classification.json`
+- `outputs/f4_task5_mechanism_attribution/M0_INPUT_LOCK.json`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= /home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m c3g.experiments.f4_task5_mechanism_m0
+```
+
+**Test results:**
+- Original task5 manifest before/after SHA256 均为 `0e068b96...6d8cd`；96 formal branches unchanged=true。
+- Successful branches=`15`；stable-success pairs=`5`；pair repeats classification consistency=`5/5`。
+- Mechanism classification：`PARTIAL_GRAPH_STATE_STEERING=5`，detector false negative=0，no meaningful progress=0，unresolved=0。
+- Pair inventory：row1 candidates 1/2/5/7，row3 candidate6；source row0=2 pairs，row4=3；CONTACT_THEN_CLOSE=2，PRECLOSE_THEN_CONTACT=3；timeout node pregrasp=5。
+- M0 runtime：simulator resets=0，provider requests=0。
+
+**Artifacts:**
+- `successful_branch_inventory.jsonl` SHA256=`47eee0152a81fd7c28cccebfcd2c953ac7e3e0b8a7949fc73788cabeacdfe0e7`。
+- `successful_pair_inventory.json` SHA256=`cf967c732c86430f02e9606ef18589564fdb6ddace675cfcdc8a86d453002efa`。
+- `timeout_boundary_state_rows.jsonl` SHA256=`75105803f6850e9d9dbdf91d6322fe99a1e3b44433a9d9209439ddc0d81f9779`。
+- `mechanism_classification.json` SHA256=`8272cd45fd7e691e0beced9836f238b3107b6229d07e89238245b8eff4c17e89`；M0 lock=`00b2ca431703f3870c1038348f42ecf07bec8fa589e985593398d1edef8ff45a`。
+
+**Decisions:**
+- 未触发 `TASK5_MECHANISM_NONDETERMINISTIC`；M1 preparation 合法。
+- M1 新 workload 固定为 `5 pairs × 4 controls × 3 repeats = 60 branches`；不得控制原失败 pairs，原 full-graph branches 禁止重跑。
+- M0 missing boundary fields 继续显式保留，不以 controls 的新 simulator 状态回填或改写 frozen historical branches。
+
+**Known limitations:**
+- M0 partial-steering 依据是 frozen controller alignment error reduction 加后续 π0.5 success；完整 boundary poses 未记录。
+
+**Blockers:**
+- 无。
+
+**Next task:**
+- 生成 pair-specific matched-control protocol，冻结 duration、blind directions/seeds、canonical source world targets、neutral gripper rule；实现 runner/validator/tests 后完成 T0。
+
+---
+
+### 2026-07-18 21:02 — F4-Task5 M1 matched-control protocol builder ready
+
+**Task ID:** F4-Task5 Mechanism Attribution / M1 protocol freeze
+**Status:** IN PROGRESS / BUILDER READY NOT RUN
+**Goal:** 将 M0 的 5 个稳定成功 pairs 冻结为 60-branch matched-control workload，且在 control outcomes 前锁定每 pair duration、blind actions、source world target 与 neutral gripper rule。
+
+**Files changed:**
+- `protocols/F4_TASK5_MECHANISM_ATTRIBUTION_PROTOCOL.json`
+- `c3g/experiments/f4_task5_matched_protocol.py`
+- `tests/test_f4_task5_matched_protocol.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m py_compile c3g/experiments/f4_task5_matched_protocol.py tests/test_f4_task5_matched_protocol.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f4_task5_matched_protocol.py tests/test_f4_task5_mechanism_m0.py
+git diff --check
+```
+
+**Test results:**
+- Protocol/M0 tests=`6/6 PASS`；controls exact=4，planned branches=60。
+- Blind unit directions seed-deterministic，translation/rotation norm preservation PASS，不接受 object pose/graph input。
+- Repeat contract 修正为同一 pair/control 的固定 seed 在 3 repeats 共用，避免把 repeat index 人为编码为不同 treatment。
+
+**Artifacts:**
+- Updated scientific protocol SHA256=`a80c4a521faa94f7b9bf1ff9c5d26d0691c6c6d69657daa5dd2c8d3559b32ee5`。
+- Builder SHA256=`ae44c044a78adeef132bc9d155bb513079f6a15579a37c40078f200e8bb58bc6`；tests=`1fd608d46526819ce72c9fe94a5adf08385fbb2df36fc923c4adbc0fa6d94708`。
+
+**Decisions:**
+- Blind directions使用 PCG64 pair/control 固定 seed；每步精确匹配 frozen full-graph translation/rotation norms 与 gripper command。
+- World-frame replay固定读取 canonical source row0/row4 repeat0 timestep36 `T_world_eef`，不读 failure-parent bowl pose。
+- Paired significance 预注册为 one-sided exact sign test α=0.05、n=5；因 full graph 5/5，control 仅在 0/5 stable-success pairs 时显著更低。
+
+**Known limitations:**
+- Builder 尚未运行，`matched_control_protocol.json` 尚未发布。
+
+**Blockers:**
+- 无。
+
+**Next task:**
+- 提交 builder source，运行 protocol freeze once，登记 5 pair-specific control descriptors 与 60 exact coordinates。
+
+---
+
+### 2026-07-18 21:04 — F4-Task5 M1 matched-control protocol frozen
+
+**Task ID:** F4-Task5 Mechanism Attribution / M1 protocol freeze
+**Status:** DONE / FROZEN BEFORE M1 OUTCOMES
+**Goal:** 发布 exact 5-pair、4-control、3-repeat treatment descriptors。
+
+**Files changed:**
+- `outputs/f4_task5_mechanism_attribution/matched_control_protocol.json`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= /home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m c3g.experiments.f4_task5_matched_protocol
+```
+
+**Test results:**
+- Status=`FROZEN_BEFORE_M1_OUTCOMES`；pairs=5，controls=4，repeats=3，planned branches=60。
+- Pair durations exact：row1/c1=12，row1/c2=13，row1/c5=13，row1/c7=13，row3/c6=15。
+- Full-graph 3-repeat intervention prefixes exact；blind per-step translation/rotation norms 与 gripper commands exact matched。
+
+**Artifacts:**
+- Matched-control protocol SHA256=`90f209da6f60cf63eadcba9bfbb33276b89c6318f61858e643ea66b4de996b7a`；embedded fingerprint=`51e6902d331556e200d67dd189fafa548a9f594e23f76678fae83c666bdb91b0`。
+
+**Decisions:**
+- Execution order frozen为 pair `(1,1),(1,2),(1,5),(1,7),(3,6)` → controls `[hold, blind, world-frame, geometry-only]` → repeats `[0,1,2]`。
+- Original task5 manifest仍为 `0e068b96...6d8cd`；full graph rerun=false。
+
+**Known limitations:**
+- Formal control runner 尚未实现/执行。
+
+**Blockers:**
+- 无。
+
+**Next task:**
+- 实现 control runner、独立 validator、unit tests 与 execution lock；完成 T0 后单次执行60 branches。
+
+---
+
+### 2026-07-18 21:11 — F4-Task5 M1 runner and independent validator ready
+
+**Task ID:** F4-Task5 Mechanism Attribution / M1 implementation
+**Status:** IN PROGRESS / IMPLEMENTED / T0 PENDING
+**Goal:** 实现四个隔离 controls、same-parent continuation、branch manifests、独立复算与机制路线发布。
+
+**Files changed:**
+- `c3g/experiments/f4_task5_mechanism_controls.py`
+- `scripts/run_f4_task5_mechanism_controls.py`
+- `scripts/validate_f4_task5_mechanism.py`
+- `tests/test_f4_task5_mechanism_controls.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m py_compile c3g/experiments/f4_task5_mechanism_controls.py scripts/run_f4_task5_mechanism_controls.py scripts/validate_f4_task5_mechanism.py tests/test_f4_task5_mechanism_controls.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f4_task5_mechanism_controls.py tests/test_f4_task5_matched_protocol.py tests/test_f4_task5_mechanism_m0.py tests/test_f4_task5_generator.py
+git diff --check
+```
+
+**Test results:**
+- M0/protocol/control/task5 regressions=`13/13 PASS`；py_compile/whitespace PASS。
+- Control isolation contract：hold/blind 不读 object pose 或 graph；world-frame 只读 EEF current pose + frozen source world target；geometry-only 每步读 current bowl pose + pregrasp graph target。
+- Independent validator 不 import formal runner，独立复算 60 coordinates、durations、continuation、control isolation、repeat stability、method metrics、UniqueGraphRescue、contributions、route 与 manifests。
+
+**Artifacts:**
+- Runner SHA256=`d3f826af58671ef5f47a5e69a5d92c099f85c0344b437f588750602861b82cc3`；run wrapper=`1e8fa2fecac7bb9e641364185ed52fc1584f5eacee5bced586b55a1982fd4c7a`。
+- Independent validator SHA256=`c7f700ebbb8e5f61e80795c5160cde2db3b2404fa2b4aac7a5b5f9056204135c`；tests=`79bc62deb3b55bf7f84c42c951fcdbc5a52cf6738c52444fbdafff97f8411c18`。
+
+**Decisions:**
+- Control evaluation observer 可记录 object evidence，但 hold/blind/world controller action path 不消费 object evidence；world-frame controller 不调用 bowl-pose helper。
+- Geometry-only 使用统一 `OPEN_UNTIL_OBJECT_CONTACT_THEN_CLOSE`，不读取 source-specific gripper phase。
+- Formal runner 任何 branch 未达到 exact matched duration 即 fail-closed；automatic retry=false。
+
+**Known limitations:**
+- 尚未生成 execution lock；controls run=0。
+
+**Blockers:**
+- 无。
+
+**Next task:**
+- 提交 sources，生成输入/源码/service execution lock，完成 clean T0 后单次执行60 branches。
+
+---
+
+### 2026-07-18 21:14 — F4-Task5 M1 execution T0 PASS
+
+**Task ID:** F4-Task5 Mechanism Attribution / M1 T0
+**Status:** DONE / PASS
+**Goal:** 锁定 36 个 inputs/sources、原 task5 历史、M0/protocol、service 与 fresh output state。
+
+**Files changed:**
+- `F4_TASK5_MECHANISM_EXECUTION_PROTOCOL.json`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+python - <<'PY'
+# recompute 36 locked input/source hashes
+PY
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 /home/yixiuhong/.conda/envs/pi0lerobot/bin/python - <<'PY'
+from pathlib import Path
+from c3g.experiments.f4_task5_mechanism_controls import verify_t0
+print(verify_t0(Path.cwd()))
+PY
+```
+
+**Test results:**
+- Atomic T0 prerequisites=`16/16 PASS` plus aggregate PASS；36/36 locks exact；worktree clean、work path fresh、M1 output fresh。
+- Original task5 manifest exact unchanged；M0 PASS；matched protocol exact；5×4×3=60 and control order exact。
+- No outcome adaptation；automatic retry=false；Critic/Selector/tuning/new-task/new-family all zero。
+- Frozen policy health=healthy，PID=`656874`，identity SHA256=`ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64`。
+
+**Artifacts:**
+- Source-lock commit=`28cf423fc31a8170bcdf039734a9cba223a28fd2`；execution-lock commit=`497d2d17c4c3196d2bae26f6aa3cc06d5739e10e`。
+- Execution protocol=`F4_TASK5_MECHANISM_EXECUTION_PROTOCOL.json`。
+
+**Decisions:**
+- Formal M1 仅允许执行一次；任何 crash/provider drift/duration mismatch 均 fail-closed，不自动 retry。
+- Original full-graph reruns=0；本 T0 未调用 inference，control branches=0。
+
+**Known limitations:**
+- T0 不是 mechanism outcome。
+
+**Blockers:**
+- 无。
+
+**Next task:**
+- 提交 T0 事实，复核 clean T0，然后单次运行60 matched controls并监控。
+
+---
+
+### 2026-07-18 22:31 — F4-Task5 M1 matched controls and independent validation complete
+
+**Task ID:** F4-Task5 Mechanism Attribution / M1 formal execution and validation
+**Status:** DONE / INDEPENDENTLY VALIDATED / `TASK5_MECHANISM_ATTRIBUTION_INCONCLUSIVE`
+**Goal:** 按冻结的 5 successful pairs × 4 controls × 3 repeats 单次执行 60 个 matched-control branches，独立复算机制归因路线，且保持原 task5 96 branches 不变。
+
+**Files changed:**
+- `outputs/f4_task5_mechanism_attribution/*`（315 manifest-tracked files；60 control branch rows）
+- `F4_TASK5_MECHANISM_COMPLETION.json`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+DISPLAY=:99 C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MUJOCO_GL=glx PYOPENGL_PLATFORM=glx LIBGL_ALWAYS_SOFTWARE=1 MESA_LOADER_DRIVER_OVERRIDE=llvmpipe /home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f4_task5_mechanism_controls.py
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 /home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/validate_f4_task5_mechanism.py
+```
+
+**Test results:**
+- Formal matched controls=`60/60 COMPLETE`，exit 0，automatic retry=false；5/5 pairs 在每种 control 的 3 repeats 内 exact stable。
+- Full graph=`5/5 stable-success pairs, 2 rescue parents`；time-matched hold=`0/5, 0 parents`；magnitude-matched blind=`3/5, 1 parent`；world-frame replay=`3/5, 1 parent`；geometry-only=`5/5, 2 parents`。
+- 独立验证=`PASS 21/21`：独立复算 coordinates、branch content、manifests、control isolation、matched duration/continuation、repeat stability、metrics、UniqueGraphRescue、两类 contribution 与 route。提交后只读审计确认 validator 的 `checks` 映射实际为 21 项；先前记录的 20/20 是人工计数错误，未重跑 validator 或 simulator。
+- 原 task5 manifest before/after SHA256 均为 `0e068b96b2f105f54817cd97fbf4c428c0c1430f690db5544d91ab1a6276d8cd`；原 96 branches canonical/files exact。
+- Forbidden counts：formal full-graph rerun=0，automatic retry=0，Generator tuning=0，outcome-guided tuning=false，Critic=0，Selector=0，new task=0，new candidate family=0。
+
+**Artifacts:**
+- `F4_TASK5_MECHANISM_REPORT.json` SHA256=`2ae52c0df809223bd56efa75bcb2be74524dd1c7d8ae3e40f233200c78bd0c55`。
+- Independent validation SHA256=`823d5a6f2a0072aa2b0687299114279251fa97f719c7ef1120167e3604cb3045`。
+- Manifest file SHA256=`64810eb25ab84db035e791a1dd4f85141c33efbddb6c04e1a043c4106d304e08`；embedded canonical SHA256=`821eb3fa84cd1b3b50a4d2936410012b16f8370919182a519278b661ed1816c0`。
+- Completion record=`F4_TASK5_MECHANISM_COMPLETION.json`。
+
+**Decisions:**
+- M0 的 15 success branches 全部保持 `PARTIAL_GRAPH_STATE_STEERING`：skill intervention 仅到 pregrasp 后 TIMEOUT，后续 frozen Base continuation 达成 terminal success。
+- UniqueGraphRescue=`0`。hold 0/5 排除纯 delay 为充分解释，但 blind/world 各 3/5 且 geometry-only 5/5；预注册 exact paired gate 均未支持 object-centric retargeting 或 event/gripper factorization 的独立贡献。
+- 最终路线严格发布 `TASK5_MECHANISM_ATTRIBUTION_INCONCLUSIVE`；不把原 task5 Opportunity PASS 升级为 sparse graph 独立完成任务或已识别唯一有效机制。
+
+**Known limitations:**
+- n=5 stable pairs；exact paired sign test 在 alpha=0.05 下要求 control 为 0/5 才显著低于 full graph。world/blind 的 3/5 成功不能区分随机幅值、world-frame 与 object-centric 路径的充分性。
+- 所有 successful interventions 在 continuation 起点 contact/stable-grasp/lift-progress 均为 0；结果只证明短时 state steering 改变后续 frozen Base 轨迹。
+
+**Blockers:**
+- 无执行或完整性 blocker；科学归因结论为预注册的 inconclusive 终点。
+
+**Next task:**
+- 无自动后续。Critic、新任务、selector、tuning 和新候选族仍未授权且保持不运行。
+
+---
+
+### 2026-07-18 22:45 — F5 Task5 equal-budget family protocol frozen
+
+**Task ID:** F5 Task5 Equal-Budget Generator Family Evaluation / protocol freeze
+**Status:** DONE / OFFLINE ONLY / `FROZEN_AUTHORIZED_NOT_RUN`
+**Goal:** 只读审计 F4/F4-mechanism 历史并冻结 32 个 parent-candidate 坐标、300 个新 branches、blind directions、统一 gripper rule 与 hold duration authority。
+
+**Files changed:**
+- `c3g/experiments/f5_task5_family_protocol.py`
+- `tests/test_f5_task5_family_protocol.py`
+- `outputs/f5_task5_generator_family_evaluation/family_protocol.json`
+- `outputs/f5_task5_generator_family_evaluation/candidate_family_mapping.jsonl`
+- `outputs/f5_task5_generator_family_evaluation/full_graph_reuse_inventory.json`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+python -m py_compile c3g/experiments/f5_task5_family_protocol.py tests/test_f5_task5_family_protocol.py
+python -m pytest -q tests/test_f5_task5_family_protocol.py
+python -m pytest -q tests/test_f5_task5_family_protocol.py
+python -m pytest -q tests/test_f4_task5_mechanism_controls.py tests/test_f4_task5_generator.py
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= python -m c3g.experiments.f5_task5_family_protocol
+```
+
+**Test results:**
+- 首次 protocol test=`2 PASS / 2 FAIL`：实现读取不存在的 `source_init_row`，权威 source graph 字段实际为 `source_row`。失败保留；未生成 protocol，simulator/inference runs=0。
+- 修正字段后 F5 protocol tests=`4/4 PASS`；F4 regressions=`7/7 PASS`；py_compile/diff-check PASS。
+- Candidate mapping=`32/32 unique`，parents=`[1,2,3,5]`，candidate IDs=`0..7`，missing=0，extra=0，mapping outcome fields read=0。
+- Candidate 0 预注册为三个 K8 family 共用的零 intervention Base 坐标；candidate 1–7 执行 family intervention。
+- 新 workload=`96 OC + 96 world-frame + 96 blind + 12 hold = 300`；原 Full Graph=`96 read-only reuse, reruns=0`。
+- Blind 每步 translation/rotation magnitude 与对应 Full Graph action sequence 匹配；gripper change authority 保留；方向由每坐标 SHA256 seed 预先冻结。
+- Hold duration 使用每 parent 全部 7 个非 Base candidate duration 的 outcome-unfiltered median：row1=13、row2=15、row3=14、row5=89。
+
+**Artifacts:**
+- `family_protocol.json` SHA256=`209197cd18b58acb3558bb9a215ead57c8729df3b1de0e4468897b760e6dfe54`；fingerprint=`6aca732418a27aa911e970e3c9b3978c5045c55e686ddf4c28b5339cd9018204`。
+- Mapping SHA256=`90a1a76c295385c5238e6c298875b4b2bbd2983ca2e046aa71c232550f98ac60`。
+- Full Graph reuse inventory SHA256=`2fea1706ca5a046b428bf05dc1909657d50923a4776a5551cbe795309402e6e5`；96 branch manifests registered。
+
+**Decisions:**
+- Unified gripper rule 固定复用 F4 mechanism authority：`OPEN_UNTIL_OBJECT_CONTACT_THEN_CLOSE`；不使用 source-specific close timing。
+- World-frame nodes 由 source rollout 对应 landmark 的 `T_world_bowl @ variant T_bowl_eef` 在 protocol freeze 时计算；正式 action path 不读取 failure-parent object pose。
+- 本阶段没有根据 F5 outcome 创建、删除或修改任何 coordinate/family/seed/rule。
+
+**Known limitations:**
+- 当前仅冻结协议和只读历史 inventory；尚未实现或执行 formal runner/validator。
+
+**Blockers:**
+- 无。
+
+**Next task:**
+- 提交 protocol source，随后实现 300-branch runner、聚合、因果 route 和独立 validator。
+
+---
+
+### 2026-07-18 23:30 — F5 family runner and independent validator ready
+
+**Task ID:** F5 Task5 Equal-Budget Generator Family Evaluation / implementation
+**Status:** DONE / TESTED / NOT RUN
+**Goal:** 实现冻结的 300-branch family workload、family/parent/pair 聚合、paired comparisons、causal routes 与不导入 runner 的独立 validator。
+
+**Files changed:**
+- `c3g/experiments/f5_task5_family_protocol.py`
+- `c3g/experiments/f5_task5_family_evaluation.py`
+- `scripts/run_f5_task5_family_evaluation.py`
+- `scripts/validate_f5_task5_family_evaluation.py`
+- `tests/test_f5_task5_family_evaluation.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+python -m py_compile c3g/experiments/f5_task5_family_protocol.py c3g/experiments/f5_task5_family_evaluation.py scripts/run_f5_task5_family_evaluation.py scripts/validate_f5_task5_family_evaluation.py tests/test_f5_task5_family_protocol.py tests/test_f5_task5_family_evaluation.py
+python -m pytest -q tests/test_f5_task5_family_protocol.py tests/test_f5_task5_family_evaluation.py
+python -m pytest -q tests/test_f5_task5_family_protocol.py tests/test_f5_task5_family_evaluation.py tests/test_f4_task5_mechanism_controls.py tests/test_f4_task5_generator.py
+```
+
+**Test results:**
+- F5 protocol/runner/route tests + F4 regressions=`18/18 PASS`；py_compile/diff-check PASS。
+- Route unit coverage：E precedence over D when all new families fail；D generic parity；A event thresholds；B requires non-Base OC-only pair；C structured geometry exact；paired win/loss/tie/Jaccard。
+- Validator import isolation test PASS：`scripts/validate_f5_task5_family_evaluation.py` 不 import `c3g.experiments.f5_task5_family_evaluation`。
+- Runtime/simulator/inference branches=`0/300`；formal Full Graph reruns=0。
+
+**Artifacts:**
+- Protocol builder SHA256=`02b363faaa9bfb41c872e0ee9c444ea8f7992f12574112ddd46b6d8fe411dc7a`。
+- Runner SHA256=`6e2c8cf35d8fbf764bab2242fb08a653e1e93a9fb676a1b25425cb90c52efbff`；wrapper=`f327d495051827d65076024321468e8df47d21c0c47f2800f8f5a6142adb3ad3`。
+- Independent validator SHA256=`36a51c3ac97faf4da96fef8f1dce8474fbfc526571a59e28d1746c2aa00e660d`；tests=`56a5e4d45825877061bb3859cbfa86a0c3ce1e2f0b698b59566e25bf5edb717b`。
+- Amended frozen protocol file SHA256=`1cd01fe29402c3df2cdf5c2cc9c530689f9d42ba8bb10a31532254fb53a74a04`；fingerprint=`11625f8da68fdd6d7bcf3ff958eba169b3aefb06375ca5aad678da9062b227ba`。
+
+**Decisions:**
+- 在任何 F5 outcome 前将 Route C 的“接近”冻结为 rescue-parent 相同且 pair 差≤1；“明显高于 Blind”冻结为 parent 优势≥1 或 pair 优势≥2。
+- Primary route precedence 冻结为 E→D→A→B→C→INCONCLUSIVE；candidate 0 不计入 rescue-parent 或 OC-only 因果条件。
+- Geometry families 使用同一 node sequence/duration/controller 和统一 `OPEN_UNTIL_OBJECT_CONTACT_THEN_CLOSE`；OC action path 读 current bowl + graph target，World action path 只读 current EEF + frozen world target。
+- Blind 严格执行预注册 actions；Hold 使用预注册 median duration；任何 intervention 提前 terminal/duration mismatch 均 fail-closed，不执行 post-terminal action。
+
+**Known limitations:**
+- 未完成 source/input/service execution lock；本条不是 outcome。
+
+**Blockers:**
+- 无。
+
+**Next task:**
+- 提交 source，生成 execution protocol，验证 clean T0 后启动唯一一次 300-branch formal run。
+
+---
+
+### 2026-07-18 23:36 — F5 execution evidence lock created
+
+**Task ID:** F5 Task5 Equal-Budget Generator Family Evaluation / execution lock
+**Status:** DONE / LOCKED / NOT RUN
+**Goal:** 锁定 F5 protocol/mapping/reuse inventory、F4 历史、四个 parents、source graphs/landmarks、policy contract 与执行/验证源码。
+
+**Files changed:**
+- `F5_TASK5_FAMILY_EXECUTION_PROTOCOL.json`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+jq -e . F5_TASK5_FAMILY_EXECUTION_PROTOCOL.json
+python - <<'PY'
+# independently recompute every locked input/source SHA256
+PY
+sha256sum F5_TASK5_FAMILY_EXECUTION_PROTOCOL.json
+```
+
+**Test results:**
+- Locked inputs=`43/43 exact`；locked sources=`11/11 exact`；execution JSON valid；diff-check PASS。
+- Source-lock commit=`0725cdee4ba8e96cb9083c5d77ffbed1a363be51`。
+- Frozen service required PID=`656874`；identity SHA256=`ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64`。
+- Formal F5 branches=0；Full Graph reruns=0。
+
+**Artifacts:**
+- Execution protocol SHA256=`ada5c4397c93a5896abfd452ff47ecee81d89a158f153f611eb7055571e2e852`。
+
+**Decisions:**
+- T0 必须在本 execution lock 提交后、clean worktree、仅 3 个 preregistration output files、无 work directory 条件下原子通过。
+
+**Known limitations:**
+- 尚未运行 clean T0；本条不授权绕过任何 T0 check。
+
+**Blockers:**
+- 无。
+
+**Next task:**
+- 提交 execution lock，再运行 `verify_t0`；只有 PASS 才启动 formal command。
+
+---
+
+### 2026-07-18 23:38 — F5 formal execution T0 PASS
+
+**Task ID:** F5 Task5 Equal-Budget Generator Family Evaluation / T0
+**Status:** DONE / PASS / NOT RUN
+**Goal:** 在 execution lock 提交后的 clean worktree 上验证全部正式执行前置条件。
+
+**Files changed:**
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 python - <<'PY'
+from pathlib import Path
+from c3g.experiments.f5_task5_family_evaluation import verify_t0
+print(verify_t0(Path.cwd()))
+PY
+```
+
+**Test results:**
+- T0 checks=`19/19 atomic prerequisites PASS` plus aggregate `all_checks_pass=true`。
+- worktree clean；work fresh；formal output 仅包含 3 个冻结 preregistration files；branches/output summaries fresh。
+- 43 locked inputs、11 locked sources、F4 history、protocol/mapping/reuse inventory、32 coordinates、families、300 workload、unified rule、outcome-blind mapping 全 exact。
+- Forbidden counts=0；automatic retry=false；formal Full Graph reruns=0。
+- Frozen policy service healthy，PID=`656874`，identity SHA256=`ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64`。
+
+**Artifacts:**
+- T0 evidence printed from `verify_t0`；execution protocol commit=`65d1703`。
+
+**Decisions:**
+- Formal F5 仅允许执行一次；任何 crash、provider/service drift、early terminal before matched duration、restore drift 或 hash mismatch 均 fail-closed，不自动 retry。
+
+**Known limitations:**
+- T0 不是 family outcome；formal branches 仍为 0/300。
+
+**Blockers:**
+- 无。
+
+**Next task:**
+- 提交 T0 事实并复核 clean T0；随后单次运行 300 branches并按 30 秒 interval 监控 process/output progress。
+
+---
+
+### 2026-07-19 10:14 — F5 formal attempt 1 blocked after 50/300
+
+**Task ID:** F5 Task5 Equal-Budget Generator Family Evaluation / formal attempt 1
+**Status:** FAILED / PRESERVED / `F5_TASK5_FAMILY_PIPELINE_BLOCKED`
+**Goal:** 单次执行冻结的 300 个新 family branches；不重跑原 Full Graph 96。
+
+**Files changed:**
+- `F5_TASK5_FAMILY_ATTEMPT_1_FAILURE.json`
+- `outputs/f5_task5_generator_family_evaluation/F5_TASK5_FAMILY_EXECUTION_ATTEMPT_1_FAILURE.json`
+- `outputs/f5_task5_generator_family_evaluation/F5_TASK5_FAMILY_EXECUTION.log`
+- `outputs/f5_task5_generator_family_evaluation/F5_TASK5_FAMILY_MANIFEST.json`
+- `work/f5_task5_generator_family_evaluation/FAILURE.json`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+DISPLAY=:99 C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MUJOCO_GL=glx PYOPENGL_PLATFORM=glx LIBGL_ALWAYS_SOFTWARE=1 MESA_LOADER_DRIVER_OVERRIDE=llvmpipe /home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f5_task5_family_evaluation.py
+ps -o pid,etime,rss,stat,cmd -p 2258403
+find outputs/f5_task5_generator_family_evaluation/branches -name branch_summary.json
+python -c '... service health/identity read-only audit ...'
+```
+
+**Test results:**
+- Formal attempt 1 completed=`50/300`：仅 `OBJECT_CENTRIC_GEOMETRY_ONLY_K8`，row1=24、row2=24、row3=2；其他 families=0。
+- Completed outcomes：SUCCESS=12，TIME_LIMIT=38；50/50 branch manifests canonical；infrastructure_failure=0；post-terminal execution=0。
+- Last complete=`oc_geometry_only-row-03-candidate-00-repeat-1`；interrupted=`oc_geometry_only-row-03-candidate-00-repeat-2`；其 `.repeat-2.tmp` 为空。
+- Formal PID=`2258403` 与 unified exec session=`38042` 在 conversation/session transition 中被终止；process exit code 无法恢复。`write_stdin` 返回 unknown process id；未启动第二 runner。
+- 中断后 frozen service 仍 healthy，PID=`656874`，identity SHA256=`ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64`；不是 provider/service drift。
+- F4 Task5 manifest 仍为 `0e068b96b2f105f54817cd97fbf4c428c0c1430f690db5544d91ab1a6276d8cd`；F4 mechanism manifest 仍为 `64810eb25ab84db035e791a1dd4f85141c33efbddb6c04e1a043c4106d304e08`。
+- automatic retry=false；retry count=0；formal Full Graph reruns=0；Critic/Selector/tuning/new-task/new-source all zero。
+
+**Artifacts:**
+- Root failure record SHA256=`e701a2e1afb50d155a67024561f6ba47398c542da711a9f7ed58dc609be0086e`。
+- Output failure record SHA256=`f17a327c7933fca702fe7529d76d9ca8e70636ca5d01ce9c854723260b11b995`。
+- Partial blocked manifest file SHA256=`164d6244cbc949ff6d77847511f7d74da37f99a575a2d1ee81a0ab20cbf95c3b`；embedded canonical SHA256=`7274c8eb36270dcc1eab5c37ccecdccd9ff35285e9ae816dc2109d4729a240b5`；205 files registered。
+
+**Decisions:**
+- Failure mechanism=`EXTERNAL_EXEC_SESSION_TERMINATION`；不是 scientific route、simulator failure、provider timeout 或 service identity drift。
+- 按预注册 `automatic retry=false`，不得自动重启、不得删除 50 个已完成 branches、不得将 50/300 聚合为 family-level route。
+- Scientific route=`NOT_COMPUTABLE_INCOMPLETE_50_OF_300`；independent validation=`NOT_RUN_INCOMPLETE_FORMAL_WORKLOAD`。
+
+**Known limitations:**
+- 原 runner 是 atomic all-or-blocked，尚未预注册“保留 50 并只运行剩余 250”的恢复路线；现有 T0 也要求 fresh output，因此恢复需新的显式授权、recovery protocol 和独立 validator 语义。
+
+**Blockers:**
+- 需要用户授权一个受限恢复任务，才能保留这 50 个 branch artifacts 并仅执行剩余 250；不能把该动作当作自动 retry。
+
+**Next task:**
+- 等待 `F5-R1` recovery 授权；建议范围：锁定 attempt-1 50 branches、清除/隔离仅空的 interrupted temp path、生成 exact remaining-coordinate inventory、只执行 remaining 250、统一 300 后独立验证，全程不重跑已完成分支。
+
+---
+
+### 2026-07-19 10:20 — F5-R1 read-only recovery feasibility audit
+
+**Task ID:** F5 Task5 Equal-Budget Generator Family Evaluation / recovery feasibility
+**Status:** DONE / READ-ONLY / RECOVERY NOT AUTHORIZED
+**Goal:** 不修改任何 artifact、不运行 simulator，确认 attempt-1 50 branches 是否可作为 exact prefix 保留并定义剩余 workload。
+
+**Files changed:**
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+python - <<'PY'
+# reconstruct exact 300 branch IDs and compare with completed branch summaries
+PY
+sha256sum F5_TASK5_FAMILY_ATTEMPT_1_FAILURE.json outputs/f4_task5_generator_go_no_go/F4_TASK5_MANIFEST.json outputs/f4_task5_mechanism_attribution/F4_TASK5_MECHANISM_MANIFEST.json
+```
+
+**Test results:**
+- Completed=`50`，remaining=`250`；50 个 completed IDs 恰好等于冻结 execution order 的连续前缀，无洞、无额外坐标。
+- First remaining=`oc_geometry_only-row-03-candidate-00-repeat-2`；last remaining=`hold-row-05-canonical-hold-repeat-2`。
+- Interrupted `.repeat-2.tmp` exists and empty；没有可部分复用的 branch content。
+- Attempt-1 failure SHA256=`e701a2e1afb50d155a67024561f6ba47398c542da711a9f7ed58dc609be0086e`；F4/F4-mechanism manifests 仍精确不变。
+- Simulator/inference runs=0；recovery retry=0。
+
+**Artifacts:**
+- 无新 recovery artifact；本条仅登记只读审计事实。
+
+**Decisions:**
+- 受限恢复可定义为：保留 exact prefix 50；将空 interrupted temp path 隔离为失败证据；从 exact remaining coordinate 51/300 开始执行 250；最终聚合必须同时验证 50 old + 250 recovery，且不得将其称为原 attempt-1 自动续跑。
+
+**Known limitations:**
+- 当前 runner/T0 要求 fresh output，不能直接安全恢复；需要新的 recovery protocol、runner semantics、execution lock 和 validator checks。
+
+**Blockers:**
+- 尚无 F5-R1 显式恢复授权。
+
+**Next task:**
+- 等待用户授权 F5-R1；未授权前不创建 recovery runner、不移动空 temp path、不执行剩余 branches。
+
+---
+
+### 2026-07-19 10:33 — F5-R1 recovery protocol implementation
+
+**Task ID:** F5-R1 / exact-prefix recovery protocol
+**Status:** DONE / AUTHORIZED / SIMULATION NOT STARTED
+**Goal:** 锁定 attempt-1 的完整 50-branch 连续前缀与精确剩余 250 坐标，保留失败证据并禁止重跑已完成分支。
+
+**Files changed:**
+- `c3g/experiments/f5_r1_recovery_protocol.py`
+- `tests/test_f5_r1_recovery_protocol.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+python -m py_compile c3g/experiments/f5_r1_recovery_protocol.py tests/test_f5_r1_recovery_protocol.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f5_r1_recovery_protocol.py
+```
+
+**Test results:**
+- `2 passed`；attempt-1 completed IDs 恰为冻结 global sequence 0..49。
+- 剩余坐标恰为 sequence 50..299，共 250；first=`oc_geometry_only-row-03-candidate-00-repeat-2`，last=`hold-row-05-canonical-hold-repeat-2`。
+- 50 个 branch manifest canonical 且其登记文件 hashes exact；空 interrupted temp、partial blocked manifest、failure record 和 execution log 均 exact。
+- 本小任务 simulator/inference runs=0；已完成 branch reruns=0。
+
+**Artifacts:**
+- 本阶段仅新增 protocol source/tests；冻结 artifact 尚未 materialize。
+
+**Decisions:**
+- 恢复序列固定为 exact suffix 250，禁止 skip/reorder，禁止重跑 prefix 50。
+- 在启动任何 simulation 前，先复制 attempt-1 manifest/log、写 prefix hash inventory 和 remaining-coordinate inventory，再单独锁定 recovery runner/validator。
+
+**Known limitations:**
+- 当前仅完成 recovery protocol 实现与只读审计；尚未隔离空 temp、尚未启动 recovery runner。
+
+**Blockers:**
+- 无。
+
+**Next task:**
+- 单次 materialize F5-R1 recovery protocol artifacts，逐 hash 审计并提交协议冻结事实。
+
+---
+
+### 2026-07-19 10:35 — F5-R1 frozen recovery evidence materialized
+
+**Task ID:** F5-R1 / recovery input freeze
+**Status:** DONE / FROZEN / SIMULATION NOT STARTED
+**Goal:** 在任何恢复执行前，永久保留 attempt-1 证据并 materialize exact 50+250 recovery inputs。
+
+**Files changed:**
+- `outputs/f5_task5_generator_family_evaluation/F5_TASK5_FAMILY_MANIFEST_ATTEMPT_1.json`
+- `outputs/f5_task5_generator_family_evaluation/F5_TASK5_FAMILY_EXECUTION_ATTEMPT_1.log`
+- `outputs/f5_task5_generator_family_evaluation/F5_R1_PREFIX_INVENTORY.json`
+- `outputs/f5_task5_generator_family_evaluation/F5_R1_REMAINING_COORDINATES.jsonl`
+- `outputs/f5_task5_generator_family_evaluation/F5_R1_RECOVERY_PROTOCOL.json`
+- `tests/test_f5_r1_recovery_protocol.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m c3g.experiments.f5_r1_recovery_protocol
+sha256sum outputs/f5_task5_generator_family_evaluation/{F5_TASK5_FAMILY_MANIFEST_ATTEMPT_1.json,F5_TASK5_FAMILY_EXECUTION_ATTEMPT_1.log,F5_R1_PREFIX_INVENTORY.json,F5_R1_REMAINING_COORDINATES.jsonl,F5_R1_RECOVERY_PROTOCOL.json}
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f5_r1_recovery_protocol.py
+```
+
+**Test results:**
+- `2 passed` after artifact materialization；protocol fingerprint canonical。
+- Locked prefix=50，sequence=0..49；remaining=250，sequence=50..299；combined branch IDs unique=300；attempt-1 completed reruns=0。
+- Preserved attempt-1 manifest file SHA256=`164d6244cbc949ff6d77847511f7d74da37f99a575a2d1ee81a0ab20cbf95c3b`，embedded=`7274c8eb36270dcc1eab5c37ccecdccd9ff35285e9ae816dc2109d4729a240b5`。
+- Prefix inventory SHA256=`b2d4db05e4495ca1e08e36fc8b16d3c38aadf4f751ed35bcff1397cdd572e8b8`；remaining rows SHA256=`43e1076e91226ce8c8114801a763782d51db923307822ed806349b5aa17e4e29`；recovery protocol file SHA256=`3e8bb24b5d60879d01115690d5909e90a41e59fcc9cbffced1fbc356e51a9c72`。
+- Simulator/inference runs=0；空 interrupted temp 尚原位保留。
+
+**Artifacts:**
+- Exact attempt-1 evidence copies、50-branch per-file hash inventory、250-row exact suffix inventory、authorized recovery protocol。
+
+**Decisions:**
+- 后续 runner 必须逐项匹配上述 hashes，只允许创建 suffix 250 的 branch final directories；最终独立验证必须重新验证 prefix 50 未变。
+
+**Known limitations:**
+- Recovery runner/validator 尚未实现；未运行 branches。
+
+**Blockers:**
+- 无。
+
+**Next task:**
+- 实现 fail-closed recovery runner、execution T0 与独立 validator lineage checks。
+
+---
+
+### 2026-07-19 10:49 — F5-R1 recovery runner and independent validator implemented
+
+**Task ID:** F5-R1 / fail-closed execution and validation implementation
+**Status:** DONE / TESTED / SIMULATION NOT STARTED
+**Goal:** 实现仅遍历 exact remaining 250、联合 old50+new250 聚合、并独立验证零重跑 lineage 的恢复执行路径。
+
+**Files changed:**
+- `c3g/experiments/f5_r1_recovery.py`
+- `scripts/run_f5_r1_recovery.py`
+- `scripts/validate_f5_r1_recovery.py`
+- `tests/test_f5_r1_recovery.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+python -m py_compile c3g/experiments/f5_r1_recovery.py scripts/run_f5_r1_recovery.py scripts/validate_f5_r1_recovery.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f5_r1_recovery.py tests/test_f5_r1_recovery_protocol.py tests/test_f5_task5_family_evaluation.py tests/test_f5_task5_family_protocol.py
+git diff --exit-code -- scripts/validate_f5_task5_family_evaluation.py
+```
+
+**Test results:**
+- `16 passed`；compile PASS；diff check PASS。
+- Recovery runner 的唯一执行循环为 frozen `remaining` sequence 50..299；聚合前强制 prefix+recovery=300 且 IDs unique。
+- T0 逐文件验证旧 50 hashes、remaining final directories fresh、空 temp 已隔离、original/recovery source locks、service PID/identity 和 forbidden counts。
+- 新独立验证器不 import 任一 runner；先调用未修改的原 F5 科学验证器重算全部 metrics/route，再独立检查 recovery hashes、50/250 lineage、execution log 与零 rerun。
+- 原 `scripts/validate_f5_task5_family_evaluation.py` byte-identical to locked source；避免破坏原 execution protocol。
+- Simulator/inference runs=0；已完成 branch reruns=0。
+
+**Artifacts:**
+- Recovery runner、wrapper、independent validator 和 3 项 recovery-specific tests。
+
+**Decisions:**
+- 原 F5 validator 保持冻结不变；恢复 lineage 使用独立的新 validator 叠加验证。
+- 任一 branch error、service/history/prefix drift 均 fail-closed，写 failure evidence，automatic retry=false。
+
+**Known limitations:**
+- Recovery execution protocol 尚未生成；空 interrupted temp 尚未隔离；T0 尚未运行。
+
+**Blockers:**
+- 无。
+
+**Next task:**
+- 提交实现，生成 commit-bound F5-R1 execution protocol，隔离空 temp 并执行只读 T0。
+
+---
+
+### 2026-07-19 10:52 — F5-R1 execution protocol locked
+
+**Task ID:** F5-R1 / commit-bound execution lock
+**Status:** DONE / LOCKED / SIMULATION NOT STARTED
+**Goal:** 将恢复执行绑定到已测试 source commit、冻结 inputs 和唯一服务 identity。
+
+**Files changed:**
+- `F5_R1_EXECUTION_PROTOCOL.json`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python - <<'PY'
+# read-only service identity and SHA256 lock construction
+PY
+python - <<'PY'
+# verify execution_fingerprint canonical
+PY
+```
+
+**Test results:**
+- Source lock commit=`37d32bc`；6 recovery source files、10 recovery/original input files逐 SHA256 锁定。
+- Execution fingerprint=`bbd34b698b7c24d2d3e7c38e2678e5847544834e75d0d7294ffa145d0c8ad25c` canonical。
+- Required service PID=`656874`；identity SHA256=`ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64`。
+- Preserved=50、planned recovery=250、unified=300、attempt-1 reruns=0、automatic retry=false；simulator/inference runs=0。
+
+**Artifacts:**
+- `F5_R1_EXECUTION_PROTOCOL.json`。
+
+**Decisions:**
+- 后续任何 source/input/service drift 都在 T0 阶段阻止执行；独立验证只允许一次。
+
+**Known limitations:**
+- 空 interrupted temp 尚未隔离；T0 尚未运行。
+
+**Blockers:**
+- 无。
+
+**Next task:**
+- 提交 execution lock，保留式移动空 temp 到 attempt-1 evidence 路径，并运行 T0。
+
+---
+
+### 2026-07-19 10:54 — F5-R1 empty-temp isolation and T0 PASS
+
+**Task ID:** F5-R1 / evidence isolation and atomic preflight
+**Status:** DONE / T0 PASS / RECOVERY NOT YET STARTED
+**Goal:** 不删除 attempt-1 失败证据，将唯一空 temp 隔离后验证恢复执行全部原子前提。
+
+**Files changed:**
+- `outputs/f5_task5_generator_family_evaluation/attempt_1_failure_evidence/oc_geometry_only-row-03-candidate-00-repeat-2.empty_tmp/`（从原 `.repeat-2.tmp` 保留式移动）
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+test -d <interrupted_tmp> && test -z "$(find <interrupted_tmp> -mindepth 1 -print -quit)"
+mkdir -p outputs/f5_task5_generator_family_evaluation/attempt_1_failure_evidence
+mv <interrupted_tmp> outputs/f5_task5_generator_family_evaluation/attempt_1_failure_evidence/oc_geometry_only-row-03-candidate-00-repeat-2.empty_tmp
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python - <<'PY'
+from c3g.experiments.f5_r1_recovery import verify_t0
+# run and require PASS
+PY
+```
+
+**Test results:**
+- T0 aggregate=`all_checks_pass=true`；20 atomic checks全部 PASS。
+- Prefix 50 per-file hashes exact；remaining 250 exact且所有 final directories fresh；combined IDs=300 unique。
+- 原空 temp 已从 branch execution path 移除，并作为空目录原样保存在 attempt-1 failure evidence 路径；没有删除内容。
+- Original locked inputs/sources、recovery locked inputs/sources、protocol/inventories/evidence copies全部 exact。
+- Frozen service healthy，PID=`656874`，identity SHA256=`ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64`。
+- Simulator/inference runs=0；attempt-1 completed branch reruns=0。
+
+**Artifacts:**
+- Attempt-1 empty interrupted-temp evidence directory（isolated, empty）。
+
+**Decisions:**
+- 已满足启动单次 F5-R1 250-branch recovery 的全部前提；runner 内部仍将再次执行同一 T0 并落盘 evidence。
+
+**Known limitations:**
+- Recovery workload 仍为 0/250；科学结果未计算。
+
+**Blockers:**
+- 无。
+
+**Next task:**
+- 以 durable detached session 单次启动 exact remaining 250，持续监控，不自动重试。
+
+---
+
+### 2026-07-19 16:14 — F5-R1 recovery complete and independently validated
+
+**Task ID:** F5-R1 / exact-suffix recovery, unified family evaluation and independent validation
+**Status:** DONE / `TASK5_OBJECT_CENTRIC_BASIN_STEERING_SUPPORTED` / INDEPENDENTLY VALIDATED
+**Goal:** 保留 attempt-1 的完整 50 branches，仅执行 frozen remaining 250，统一 300 后独立验证；不得重跑已完成分支。
+
+**Files changed:**
+- `outputs/f5_task5_generator_family_evaluation/branches/`（仅新增 frozen suffix sequence 50..299）
+- `outputs/f5_task5_generator_family_evaluation/{oc_geometry_only_branch_rows.jsonl,world_frame_branch_rows.jsonl,blind_branch_rows.jsonl,hold_branch_rows.jsonl}`
+- `outputs/f5_task5_generator_family_evaluation/{family_pair_summaries.json,family_parent_summaries.json,family_overlap_analysis.json,unique_family_rescue.json,causal_route_decision.json}`
+- `outputs/f5_task5_generator_family_evaluation/{F5_TASK5_FAMILY_REPORT.json,F5_TASK5_FAMILY_REPORT.md,F5_TASK5_FAMILY_MANIFEST.json,F5_TASK5_FAMILY_EXECUTION.log,F5_TASK5_FAMILY_INDEPENDENT_VALIDATION.json}`
+- `F5_TASK5_FAMILY_COMPLETION.json`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+tmux new-session -d -s c3g_f5_r1 "cd /home/yixiuhong/C3G && env DISPLAY=:99 C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MUJOCO_GL=glx PYOPENGL_PLATFORM=glx LIBGL_ALWAYS_SOFTWARE=1 MESA_LOADER_DRIVER_OVERRIDE=llvmpipe /home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f5_r1_recovery.py > /tmp/c3g_f5_r1_runner.log 2>&1"
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m scripts.validate_f5_r1_recovery
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f5_r1_recovery.py tests/test_f5_r1_recovery_protocol.py tests/test_f5_task5_family_evaluation.py tests/test_f5_task5_family_protocol.py
+```
+
+**Test results:**
+- 正式 recovery 单次完成 exact suffix=`250/250`；attempt-1 prefix preserved=`50/50`；unified=`300/300`；recovery log IDs=250 unique，first sequence=50，last sequence=299。
+- Attempt-1 completed branch reruns=0；formal Full Graph reruns=0；automatic retry=false；prefix 50 per-file hashes在执行前、family boundary 和执行后均 exact。
+- 300/300 branch manifests canonical；infrastructure failure=0；service identity drift=0；post-terminal environment steps/provider requests=0；integrity=true。
+- Independent validation PASS：recovery lineage checks=`10/10`；原 F5 scientific recomputation checks=`26/26`；validator 不 import runner aggregation implementation。
+- Regression tests=`16 passed`。
+- Final requirement-by-requirement completion audit=`15/15 PASS`：required files、family counts、300 unique IDs/manifests、route、50+250 lineage、forbidden counts、two-layer validation、manifest、completion hashes、attempt-1 failure preservation 与 progress status 全 exact。
+- Frozen F4 history before/after exact；原 Full Graph 96 只读复用；service PID=`656874`，identity SHA256=`ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64`。
+
+**Artifacts:**
+- Report SHA256=`1cecf9e3989fa3aca5f496f451060b83a066275e8ef13b267497553b42a15b80`。
+- Independent validation SHA256=`5cdadb6efa68fbb9c6c92390cd8999b7af1b398a77ed9c16a93dd4e2b6353e64`。
+- Manifest file SHA256=`46fa0d7ebc392d866cabddcf7ab787f3a52397c5a4f15908bb0db97b6537705c`；embedded=`d655991a867720fb9ded8781b18ff1a346978de2192c64e5711dbc4367c136f8`；registered files=1221（self/independent validation excluded by schema）。
+- Completion record=`F5_TASK5_FAMILY_COMPLETION.json`。
+
+**Decisions:**
+- Family metrics（stable rescue parents / stable successful pairs / Opportunity@8）：Full Graph=`2/4 / 5 / 50%`；OC geometry-only=`2/4 / 5 / 50%`；World-frame=`2/4 / 4 / 50%`；Blind=`1/4 / 3 / 25%`；Hold=`0/4 / 0 / 0%`。
+- Route A=false：Full Graph 与 OC 在 rescue parents 和 stable pairs 上完全相同，event factorization 不受支持并从主方法删除。
+- Route B=true：OC stable rescue=2，较 Blind 多 1 个 rescue parent、2 个 stable pairs，且 `(row1,candidate5)`、`(row1,candidate7)` 为 OC success / World failure / Blind failure 的稳定 pairs；primary route=`TASK5_OBJECT_CENTRIC_BASIN_STEERING_SUPPORTED`。
+- World 与 OC parent coverage 相同且仅少 1 stable pair，structured-geometry 条件也成立；但按冻结 route precedence，满足更具体的 Route B 后 primary route 取 B。
+- `MULTITASK_EXPANSION_AUTHORIZED_NOT_RUN`；不自动扩展多任务，不训练 Critic/Selector，不做 Generator tuning。
+
+**Known limitations:**
+- 结论限定于 task5、四个 frozen failure parents、development-only privileged pose 与冻结 candidate families；不等价于跨任务泛化或 Critic 有效性证据。
+- OC 与 World-frame 的 parent coverage 相同，object-centric 独立优势主要由相对 Blind 的门槛及两个 OC-only stable pairs 支持，不应表述为对 World-frame 的 parent-level 全面优势。
+
+**Blockers:**
+- 无。
+
+**Next task:**
+- F5 已闭合；等待独立的新授权决定是否执行已发布但未运行的 multi-task expansion。Critic 仍未授权。
+
+---
+
+### 2026-07-19 16:52 — F6-A method lock validation attempt 1 failed and preserved
+
+**Task ID:** F6-A / C3G-OCBS method and claim freeze / independent validation attempt 1
+**Status:** FAILED / PRESERVED / SIMULATION NOT RUN
+**Goal:** 冻结 C3G-OCBS 主方法、五个等预算 families、删除项和严格 claim boundary，并独立验证。
+
+**Files changed:**
+- `C3G_OCBS_METHOD_LOCK.json`
+- `C3G_OCBS_METHOD_LOCK.md`
+- `C3G_OCBS_CLAIM_BOUNDARY.json`
+- `scripts/validate_f6_a_method_lock.py`
+- `tests/test_f6_a_method_lock.py`
+- `F6_A_INDEPENDENT_VALIDATION.json`
+- `F6_A_INDEPENDENT_VALIDATION_ATTEMPT_1_FAILURE.json`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+python -m py_compile scripts/validate_f6_a_method_lock.py tests/test_f6_a_method_lock.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m scripts.validate_f6_a_method_lock
+python - <<'PY'
+# compare every registered frozen-evidence SHA256 with current bytes
+PY
+```
+
+**Test results:**
+- Attempt 1 status=`F6_A_METHOD_LOCK_VALIDATION_FAILED`；14/15 substantive checks PASS；唯一失败=`frozen_evidence_hashes_exact`。
+- 逐文件定位为 `protocols/F3_EQUAL_BUDGET_TEMPORAL_RESIDUAL_K8.json` 的手工 hash literal 少写一个字符 `2`；actual file 和其他 9 个 frozen inputs 均未变化。
+- Failure record SHA256 source=`c44ea435c4f26044506a261c299a708a4588829a52ee73ea3c48597a8821c380` 已保留。
+- Simulator/provider runs=0；task selection outputs=0；Critic/Selector/tuning=0。
+
+**Artifacts:**
+- `F6_A_INDEPENDENT_VALIDATION_ATTEMPT_1_FAILURE.json` 永久保存 validator failure 和精确 mismatch。
+
+**Decisions:**
+- 该失败是 method-lock hash literal transcription error，不是科学内容、源 artifact drift 或实验失败。
+- 修复范围只允许更正单个 SHA256 literal 后运行 validator attempt 2；不得改变 method、claim、selection 或任何实验参数。
+
+**Known limitations:**
+- F6-A 尚未通过；F6-B 尚不得正式发布，F6-C/F6-D 不得进入。
+
+**Blockers:**
+- 无；单一确定性证据文字错误已定位。
+
+**Next task:**
+- 验证 attempt-1 failure archive，运行严格同一 F6-A independent validator attempt 2。
+
+---
+
+### 2026-07-19 16:55 — F6-A method and claim lock PASS
+
+**Task ID:** F6-A / C3G-OCBS method and claim freeze / independent validation attempt 2
+**Status:** DONE / `F6_A_METHOD_LOCK_PASS` / INDEPENDENTLY VALIDATED
+**Goal:** 将主方法正式冻结为 C3G-OCBS，并锁定等预算 baselines、删除项、connector、continuation 与 claim boundary。
+
+**Files changed:**
+- `C3G_OCBS_METHOD_LOCK.json`
+- `C3G_OCBS_METHOD_LOCK.md`
+- `C3G_OCBS_CLAIM_BOUNDARY.json`
+- `F6_A_INDEPENDENT_VALIDATION.json`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m scripts.validate_f6_a_method_lock
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f6_a_method_lock.py
+sha256sum C3G_OCBS_METHOD_LOCK.json C3G_OCBS_METHOD_LOCK.md C3G_OCBS_CLAIM_BOUNDARY.json F6_A_INDEPENDENT_VALIDATION.json F6_A_INDEPENDENT_VALIDATION_ATTEMPT_1_FAILURE.json
+```
+
+**Test results:**
+- Independent validation attempt 2=`PASS`；15/15 substantive checks + aggregate PASS。
+- Tests=`2 passed`；validator 不 import Generator runner。
+- Main family=`OBJECT_CENTRIC_GEOMETRY_K8`；baseline families exact=5；sparse landmarks exact=5；dense actions/event-factorized graph/source timing均 excluded。
+- Whole-task/skill-completed/handoff claims forbidden；frozen claim 精确限定为短时 OC 几何干预将部分状态引导回 frozen pi0.5 recoverable basin。
+- Full Graph new-task runs=0；Critic/Selector/visual-student/world-model/tuning/new-family counts=0；simulation/provider runs=0。
+
+**Artifacts:**
+- Method lock SHA256=`462ff5f21e07312abf12f241ba13b620dcfe9cca6d67698ea89ae075298fbd65`。
+- Method lock Markdown SHA256=`cd917d97efe4dc7e1f7041b46c3adbeead380f5a05e28690f26e264fcaee1d17`。
+- Claim boundary SHA256=`9a712ca068f77827cfdefa04e875891092d110f688dd11c0048e684380343c11`。
+- Independent validation SHA256=`d9b075c3ef781e5c700b7a6de7c22e21377f8de5c0d07a3285a5d958532c5069`；attempt-1 failure archive 保留。
+
+**Decisions:**
+- F6-A hard gate PASS，允许进入 F6-B 的 Base-evidence-only selection。
+- Task5 Full Graph 仅作只读消融；新任务不得执行 Full Graph。
+
+**Known limitations:**
+- Multi-task generalization 尚未建立；F6-B/C/D 未通过前不得发布多任务 claim。
+
+**Blockers:**
+- 无。
+
+**Next task:**
+- 冻结所有已有 Base-only screening evidence inventory，正式计算 F6-B qualification 与拒绝理由。
+
+---
+
+### 2026-07-19 17:05 — F6-B selection protocol and validator frozen
+
+**Task ID:** F6-B / Base-evidence-only multi-task selection protocol
+**Status:** DONE / PROTOCOL LOCKED / SELECTION NOT YET PUBLISHED
+**Goal:** 冻结同 task5 合同、Base-only evidence、资格门、全量 inventory、拒绝理由和少于两个任务即停止的路线。
+
+**Files changed:**
+- `F6_B_MULTITASK_SELECTION_PROTOCOL.json`
+- `c3g/experiments/f6_multitask_selection.py`
+- `scripts/run_f6_b_multitask_selection.py`
+- `scripts/validate_f6_b_multitask_selection.py`
+- `tests/test_f6_multitask_selection.py`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+python -m py_compile c3g/experiments/f6_multitask_selection.py scripts/run_f6_b_multitask_selection.py scripts/validate_f6_b_multitask_selection.py tests/test_f6_multitask_selection.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f6_multitask_selection.py tests/test_f6_a_method_lock.py
+```
+
+**Test results:**
+- Tests=`4 passed`；compile/diff checks PASS。
+- 12 个 Position tasks 的冻结 numeric gate 独立重算显示：只有 `libero_spatial_swap/task5` 满足 success rate 20–70%、success rows>=2、failure rows>=4；该任务是 reference task，不能作为新任务。
+- Historical F0 `libero_spatial` 六任务仅纳入 inventory，因 environment contract 与 task5 Position runtime 不同而预注册拒绝。
+- Independent validator 不 import selection runner；正式 selection 尚未运行；simulator/provider/candidate/Critic/Selector/tuning runs=0。
+
+**Artifacts:**
+- F6-B protocol 锁定 F6-A、Position Base screen、historical F0 screen 共 12 个 evidence hashes。
+
+**Decisions:**
+- F6-B 采用 sequential qualification：先计算必要 numeric gates；已失败任务的 stage/recovery gate 标记 `NOT_ASSESSED_AFTER_NUMERIC_GATE`，禁止从 generic contact signal 后验构造对象阶段标签。
+- Base screen 每个 distinct init row 的 deterministic outcome 只作为 F6-B screening-row outcome；不得把它冒充 F6-C 所要求的 3-repeat teacher stability。
+
+**Known limitations:**
+- 正式 decision 尚未 materialize，但冻结证据预示 eligible new tasks=0。
+
+**Blockers:**
+- 无；允许单次运行 read-only selection and independent validation。
+
+**Next task:**
+- 提交 F6-B protocol/source，单次生成正式 inventory/qualification/decision 并独立验证硬停止。
+
+---
+
+### 2026-07-19 17:10 — F6-B multi-task selection BLOCKED hard stop
+
+**Task ID:** F6-B / Base-evidence-only multi-task selection
+**Status:** DONE / `F6_MULTITASK_SELECTION_BLOCKED` / INDEPENDENTLY VALIDATED HARD STOP
+**Goal:** 仅用已有 Base-only screening evidence 选择 task5 之外至少两个新任务；少于两个立即停止 F6。
+
+**Files changed:**
+- `outputs/f6_multitask_selection/candidate_task_inventory.jsonl`
+- `outputs/f6_multitask_selection/all_qualification_metrics.json`
+- `outputs/f6_multitask_selection/selection_decision.json`
+- `outputs/f6_multitask_selection/selection_evidence_hashes.json`
+- `outputs/f6_multitask_selection/F6_B_SELECTION_REPORT.md`
+- `outputs/f6_multitask_selection/F6_B_MANIFEST.json`
+- `outputs/f6_multitask_selection/F6_B_INDEPENDENT_VALIDATION.json`
+- `F6_MULTITASK_SELECTION_BLOCKED.json`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f6_b_multitask_selection.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/validate_f6_b_multitask_selection.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f6_multitask_selection.py tests/test_f6_a_method_lock.py
+```
+
+**Test results:**
+- Inventory=`18`：Position same-contract tasks=12（new=11 + reference task5=1）；historical F0 environment-mismatch tasks=6。
+- Frozen numeric gate 独立重算：Position 12 中唯一通过 success-rate + 2-success + 4-failure 的是 reference `libero_spatial_swap/task5`；eligible new tasks=0；selected=0/2。
+- Independent validation=`17/17 PASS`；source Base manifests canonical；all identities/outcomes/qualification metrics/rejections重新计算 exact。
+- Selection used Base evidence only；candidate/Generator outcome files read=0；no post-hoc stage inference。
+- Tests=`4 passed`；simulator/provider/teacher/parent/Generator branches=0；Full Graph new-task runs=0；Critic/Selector/visual-student/world-model/tuning/new-family=0；automatic retry=false。
+- Final requirement-by-requirement audit=`15/15 PASS`：F6-A 三个必需锁、attempt-1 failure preservation、F6-B 全部 outputs、18-entry inventory、all rejection reasons、0 eligible/selected、blocked decision、17-check validation、manifest/completion hashes、forbidden counts、F5 unchanged、无 F6-C/D artifacts 与 progress route 全 exact。
+
+**Artifacts:**
+- Candidate inventory SHA256=`5886d329260cf8ed4a7d7575cff66644806b2f8d34241233d06a85cf61ae7ff4`。
+- Qualification metrics SHA256=`e333b8b00c7f66a3e84871a7f31ea8c99bb8aabb165f8e57bdc36cd90227081e`。
+- Selection decision SHA256=`1328d8ce5738aaa835a121e52cdb830b2bae20a4f35f7534440349c9c654e324`。
+- Independent validation SHA256=`1b9d37bfd460e7f80faf784c7c2cbc1d517e421d65d02a30004df2aa519cba2c`。
+- Manifest file SHA256=`28db3c62643f8ade5a8fa38510f673af4ebaa96b9fe7c29ada31952e9a3a5833`；embedded=`b4b90fea8186cf9df208ffd6a67909d8fb1bff5b16d037a1e5842c2f71dad917`。
+- Root blocked completion=`F6_MULTITASK_SELECTION_BLOCKED.json`。
+
+**Decisions:**
+- 正式路线=`F6_MULTITASK_SELECTION_BLOCKED`，reason=`FEWER_THAN_TWO_NEW_TASKS_SATISFY_FROZEN_BASE_SELECTION_GATES`。
+- F6-C authorized=false；F6-D authorized=false。按用户硬门立即停止，不采集新教师、不后验替换任务、不降低标准、不运行任何 Generator。
+- C3G-OCBS 方法/claim lock 保留为 F6-A 已验证产物；multi-task generalization 未建立。
+
+**Known limitations:**
+- 当前已有 Position Base screen 的任务难度分布高度两极化；除 task5 外，没有任务同时具备至少 2 success 和 4 failure init rows。
+- Historical F0 `libero_spatial` screen 与 task5 Position runtime 环境合同不同，不能混入选择池。
+
+**Blockers:**
+- 硬门本身已给出终止路线；没有授权继续 F6-C/F6-D。
+
+**Next task:**
+- 停止 F6。若未来要继续，必须是新的、显式授权的 Base-only screen 扩展；不得把本次 blocked route 当作可自动重试。
+
+---
+
+### 2026-07-19 20:40 — F6-R1 task5 full init-state geometry expansion
+
+**Task ID:** F6-R1 / Task5 Full Init-State Geometry Expansion Readiness and Base Screen
+**Status:** DONE / `F6_R1_TASK5_GEOMETRY_EXPANSION_PASS` / INDEPENDENTLY VALIDATED
+**Goal:** 审计 task5 全部 canonical init-state geometry，冻结 outcome-blind split，完成 discovery + calibration Base-only screen，并判定是否具备进入 F6-R2 的科学条件。
+
+**Files changed:**
+- `c3g/experiments/f6_r1_geometry_expansion.py`
+- `c3g/experiments/f6_r1_base_screen.py`
+- `c3g/experiments/f6_r1_finalize.py`
+- `scripts/run_f6_r1_geometry_preregistration.py`
+- `scripts/validate_f6_r1_geometry_preregistration.py`
+- `scripts/run_f6_r1_base_screen.py`
+- `scripts/validate_f6_r1_base_screen.py`
+- `scripts/run_f6_r1_finalize.py`
+- `scripts/validate_f6_r1_final.py`
+- `tests/test_f6_r1_geometry_expansion.py`
+- `tests/test_f6_r1_base_screen.py`
+- `tests/test_f6_r1_finalize.py`
+- `outputs/f6_r1_task5_geometry_expansion/`
+- `outputs/f6_r1_task5_geometry_expansion_attempt_1_failed_gl/`
+- `F6_R1_BASE_SCREEN_PROTOCOL.json`
+- `C3G_PROGRESS.md`
+
+**Commands run:**
+```bash
+# Attempt-1 failure preserved; attempt-2 preregistration and Base screen ran once under software GLX/Xvfb.
+xvfb-run -a /home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f6_r1_geometry_preregistration.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/validate_f6_r1_geometry_preregistration.py
+xvfb-run -a /home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f6_r1_base_screen.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/validate_f6_r1_base_screen.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f6_r1_finalize.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/validate_f6_r1_final.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f6_r1_geometry_expansion.py tests/test_f6_r1_base_screen.py tests/test_f6_r1_finalize.py
+```
+
+**Test results:**
+- Authoritative inventory=50 rows；unique geometry groups=50；historical rows=6；unused unique groups=44。
+- Outcome-blind split=discovery 26 / calibration 9 / locked geometry test 9；preregistration independent validation=18/18 PASS。
+- Base screen=105/105 branches over 35 states；stable success=18、stable failure=17、unstable=0、stable recoverable failure=13。
+- Geometry outcomes：FAR success/failure=4/8；MID=5/7；NEAR=9/2。Split outcomes：discovery=13/13；calibration=5/4。
+- All 8 geometry-expansion hard gates PASS；environment contract drift=false。
+- Final independent validation=23/23 PASS；unit tests=7 passed。
+
+**Artifacts:**
+- Gate SHA256=`096df5982f01e3d820246a9cff742d3428d4737930d5f093bfe9eac2106314f2`。
+- Report SHA256=`b370625d504ca995c81cb154545884cc76e7c940af7702ddd2124342a23d2a4f`。
+- Manifest file SHA256=`4721c69a06fe2b0cca401250f72c5c4b8b01ca5fdc8c3a1bab76b4decd626f5e`。
+- Independent-validation file SHA256=`4c9292402935d04b731ad0ef09803ac4f8d0c5df1a867b072899bbf6a40c6e18`；embedded validation SHA256=`bc5ab73844464c8ceb836135bef156be498962711e75a1e0d18f2622b76337ca`。
+
+**Decisions:**
+- 正式路线=`F6_R1_TASK5_GEOMETRY_EXPANSION_PASS`。
+- Next route=`F6_R2_TASK5_GEOMETRY_GENERALIZATION_AUTHORIZED_NOT_RUN`；本任务未运行 F6-R2。
+- locked geometry test 9 states 保持封存；Generator/Critic/Selector、OC/World/Blind candidates、训练、tuning 和 synthetic init 全部为 0。
+
+**Known limitations:**
+- 本任务只证明 task5 canonical geometry pool 具备后续 generalization evaluation 的样本与 outcome 支撑；不构成 locked-test 泛化结果，也不升级为多任务 claim。
+
+**Blockers:**
+- 无科学门控 blocker；继续 F6-R2 需要新的显式授权。
+
+**Next task:**
+- 等待是否授权 F6-R2；不得自动运行 locked geometry test 或 Generator。
+
+---
+
+### 2026-07-20 21:10 — F6-R2-C1-VR independent-validation recovery
+
+**Task ID:** F6-R2-C1-VR
+**Status:** DONE / `F6_R2_C1_INDEPENDENT_VALIDATION_PASS` / `F6_R2_C2_WORLD_RESIDUAL_AUTHORIZED_NOT_RUN`
+**Goal:** 在不重跑任何 C1 rollout 的边界内，锁定第一次未发布 validator 现场，独立从 raw C1 branch artifacts 重算指标，并以一次 versioned、原子发布的 attempt-2 闭合 C1 验证；本任务不运行 C2。
+
+**Files changed:**
+- `scripts/validate_f6_r2_c1.py`（仅 validator：raw-artifact 重算、source/tree lock、attempt-2 临时 bundle→原子 rename）。
+- `scripts/audit_f6_r2_c1_validation_recovery.py`（不 import validator 的 post-publication audit）。
+- `tests/test_f6_r2_c1_validation.py`。
+- `outputs/f6_r2_task5_geometry_generalization/F6_R2_C1_VALIDATION_FAILURE_LOCK.{json,md}`。
+- `outputs/f6_r2_task5_geometry_generalization/F6_R2_C1_VALIDATION_RECOVERY_PROTOCOL.{json,md}`。
+- `outputs/f6_r2_task5_geometry_generalization/c1_independent_validation_recovery_attempt_2/` 下的 validation/manifest/audit bundle，以及 `F6_R2_C1_ROUTE.json`。
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES=""
+export C3G_DEVICE=cpu
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+
+python -m py_compile scripts/validate_f6_r2_c1.py scripts/audit_f6_r2_c1_validation_recovery.py
+python -m pytest -q tests/test_f6_r2_c1_validation.py tests/test_f6_r2_execution.py tests/test_f6_r2_protocol.py
+python -m pytest -q
+python scripts/check_cpu_only.py
+git diff --check
+python scripts/validate_f6_r2_c1.py failure-lock
+python scripts/validate_f6_r2_c1.py prepare
+python scripts/validate_f6_r2_c1.py attempt-2
+python scripts/audit_f6_r2_c1_validation_recovery.py
+```
+
+**Test results:**
+- Original attempt-1 is permanently locked as `FAILED_INDEPENDENT_VALIDATION_ATTEMPT_ARCHIVE` / `VALIDATOR_OUTPUT_NOT_PUBLISHED`：its process exit code/stdout/stderr were not captured by the original launcher; no tmp directory、partial JSON、manifest、Python traceback or Xvfb cleanup evidence exists. It was observed in `D` I/O wait and later absent. Old validator only directly wrote its sole final JSON, so the failure is an engineering publication gap, not a scientific result.
+- C1 formal branch tree remained read-only and exact: 1,152 files; Merkle SHA256=`4d5190162066756aea35a23aaf5aac58eefe6a5d6c725ceed2cddbd2295fc40a`; OC=144/144、Blind=144/144、total=288、missing/duplicate/extra=0。
+- Recovery validator is independent of collector/runner/aggregation and re-read raw summaries/manifests/step/provider rows. attempt-2=`PASS 15/15`; post-publication auditor=`PASS 7/7`。
+- Recomputed results exact: OC terminal=72/144, success rate=0.5, stable pairs=24/48, rescue=6/6, Opportunity@8=1.0；Blind terminal=30/144, success rate=0.20833333333333334, stable pairs=10/48, rescue=4/6, Opportunity@8=0.6666666666666666；OC-only/Blind-only/ties=15/1/32=48。
+- Frozen C1 gate recomputed `F6_R2_DISCOVERY_C1_PASS`; all three alternative comparisons pass. targeted tests=6/6, full tests=382 passed（3 existing robosuite deprecation warnings）, CPU Guard=PASS, `git diff --check`=PASS。
+- This task execution boundaries: simulator reset=0, env.step=0, provider request=0, C2=0, calibration=0, locked geometry=0.
+
+**Artifacts and SHA256:**
+- Failure lock JSON=`22ad2603750f705edd4e78f68e03f04a06fee2f7c73011b156007819f656d82c`; recovery protocol JSON=`8e6f54a82ba1b86147e2c75393aae9db9243b8e80da3abd40cd8b2fd4149eba1`。
+- attempt-2 validation JSON=`48576287fda15bcf214529b0950f5a0ab58c75e8838cb068347f3a11a6ba8423`; validation manifest=`5e880603e27594e2704bb05a4e5d47893a84ee6b98ee1b44ef34a6c9c698697d`; embedded validation SHA256=`f1bf4b2b13f280b51f50f9caf45d405413d1381c98ec75cc47375c37cd3316ce`。
+- post-publication audit=`093e1f5df370d6bb8fed45b5fc2f255609bd8c50fdc6a96717ac66d3f47c08e1`; route=`a9249f3df89c416a27adde46500db622da5d6ba957a379f18a3523eb05aa4890`。
+
+**Decisions:**
+- C1 validation PASS; route is exactly `F6_R2_C2_WORLD_RESIDUAL_AUTHORIZED_NOT_RUN`。
+- C2 World/Residual is authorized for a future task only. Calibration remains unauthorized pending the later discovery gate; locked geometry remains unauthorized.
+
+**Known limitations:**
+- C1 establishes discovery OC-vs-Blind evidence only; it is not a World/Residual, calibration, locked-geometry, or multi-task generalization conclusion.
+
+**Blockers:**
+- None for the C1 recovery task. C2 is intentionally not run in this task by authorization boundary.
+
+**Next task:**
+- On separate authorization/task turn, execute C2 World then Old Residual exactly once under the frozen F6-R2 protocol; do not run calibration unless the subsequent discovery gate authorizes it.
+
+---
+
+### 2026-07-20 21:20 — F6-R2-C2 T0 protocol-completeness hard stop
+
+**Task ID:** F6-R2-C2 World/Old-Residual Discovery Evaluation
+**Status:** STOPPED / `F6_R2_C2_PROTOCOL_INCOMPLETE` / `F6_R2_HARD_STOP_BEFORE_SIMULATOR_EXECUTION`
+**Goal:** 在已授权但未运行的 C2 前执行 T0 evidence lock；仅当冻结协议已序列化 C2 discovery/calibration gate 与 route precedence 时，才可开始 World/Old Residual。
+
+**Files changed:**
+- `outputs/f6_r2_task5_geometry_generalization/F6_R2_C2_T0_EVIDENCE_LOCK.{json,md}`。
+- `outputs/f6_r2_task5_geometry_generalization/F6_R2_C2_PROTOCOL_INCOMPLETE.{json,md}`。
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES=""
+export C3G_DEVICE=cpu
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+
+git status --short
+git diff --check
+python scripts/check_cpu_only.py
+# Read-only: C1 branch-tree Merkle hash, frozen-service /health + /identity,
+# frozen parent/mapping workload derivation, and C2-output absence checks.
+```
+
+**Test results:**
+- C1 authority exact: route=`F6_R2_C2_WORLD_RESIDUAL_AUTHORIZED_NOT_RUN`; C1 independent validation=15/15 PASS; C1 post-publication audit=7/7 PASS; C1 branch tree remains 1,152 files / SHA256=`4d5190162066756aea35a23aaf5aac58eefe6a5d6c725ceed2cddbd2295fc40a`。
+- CPU Guard=PASS；`CUDA_VISIBLE_DEVICES=""`；frozen service health=healthy, PID=656874, identity SHA256=`ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64`。
+- Frozen mapping derives exactly World=48 coordinates / 144 formal / 126 new / 18 reuse and Old Residual=48 / 144 / 126 / 18; calibration rows `[27,15,38]` remain excluded。
+- C2 World/Residual/calibration output files and locked output directory are absent. `git diff --check`=PASS; worktree is not clean because C1 recovery source/progress changes and pre-existing unrelated `work/f5_task5_generator_family_evaluation/` are present; no user files were moved, reset, or overwritten。
+- Hard blocker: frozen `F6_R2_PROTOCOL.json` serializes `discovery_gate=null`, `calibration_gate=null`, and no route precedence. Attachment contract explicitly requires a T0 stop rather than defining thresholds after outcomes.
+- Execution boundaries: simulator reset=0, env.step=0, provider request=0, World=0, Old Residual=0, calibration=0, locked geometry=0, Critic=0, Selector=0。
+
+**Artifacts and SHA256:**
+- T0 evidence lock JSON=`07f4557675b13473079cdb585210a2e44f57f5368b3e5ede85373d8bdf06465e`; protocol-incomplete JSON=`79d5e81b9d762e0bba2455dd389bd60e06ffd8e4ca9dc592bba8f4d4e0682ebd`。
+
+**Decisions:**
+- C2 must not start. No frozen, outcome-blind discovery gate/calibration gate/route precedence exists to legally interpret its outcomes or authorize calibration.
+- Do not amend the frozen protocol in this task. A separate explicitly authorized protocol-amendment task must serialize those rules before a fresh C2 authorization can be considered.
+
+**Known limitations:**
+- This is a protocol completeness stop, not evidence that World or Old Residual would pass or fail, and it does not alter the C1 scientific result.
+
+**Blockers:**
+- Missing frozen `discovery_gate`, `calibration_gate`, and `route_precedence` in `F6_R2_PROTOCOL.json`.
+
+**Next task:**
+- Require explicit authorization for an outcome-blind F6-R2 protocol amendment that serializes C2 comparison metrics, discovery/calibration gates, and route precedence; then rerun T0 from a clean, isolated source worktree. Do not run C2 until that amendment is independently validated.
+
+---
+
+### 2026-07-20 22:36 — F6-R2-C2 outcome-blind protocol revision validation failure
+
+**Task ID:** F6-R2-C2-PR
+**Status:** FAILED / `F6_R2_C2_PROTOCOL_REVISION_INDEPENDENT_VALIDATION_FAIL` / C2 NOT REAUTHORIZED
+**Goal:** 仅补全并冻结 C2 comparison metrics、discovery/calibration gates、first-match route precedence 与 claim boundary；独立验证 PASS 后才允许发布 `F6_R2_C2_T0_REAUTHORIZED_NOT_RUN`。
+
+**Files changed:**
+- `c3g/experiments/f6_r2_c2_protocol_revision.py`。
+- `scripts/run_f6_r2_c2_protocol_revision.py`。
+- `scripts/validate_f6_r2_c2_protocol_revision.py`（不 import revision builder、C2 runner/aggregation/route）。
+- `tests/test_f6_r2_c2_protocol_revision.py`。
+- Versioned revision bundle、versioned failed validation bundle，以及 `F6_R2_C2_PROTOCOL_REVISION_VALIDATION_FAILURE.{json,md}`。
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES=""
+export C3G_DEVICE=cpu
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+python -m py_compile c3g/experiments/f6_r2_c2_protocol_revision.py scripts/run_f6_r2_c2_protocol_revision.py scripts/validate_f6_r2_c2_protocol_revision.py
+python -m pytest -q tests/test_f6_r2_c2_protocol_revision.py tests/test_f6_r2_protocol.py tests/test_f6_r2_execution.py tests/test_f6_r2_c1_validation.py
+python -m pytest -q
+python scripts/check_cpu_only.py
+git diff --check
+python scripts/run_f6_r2_c2_protocol_revision.py
+python scripts/validate_f6_r2_c2_protocol_revision.py
+```
+
+**Test results:**
+- Outcome-blind revision builder read C2 outcomes=0 and atomically published the versioned revision. All numeric thresholds were inherited unchanged from original `final_routes`; targeted tests=8/8 PASS, full tests=384 PASS with 3 existing robosuite deprecation warnings, CPU Guard=PASS, `git diff --check`=PASS。
+- Formal independent validation attempt-1 atomically published FAIL=19/20. Only failed check=`independent_truth_table_recompute`；all source/manifest hashes、threshold inheritance、inventory、comparison metrics、calibration authorization、claim boundaries and zero-execution checks passed。
+- Exact mismatch: synthetic `scientific_fail` expected `F6_R2_C2_SCIENTIFIC_GATE_FAIL` but first-match evaluation returned `F6_R2_C2_STRUCTURED_GEOMETRY_NOT_OC_UNIQUE`。Current LOW_OPPORTUNITY and STRUCTURED_GEOMETRY boundaries make the scientific-fail fallback unreachable; this is an outcome-blind protocol logic error, not C2 scientific evidence。
+- Automatic retry=false. `F6_R2_C2_T0_REAUTHORIZATION_ROUTE.json` was not published. Simulator/env.step/provider/World/Residual/calibration/locked/Critic/Selector all remain 0。
+
+**Artifacts and SHA256:**
+- Revision JSON=`ffbc965aafd07674cd9af7bfa079bc4463c516d910794b1e2838c4afe35937f4`; revision manifest=`7a4cd8c4f3529b149b81bebdc5e5fb9a14dbcfabf032f793b5c903bfc8d262ca`。
+- Failed validation JSON=`5875306611ba94bc6c3247846e384777e68c8e0784d51c9b542b3fbac9804ff9`; validation manifest=`cc25437b8a57e9192fcb68ee4e744f79435dd6edccc3b639f85ad9e765518e87`; failure disposition=`d556af5a69de3520730cdcfd8d64f41a9fb287e704373a888db987846dd96544`。
+
+**Decisions:**
+- Do not publish `F6_R2_C2_T0_REAUTHORIZED_NOT_RUN`; do not run C2.
+- Preserve attempt-1 permanently. Do not silently remove the unreachable route or change its eligibility after this validation result.
+
+**Known limitations:**
+- The revision is not accepted and has no authority over future C2 outcomes. C1 PASS remains unchanged.
+
+**Blockers:**
+- A separately authorized validator-recovery amendment must make `SCIENTIFIC_GATE_FAIL` reachable while keeping all existing numeric thresholds unchanged, then run exactly one versioned validation attempt-2.
+
+**Next task:**
+- Await explicit authorization for F6-R2-C2 protocol-revision recovery attempt-2. No simulator/provider execution is permitted.
+
+---
+
+### 2026-07-20 22:43 — F6-R2-C2 protocol-revision recovery attempt-2 PASS
+
+**Task ID:** F6-R2-C2-PR-R2
+**Status:** DONE / `F6_R2_C2_PROTOCOL_REVISION_RECOVERY_INDEPENDENT_VALIDATION_PASS` / `F6_R2_C2_T0_REAUTHORIZED_NOT_RUN`
+**Goal:** 保留 attempt-1 失败，仅修复 route reachability，保持全部数值阈值不变，执行一次 versioned 独立验证；本任务不运行 T0、C2 或任何仿真。
+
+**Files changed:**
+- `c3g/experiments/f6_r2_c2_protocol_revision_recovery.py`。
+- `scripts/run_f6_r2_c2_protocol_revision_recovery_attempt_2.py`。
+- `scripts/validate_f6_r2_c2_protocol_revision_recovery_attempt_2.py`（不 import recovery builder/C2 runner/aggregation/route）。
+- `tests/test_f6_r2_c2_protocol_revision_recovery.py`。
+- Versioned recovery revision bundle、versioned validation attempt-2 bundle、`F6_R2_C2_T0_REAUTHORIZATION_ROUTE.json`。
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES=""
+export C3G_DEVICE=cpu
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+python -m py_compile c3g/experiments/f6_r2_c2_protocol_revision_recovery.py scripts/run_f6_r2_c2_protocol_revision_recovery_attempt_2.py scripts/validate_f6_r2_c2_protocol_revision_recovery_attempt_2.py
+python -m pytest -q tests/test_f6_r2_c2_protocol_revision_recovery.py tests/test_f6_r2_c2_protocol_revision.py tests/test_f6_r2_protocol.py tests/test_f6_r2_execution.py
+python -m pytest -q
+python scripts/check_cpu_only.py
+git diff --check
+python scripts/run_f6_r2_c2_protocol_revision_recovery_attempt_2.py
+python scripts/validate_f6_r2_c2_protocol_revision_recovery_attempt_2.py
+```
+
+**Test results:**
+- Attempt-1 revision/failure hashes exact and permanently preserved. Recovery only changes `STRUCTURED_GEOMETRY_NOT_OC_UNIQUE.eligible_families` from `[OC, WORLD]` to `[WORLD]` and adds its textual trigger semantics；numeric threshold changes=0；all other scientific protocol content exact。
+- Independent validation attempt-2=PASS 17/17. All seven first-match discovery routes are independently reachable exactly once, including distinct `STRUCTURED_GEOMETRY_NOT_OC_UNIQUE` and `SCIENTIFIC_GATE_FAIL` cases；calibration gate and claim boundaries unchanged。
+- Targeted tests=8/8 PASS；full tests=386 PASS with 3 existing robosuite deprecation warnings；CPU Guard=PASS；`git diff --check`=PASS。
+- `F6_R2_C2_T0_REAUTHORIZED_NOT_RUN` published. C2 T0 itself is not run in this task；simulator reset/env.step/provider/World/Residual/calibration/locked/Critic/Selector all remain 0。
+
+**Artifacts and SHA256:**
+- Recovery revision JSON=`c6e1aa6e12c9552d00fc0ba7d1373db86269797fca201e1c1e42ab720c852f5b`; recovery manifest=`d77569543ee2ae0061d66fe3d74242153b4ee40136681f9e2ba42261ce20b8b3`；embedded revision SHA256=`0e44a1ab653f1b5d61a63b66bfac706d787e01f814172ffb0f351f0f1af03f39`。
+- Independent validation JSON=`c176791fce24ed9f6b7cec6185f511762b3dfa2f66369313e0ef0691f10bbdcf`; validation manifest=`8715fec1ca5ae62d9143e8ae336f7e1e214124c91cb345242fefe5dd1229c45e`; embedded validation SHA256=`0e2423240d02f207b7772edf5e3a0d488612434ec1f1b553d1eedee4492db575`。
+- T0 reauthorization route=`1461640be561f75e13c4a0a2afb7a2a5d231a1536d0928abcd1a2e1b2cf77bc3`; embedded route SHA256=`d75c2d2284a49468b8cf64e1c13c1dcf68100ac5aae95409aa3a8161e65acd6d`。
+
+**Decisions:**
+- Exact route=`F6_R2_C2_T0_REAUTHORIZED_NOT_RUN`。Only a separate task may run C2 T0 and then, if T0 passes, World followed by Old Residual。
+- Calibration remains `NOT_AUTHORIZED_PENDING_DISCOVERY_GATE`; locked geometry remains unauthorized。
+
+**Known limitations:**
+- This PASS validates protocol logic only. It contains no C2 scientific outcome and does not strengthen C1 claims。
+
+**Blockers:**
+- None for protocol recovery. C2 execution still requires the separately authorized T0/execution task and all T0 checks。
+
+**Next task:**
+- Await separate authorization to run F6-R2-C2 T0 against the recovery revision; do not start World/Residual under this task authorization。
+
+---
+
+### 2026-07-20 23:20 — F6-R2-C2 reauthorized T0 PASS
+
+**Task ID:** F6-R2-C2-T0
+**Status:** DONE / `F6_R2_C2_REAUTHORIZED_T0_PASS` / `F6_R2_C2_REAUTHORIZED_T0_INDEPENDENT_VALIDATION_PASS` / `F6_R2_C2_WORLD_RESIDUAL_AUTHORIZED_NOT_RUN`
+**Goal:** 仅执行重新授权的零动作 T0：锁定历史证据、V2 协议权威、C1/mapping/workload、service/CPU/Git/output/launcher preflight，并在独立验证后发布 World→Old Residual 正式路线；不运行任何仿真或 provider inference。
+
+**Files changed:**
+- `c3g/experiments/f6_r2_c2_reauthorized_t0.py`、T0 runner、独立 validator、post-publication audit 和新增 T0 测试。
+- `scripts/launch_f6_r2_c2_versioned.py`：仅为未来单独授权任务提供 command/PID/time/exit/stdout/stderr/Xvfb/Python/count/tmp/final 审计；本任务未调用。
+- Versioned T0、independent-validation、post-publication-audit bundles 和 `F6_R2_C2_EXECUTION_ROUTE.json`。
+- 首次 builder 的 pre-publication Python 类型错误已保存为 `F6_R2_C2_REAUTHORIZED_T0_BUILDER_PREPUBLICATION_FAILURE.json`；该次没有生成 tmp/final bundle，执行计数全为 0。
+
+**Commands run:**
+```bash
+export CUDA_VISIBLE_DEVICES=""
+export C3G_DEVICE=cpu
+export OMP_NUM_THREADS=4
+export MKL_NUM_THREADS=4
+python -m py_compile <T0 sources>
+python -m pytest -q tests/test_f6_r2_protocol.py tests/test_f6_r2_c1_validation.py tests/test_f6_r2_c2_protocol_revision_recovery.py tests/test_f6_r2_c2_reauthorized_t0.py
+python -m pytest -q
+python scripts/check_cpu_only.py
+git diff --check
+python scripts/run_f6_r2_c2_reauthorized_t0.py
+python scripts/validate_f6_r2_c2_reauthorized_t0.py
+python scripts/audit_f6_r2_c2_reauthorized_t0.py
+```
+
+**Test results:**
+- T0 builder PASS 26/26；独立 validator PASS 22/22；post-publication audit PASS 12/12。
+- C1 tree=`1152 files / 288 outcomes / Merkle 4d519016...`，OC/Blind metrics 仍为 rescue 6/4、stable pairs 24/10、OC-only/Blind-only/tie 15/1/32。
+- World 与 Old Residual inventory 各为 formal 144、new 126、reuse 18、executed 0；36 条 reuse 仅核验，未消费到正式 report。
+- Targeted tests=9/9 PASS；最终 full tests=389 PASS，只有 3 个既有 robosuite deprecation warnings；CPU Guard=PASS、torch CUDA unavailable、`git diff --check`=PASS。
+- simulator resets=0、env.step=0、provider inference=0；World/Residual/calibration/locked geometry/Critic/Selector/Generator tuning 均为 0。
+
+**Artifacts and SHA256:**
+- T0 evidence lock=`a162252797729b1d5e9a2f447daf01bbbf7996d9a41e1d1bb1b87c8134d1c1e7`；T0 manifest=`43739cc43557c444d1dd3a84438e94bf47ac7f53f3c7767c9cbb79d0fee9972a`。
+- Independent validation=`7b52bae1033a3459a29ce4b8a23cebc770ed4b3721cef9e86ca6281cfbfb7916`；validation manifest=`d8b035de2a95ac616bafa3d0a5a5f3d35e7e4d321e38e176f4e8a808f17da0bd`。
+- Post-publication audit=`c9b63ef1198a9555cdcaecf76e0bdc8c59d2b70934af729074773b1cd5bba900`；execution route=`be6427ec09d026cd1472b08f18f2412ac28835824610187763cc4941d9775d59`。
+- Pre-publication engineering failure=`368a4f0621607245279181928438edc42fc2d52937f1c2fefba728368e4fbd25`，永久保留且不构成科学失败。
+
+**Decisions:**
+- Exact frozen next route 沿用 `F6_R2_C2_WORLD_RESIDUAL_AUTHORIZED_NOT_RUN`；路线内顺序精确为 `WORLD_FRAME_GEOMETRY_K8` 后 `OLD_TEMPORAL_RESIDUAL_K8`。
+- Calibration=`NOT_AUTHORIZED_PENDING_DISCOVERY_ROUTE`；locked geometry/Critic/Selector=`NOT_AUTHORIZED`。
+
+**Known limitations:**
+- T0 仅证明执行前证据、协议和工作负载锁完整，不包含任何新的 C2 outcome，不能产生 discovery、calibration、locked-geometry 或泛化 claim。
+
+**Blockers:**
+- 无 T0 blocker；World/Old Residual 的实际执行必须由下一独立任务明确授权。
+
+**Next task:**
+- `F6_R2_C2_WORLD_RESIDUAL_AUTHORIZED_NOT_RUN`（World then Old Residual）；本任务在 T0 PASS 后立即停止。
+
+---
+
+### 2026-07-20 23:40 — F6-R2-C2 World attempt-1 engineering failure
+
+**Task ID:** F6-R2-C2-DISCOVERY-WORLD-A1
+**Status:** FAILED / `F6_R2_C2_WORLD_ATTEMPT_1_ENGINEERING_FAIL_RECOVERY_NOT_AUTHORIZED`
+**Goal:** 按 T0 route 执行 World 144/144 后再执行 Old Residual；在首个 outcome 前冻结 independent discovery validator 和 execution source lock。
+
+**Completed before execution:**
+- Discovery validator 在 outcome 前冻结；targeted tests 11/11、full tests 391 passed、CPU Guard 与 `git diff --check` 通过。
+- Execution lock=`F6_R2_C2_DISCOVERY_EXECUTION_AUTHORIZED_NOT_RUN`，World→Old Residual 顺序固定。
+
+**Attempt-1 result:**
+- Versioned launcher exit=1。仅物化 `world-row-31-candidate-00-repeat-{0,1,2}` 三条 Base reuse；World formal report 未发布。
+- 首条新 branch `world-row-31-candidate-01-repeat-0` 在 `adapter.reset` 的 environment construction 阶段失败；failed tmp 为空。
+- 根因是 launcher 未设置历史已接受的 software GLX runtime，MuJoCo 选择 EGL 后把空 `CUDA_VISIBLE_DEVICES` 解析为 device index，触发 `ValueError`。
+- simulator reset attempts=1、completed resets=0、env.step=0、provider requests=0、new candidate outcomes=0；Residual/calibration/locked/Critic/Selector=0。
+
+**Artifacts:**
+- Failure lock SHA256=`be8f793242e67c5e045763154cf8dc491a262dc378544b7a048d4f4aca96cf80`。
+- Versioned failed launcher bundle：`c2_versioned_launcher_runs/.world-v1-20260720.failed`；launcher/stderr/stdout SHA256=`3a7ba4...` / `70b53b...` / `949bf3...`。
+- Three preserved reuse manifest SHA256=`46c3fc...`、`653b3c...`、`899302...`。
+
+**Decision:**
+- `automatic_retry=false`；不自动修改 runtime、不重跑、不启动 Old Residual。
+- 合法 recovery 必须另行明确授权：保留三条 reuse prefix 和全部失败证据，仅切换到既有 `MUJOCO_GL=glx PYOPENGL_PLATFORM=glx LIBGL_ALWAYS_SOFTWARE=1 MESA_LOADER_DRIVER_OVERRIDE=llvmpipe`，从 candidate-01 repeat-0 继续，prefix rerun=0。
+
+**Next task:**
+- Await explicit authorization for `F6_R2_C2_WORLD_RECOVERY_ATTEMPT_2_PRESERVE_PREFIX_3_SOFTWARE_GLX`；Residual remains not run。
+
+---
+
+### 2026-07-21 — F6-R2-C2 World completion acceptance recovery
+
+**Task ID:** F6-R2-C2-WORLD-ACCEPTANCE
+**Status:** DONE / `WORLD_ACCEPTED_NO_RERUN / OLD_RESIDUAL_AUTHORIZED_NOT_RUN`
+**Goal:** 锁定 World recovery launcher exit-1 现场，独立验证已原子发布的 World 144/144，不重跑 World；仅修复 Supervisor 对特定 Xvfb cleanup exit 的误判，不启动任何后续阶段。
+
+**Results:**
+- World formal=144/144，new=126，reuse=18，preserved prefix=3，rerun=0。
+- Terminal successes=75/144；stable pairs=25/48；stable rescue geometries=6/6；Opportunity@8=1.0。
+- 全部 144 branch manifests/raw files、mapping/service/terminal identity、World action-path isolation 和 completion totals 独立核验 exact。
+- Launcher exit=1 仅来自 `xvfb-run` 清理已退出 Xvfb PID；Python 最终状态行=`F6_R2_C2_WORLD_COMPLETE`，无 Traceback/ValueError/RuntimeError。
+- Independent validation=PASS 18/18。Old Residual/calibration/locked geometry/Critic/Selector=0。
+- Targeted tests=8/8；full tests=395 passed（3 个既有 robosuite warnings）；最终特定-signature tests=3/3；CPU Guard 与 `git diff --check` PASS。
+
+**Artifacts:**
+- Acceptance lock SHA256=`d17b94742a1d9e91c3b2ab2d9714a134650965d56167b2fdec21eb52a6dd846e`。
+- Independent validation SHA256=`4053cc33cd56b61ebadcac95dff6953d5936edcbd8dd738e35532172e955d48f`；manifest=`99cd09b057341d670d5f38a0a1309b7d2ddc7fe89460ab80107d822bf9cfa3a7`。
+- Acceptance route SHA256=`c6fefd42b5794ab6bbc46c8b271cf4a5be05b1c0e59a84dd29934bf124ea3b51`；embedded route SHA256=`11239b659eda11e6a1aaf03112740eb53cdf62b2c660c8eb62eccf30669c1687`。
+
+**Decision:**
+- Exact route=`WORLD_ACCEPTED_NO_RERUN / OLD_RESIDUAL_AUTHORIZED_NOT_RUN`。
+- Supervisor 只接受该 exact cleanup-only signature，任何 Python/scientific error 仍 fail-closed；Old Residual 还要求未来显式 `--allow-old-residual` 与单独任务授权。
+
+**Next task:**
+- `RUN_OLD_RESIDUAL_ONLY_IN_A_SEPARATE_TASK`；本任务立即停止。
+
+---
+
+### 2026-07-21 — F6-R2-C2 World completion acceptance recovery v2
+
+**Task ID:** F6-R2-C2-WORLD-ACCEPTANCE-V2
+**Status:** DONE / `F6_R2_C2_WORLD_SCIENTIFIC_COMPLETION_ACCEPTED`
+**Goal:** 按严格的 14 条 cleanup-only 判据永久锁定原 launcher exit-1 现场，从 raw branch artifacts 独立重算 World/OC/Blind，并验证仅修正特定 Xvfb cleanup 误判；不运行任何新科学 workload。
+
+**Results:**
+- 原 launcher exit=1、exact command/stdout/stderr、Supervisor stop route、World tree、service PID/identity 与发布时序均已 versioned 锁定；warning 未删除或改写。
+- World raw tree=144/144，new=126/126，reuse=18/18，missing/duplicate/extra=0，prefix rerun=0；全部 manifest、identity、action hash、terminal/counter/infrastructure/rejection 检查通过。
+- 独立重算：World=25/48 stable successful pairs、6/6 rescue、75/144 terminal success；OC=24/48、6/6、72/144；Blind=10/48、4/6、30/144。
+- Pair comparisons：World-only vs OC=8、OC-only vs World=7、ties=33、World-only vs Blind=17、Blind-only vs World=2。
+- Supervisor 将 `python_runner_exit`、`scientific_publication_status`、`wrapper_cleanup_exit` 分离；仅 Python PASS + atomic complete + validator PASS + exact already-exited-PID warning 可接受。Synthetic validation=10/10。
+- Independent acceptance validation=PASS 17/17；post-publication audit=PASS 6/6。
+- Targeted tests=20/20；full tests=405/405（3 个既有 robosuite warnings）；CPU-only 与 `git diff --check` PASS。第一次未显式设置 `CUDA_VISIBLE_DEVICES` 的 CPU guard 按设计拒绝，随后以空值重跑通过；无科学执行。
+- Zero-execution boundary：World rerun/new World=0；Old Residual formal/new/reuse=0/144、0/126、0/18；calibration/locked/Critic/Selector/tuning=0。
+
+**Artifacts:**
+- Failure-scene lock JSON SHA256=`d08a3ee5971b23e0f666b83c2428ad2ac5ae65404fcdf9d2da3bca82cbfeb44a`。
+- Independent recomputation JSON SHA256=`4bb5d0ad470c297b6216cc0f0e54ec967282ed34b43518db873ce4c85036f9d6`。
+- Supervisor repair validation JSON SHA256=`ad9e994ffcdd7d78af828de3918e445349326ed6874ba6a08ae87f8322e626d8`。
+- Independent validation v2 JSON SHA256=`eea17f00d2e621b87e929969d67e2746b9629dd708e46b48b0ef65795e0f0f59`；post-audit JSON SHA256=`d6daaa3113f8ba6d515fdfc11dd08ca9e552fa0b37fdfc30434d80b9d3b9b876`。
+- Scientific completion route file SHA256=`2c37640f97c1b594c02a85609a687e3d860e7fe5ec4b39db14c6eb758be79133`；embedded route SHA256=`fd24c08543db6db431fe4d25b3dd41dd989a287c9a079f9c45a53da14ca30f12`。
+
+**Decision:**
+- `F6_R2_C2_WORLD_SCIENTIFIC_COMPLETION_ACCEPTED`。
+- `WORLD_RERUN_FORBIDDEN`。
+- `F6_R2_C2_OLD_RESIDUAL_AUTHORIZED_NOT_RUN`。
+- `DISCOVERY_ROUTE_PENDING_OLD_RESIDUAL`；未发布 discovery scientific conclusion。
+
+**Next task:**
+- 如需执行 Old Residual，必须在新的独立任务中明确启动；本任务立即停止。
+
+---
+
+### 2026-07-21 — F6-R2-C2 Old Residual execution and Discovery closure
+
+**Task ID:** F6-R2-C2-OLD-RESIDUAL-DISCOVERY
+**Status:** FAILED / `F6_R2_C2_DISCOVERY_CLOSURE_FAILED_AGGREGATE_PUBLICATION_ENGINEERING_ERROR_NO_RETRY`
+**Goal:** 执行唯一一次冻结 Old Temporal Residual workload，先独立验证 family，再闭合四族 Discovery；任一阶段失败立即 fail-closed 且不自动重试。
+
+**Completed:**
+- 新 Residual T0=PASS 16/16；targeted tests=13/13、full tests=409/409、CPU-only 和 `git diff --check` PASS。
+- Old Residual 唯一正式 attempt 完成 144/144：new=126、reuse=18、automatic retry=false、World rerun=0。
+- 外层 launcher exit=1 精确来自 `xvfb-run` 清理已退出 PID；Python 已发布 `F6_R2_C2_RESIDUAL_COMPLETE`，独立分类为 `KNOWN_XVFB_CLEANUP_FALSE_FAILURE`，未重跑。
+- Residual independent validation=PASS 13/13：stable successful pairs=0/48、rescue=0/6、terminal success=0/144；infrastructure failures、action rejections、post-terminal violations 均为 0。
+- 四族 raw aggregate 已生成 576/576；OC=24 pairs/6 rescue/72 terminal，World=25/6/75，Blind=10/4/30，Residual=0/0/0。
+
+**Failure:**
+- Versioned aggregate publisher 在创建 temporary bundle 前读取不存在的 `terminal_successes`，而冻结 aggregate schema 使用 `terminal_success_branches`，触发 `KeyError`。
+- 按本任务“任一阶段失败立即 fail-closed、不自动重试”规则，未修复 publisher、未重跑 publisher、未运行 Discovery independent validator、未发布 final Discovery route。
+
+**Artifacts:**
+- Raw aggregate file SHA256=`fde6ff2296afc808a994fabb52965186c18829152dfa9b1c7d33eecacc50cf51`；embedded SHA256=`f8ba49077a052de293baf4c8f4ce86bd13d034fb4ea9d26d4a547d282e3a0b51`。
+- Residual independent validation SHA256=`2598e1dd22bcf38d096c427a9e31902ea13782b0035ae59663efdb8116465f61`。
+- Failure lock=`F6_R2_C2_DISCOVERY_AGGREGATE_PUBLICATION_FAILURE.{json,md}`。
+
+**Boundaries:**
+- World rerun=0；Old Residual formal/new/reuse=144/126/18。
+- calibration/locked geometry/Critic/Selector/tuning/Bank mutation=0。
+
+**Next task:**
+- 需要新的显式 recovery 授权，才可仅修复 publisher 字段名并从已有 raw aggregate 继续；不得重跑 Old Residual 或 World。
+
+---
+
+### 2026-07-21 — F6-R2-C2 Discovery aggregate publication recovery attempt-1
+
+**Task ID:** F6-R2-C2-DISCOVERY-AGGREGATE-PUBLICATION-R1
+**Status:** FAILED / `F6_R2_C2_DISCOVERY_AGGREGATE_PUBLICATION_RECOVERY_ATTEMPT_1_FAILED_PRE_REPAIR_NO_MUTATION`
+
+**Result:**
+- Recovery 在修复前 failure-scene lock 的 `old_publisher_source_exact` 自检处 fail-closed。
+- Lock validator 错误要求 4 个双引号形式的 `["terminal_successes"]`；实际 publisher 有 3 个双引号访问和 Markdown f-string 中 1 个单引号访问。
+- Publisher 原始 SHA256 在失败前后均为 `44f447e528399be1fb9c1ca0e953bfefc2c3bd567c7bfed95e6bf0f9ff8c9fff`，目标源码未修改。
+- Raw aggregate SHA256 仍为 `fde6ff2296afc808a994fabb52965186c18829152dfa9b1c7d33eecacc50cf51`；versioned aggregate、Discovery validator、route、post-audit 均未运行或发布。
+- World/Residual rerun=0；calibration/locked/Critic/Selector/tuning/Bank mutation=0。
+
+**Next task:**
+- 需要新的显式 recovery-attempt 授权；不得自动修正 failure-lock validator 后继续。
+
+---
+
+### 2026-07-21 — F6-R2-C2 Discovery aggregate publication recovery completion
+
+**Task ID:** F6-R2-C2-DISCOVERY-AGGREGATE-PUBLICATION-RECOVERY
+**Status:** DONE / `F6_R2_C2_STRUCTURED_GEOMETRY_NOT_OC_UNIQUE`
+
+**Recovery:**
+- 原 publisher KeyError 现场已永久锁定 8/8，分类=`AGGREGATE_PUBLISHER_FROZEN_SCHEMA_FIELD_NAME_MISMATCH`；原 failure JSON、traceback、exit code、旧 source SHA、576 raw branches、四族 tree hashes、service identity 与历史 attempt-1 failure 均保留。
+- 唯一逻辑修正为严格使用 frozen schema 字段 `terminal_success_branches`；不存在 fallback/field guessing，并显式拒绝旧字段、冲突字段、错误 schema、family/branch/tree drift。
+- Recovery tests=10/10；targeted tests=19/19；full tests=419/419（3 个既有 robosuite warnings）；CPU-only 与 `git diff --check` PASS。
+
+**Results:**
+- Versioned aggregate publication=PASS 5/5，formal raw inventory=576/576。
+- 四族结果：OC=24/48 stable pairs、6/6 rescue、72/144 terminal；World=25/48、6/6、75/144；Blind=10/48、4/6、30/144；Old Residual=0/48、0/6、0/144。
+- Discovery independent validation=PASS 16/16；冻结 precedence 唯一路线=`F6_R2_C2_STRUCTURED_GEOMETRY_NOT_OC_UNIQUE`。
+- Calibration 状态=`CALIBRATION_AUTHORIZED_NOT_RUN`，必须由未来单独任务授权；本任务未启动。
+- Post-publication audit=PASS 10/10。
+
+**Claim boundary:**
+- Structured geometric short-horizon interventions are strongly supported relative to blind and temporal-residual controls.
+- Object-centric coordinates are not independently distinguished from world-frame geometry on the discovery split.
+- 不得声称 OC 显著优于 World、OC 是唯一机制、calibration/locked geometry 已通过、multi-task generalization 或 Critic/Selector 有效。
+
+**Artifacts:**
+- Failure lock JSON SHA256=`23883a6b45ae9793ad008edbeaa60eac61040cd63a2cdeaaec2558763eac6f86`。
+- Versioned aggregate JSON SHA256=`09db8f9cc3db8c46767c7b4721624d6aa0f3a79366bb3df2c8c027a5762390ff`。
+- Discovery independent validation JSON SHA256=`8c7e4ca4d1e2529c4fb72e5a87d5b4dc9fc1a884916d48dec2cdcc8cdb129ada`。
+- Discovery route file SHA256=`99ec63f67dfe938d3e9e4236753cc57b64beccc69cbc45a1b6af95090e3494a5`；embedded route SHA256=`77344379ad217979345c953fa2010f8e72cd546f45c50834efb4d27e98c622c2`。
+- Post-publication audit JSON SHA256=`2d2303fae53417223f297460cb7eb215d46e44efba35b2ab6e19119dd867d9fb`。
+
+**Execution boundary:**
+- World rerun=0；Old Residual rerun=0；simulator reset/env.step/provider inference=0。
+- calibration/locked geometry/Critic/Selector/tuning/Bank mutation=0。
+
+**Next task:**
+- `CALIBRATION_AUTHORIZED_NOT_RUN`；本 recovery 在发布与审计通过后立即停止。
+
+---
+
+### 2026-07-22 — F7-C/F7-D Counterfactual Intervention Utility Graph Feasibility
+
+**Task ID:** F7-C/F7-D
+**Status:** DONE — `F7_D_FIXED_DURATION_ONLY`
+**Goal:** 保留 F7-B 四类反事实数据集与不可学习负结果，先完成 outcome-locked 离线 utility
+structure 诊断；仅在 F7-C 路线 A/B 时运行上限 180 branches 的限定 Timing/Handoff pilot，构建
+same-parent counterfactual intervention utility graph 并发布唯一 F7-D 路线。
+
+**Evidence and protocol locks:**
+- F7-B 正式 branches=288/288；标签精确锁定为 Rescue=59、Harm=35、Same-success=61、
+  Same-failure=133、Unstable=0，未修改标签、阈值、family 或 candidate mapping。
+- F7-C simulator/provider/Generator/training 新计数均为 0；离线 route 为
+  `PAIRWISE_UTILITY_FEASIBLE`，独立验证 16/16 PASS。
+- F7-D recovery attempt-1 在首个 `env.step` 前因候选依赖闭包失败而停止；attempt-2 在 10 个
+  intervention steps 后因 provider 拒绝重复 request-id/different-payload 而停止；两份失败现场永久保留。
+- attempt-3 只修正 request namespace 与 launcher source guard，T0 后完成 180/180 branches；无重试、
+  无 reuse，completion 独立验证 11/11 PASS。
+
+**Formal execution counts:**
+- parents=6，candidates/parent=2，fractions=`[0.10,0.25,0.50,0.75,1.00]`，repeats=3。
+- reset=180，snapshots=180，simulator steps=56046，provider requests=4980，terminal-success
+  branches=57，infra/action-rejection/post-terminal violations 均为 0。
+- branch-row hash=`e18fc77e...`（完整值保存在 completion manifest）；60/60
+  parent-candidate-fraction cells 均为 3/3 outcome-stable。
+
+**F7-C metrics:**
+- failure candidate-linear LOPO：pairwise accuracy=0.9187464569，NDCG=0.9282376422，
+  Top-1 Rescue Recall=5/6。
+- success candidate-linear LOPO：pairwise accuracy=0.8364087302，NDCG=0.8992957116，
+  Top-1 Harm rate=1/6。
+- old static M4：failure accuracy=0.9183874244、NDCG=0.9325078624；success
+  accuracy=0.8643187831、NDCG=0.9243145435。10%/25% existing-prefix 没有有意义增益。
+
+**F7-D gate and route:**
+- stable suffix handoff boundary=1/6 parents（Go 要求至少 4/6）；nonmonotonic curves=9/12。
+- 25% early-response Harm accuracy=1.0、recall=1.0；early pairwise accuracy=1.0，相对旧 success
+  static M4 accuracy 增益=0.1356812169。该信号不满足稳定 handoff boundary 的必要条件。
+- 固定坐标 `OBJECT_CENTRIC_GEOMETRY_K8 / candidate 1 / fraction 0.50` 跨 6 parents、18 repeats
+  全成功。因此按预注册 route precedence 发布唯一结论 `F7_D_FIXED_DURATION_ONLY`。
+- publication 独立验证 14/14 PASS；发布后只读审计 5/5 PASS。
+
+**Primary artifacts:**
+- `outputs/f7_cd_utility_graph_feasibility_v1/F7_C_UTILITY_GRAPH_ROUTE.json`
+- `outputs/f7_d_counterfactual_utility_graph_pilot_v1/recovery_attempt_3/F7_D_PILOT_RECOVERY_ATTEMPT_3_COMPLETION.json`
+- `outputs/f7_d_counterfactual_utility_graph_pilot_v1/recovery_attempt_3/F7_D_COUNTERFACTUAL_UTILITY_GRAPH.json`
+- `outputs/f7_d_counterfactual_utility_graph_pilot_v1/recovery_attempt_3/F7_D_EARLY_RESPONSE_AUDIT.json`
+- `outputs/f7_d_counterfactual_utility_graph_pilot_v1/recovery_attempt_3/F7_D_FEASIBILITY_GATE.json`
+- `outputs/f7_d_counterfactual_utility_graph_pilot_v1/recovery_attempt_3/F7_D_ROUTE.json`
+- `outputs/f7_d_counterfactual_utility_graph_pilot_v1/recovery_attempt_3/F7_D_UTILITY_GRAPH_REPORT.md`
+- `outputs/f7_d_counterfactual_utility_graph_pilot_v1/recovery_attempt_3/F7_D_UTILITY_GRAPH_PUBLICATION_INDEPENDENT_VALIDATION.json`
+- `outputs/f7_d_counterfactual_utility_graph_pilot_v1/recovery_attempt_3/F7_D_POST_PUBLICATION_READ_ONLY_AUDIT.json`
+
+**Test results:**
+- repository regression：426 passed，3 个既有 robosuite deprecation warnings，0 failures。
+- `git diff --check`：PASS。
+- 一次性独立验证器拒绝覆盖既有 validation artifact，符合 fail-closed 协议；最终 JSON 只读核对确认
+  F7-C 16/16 PASS、attempt-3 completion 11/11 PASS、publication 14/14 PASS、post-publication 5/5 PASS。
+
+**Hard-stop status:** visual model、正式 Critic/Selector training、Calibration、Locked、Generator V1/V2
+mutation 均未运行；utility graph 发布后已停止。
+
+**Next task:** 无自动后续任务；等待新协议或明确授权。
+
+### 2026-07-22 19:45 — F7-E Fixed-Duration Rule Necessity and Generalization Gate
+
+**Task ID:** F7-E
+**Status:** DONE — `F7_E_SELECTOR_NECESSARY`
+**Goal:** 冻结 F7-D 的 `F7_D_FIXED_DURATION_ONLY`，在全部 non-pilot F7-B parents 上仅执行 OC
+candidate 1 / fraction 0.50，判断 fixed rule 是否充分、是否需要 Harm veto 或 parent-conditioned
+Selector；不训练模型、不修改 Generator。
+
+**Protocol and T0:**
+- F7-B=288/288、F7-C=`PAIRWISE_UTILITY_FEASIBLE`、F7-D=180/180 与全部 primary
+  manifest/validation hashes 已锁定。
+- non-pilot complement 由 set difference 唯一确定：failure `[18,19,28]`，success `[13,20,24]`；
+  parent selection candidate outcome reads=0。
+- fixed coordinate 严格为 `OBJECT_CENTRIC_GEOMETRY_K8 / candidate 1 / fraction 0.50`，full
+  duration=91、fixed duration=`ceil(91×0.50)=46`；25% checkpoint step=`ceil(91×0.25)=23`。
+- outcome-blind protocol validation 12/12 PASS；execution T0 7/7 PASS，service identity
+  `ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64`。
+
+**Formal execution:**
+- formal/new/reuse=18/18/0；simulator resets=18、steps=3216、provider requests=246。
+- terminal success=15/18；handoff snapshots=18/18；early checkpoints=18/18。
+- infrastructure failure=0、action rejection=0、post-terminal env.step=0、automatic retry=false。
+- branch rows SHA256=`6398c330ace6aced3f3511b5c5b5869155fc55131e347fd2d7f4dde26092c4d8`。
+- outer `xvfb-run` cleanup exit 1 在 Python completion 原子发布后发生；锁定现场后 completion
+  independent validation 14/14 PASS，acceptance=`F7_E_SCIENTIFIC_COMPLETION_ACCEPTED_NO_RERUN`。
+
+**Necessity metrics:**
+- Base-failure：row 18=Rescue 3/3、row 19=Same-failure 0/3、row 28=Rescue 3/3；stable
+  Rescue coverage=2/3。
+- Base-success：rows 13/20/24 均 Same-success 3/3；stable Harm=0/3。
+- overall success=15/18；唯一 parent-level failure case=row 19。
+- failure-stage：三个 failure parents 均为 `NO_CONTACT`，其中 2 Rescue / 1 Same-failure；geometry：
+  FAR 1/1 Rescue，MID 1/2 Rescue。
+
+**Early-Harm replication:**
+- 使用冻结 F7-D 25% pilot snapshots 拟合一次无调参 z-score nearest-centroid；F7-E 只在每个
+  non-pilot Base-success parent 的 repeat-0 checkpoint 测试。
+- 三个 parent 均正确预测 safe，accuracy=1.0；但测试 Harm=0，Harm recall=null，结论为
+  `NOT_IDENTIFIABLE_ZERO_HARM`，不满足 safety-veto replication gate。
+
+**Unique route:**
+- `FIXED_RULE_SUFFICIENT_DEV=false`：failure coverage 仅 2/3。
+- `HARM_VETO_REQUIRED=false`：Harm=0 且 recall 不可识别。
+- `SELECTOR_NECESSARY=true`：固定规则在 failure parents 上存在稳定异质结果，同时至少 2/3 Rescue。
+- 发布 `F7_E_SELECTOR_NECESSARY`；publication validation 12/12 PASS，post-publication audit
+  5/5 PASS。
+
+**Primary artifacts:**
+- `outputs/f7_e_fixed_duration_rule_v1/F7_E_PROTOCOL.json`
+- `outputs/f7_e_fixed_duration_rule_v1/F7_E_NONPILOT_PARENT_INVENTORY.json`
+- `outputs/f7_e_fixed_duration_rule_v1/execution/F7_E_COMPLETION.json`
+- `outputs/f7_e_fixed_duration_rule_v1/F7_E_COMPLETION_INDEPENDENT_VALIDATION.json`
+- `outputs/f7_e_fixed_duration_rule_v1/F7_E_NECESSITY_GATE.json`
+- `outputs/f7_e_fixed_duration_rule_v1/F7_E_EARLY_HARM_REPLICATION.json`
+- `outputs/f7_e_fixed_duration_rule_v1/F7_E_ROUTE.json`
+- `outputs/f7_e_fixed_duration_rule_v1/F7_E_REPORT.md`
+- `outputs/f7_e_fixed_duration_rule_v1/F7_E_PUBLICATION_INDEPENDENT_VALIDATION.json`
+- `outputs/f7_e_fixed_duration_rule_v1/F7_E_POST_PUBLICATION_READ_ONLY_AUDIT.json`
+
+**Hard-stop status:** Calibration、Locked、视觉模型、正式 Critic/Selector training、Generator V1
+mutation、Generator V2 与其他 candidate/fraction 均未运行；发布路线后已停止。
+
+**Repository regression:** `git diff --check` PASS；full pytest 426 passed、0 failed，另有 3 条既有
+robosuite deprecation warnings。
+
+**Next task:** 无自动后续任务；等待新协议或明确授权。
+
+## 9. Codex 日志模板
+
+复制以下模板追加，不要覆盖旧记录：
+
+````markdown
+### YYYY-MM-DD HH:MM — <Task ID>
+
+**Task ID:**
+**Status:** NOT STARTED / IN PROGRESS / BLOCKED / DONE / FAILED
+**Goal:**
+**Files changed:**
+-
+
+**Commands run:**
+```bash
+# exact commands
+```
+
+**Test results:**
+-
+
+**Artifacts:**
+-
+
+**Decisions:**
+-
+
+**Known limitations:**
+-
+
+**Blockers:**
+-
+
+**Next task:**
+-
+````
+
+---
+
+## 10. 最终结果占位
+
+### 10.1 Opportunity Audit
+
+```text
+F0 historical route = INCONCLUSIVE_LOW_DENOMINATOR
+F2 historical single-parent route = PRIMARY_TASK_SELECTED / E012_PASS / E013_STOPPED_LOW_RECOVERABILITY
+F3 current multi-parent route = F3_B_GATE_PASS / F3_C_COMPLETE / STOP_CANDIDATE_ROUTE_LOW_OPPORTUNITY
+f3_frozen_candidate_protocol_Opportunity = 0.0% AFTER 96_OF_96 INDEPENDENTLY_VALIDATED
+f4_task5_development_graph_conditioned_Opportunity_at_8 = 50.0% AFTER 96_OF_96 INDEPENDENTLY_VALIDATED
+f5_task5_family_route = TASK5_OBJECT_CENTRIC_BASIN_STEERING_SUPPORTED AFTER 300_OF_300 INDEPENDENTLY_VALIDATED
+f6_multitask_route = F6_MULTITASK_SELECTION_BLOCKED AFTER BASE_ONLY_SELECTION 0_OF_2_NEW_TASKS
+f6_r1_task5_geometry_route = F6_R1_TASK5_GEOMETRY_EXPANSION_PASS AFTER 105_OF_105 BASE BRANCHES AND 23_OF_23 FINAL VALIDATION
+```
+
+旧 F0 路线因低分母没有 primary gate task；该历史结论保留，但不得再描述当前 F2。F2 已选择
+`libero_spatial_swap/task5` 并完成 E012；E013 的 recoverability evidence 完整，但仅 1/4 failures
+拥有合法局部纠偏 parent，25% 低于 60% 门槛；该结论现明确限定为 historical single-parent
+protocol result。F3-B 使用 F3-A 已验证的 312 个 multi-parent bundles 离线重审后为 4/4 可恢复；
+F3-C 离线 K=8 protocol 已完成并通过独立验证。F3-D 原始 attempt 完成 45/96 branches 后因一次真实
+provider timeout 按预注册路线 D fail-closed，该历史失败完整保留；R0 证明可恢复后，R1 attempt-4 在不
+重跑原 45 的条件下完成剩余 51，统一 96/96 并通过独立验证。Base success=0/4、Oracle@8=0%、
+Opportunity@8=0%、Oracle improvement=0 pp，因此当前冻结路线为
+`STOP_CANDIDATE_ROUTE_LOW_OPPORTUNITY`，不是 pipeline integrity failure。Critic/F3-E 不运行。
+F4 task5 在新的、严格区分的 development graph-conditioned protocol 下完成另 96/96 branches：
+Base success=0/4、Oracle@8=2/4、stable rescue=2/4、Opportunity@8=50%、mean effective K=8，路线为
+`TASK5_GENERATOR_GO_NO_GO_PASS`。该结果不得回写覆盖 F3-D 的 0% 结论；且 15 个 terminal-success
+branches 均发生在 sparse skill stage TIMEOUT 后的 frozen Base continuation，skill_completed=0/96，
+因此只支持 graph-conditioned intervention opportunity，不支持 sparse graph 独立完成 handoff 的主张。
+F4-Task5 mechanism matched controls 随后在冻结的 5 个 stable-success candidate pairs 上完成 60/60：
+time-matched hold=0/5、magnitude-matched blind=3/5、world-frame replay=3/5、geometry-only=5/5，
+UniqueGraphRescue=0，且通过 21/21 独立检查。hold 负结果使纯等待不足以解释成功，但 object-centric
+retargeting 与 event/gripper factorization 均未通过预注册的 exact paired significance gate；最终机制路线为
+`TASK5_MECHANISM_ATTRIBUTION_INCONCLUSIVE`，不得宣称已识别唯一机制或据此训练 Critic。
+F5 随后完成等预算 family evaluation：attempt-1 的 50 个完整 branches 被逐 hash 保留，F5-R1 仅执行
+剩余 250，统一 300/300 且零 prefix rerun，并通过 recovery 10/10 与 scientific 26/26 独立检查。
+Full/OC/World/Blind/Hold 的 stable rescue parents 分别为 2/2/2/1/0，stable successful pairs 分别为
+5/5/4/3/0。Full 与 OC 完全相同使 event factorization route=false；OC 相对 Blind 达到 +1 rescue
+parent、+2 stable pairs，且 `(row1,candidate5)`、`(row1,candidate7)` 是 OC-only（相对 World 与
+Blind）的稳定成功 pairs，因此冻结 primary route 为 `TASK5_OBJECT_CENTRIC_BASIN_STEERING_SUPPORTED`。
+World 与 OC 的 parent coverage 相同，故结论不得夸大为 OC 对 World-frame 的全面 parent-level 优势。
+Multi-task expansion 仅被授权状态发布但未运行；Critic/Selector/tuning 仍为 0。
+F6-A 已将方法和 claim 正式冻结为 `C3G-OCBS`，并通过 15/15 independent checks；event-factorized
+Full Graph、source-specific gripper timing 与 skill/handoff completion claim 均从主方法删除。F6-B 随后
+只读审计所有已有 Base screens：同 task5 Position 合同的 12 个任务中，只有 reference task5 满足
+20–70% success、至少 2 success rows 与至少 4 failure rows；task5 之外 eligible new tasks=0/2。
+Historical F0 六任务属于不同 environment contract，未混入选择池。最终路线为
+`F6_MULTITASK_SELECTION_BLOCKED`，通过 17/17 独立检查后在 F6-B 硬停止；F6-C/F6-D、教师采集、
+新 failure parents 和多任务 Generator branches 均未运行。因此 task5 的 OCBS 结果仍不得升级为多任务泛化 claim。
+在该 multi-task hard stop 之后，用户另行显式授权了严格限定于 task5 canonical init pool 的 F6-R1，
+这不是对 F6-B 多任务选择失败的重跑或覆盖。F6-R1 审计 50 个 authoritative init rows，并在任何
+新 outcome 前将 44 个 unused unique geometries 冻结为 discovery=26、calibration=9、locked=9；
+随后仅对前两部分完成 105/105 Base branches。最终得到 18 个 stable success、17 个 stable failure、
+13 个 stable recoverable failure geometries，三个 distance bins 与两个 development splits 均含两类
+outcome，8/8 hard gates 和 23/23 final independent checks 全通过。正式新路线仅为
+`F6_R2_TASK5_GEOMETRY_GENERALIZATION_AUTHORIZED_NOT_RUN`：locked 9、Generator、Critic、Selector
+与所有训练均未执行，故仍不得宣称 locked-geometry 或 multi-task generalization。
+
+### 10.2 Critic Offline Metrics
+
+NOT RUN：Critic training 仍未授权；F5 primary route 只发布 `multitask_expansion_authorized_not_run=true`，不构成 Critic 授权。
+
+### 10.3 Full Online Simulation Results
+
+F5 Task5 等预算 family ablation 已完成并独立验证：Full Graph 96 只读复用，OC/World/Blind 各 96，Hold 12；总计新 family branches=300。
+
+### 10.4 Ablations
+
+NOT RUN。
+
+### 10.5 Negative Results
+
+P1-T4/P1-T5 development audit：现有 legacy cache 没有可同时确认 checkpoint、normalization、执行前缀和 repaired same-parent snapshot 的 VALID 候选；正式 pipeline 在 P2 前触发 research hard stop。该结论是数据可用性负结果，不是论文实验结果。
+
+### 10.6 Final Claims
+
+原 v3 LIBERO 路线结论仍为 `INCONCLUSIVE_LOW_DENOMINATOR`：工程迁移与完整 base screen
+通过，但没有任务达到预注册的最低 4 个 base failures，G1/G2 不可估计。LIBERO-PRO fallback
+的独立结论为 `BENCHMARK_INCOMPATIBLE_CONFIRMED`；LIBERO-Plus 仅完成 read-only preflight，
+当前为 `FALLBACK_PREFLIGHT_BLOCKED`。三者不得互相覆盖或混合为方法有效性证据。
+
+---
+
+### 2026-07-23 — C3G-Q2-R1 O1 publication-value audit
+
+**Task ID:** C3G-Q2-R1-O1
+**Status:** DONE / `ANALYZED_READ_ONLY` / independent validation `VERIFIED 18/18`
+**Goal:** 在不修改已发布 `M4_OPPORTUNITY_INSUFFICIENT` route、不运行 simulator/provider、
+不训练 Selector、且不修改 Generator 的边界内，从 M4 208 个 stable raw arms 独立重算
+publication-value、Opportunity、固定候选、安全性与 Oracle 上限。
+
+**Files changed:**
+- `scripts/audit_c3g_q2_r1_o1_publication_value.py`
+- `scripts/validate_c3g_q2_r1_o1_publication_value.py`
+- `tests/test_c3g_q2_r1_o1_publication_value.py`
+- `outputs/c3g_q2_r1_v1/o1_publication_value_audit/`
+
+**Commands run:**
+```bash
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q \
+  tests/test_c3g_q2_r1_o1_publication_value.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/audit_c3g_q2_r1_o1_publication_value.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/validate_c3g_q2_r1_o1_publication_value.py
+CUDA_VISIBLE_DEVICES="" C3G_DEVICE=cpu \
+  /home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/check_cpu_only.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q
+git diff --check
+```
+
+**Test results:**
+- Targeted tests `2 passed`; independent raw-arm validation `18/18 VERIFIED`;
+  CPU Guard PASS; `git diff --check` PASS。
+- Full repository regression: `431 passed, 2 failed, 3 warnings`。两个 failure 都来自既有
+  `tests/test_c3g_q2_r1_m1_recovery_attempt_2.py` 与已经实际存在的 M1 recovery execution/T0
+  历史状态冲突；O1 没有修改这些文件，也没有删除或重跑该历史执行。
+- Base overall success=`13/26=50.00%`；Oracle@8=`26/26=100.00%`；
+  Oracle−Base=`+50.00pp`；conditional Opportunity@8=`13/13=100.00%`；
+  all-fail Base-failure parents=`0`。
+- M4 历史 strongest candidate 5 是 Rescue-coverage winner：
+  `24/26 overall, 13 Rescue, 2 Harm`。按 overall/net utility，candidate 1/3/6 均为
+  `25/26=96.15%, 12 Rescue, 0 Harm`，距离 Oracle 仅 1 parent。
+- Uniform Random(Base+7)=`171/208=82.21%`；uniform always-intervene over seven
+  non-Base arms=`158/182=86.81%`；其 Base-success conditional Harm=`11/91=12.09%`。
+- Opportunity 在 FAR/MID/NEAR 与 NO_CONTACT/POLICY_REVERSION/
+  TIME_LIMIT_AFTER_PARTIAL_PROGRESS 中均为 100%；M4 parent 全部是 decision index 0 /
+  timestep 10，不能做变化 stage 的 Opportunity 分析。
+
+**Artifacts:**
+- O1 audit JSON SHA256=`029c5569415ba2142b7cf885e10156de284d5b6fe82c35c79b74850e47380d9f`
+- O1 audit Markdown SHA256=`f450ca7a67e561eeb3e5d3947e183e028a639d655019a6d30cf4bad2a089839a`
+- Independent validation SHA256=`cfd0c35021a6f3cfb6185d4049d2559ca48e9908805e8a4fcab195fb07471931`
+
+**Decisions:**
+- 保留 M4 正式 route 原样；O1 不作 post-hoc route 重命名。
+- M4 数据不支持 “Opportunity head” 的可识别性，因为 13 个 failure parent 全部
+  Opportunity-positive；也不支持当前 O2 gate，因为 Oracle 相对最佳零 Harm fixed baseline
+  最多只改善 1 parent，而 O2 要求至少 2 parents。
+- 不按当前 O2 直接训练复杂 hierarchical Selector。下一正式协议应先把 candidate 1/3/6
+  冻结为强安全基线，在新 geometry/perturbation 上判断其近 Oracle 性能是否持续，以及
+  parent-conditioned selection 是否获得超过一个独立 parent 的支持。
+
+**Known limitations:**
+- O1 是同一个 task、26 个 Discovery parents 的离线审计，不是 Calibration、Locked、
+  multi-task 或真实部署泛化结果。
+- Bootstrap CI 是 parent-level descriptive interval；26-parent 小样本和 saturated outcomes
+  限制推断。
+- 当前 O1 handoff 的四条建议路线没有覆盖 “Opportunity 饱和但零 Harm fixed baseline
+  距 Oracle 仅一例” 的边界情形；看到结果后不得补造正式 route。
+
+**Blockers:**
+- Calibration/Locked、新扰动与正式 Selector 均需要新的 outcome-blind protocol 和明确授权。
+
+**Next task:**
+- 设计并预注册 `Safe-Fixed Frontier Generalization`：在未触碰 Locked outcome 前，固定
+  candidate 1/3/6、candidate 5、Base 与 full K8 Oracle；若包含已冻结的 gating model，
+  Calibration 仅允许调整该模型预注册的数值 threshold，不选择候选、模型或路线，
+  再一次性 Locked 检验 fixed-baseline gap；只有 gap ≥2 independent parents 或出现新的
+  Opportunity-negative/Harm trade-off 时，才授权 hierarchical Selector。
+
+---
+
+### 2026-07-23 — C3G-Q2-R1 O1.5 candidate equivalence and reviewer-proof audit
+
+**Task ID:** C3G-Q2-R1-O1.5
+**Status:** DONE / read-only audit / independent validation `VERIFIED 18/18`
+**Goal:** 不运行任何新环境，从已发布 M4 arms、mapping 与 raw step rows 审计候选行为等价、
+有效候选数、Candidate 5 Harm 机制、exact restore、parent-level 统计和 Candidate 1
+selection/split provenance。
+
+**Files changed:**
+- `scripts/audit_c3g_q2_r1_o15_candidate_equivalence.py`
+- `scripts/validate_c3g_q2_r1_o15_candidate_equivalence.py`
+- `tests/test_c3g_q2_r1_o15_candidate_equivalence.py`
+- `outputs/c3g_q2_r1_v1/o15_candidate_equivalence_audit/`
+
+**Commands run:**
+```bash
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q \
+  tests/test_c3g_q2_r1_o15_candidate_equivalence.py \
+  tests/test_c3g_q2_r1_o1_publication_value.py
+CUDA_VISIBLE_DEVICES="" C3G_DEVICE=cpu \
+  /home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/audit_c3g_q2_r1_o15_candidate_equivalence.py
+/home/yixiuhong/.conda/envs/pi0lerobot/bin/python \
+  scripts/validate_c3g_q2_r1_o15_candidate_equivalence.py
+CUDA_VISIBLE_DEVICES="" C3G_DEVICE=cpu \
+  /home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/check_cpu_only.py
+git diff --check
+```
+
+**Test results:**
+- Targeted tests=`4 passed`；CPU Guard PASS；`git diff --check` PASS；
+  independent validation=`18/18 VERIFIED`。
+- 首次主审计在读取轨迹前因 M4 provenance 多版本字段名停止，没有发布半成品；
+  修复为同时解析 `m4_source_directory` 与 `m4_suffix_source_directory`。
+- 第一次独立验证如实发布 `FAILED 17/18`：它发现预期的 7 个 exact action classes 实际为 6；
+  Candidate 2 与 7 跨 26 parents 的 realized action hashes 完全相同。审计解释随后修正，
+  最终独立验证 `VERIFIED 18/18`；原始发现写入日志，不伪装为一次通过。
+- Outcome `K_eff=6/7`；exact realized-action classes=`6/7`；Candidate 2/7 在固定
+  50% 执行窗口下是 exact duplicates。Candidate 7 的额外 hold/lift descriptor 没有改变
+  实际执行 prefix。
+- Candidate 1/3 是 near-behavior pair：平均 motion-action RMSE=`0.001697`，
+  descriptor translation difference=`5 mm`，但并非 exact duplicate；二者分别漏掉
+  Base-failure rows 19 与 10。Candidate 6 漏掉 row 45，且相对 Candidate 1
+  motion-action RMSE=`0.008966`、平均 target rotation distance=`0.2758 rad`，行为更不同。
+- Centered-motion action-fingerprint descriptive effective rank=`2.410`；这是敏感性描述，
+  不是预注册 gate。
+- Candidate 1 vs Base parent-level discordance=`12 Rescue / 0 Harm`，
+  exact McNemar two-sided `p=0.00048828125`。0/13 Harm 的 95% 单侧上界=`20.58%`，
+  双侧上界=`24.71%`；三次 deterministic repeats 只证明稳定，不计为独立样本。
+- Candidate 5 的 rows 24/49 均达到 `S4_TRANSPORT_TO_PLATE` 后，在 frozen Base
+  continuation 中发生 `DROP_OR_SLIP`，首次 drop 分别在 timestep 136/141，随后与
+  table/scene 碰撞；这支持真实 safety–coverage trade-off，而非纯标签噪声。
+- Exact restore audit=`8/8`：parent state/observation hashes 跨 arms/repeats 一致，
+  repeat outcomes/action hashes 稳定，service identity 一致、无 drift、无 automatic retry。
+- Dedicated 25% checkpoint：104/182 non-Base arms 可用，78/182 historical exact-reuse
+  不可用；step rows 可重算相对轨迹快照，但不得冒充当时的预注册 checkpoint。
+
+**Artifacts:**
+- Audit JSON SHA256=`824bb0d4e6fd79df871a23af9890cd940565813ca257d708ab446b0be1added7`
+- Audit Markdown SHA256=`2a9cca2a140a7a557dfb4aa252b063dc00fe6cb587e57034f3f07149d4c18970`
+- Independent validation SHA256=`54941d92d981520cea884d075e29c12e81745826725811701ca34c420f287dff`
+
+**Decisions:**
+- M4 是 Candidate 1 的 development/hypothesis-generation 数据；25/26 不能作为 held-out
+  泛化结果。
+- 后续不得把 Candidate 2 与 7 当作独立多样性证据。形式 K 不变时，必须同时报告 formal K、
+  outcome/action equivalence classes 与 descriptive effective rank。
+- Candidate 1/3/6 不能在看过新扰动结果后重新择优。扰动 pilot 前需冻结非 outcome tie-break：
+  control effort/action magnitude、几何简单性、最后才是 ID。
+- Population cohort 与 counterfactual diagnostic cohort 必须分开；平衡诊断 cohort 的
+  overall success 不得当作自然部署成功率。
+
+**Known limitations:**
+- 行为距离来自已记录 action/evidence/closure rows；没有新的 simulator replay。
+- 近行为阈值 `motion RMSE <0.002` 与 continuous effective rank 是描述性敏感性分析，
+  不能作为事后 formal gate。
+- 0/13 Harm 只支持“本 M4 集合未观察到 Harm”，不支持真实 Harm 率接近 0。
+
+**Blockers:**
+- 新扰动、跨任务、完整 episode 与正式泛化都需要单独 outcome-blind protocol；
+  Selector、Opportunity head、Generator expansion、Calibration、Locked 仍禁止。
+
+**Next task:**
+- 只设计并预注册 12–18 parent `Perturbation Feasibility and Range Pilot`：
+  冻结 Candidate 1 及 tie-break，不允许 candidate reselection；pilot 只冻结物理有效扰动范围、
+  检查 restore/稳定性/预算，不产生泛化结论。
+
+---
+
+### 2026-07-23 — C3G-P1 perturbation protocol, physical range, and partial K8 pilot
+
+**Task ID:** C3G-P1-T0/T1/T2/T3/T4
+**Status:** PAUSED AT EXACT 3-PARENT BOUNDARY / MAJOR SCIENTIFIC RESULT /
+independent partial-audit validation `PASS 12/12`
+
+**Completed protocol gates:**
+- P1-T0/T1/T2 outcome-blind package independent validation=`21/21`；
+  Candidate 1 固定，formal K8 不删改，Candidate 2/7 标注为 fixed-50 exact
+  realized-action class；任务 eligibility 使用新的 24-parent Base-only screen 协议。
+- P1-T3 execution T0=`13/13`，independent validation=`9/9`。
+- 扰动 parent 固定为 18 个 Discovery geometry：3 perturbation types × 3 severities ×
+  2 signs，FAR/MID/NEAR 各 6；selection 只读取 geometry fingerprint。
+
+**Physical range engineering:**
+- 初始统一 1/2/3 cm 中，source-support 与 goal-support 12/12 合法；
+  object-only 的 2/3 cm 四格非法，出现支撑丢失、非支撑碰撞或 settle pose error。
+- 第一次 object-only 缩幅 0.5/1.0/1.5 cm 得到 16/18；1.5 cm 两格仍超过
+  frozen 5 mm settle tolerance。
+- 第二次只依据物理证据冻结 object-only 0.5/0.75/1.0 cm；
+  最终 physics preflight=`18/18 PASS`，每个 parent 两次 exact restore 均通过，
+  provider requests=0、candidate outcome reads=0。正式 execution T0=`10/10`，
+  independent validation=`7/7`。
+- Attempt 1 EGL 在 simulator reset 前失败并保留 failure lock；Attempt 2 使用既有
+  `xvfb-run + glx + llvmpipe` CPU 软件渲染，无自动重试或科学协议变更。
+
+**Formal pilot preserved prefix:**
+- 完成精确前缀=`3 parents × K8 × 3 repeats = 72 branches`；24 个
+  parent-candidate pairs 的 success、failure stage、action hash、step/provider counts
+  全部三重复稳定；branch manifests、service identity、post-terminal guards 均通过。
+- `P1P-00`（object-only mild, sign -）：Base fail；Candidates
+  1/2/3/5/6/7 success，Candidate 4 fail。
+- `P1P-01`（object-only mild, sign +）：Base 与 Candidates 1/3/6 fail；
+  Candidates 2/4/5/7 success。出现跨扰动 candidate-ranking reversal。
+- `P1P-02`（object-only medium=0.75 cm, sign -）：Base 与 Candidates 1–7
+  全部 fail，形成物理合法、exact-restore、repeat-stable 的 K8 all-fail。
+  Base/5/6 停在 `NO_CONTACT`，Candidates 1/2/3/4/7 达到 contact 后
+  `FAILED_GRASP`。
+- Partial parent metrics（仅诊断，不能估计 prevalence）：
+  Base=`0/3`，Candidate 1=`1/3`，Oracle=`2/3`，Opportunity-positive=`2/3`，
+  all-fail=`1/3`。Candidate 2/7 在三个 parents 上 action hashes 仍完全相同。
+- 在第 3 个完整 parent 后按用户“重大结果时停止询问”要求暂停；下一个
+  `P1P-03/candidate-0/repeat-0` 的空 temporary directory 原样保留，无自动恢复。
+
+**Scientific disposition:**
+- “Candidate 1 是跨扰动通用固定恢复”不被当前前缀支持。
+- `P1P-01` 证明 Selector/候选选择可能有价值；`P1P-02` 同时证明 Selector 单独不足，
+  因为当前 K8 没有任何机会。
+- 下一创新点应分成两层：先诊断并扩展 perturbation-conditioned Generator coverage，
+  再在 opportunity-positive parents 上研究安全候选选择；不能把二者混为一个 Selector
+  故事。
+- 本 3-parent 前缀因 all-fail 触发停止，是 outcome-triggered diagnostic evidence；
+  禁止报告 1/3 all-fail prevalence、overall success 或泛化率。
+
+**Key artifacts:**
+- P1-T0/T1/T2 validation SHA256=`ebcf0a550cb42b6f30053fb5f5656728e9925458dc9c84c9cfd232a4b074abb0`
+- P1-T3 validation SHA256=`128bf82cff6a67ab33fdbb59e01cd06778b9d58cd60e05520bcf3f574606788d`
+- Final physics report SHA256=`523b589a34808e119c9f8d265319b2cd9bde34ddb47dd9b7720ea34e50a70e79`
+- Partial audit SHA256=`c6ae1efd34a44060a45d1c79a9120325f2008ee58b275b68029c8ccb44bbbbf9`
+- Partial independent validation SHA256=`f6f0e2ce9c4f728f144972a297aebfede53bea77001a9dc36648cdff6b6cd0f1`
+
+**Decision required:**
+- Option A：恢复剩余 15 个预注册 parents，完成 432-branch engineering pilot，
+  再估计各 perturbation group 的 all-fail/opportunity 结构。
+- Option B：保持 pilot 暂停，先对 P1P-02 做只读 step-level mechanism diagnosis，
+  然后另行预注册最小 perturbation-conditioned Generator adapter；当前协议仍禁止
+  outcome-guided Generator expansion。
+
+---
+
+### 2026-07-24 — C3G-P1-T4 P1P-02 all-fail mechanism correction
+
+**Task ID:** C3G-P1-T4-D1/D2
+**Status:** READ-ONLY DIAGNOSIS DONE / independent validation `PASS 14/14` /
+remaining K8 pilot still paused
+
+**Correction to the preliminary interpretation above:**
+- P1P-02 不能作为“Generator coverage gap”的干净反例。所有 8 个 arms 都在
+  branch step 27 超过 5 mm 竖直漂移，step 28 黑碗与桌面发生碰撞；最早的
+  gripper-to-bowl contact 要到 step 50。
+- 前 47 步虽然有 7 个不同 action sequences，但 8 arms 的黑碗竖直轨迹最大 spread
+  仅 `7.787228639699606e-10 m`，且不存在 gripper-attributed collision。主因是
+  object-only medium parent 的动态不稳定，而不是候选动作造成的失败。
+- 先前 10-step settle physics preflight 的 `18/18 PASS` 只证明短时静态合法；
+  exact restore 只证明可重复恢复相同状态，二者都不证明该状态长期动态平衡。
+- 因此撤回“P1P-02 已证明当前 K8 没有覆盖机会/Selector 单独不足”的初步模型层结论。
+  P1P-01 的 candidate-ranking reversal 仍保留为有效 development signal。
+
+**Read-only boundaries:**
+- 新 simulator resets=`0`，env steps=`0`，provider requests=`0`；
+  Generator mutation、Selector、Opportunity head、Calibration、Locked 均为 `0`。
+- 已完成 72 branches 与下一个空 temporary directory 原样保留；剩余 360 branches
+  未恢复、无自动重试。
+
+**Preregistered repair protocol (NOT RUN):**
+- 在全部 18 个 frozen parents 上执行 candidate-blind passive hold：
+  `60 steps × 3 exact repeats`，固定 action=`[0,0,0,0,0,0,-1]`，
+  provider requests=`0`、candidate execution=`0`。
+- parent gate：黑碗平移和竖直漂移均不超过 5 mm，source/goal support 漂移不超过
+  3 mm，support contact 每步保持，非支撑碰撞和 terminal 均为 0，三重复序列与
+  restore hashes exact。
+- 任一 parent 失败都进入 `P1_PERTURBATION_IMPLEMENTATION_REPAIR_REQUIRED`；
+  只有 18/18 通过才允许考虑恢复 P1-T4。不得依据 Base/candidate outcome
+  替换幅度或 parent。
+
+**Verification:**
+- Independent diagnosis validation=`PASS 14/14`。
+- P1 targeted regression=`12 passed`；`git diff --check` PASS。
+- Diagnosis JSON SHA256=`019435ce2be9c11da737a086fca88fd02af6f5ba6bd635db53ba5057d7c54a84`
+- Independent validation SHA256=`b53036abf7cb641e5c219cdbf6c41e2c0fae511595d16fa9825cd5d4b7843308`
+- Repair protocol SHA256=`6476d891538da163445b59f0272dc7d1e7274971771ba62f1597a907f40915b2`
+
+**Decision required:**
+- 是否授权执行新的 candidate-blind dynamic-stability preflight（18 parents ×
+  3 repeats × 60 passive steps；不调用 π0.5、不运行任何候选）。
+
+---
+
+### 2026-07-24 — C3G-P1-T4 dynamic-stability implementation and T0
+
+**Task ID:** C3G-P1-T4-D2-T0
+**Status:** IMPLEMENTED / T0 `PASS_NOT_RUN 10/10` /
+independent validation `PASS 9/9` / simulator execution not started
+
+**Implementation:**
+- 新增 `run_c3g_p1_t4_dynamic_stability_preflight.py`：从每个 perturbation parent
+  snapshot 做 3 次 exact restore；每次执行 60 步固定 passive action，并逐步记录
+  bowl/ramekin/plate/eef pose、完整 object contact pairs、support contact、
+  unexpected collisions、terminal/success、state closure hash 和 observation hash。
+- 新增 fail-closed repeat/parent gates：黑碗平移/竖直漂移 5 mm，ramekin/plate
+  漂移 3 mm，bowl–ramekin support 每步保持，禁止非支撑碰撞和 terminal。
+- 三重复除 repeat ID 外的完整 step sequence hash 必须 exact；任一 parent 或 repeat
+  失败均路由 `P1_PERTURBATION_IMPLEMENTATION_REPAIR_REQUIRED`。
+- 新增独立 raw-row validator；它从逐步位姿和 contact pairs 复算数值/分类 gates、
+  factorial coordinates、repeat equality、source/file hashes 和最终 route。
+
+**Isolation guarantees:**
+- Runner 不导入 `c3g.policy`，不包含 `ExternalPolicyServiceClient` 或 `.infer()`；
+  provider requests 和 candidate execution 固定为 0。
+- 不读取 Base、candidate 或 Generator outcome 来判定 parent。
+- 不恢复剩余 formal K8，不触碰 Selector、Opportunity head、Calibration 或 Locked。
+- 无自动 retry；已有 72-branch formal prefix 保持不变。
+
+**Verification:**
+- Targeted tests=`10 passed`；`git diff --check` PASS。
+- Execution T0=`10/10 PASS_NOT_RUN`；independent T0 validation=`9/9 PASS`。
+- T0 SHA256=`5620f60b62209ae6df287688d9d1147c04a689e5dd4667f790cae4870648504f`
+- T0 validation SHA256=`978d0ed7a6bd8c9514879b97a1cc8556ec371a946d4614ef3412f23f5a86bc72`
+- Dynamic execution output directory remains absent；counters:
+  simulator resets=`0`、env steps=`0`、provider requests=`0`、candidate execution=`0`。
+
+**Authorization boundary:**
+- 代码与验证器已经 ready，但 T0 明确锁定 `simulator execution NOT AUTHORIZED`。
+  下一步仍需用户明确授权后，才能执行 54 个 no-policy passive branches。
+
+---
+
+### 2026-07-24 — C3G-P1-T4 dynamic-stability attempt 1 gate failure
+
+**Task ID:** C3G-P1-T4-D3-A1
+**Status:** IMPLEMENTATION FAILURE LOCKED / independent validation `PASS 11/11` /
+no retry
+
+**Authorized execution and exact stop:**
+- 用户明确授权 `18 parents × 3 repeats × 60 passive steps`；runner 使用
+  `pi0lerobot + xvfb-run + GLX/llvmpipe + CPU-only` 单次启动。
+- 第一个完整 parent `P1P-00` 完成 `3 × 60 = 180` recorded env steps；
+  三重复 sequence hashes exact，provider requests=0、candidate execution=0。
+- Runner 把 P1P-00 判为 `DYNAMICALLY_UNSTABLE` 后触发重大结果检查；发现失败并非
+  物理漂移，而是 contact gate 实现错误，因此立即中断。`P1P-01` 的空 temporary
+  directory 原样保留，未自动重试。
+
+**Root cause:**
+- P1P-00 黑碗最大平移=`0.0003280286 m`，最大竖直漂移=`0.0002453964 m`，
+  bowl–ramekin support 60/60 steps 保持，无 terminal/success，restore exact；
+  所有数值稳定性 gate 均通过。
+- 唯一失败 gate 是 `no_non_support_collision`。每一步都将场景中预先存在且合法的
+  `cookies_1`–`plate` 支撑接触标成 unexpected collision。
+- 当前 hard-coded allowed pairs 只覆盖 bowl–ramekin、ramekin–table 和 plate–table，
+  漏掉 task 中其他合法 baseline support relations。因此 P1P-00 的 formal
+  `DYNAMICALLY_UNSTABLE` 标签无效，Attempt 1 整体 scientific result void。
+
+**Scientific disposition:**
+- Attempt 1 不能证明 P1P-00 动态不稳定，也不能评价剩余 17 parents。
+- P1P-00 的低漂移、exact repeat 和持续支撑仅作为描述性工程证据。
+- 下一修复必须在不读取 Base/candidate outcome 的前提下，从每个 parent 的
+  step-0/before-hold baseline contact semantics 冻结 allowed support classes；
+  只把 baseline 之外新出现的 object contacts 视为 unexpected。
+- 修复后必须重新做 source hash/T0/独立验证，并取得新的 retry 授权；不得把重跑
+  伪装成同一次执行。
+
+**Evidence:**
+- Failure lock SHA256=`6106ea0bb48cfdff0d72cf0c0f2bd4543335fa651bbfd395f33ec90447a57d20`
+- Independent validation SHA256=`75f0ba36279953a2e7e3374e2dc8b1a61cd1ba5330ea7be53826a33e0c59caa8`
+- Launch log SHA256=`f8754ed438bd53f6bf8771b616d393330982e118d7830f2f85129f70be3eab6b`
+- Failure validation=`11/11 PASS`；`git diff --check` PASS。
+
+**Major-result boundary:**
+- Route=`P1_T4_DYNAMIC_STABILITY_GATE_IMPLEMENTATION_REPAIR_REQUIRED`。
+- 按用户要求停止；不修改 gate、不重跑，等待是否授权实现 baseline-contact repair。
+
+---
+
+### 2026-07-24 — C3G-P1-T4 dynamic-stability Attempt 2 repair and T0
+
+**Task ID:** C3G-P1-T4-D3-A2-P/T0
+**Status:** REPAIR VERIFIED / Attempt 2 T0 `PASS_NOT_RUN 11/11` /
+independent T0 validation `PASS 11/11` / no simulator execution
+
+**Attempt separation:**
+- 用户只授权 baseline-contact gate repair 与新 T0；未授权重跑。
+- Attempt 1 runner SHA256 保持
+  `42da656118443b5f8789fe83b3a787687f15bc3ac6687919d064c443654703fc`，
+  perturbation implementation SHA256 保持
+  `0c1a39d74c7770a279f38982ef4bce264735452e5522f76ee517eedf21371a86`。
+- Attempt 1 output、P1P-00 完整 prefix、P1P-01 空 temporary directory 和 failure
+  lock 原样保留。
+- Attempt 2 使用新 runner、validator、T0 和独立输出目录
+  `p1_t4_dynamic_stability_preflight_attempt_2`；该目录目前不存在。
+
+**Baseline-contact repair:**
+- 每个 parent 在 perturbed reset/10-step settle、snapshot capture 之后，但在任何
+  passive action 之前采集 `contact_pairs(adapter)`。
+- semantic contact class 定义为 exact sorted `[object_a, object_b]`；忽略 geom ID
+  与多重接触点。
+- `allowed_classes` 为该 parent baseline 中存在的精确语义集合；
+  每步 `new_classes = current_classes - allowed_classes`，仅新类别对应的 contact
+  pairs 进入 `unexpected_collision_pairs`。
+- bowl–ramekin support 每步必须保持的独立 gate 不变；所以 baseline contact 消失不会
+  被错误叫作“新碰撞”，但 bowl 支撑丢失仍会 fail。
+- 该方法只读取 candidate-blind parent state contacts；不读取 Base/candidate/Generator
+  outcome，不改 parent、扰动范围、K 或 fraction。
+
+**Verification:**
+- Repair protocol independent validation=`11/11 PASS`。
+- Fixtures 验证：baseline cookies–plate 合法；new bowl–table 被拒绝；
+  baseline contact 消失不算新碰撞；bowl–ramekin support loss 仍 fail；
+  runner 无 policy client/`.infer()`。
+- P1 targeted regression=`19 passed`；`git diff --check` PASS。
+- Attempt 2 T0=`11/11 PASS_NOT_RUN`；independent T0=`11/11 PASS`。
+- Repair protocol SHA256=`62ada260ac68f07ae818636154f2a3889120c004e86740a25a7a4483d875b4a2`
+- Repair validation SHA256=`a40b5cb818a8de5ab37ede98872b0a8bad5254692f7abab157cbdda90475cb00`
+- Attempt 2 runner SHA256=`1b5d3d7a0ed01cd5dbf02d00f308e1b20256465d18e0d9524611a30178e7bbd4`
+- Attempt 2 result validator SHA256=`5175b09420e1717a88016830cc29842cf445145000dfe4aa5ee6948afe1aa51d`
+- Attempt 2 T0 SHA256=`c05888c08025605aaf001b84674e7ff982999ca8942ce583182940344dd13af6`
+- Attempt 2 T0 validation SHA256=`801d1ac5c92e0ebb3f14defa2fd902254bb6d6ac6d1b054522160a89bff67f62`
+
+**Authorization boundary:**
+- Attempt 2 counters remain simulator resets=`0`、env steps=`0`、
+  provider requests=`0`、candidate execution=`0`。
+- T0 明确锁定 Attempt 2 simulator execution `NOT AUTHORIZED`；
+  需要新的显式授权才能单次执行 54 branches。
+
+---
+
+### 2026-07-24 — C3G-P1-T4 Attempt 2 pre-simulator launcher failure
+
+**Task ID:** C3G-P1-T4-D3-A2-L1
+**Status:** LAUNCHER FAILURE LOCKED / independent validation `PASS 7/7` /
+scientific execution not started / no retry
+
+**Failure:**
+- 用户显式授权 Attempt 2 单次执行；launcher 使用 CPU-only GLX/llvmpipe 环境启动。
+- Python 在 import 阶段立即失败：
+  `ModuleNotFoundError: No module named 'scripts'`。
+- 原因是直接执行 `scripts/run_...attempt2.py` 时 `sys.path[0]` 为 `scripts/`，
+  而 runner 复用 `scripts.run_c3g_p1_t4_dynamic_stability_preflight` helper；
+  launcher 漏设项目根目录 `PYTHONPATH=.`。
+- `xvfb-run` 随后报告的 kill cleanup 是外层次生信息，primary failure 是 Python import。
+
+**Boundaries and recovery:**
+- Attempt 2 output directory 未创建；simulator resets=0、env steps=0、
+  provider requests=0、candidate execution=0。
+- 未修改 Attempt 2 runner 或 T0；source hashes 仍匹配。
+- `PYTHONPATH=.` 的 import-only check 已通过，未调用 `main()`、未启动 simulator。
+- 唯一 launcher 修复是 prepend `PYTHONPATH=.`；这不需要 source/T0 hash 变更，
+  但依照 no-auto-retry 约束，需要新的显式 recovery launch 授权。
+
+**Evidence:**
+- Launcher failure lock SHA256=`960f57ec128ed8e492ca6b8d951530e70c8629eba9aea2a8ca494d6f3c2a1ced`
+- Independent validation SHA256=`a938abe5747b22b087bf84e08931ebf1499fa32b779d768750f11f8455caa8ec`
+- Independent validation=`7/7 PASS`；`git diff --check` PASS。
+
+**Stop boundary:**
+- 未自动重试。等待显式授权使用同一 Attempt 2 source/T0，以
+  `PYTHONPATH=.` 修复 launcher 后执行一次 recovery launch。
+
+---
+
+### 2026-07-24 — C3G-P1-T4 Attempt 2 recovery dynamic-instability result
+
+**Task ID:** C3G-P1-T4-D3-A2-R1
+**Status:** PAUSED AT FIRST UNSTABLE COMPLETE PARENT /
+independent validation V2 `PASS 12/12` /
+route `P1_PERTURBATION_IMPLEMENTATION_REPAIR_REQUIRED`
+
+**Recovery launch:**
+- 用户显式授权同一 Attempt 2 source/T0，仅为 launcher 增加 `PYTHONPATH=.`；
+  import、source hashes、T0 和 fresh output 均通过。
+- P1P-00、P1P-01、P1P-02 各完成 3×60 passive steps；9 个 repeats 均 exact。
+- P1P-02 首次发布 `DYNAMICALLY_UNSTABLE` 后立即停止。停止信号到达前，
+  P1P-03 repeat-0 已完成并保存在未发布 temporary directory；未删除、未计为
+  formal parent result。
+
+**Validated parent results:**
+- P1P-00 object-only mild sign-：stable；最大 bowl translation=`0.3280 mm`，
+  最大 vertical drift=`0.2454 mm`，无新 contact class。
+- P1P-01 object-only mild sign+：stable；最大 bowl translation=`0.3477 mm`，
+  最大 vertical drift=`0.3474 mm`，无新 contact class。
+- P1P-02 object-only medium 0.75 cm sign-：unstable；三个 exact repeats 均：
+  - passive step 25 丢失 bowl–ramekin support；
+  - step 27 vertical drift 超过 5 mm；
+  - step 28 首次出现新 contact class `black_bowl–table_collision`；
+  - 最大 bowl translation=`13.8962 mm`；
+  - 最大 vertical displacement=`11.6498 mm`。
+- 这与早先 K8 branch 的只读机制诊断一致，并在完全无 policy/candidate 的
+  passive control 中直接建立动态不稳定。
+
+**Scientific disposition:**
+- P1P-02 不是有效的 Generator/Selector counterfactual parent；其 K8 all-fail
+  不能用于 Generator coverage、Selector necessity 或 prevalence claim。
+- 当前 18-parent range 不能冻结；formal K8 不允许恢复。
+- 只完成 3 个 formal parents；其余 15 个未评价。P1P-03 单个 unpublished repeat
+  描述性 pass，但不能形成 parent-level 结论。
+- 必须走 `P1_PERTURBATION_IMPLEMENTATION_REPAIR_REQUIRED`，且后续幅度修复只能使用
+  passive physical evidence，禁止读取 candidate outcomes。
+
+**Execution boundaries:**
+- Completed formal prefix=`3 parents / 9 repeats / 540 env steps`。
+- Preserved unpublished prefix=`P1P-03 repeat-0 / 60 env steps`。
+- Confirmed simulator resets=`4`；total recorded env steps=`600`。
+- provider requests=0、candidate execution=0、formal K8 branches=0、
+  automatic retry=0。
+
+**Validation history and artifacts:**
+- 第一版独立验证如实保留 `11/12 FAIL`：validator 比较结构漏算两个最大漂移字段，
+  不是数据矛盾。
+- V2 补齐独立 raw-row 最大漂移复算后=`12/12 PASS`；未覆盖失败版。
+- Partial audit SHA256=`032c37744adf9571e4e7a4a2ce4225bfe157c3386c5babdbfdd1516ecb843caf`
+- Validation V1 SHA256=`3a65becd1b3410abdfcb0907a1b03cce3da6390794cfb733144ecb3f5181d724`
+- Validation V2 SHA256=`7941d53a0f70a4a89af8e2f0e293b8e2c37d4bd7558e26cc0e1d5c5522e7be36`
+- `git diff --check` PASS。
+
+**Major-result boundary:**
+- 按用户要求停止。下一步需先设计 outcome-blind object-only dynamic-range repair，
+  不得继续剩余 parents 或 formal K8。
+
+---
+
+### 2026-07-24 — C3G-P1-T4-D4 T0 and T1 Attempt 1 fail-closed
+
+**Task ID:** C3G-P1-T4-D4
+**Status:** T0 evidence lock validated `10/10`; T1 Attempt 1 failed before passive
+execution; failure lock independently validated `9/9`.
+
+**T0:**
+- Local active goal registered as `P1_DYNAMIC_STABILITY_RANGE_REPAIR`; the goal
+  service refused replacement because the predecessor goal remains blocked, and
+  that refusal is retained rather than falsely completing the predecessor.
+- P1P-00/01 registered stable and P1P-02 registered dynamically unstable.
+- Attempt 1/2, 72 historical K8 branch directories, and the unpublished P1P-03
+  temporary repeat were preserved. K8 outcome fields read=0.
+
+**T1 Attempt 1 failure:**
+- The fresh D4 runner incorrectly selected `P1_T0_PARENT_INVENTORY.jsonl`.
+  The locked baseline-contact protocol requires
+  `P1_T4_REPAIRED_PARENT_INVENTORY_V2.jsonl`.
+- For P1P-03 this selected 20 mm instead of the required 7.5 mm; the parent
+  identity guard stopped immediately after the first reset.
+- env steps=0, provider requests=0, candidate execution=0, formal K8 execution=0,
+  automatic retries=0.
+- Failed output and launch log are preserved. No dynamic-stability result was
+  published from this attempt.
+
+**Recovery boundary:**
+- A distinct Attempt 2 launcher is prepared to select repaired V2 and write to a
+  new output directory.
+- Because the protocol forbids automatic retry, no recovery execution was
+  launched without explicit authorization.
+- Attempt 1 failure lock SHA256=
+  `9bd58f5bc3e19613c61b39719a7aa2db929a520a08609cf8bca8447706eb12b4`.
+- Independent validation SHA256=
+  `1ba003a7ebf3a768845700b0c5444fd9424589cd609944d1a135854fce35b6e3`.
+
+---
+
+### 2026-07-24 — C3G-P1-T4-D4 complete dynamic range repair
+
+**Task ID:** C3G-P1-T4-D4
+**Status:** `P1_PERTURBATION_RANGE_FROZEN`
+
+**Complete map:**
+- D4 T1 Attempt 2 completed P1P-03…17 as 15×3×60 in a fresh directory.
+- T2 independently recomputed all 18 parents / 54 repeats / 3240 raw passive
+  steps without importing runner implementation.
+- Original V2 map was 16/18 stable. Unstable cells were object-translation
+  medium sign− P1P-02 (first support loss step 25) and severe sign− P1P-04
+  (first support loss step 12).
+
+**Outcome-blind repair:**
+- T3 used only passive T2 evidence and 4-step bounded bisection per unstable
+  cell, 8 probes / 24 repeats / 1440 passive steps.
+- P1P-02 stable/unstable bracket: `[3.28125, 3.75] mm`.
+- P1P-04 stable/unstable bracket: `[6.25, 6.875] mm`.
+- New symmetric object levels are mild=`2.4609375 mm`,
+  medium=`3.28125 mm`, severe=`6.25 mm`.
+- Source-support and goal-support levels remain `10/20/30 mm`.
+- New range version=`P1_D4_V3`; 18 new IDs `P1D4R-00…17` and per-parent
+  hashes were published.
+
+**Final validation:**
+- T4 completed 18×3×60: 18/18 dynamically stable, all repeat sequences exact.
+- Independent raw-row validation passed `11/11`.
+- provider requests=0, candidate execution=0, Candidate/K8 outcome reads=0,
+  formal K8 execution=0, automatic retry=0.
+- Formal K8 was not started. Historical 72 K8 branches, P1P-02 negative
+  evidence, and P1P-03 unpublished temporary evidence remain preserved.
+
+---
+
+### 2026-07-24 — C3G-P1-T5 repaired-V3 K8 protocol freeze
+
+**Task ID:** C3G-P1-T5-T0/T1
+**Status:** `P1_T5_V3_K8_PROTOCOL_READY_AWAITING_EXPLICIT_EXECUTION_AUTHORIZATION`
+
+**Authority and exact reuse:**
+- `P1_D4_V3`, 18/18 stable parents and the D4 `11/11` / `14/14`
+  validation chain were locked by file hash.
+- All 72 historical V2 K8 branches were audited without reading terminal
+  outcomes. Exact reuse=`0`; rejected=`72`.
+- Old P1P-02 contributes 24 explicit
+  `OLD_P1P02_DYNAMICALLY_UNSTABLE_EXCLUDED` rejections.
+- The other 48 branches are rejected by exact V2→V3 parent-ID mismatch.
+- P1P-03 unpublished temporary evidence is explicitly non-reusable.
+
+**Candidate and workload freeze:**
+- Formal K remains 8; candidates were not deleted or renumbered.
+- Candidates 2 and 7 have identical full/prefix action-contract classes.
+  Parent-level `K_eff=7`, duplicate ratio=`1/8`.
+- Exact reuse=0 means all formal work remains new:
+  `18 parents × 8 arms × 3 repeats = 432 branches`.
+- Outcome-blind order is frozen by SHA256 of the preregistered seed,
+  V3 parent ID, candidate ID and repeat ID.
+
+**Metrics and routes:**
+- All requested base/group metrics and simple baselines were preregistered.
+- K2 portfolio is frozen as candidates `[1,5]`.
+- Route precedence and numeric thresholds were frozen before V3 K8 outcomes.
+- Guarded runner requires a future explicit authorization artifact and checks it
+  before provider/simulator imports.
+
+**Validation:**
+- Offline builder Attempt 1 proof-path failure is preserved; no execution occurred.
+- Independent validator V1 is preserved as `15/16 FAIL` due a validator-only
+  metric-count error (16 requested metrics were incorrectly expected as 17).
+- Independent validator V2=`16/16 PASS`.
+- T5 targeted tests=`9/9 PASS`; full regression=`460/460 PASS`;
+  `git diff --check`=`PASS`.
+- simulator resets=0, env steps=0, provider requests=0, K8 outcomes read=0,
+  formal branches executed=0, training/mutation/Calibration/Locked=0.
+
+---
+
+### 2026-07-24 — C3G-P1-T5-R0/R1 exact-vector recovery and 65-branch infrastructure block
+
+**Task IDs:** C3G-P1-T5-R0, C3G-P1-T5-R1
+**Status:** R0 exact reconstruction `PASS`; R1
+`P1_T5_V3_K8_INFRASTRUCTURE_BLOCKED`
+
+**R0 exact-vector authority repair:**
+- Re-established the exact perturbation reconstruction contract for all 18
+  `P1D4R-00…17` parents.
+- Canonical loader is the sole vector entry; 18 `.npy` sidecars, SHA256 values
+  and uint64 bit patterns were frozen.
+- Reconstruction preflight passed 18/18; historical branches were not reused.
+- Final independent validation=`PASS`.
+
+**R1 one-time recovery execution:**
+- Started a fresh full workload of `18×8×3=432`, reuse=0 and automatic retry=0.
+- Completed an exact formal prefix of 65 branches.
+- Infrastructure stopped at execution index 65:
+  `P1D4R-08/Candidate3/Repeat0`.
+- Failure type=`ExternalPolicyServiceUnavailable`; failure class=
+  `provider_identity_timeout`; registered `/identity` request timed out at the
+  frozen 120-second boundary.
+- The 65 complete branch directories were preserved. The incomplete temporary
+  branch was preserved and excluded.
+- No completion aggregation, metrics, effective-K audit or scientific route was
+  published.
+- Recovery-purpose outcome inspection remained 0.
+
+**Evidence:**
+- R0 final independent validation SHA256=
+  `791723c6026ed9ee36407e9d150d0114672ac0cf6dc370835e187e03652dd8f7`.
+- R1 execution status SHA256=
+  `de1a4010aa71a5307b15aa7e4a18a7728f41089691a589cb8ccba83a45f27e47`.
+- R1 infrastructure independent validation SHA256=
+  `cda11839134f3f8b0f05c0793ffab1bb1ca3c5f2058daffc4aec3f41da56562c`.
+
+---
+
+### 2026-07-25 — C3G-P1-T5-R2 blind-prefix audit rejection
+
+**Task ID:** C3G-P1-T5-R2
+**Status:** `P1_T5_R2_PREFIX_REUSE_REJECTED_FULL_RESTART_REQUIRED`
+
+**Disposition:**
+- R1 failure evidence, 65 complete manifests and the incomplete branch were
+  cryptographically locked.
+- During fixed-action baseline discovery, an over-broad recursive `rg` command
+  emitted an old branch `step_rows.jsonl` record containing
+  `maximum_reached_stage`.
+- This violated the preregistered outcome-blind boundary even though terminal
+  success, Rescue and Harm were not intentionally queried.
+- The prefix audit was therefore registered `REJECTED`; no `EXACT_REUSE` was
+  granted for any of the 65 branches.
+- T2–T5 suffix preparation was not executed. Simulator/provider/Candidate calls
+  in R2 remained 0.
+
+**Evidence:**
+- Prefix rejection SHA256=
+  `2cd3bd55bd54e7bf3112f5b663198a7c772ef3b2d0de0dfa2ac399363de0afb4`.
+- Rejection independent validation=`20/20 PASS`, SHA256=
+  `d2b0b7de6c91df86042fb594912c79f59f5dc7f728faaf0329ef15b343aa8e39`.
+
+---
+
+### 2026-07-25 — C3G-P1-T5-R3 blind-data firewall and full-432 restart freeze
+
+**Task ID:** C3G-P1-T5-R3
+**Status:**
+`P1_T5_R3_BLIND_FIREWALL_PASS_FULL_432_RESTART_READY_AWAITING_EXPLICIT_AUTHORIZATION`
+
+**Blind-data architecture:**
+- Root cause published as `BLIND_AUDIT_USED_POST_OUTCOME_BRANCH_RECORD`.
+- Added fail-closed `BlindArtifactReader` with exact path and field allowlists,
+  symlink/`../` escape rejection, unknown-field rejection, taint checks and
+  complete access logging.
+- Published a new atomic pre-outcome blind view. Production access log recorded
+  forbidden-field access=0 and old R1 branch-directory access=0.
+- Poison/path tests passed 15/15, including `maximum_reached_stage`, `success`,
+  `terminal_reason`, old branch path, symlink, `../`, unknown field, fixed-action
+  branch-source rejection and poison-change hash invariance.
+- Bounded self-correction Classes A/B/C/D were frozen. All pre-execution Class A
+  corrections were retained; no formal experiment was entered by those tests.
+
+**Frozen π0.5 service preflight:**
+- Used the existing frozen 120-second timeout.
+- `/health`=20/20, `/identity`=20/20, fixed-action probes=5/5.
+- Identity bytes/hash and raw/postprocessed/environment action hashes were exact.
+- local policy loaded=false; service started by C3G=false.
+- simulator resets=0, env steps=0 and formal provider inference=0.
+
+**Full restart freeze:**
+- Workload frozen as 432 new branches from execution-order index 0.
+- R1 complete-prefix reuse=0; R1 incomplete reuse=0; historical reuse=0.
+- Execution-order SHA256 remains
+  `1767adc1407729c901b9242ffba513d44d6dd154d57115fa92b09aad1b21be96`.
+- Guarded runner rejected before simulator/provider/output creation while the
+  authorization artifact was absent.
+- Independent validation=`31/31 PASS`.
+
+**Evidence:**
+- R3 protocol status SHA256=
+  `a53c03a2a44910a0643a52b8e2f39a85762aef583b975ffb23046beb921dcf21`.
+- R3 independent validation SHA256=
+  `6935a330341f0f586bb787445c7150ff042a9fc6496d3edb1d44ce58431380f5`.
+- Service stability/equivalence SHA256=
+  `6173cd6bf07692b7b54c3e2f0e1aef4f49c7b73c253ee7a6c1fc514f0de02a02`.
+
+---
+
+### 2026-07-25 — C3G-P1-T5-R4 authorized full restart infrastructure hard stop
+
+**Task ID:** C3G-P1-T5-R4
+**Status:** `P1_T5_R4_FULL_432_INFRASTRUCTURE_BLOCKED` /
+independent validation `13/13 PASS`
+
+**Authorization and T0:**
+- User authorization was transcribed and locked as a one-time full-432
+  authorization.
+- Locked R3 status/validation/blind/service/protocol/runner hashes, exact-vector
+  contract, 18 vector sidecars, execution order, frozen service identity and
+  fresh paths.
+- R4 formal T0 passed 21/21.
+- Starting coordinate was execution index 0:
+  `P1D4R-16/Candidate5/Repeat0`.
+
+**Preserved pre-execution engineering failures:**
+- Gate Attempt 1 rejected the authorization self-hash because the authorizer
+  used ASCII-escaped JSON while the frozen runner used UTF-8 canonical JSON.
+  No output, simulator, provider or Candidate execution occurred.
+- Gate Attempt 2 found a non-scientific interface mismatch: the legacy engine
+  expected `new_simulator_branches`, while the R3 protocol stored the equivalent
+  `new_branches`. The frozen scientific protocol was not modified; the R4
+  adapter supplied the alias only in memory.
+- Both failures are locked as Class A; the bounded correction allowance is
+  exhausted. Neither failure executed a formal branch.
+
+**Final launch and hard stop:**
+- The final authorized launch passed its authorization guard and entered the
+  first coordinate.
+- At the first `adapter.reset()` invocation, import of
+  `libero.libero.envs.OffScreenRenderEnv` failed with
+  `ModuleNotFoundError: No module named 'libero'`.
+- This is classified `simulator_dependency_unavailable`, not a scientific
+  outcome.
+- Complete formal prefix=`0/432`; complete manifests=0.
+- One empty incomplete temporary directory for index 0 is preserved and excluded.
+- adapter reset invocations=1, but simulator instances created=0.
+- env steps=0, formal provider inference=0, formal Candidate execution=0,
+  old-result reads=0 and all reuse counters=0.
+- automatic retry=false. No dependency installation or relaunch was performed.
+
+**Downstream boundary:**
+- R4-T3 completion validation was not run because completion was not 432/432.
+- R4-T4 realized trajectory/effective-K audit was not run.
+- R4-T5 frozen metrics, independent metric recomputation, scientific route and
+  post-publication audit were not run.
+- A new explicit recovery authorization is required after restoring the same
+  frozen simulator environment and its `libero` dependency.
+
+**Evidence:**
+- Final R4 T0 SHA256=
+  `68367a2e69683c138e77361509c19aba71d655ca99bcfb9af1187564c5d59ffb`.
+- Pre-execution failure Attempt 1 lock SHA256=
+  `bb4a7e323939da16b66594fb6b57e9f00a17c427c7b3798502c805cc05cea804`.
+- Pre-execution failure Attempt 2 lock SHA256=
+  `593dbb2f1a34995f6a284f5c32084dbdd178f56bd16b327bf470179840caef48`.
+- R4 execution status SHA256=
+  `73d8e596be45d58aa23d81236cf9b31b7197d1f1f6257622609d57d064769255`.
+- Infrastructure independent validation SHA256=
+  `9e12cbd375e0771d5592bb08adbb107a4afef32b09854967f4949b7f45a7ebdf`.
+
+---
+
+### 2026-07-25 — C3G-P1-T5-R5 frozen simulator runtime recovery and R6 acceptance
+
+**Task ID:** C3G-P1-T5-R5
+**Status:**
+`P1_T5_R5_FROZEN_SIMULATOR_RUNTIME_RECOVERED_FULL_432_READY_AWAITING_EXPLICIT_AUTHORIZATION`
+
+**R4 failure lock and unique root cause:**
+- R4 remains preserved as an infrastructure hard stop with complete formal
+  prefix=`0/432`, failed execution index=`0`, adapter reset invocation=`1`,
+  simulator instances=`0`, env steps/provider/Candidate/outcome reads=`0` and
+  automatic retry=`false`.
+- The empty incomplete index-0 directory remains permanently preserved and
+  excluded.
+- Exact runtime probes classified the sole root cause as
+  `WRONG_FORMAL_CHILD_PYTHON_INTERPRETER`.
+- R4 was launched with naked shell `python`, resolving to
+  `/opt/miniconda3/bin/python`; that interpreter could not find `libero`,
+  `robosuite` or `mujoco`.
+- The frozen absolute interpreter
+  `/home/yixiuhong/.conda/envs/pi0lerobot/bin/python` retained the registered
+  Python/package/source identities: Python `3.10.19`, LIBERO `0.1.1`,
+  robosuite `1.4.0` and MuJoCo `3.6.0`.
+
+**Minimal Route-A repair:**
+- Added a repaired supervisor/child contract that forbids naked
+  `python`/`python3`, binds the frozen absolute interpreter, verifies exact
+  executable/prefix/version/module paths and hashes, inherits
+  `os.environ.copy()` and overlays only the registered CPU/GLX fields.
+- No dependency was installed, upgraded or downloaded as a replacement.
+  Scientific simulator environment identity changed=`false`.
+- The new R6 guarded runner rejects before execution unless a new
+  `P1_T5_R6_EXPLICIT_EXECUTION_AUTHORIZATION.json` exists and is valid.
+- The fresh future output
+  `p1_t5_r6_full_432_execution_v1` remains absent.
+
+**Formal-path acceptance without formal execution:**
+- Exact Xvfb/GLX child import contract=`PASS`.
+- One-reset nonformal smoke=`PASS`: one environment instance/reset, finite
+  observation, exact closure, environment close, and zero post-reset action.
+- Repaired formal-path reconstruction=`18/18 PASS`; all exact-vector, closure,
+  observation, task-identity and non-terminal checks matched R0/D4 authority.
+- The host reproduced the known `xvfb-run` cleanup warning after each atomic
+  child report. It was accepted only when the expected report existed and
+  stderr contained no traceback or runtime-contract error; no rerun occurred.
+
+**Regression, independent validation and stop boundary:**
+- R5 targeted regression=`12/12 PASS`, including wrong/naked interpreter,
+  wrong/missing Conda environment, missing LIBERO, missing frozen source path,
+  module hash/path tamper, package version drift and no-authorization R6 guard.
+- Independent validation=`14/14 PASS`.
+- R6 T0 is frozen as
+  `P1_T5_R6_FULL_432_READY_AWAITING_EXPLICIT_AUTHORIZATION`.
+- formal K8 branches=0, Candidate executions=0, formal provider inference=0,
+  outcomes read=0, metrics/route=0 and automatic retry=0.
+- No 432-branch execution was started. R6 requires a separate explicit user
+  authorization.
+
+**Evidence:**
+- Runtime diagnosis SHA256=
+  `8aefb608e29bd5fee1a84ec76997dc53907f42ec06b746a57ad06c4c6eed4932`.
+- Frozen runtime contract SHA256=
+  `67595561b00e1dcbb3ab60be687324df75d8fb3c59eede7cf7e0fb2d073c884b`.
+- One-reset smoke SHA256=
+  `ac260034b48c0e51012c275d9da1238a7b2f6a93b2f4c3be68b85564b16d360e`.
+- 18-parent reconstruction SHA256=
+  `1a0e6b6d7e0a9a62599e55beacd27ae4f9348e558447afdda082c10349edb043`.
+- R6 execution T0 SHA256=
+  `cd95f341559f776bd6c7b18a4499766d941e606fb325e5e5b907d6c62ace675c`.
+- R5 final independent validation SHA256=
+  `43d827297fc22b3d7984f8cf19c2ee115626d15cbd1578d8e701eea8b38eef64`.
+- R5 final status SHA256=
+  `7ee03f0c6ceacb8e6ff00334a9d4c164b9055459b2a6757413304da976df579c`.
+
+---
+
+### 2026-07-26 — C3G-P1-T5-R6 full-432 formal completion and frozen route
+
+**Task ID:** C3G-P1-T5-R6
+**Final route:** `P1_PARENT_CONDITIONED_SELECTOR_JUSTIFIED`
+
+**Authorization, preflight and formal execution:**
+- One-time R6 authorization locked the user text, R5/R6 authority chain,
+  blind-firewall artifacts, exact vectors, original execution order, activated
+  runner, formal supervisor, frozen service and absolute simulator interpreter.
+- True formal-child preflight passed 24/24 and published
+  `P1_T5_R6_FULL_432_EXECUTION_READY`.
+- Fresh execution completed `18×8×3=432/432` branches from execution index 0.
+  Historical-72 reuse=0, R1-prefix reuse=0, R4-incomplete reuse=0 and
+  automatic retry=0.
+- No infrastructure failure lock was published. The outer `xvfb-run` exit=1
+  occurred only after all 432 manifests and the completion report existed and
+  was strictly classified `KNOWN_XVFB_CLEANUP_AFTER_COMPLETE_432`.
+- Outcome-blind supervisor access violations=0. No Selector/Critic/Opportunity
+  training, Generator mutation, Calibration or Locked execution occurred.
+
+**Independent validation and realized K:**
+- Independent completion validation passed. All 432 coordinates, branch
+  manifests/files, execution order, parent/vector/closure/observation
+  identities, three-repeat outcomes, service identity, action boundaries and
+  zero-reuse constraints were exact.
+- Formal K=`8`; offline contract `K_eff=7`; realized `K_eff=7` for every one of
+  the 18 parents.
+- Candidate 2/7 were realized-equivalent on 18/18 parents. Overall duplicate
+  ratio=`1/8=12.5%`.
+
+**Frozen scientific metrics:**
+- Base success=`9/18=50.0%`.
+- Oracle@8=`18/18=100.0%`; Oracle−Base=`50.0 pp`.
+- All nine Base-failure parents had at least one successful candidate:
+  conditional Opportunity@8=`9/9=100.0%`.
+- Best fixed and strongest safe fixed were Candidate 2:
+  `16/18=88.89%`, Rescue=`7`, Harm=`0`.
+- Candidate 7 was identical to Candidate 2 and had the same metrics.
+- Frozen K2 `[1,5]` reached `16/18=88.89%` but harmed two Base-success
+  parents. Random non-Base=`66.67%`; uniform-intervention mean arm
+  success=`80.16%`.
+- Stable all-fail parents=`0`; candidate-dependent parents=`12/18` across all
+  three perturbation types; ranking-reversal parents=`8/18`.
+- Oracle gap over the strongest fixed/safe fixed and K2 was `11.11 pp`.
+- By perturbation type, Base→Oracle was:
+  object translation `0→100%`, source-support `83.33→100%`, goal-support
+  `66.67→100%`.
+- By severity, Base→Oracle was:
+  mild `16.67→100%`, medium `66.67→100%`, severe `66.67→100%`.
+- By sign, Base→Oracle was:
+  negative `44.44→100%`, positive `55.56→100%`.
+
+**Frozen route decision:**
+- `P1_OPPORTUNITY_INSUFFICIENT`: false (`Oracle−Base=50 pp`).
+- `P1_GENERATOR_EXPANSION_JUSTIFIED`: false (stable all-fail=`0`).
+- `P1_PARENT_CONDITIONED_SELECTOR_JUSTIFIED`: true:
+  Oracle−strongest fixed=`11.11 pp`, candidate-dependent parents=`12`,
+  affected perturbation groups=`3`, Oracle−K2=`11.11 pp`.
+- `P1_FIXED_OR_MINIMAL_PORTFOLIO_SUFFICIENT`: false under the frozen
+  thresholds.
+- Independent route recomputation=`PASS`; post-publication read-only audit
+  passed 10/10. No next stage was automatically started.
+
+**Evidence:**
+- Completion independent validation SHA256=
+  `98c387cc14c61459169d30489c505744c8ed17372ab150f4a26bf1ee3cf54860`.
+- Realized effective-K audit SHA256=
+  `c16d7a3cf3c7bae7ce876b5e9083a883ec955840a07ea8ec8054cd398f64c5b3`.
+- Frozen metrics SHA256=
+  `cafa64152136ad56e6dcf09a5e6baecee70df46370cbf0ae68cb88eac7d0ddf1`.
+- Frozen route SHA256=
+  `6ccc7a71b99f3994564750a53ffc52cce9cd7f540132fe6eefb5d77f4929c182`.
+- Route independent validation SHA256=
+  `1b7b1e7fd79798ec4e39ce245afca476eae0e4d67d54c4c1ba47ef454fb58b1d`.
+- Post-publication audit SHA256=
+  `f0696e7b5c53f9a6e3717e9aadfe632643fa3ddf92bbe4c00acf279fc81089c3`.
+
+---
+
+### 2026-07-26 — C3G-P1-S0/S1 selector dataset and diagnostic feasibility
+
+**Task ID:** C3G-P1-S0/S1
+**Final status:** `SELECTOR_DIAGNOSTIC_FEASIBLE_NEW_COHORT_AUTHORIZED_NOT_RUN`
+
+**S0 evidence and protocol lock:**
+- Locked the R6 432/432 completion, completion validation, frozen metrics,
+  frozen scientific route, route validation, post-publication audit, formal
+  branch rows, V3 parent inventory, candidate identity rows and realized-K
+  audit by SHA256.
+- Formal K remains `8`; the training label space has seven realized classes:
+  Base, C1, C2/7, C3, C4, C5 and C6. Candidate 2/7 were merged only in the
+  training dataset; formal K8 evidence remains unchanged.
+- The feature whitelist, forbidden fields, parent-grouped splits, fixed model
+  hyperparameters and final gate were frozen before diagnostic execution.
+
+**S1 leakage-controlled dataset:**
+- Parent is the statistical and split unit.
+- Built 18 parent rows, 7 candidate-class rows, 126 parent-candidate utility
+  rows, 378 pairwise rows and 18 listwise groups.
+- Every one of the 126 parent-class cells had exact 3/3 repeat agreement and
+  label confidence=1.0.
+- Stored success utility, Base-relative utility and C2-relative residual
+  utility.
+- Model inputs contain only pre-execution parent perturbation/geometry features,
+  static candidate semantic/action-contract features and their interactions.
+  Parent ID, canonical row, fingerprints, hashes, outcome, stage, terminal and
+  future fields are metadata or forbidden, not model features.
+- Built 18 LOPO folds, 3 leave-perturbation-family-out folds and 2
+  leave-sign-out folds. Branch-level random splitting is disabled.
+- Independent dataset validation passed all 14/14 checks.
+
+**CPU-only grouped OOF diagnostic:**
+- Candidate 2 baseline=`16/18`, Harm relative to C2=`0`.
+- LOPO phase heuristic=`18/18`, Harm=`0`, and rescued both C2-miss parents.
+  It chooses within a training-only `perturbation_type × severity` cell and
+  defaults to C2; independent recomputation confirmed no held-out outcome was
+  used.
+- LOPO parametric diagnostics did not exceed C2:
+  ridge pairwise=`12/18` (Harm=5), logistic pairwise=`15/18` (Harm=2),
+  shared MLP=`13/18` (Harm=4), linear listwise=`12/18` (Harm=5).
+- Leave-sign-out supported the same simple structure: phase heuristic and
+  linear listwise both reached `18/18`, Harm=`0`.
+- Leave-family-out phase heuristic fell back to C2 and reached `16/18`,
+  Harm=`0`, rescue=`0`; therefore no evidence yet supports transfer to a wholly
+  unseen perturbation family.
+- Only the preregistered phase heuristic passed the primary LOPO gate. The
+  evidence authorizes a new independent Selector cohort, but supports a narrow
+  structured selector rather than a general high-capacity learned selector.
+- Independent diagnostic/gate recomputation passed all 12/12 checks.
+
+**Execution boundary:**
+- New simulator branches=0, simulator reset=0, env.step=0, provider request=0
+  and Candidate execution=0.
+- No new Selector cohort was run. Calibration and Locked were not run.
+
+---
+
+### 2026-07-26 — C3G-P1-S2 independent structured-selector cohort protocol
+
+**Task ID:** C3G-P1-S2
+**Final status:** `STRUCTURED_SELECTOR_NEW_COHORT_PROTOCOL_READY_NOT_RUN`
+
+**S1 evidence lock:**
+- Locked the S1 protocol, dataset manifest and validation, diagnostic report
+  and validation, and final status by SHA256.
+- Confirmed: 18 parents; Candidate 2=`16/18`; phase heuristic LOPO=`18/18`,
+  Harm=`0`; all four parametric diagnostics failed the Gate;
+  leave-sign-out=`18/18`; leave-family-out=`16/18`.
+
+**Frozen Structured Selector V1:**
+- Selector name=`C2_ANCHORED_PHASE_HEURISTIC_V1`; default formal Candidate=2.
+- Conditioning keys are exactly `perturbation_type × severity`; sign is not a
+  lookup key.
+- The only switched cell is `object_translation × medium`, which selects
+  Candidate 1. The other eight supported cells select Candidate 2.
+- A known family with an unsupported severity returns C2 without a
+  generalization claim. An unknown family returns `ABSTAIN`.
+- Outcome-adaptive modification and complex-model training are forbidden.
+
+**Independent cohort registration:**
+- Selected the conservative target of 54 parents: 3 families × 3 severities ×
+  2 signs × 3 new init slots.
+- Registered 54 unique SHA256-derived primary reset seeds and 36 same-cell
+  reserve seeds in a fixed, outcome-blind order.
+- Only eight unused preregistered Discovery geometries remain outside R6.
+  Reusing them could not create 54 independent units, and Calibration/Locked
+  rows are forbidden. Therefore each S2 slot requires a future newly
+  materialized init and a geometry fingerprint that is unique versus R6 and
+  unique within S2.
+- The 54 slots are truthfully marked
+  `REGISTERED_PENDING_EXACT_RESTORE_AND_PASSIVE_STABILITY`; physical gates
+  passed=`0/54` because this protocol task executes no simulator.
+- Future materialization must use exact restore three times, then
+  `3 repeats × 60 passive steps` with action `[0,0,0,0,0,0,-1]`. Invalid or
+  duplicate slots may consume only their fixed same-cell reserve seeds and may
+  never be replaced based on Base/Candidate outcome.
+
+**Frozen formal comparison and statistics:**
+- Formal comparison retains K8 and would require `54×8×3=1296` branches under
+  a separate future execution authorization.
+- Frozen comparisons: Base, Candidate 2, K2 `[1,5]`, Phase heuristic and
+  Oracle@8.
+- Parent is the independent unit. Three repeats determine one parent-arm label
+  by majority and are never counted as independent samples.
+- Frozen reports: Rescue, Harm, Net Rescue, paired success difference, 95%
+  Wilson intervals, parent-clustered bootstrap interval and exact one-sided
+  McNemar test against C2.
+- Gate requires Selector success strictly above C2, relative Harm count=`0`,
+  Net Rescue≥1, and Rescue in at least two sign-stratified cells. Unknown
+  families receive no generalization claim.
+
+**Execution boundary and validation:**
+- simulator reset=0, env.step=0, provider=0, Candidate execution/outcome=0,
+  Calibration=0, Locked=0 and complex MLP training=0.
+- Formal cohort execution is not authorized and was not run.
+- Independent S2 protocol validation passed 12/12 checks.
+
+---
+
+### 2026-07-26 — C3G-P1-S3/S4 parent materialization and exact-closure recovery hard stop
+
+**Task IDs:** C3G-P1-S3, C3G-P1-S4
+**Current status:** `P1_S4_RUNTIME_CACHE_REPAIR_P1S3P046_HARD_STOP`
+
+**S3 independent cohort materialization:**
+- Materialized all `54/54` preregistered Selector-cohort parents using the
+  outcome-blind registration. No reserve replacement was selected using
+  Candidate outcome.
+- Exact restore and passive physical gates were completed for the frozen
+  54-parent inventory.
+- The original independent validator stopped only because `numpy.bool_` was
+  not explicitly JSON serializable. Under the bounded validator-recovery
+  authorization, only explicit `bool` serialization was repaired; no parent,
+  physical gate, evidence or decision logic changed.
+- The recovered independent validator passed `14/14` checks and published
+  `P1_S3_54_OF_54_PARENT_VALIDATION_PASS`.
+
+**S4 frozen formal workload and earlier recovery attempts:**
+- Frozen formal workload remains `54 parents × 8 arms × 3 repeats = 1296`
+  branches. Candidate contracts, execution order and all scientific protocols
+  remain unchanged.
+- S4 T0 published `P1_S4_FORMAL_1296_READY`; independent T0 validation passed
+  `12/12`.
+- The first S4 launch stopped in preflight with
+  `KeyError: 'parent_inventory'`. The authorized recovery changed only the
+  inventory-key alias; the original failure evidence was preserved.
+- The next launch passed formal preflight but stopped before completing the
+  first formal branch because the fresh Panda gripper runtime exposed
+  `current_action` shape `(1,)` while the frozen closure requires `(2,)`.
+  Complete formal prefix=`0`, automatic retry=`false`, and the incomplete
+  branch remains excluded.
+- The authorized shape bootstrap initialized only the fresh runtime buffer
+  before strict restore. The subsequent fresh 54-parent reconstruction stopped
+  at prefix `0` because the restored closure hash was not exact.
+
+**Field-drift diagnosis and bounded runtime-cache repair:**
+- The authorized one-shot diagnosis on `P1S3P-046` used one fresh simulator
+  reset and one low-level restore, with `env.step=0`, provider=0, Candidate=0
+  and outcome reads=0.
+- Observation identity and semantic contact identity were exact, but closure
+  identity was not exact. Exactly five runtime-cache fields drifted:
+  `controller/0/ee_ori_mat`, `controller/0/ee_pos`,
+  `controller/0/initial_joint`, `robot/0/recent_actions/current` and
+  `robot/0/recent_actions/last`.
+- The three controller differences were approximately `10^-12`; both
+  recent-action buffers had matching values but frozen `float32` versus
+  runtime `float64` dtype.
+- Under the latest explicit authorization, restore was changed only to
+  reapply frozen controller caches after post-process/observable refresh and
+  to copy recent-action buffers with the frozen dtype, shape and bytes.
+- The sole authorized confirmation on `P1S3P-046` still failed the strict
+  closure identity gate with
+  `LiberoStateError: restored state closure hash differs from captured snapshot`.
+  This is an infrastructure/identity hard stop, not a scientific outcome.
+
+**Current execution boundary:**
+- The fresh 54-parent reconstruction preflight after this repair was not
+  started.
+- S4 Attempt 3 was not started; formal completed branches remain `0/1296`.
+- No provider request, Candidate execution, Candidate outcome read, metric or
+  route publication occurred in this recovery.
+- `env.step=0`, automatic retry=`false`; S5 and S6 remain not run.
+- Further runtime diagnosis or repair requires new explicit authorization.
+
+**Evidence:**
+- S3 frozen parent inventory SHA256=
+  `e07da4825e0fc0802f5e317a6a6b93d43258183add5980c9f5759d3f1b40c1db`.
+- S3 independent validation SHA256=
+  `7f7753c23e540fe0f06fc70440f5483cd30866561cbe0a30c7046f192f2f88f0`.
+- S4 formal execution order SHA256=
+  `1de4b69ce2b16d09e13ece3e356cf0a007d612bd8b12c757ce21201cce6219ae`.
+- S4 T0 SHA256=
+  `a208ff3ac52d58897e758a863a7edffec20daaa5a2e5ae4ddf55621040e8be7b`.
+- S4 independent T0 validation SHA256=
+  `8ef5e1c4c4bfdb5fb69c504942a05a5fb44782586e8b7af8b74fac49d77808b0`.
+- Fresh-restore field-drift diagnosis SHA256=
+  `5c1c9c23b88380e5e62a0c69c306cc3af93fc466e65f99f8b72e79bb2188aee8`.
+- Exact-closure runtime-cache repair authorization SHA256=
+  `73af039003836fe1c5a4f83ade0425f3289431d0f3f4879ee2dc9703a72e7552`.
+- Latest `P1S3P-046` failure lock SHA256=
+  `df03b7313ceaff3d7c16b6df3ea548ca75acbf0b88e830d7456e68821f64734b`.
+- Current unified BLOCKED status SHA256=
+  `7db33f01770b94aecec8c000cbf5d53c3064044d0b2053216473fe225f39bb1b`.
+
+---
+
+### 2026-07-26 — C3G-P1-S3-S6-R0 exact-closure diagnosis engineering block
+
+**Task ID:** C3G-P1-S3-S6-R0
+**Current status:** `P1_S3_S6_R0_BLOCKED_CLASS_A_REPAIR_LIMIT_EXHAUSTED`
+
+**R0-T0 evidence lock:**
+- Locked the current S3/S4 unified block, 54-parent inventory and complete S3
+  evidence tree, S4 protocol/order/runner/T0, all earlier failure locks and
+  logs, the preserved incomplete directory, runtime/service identities, exact
+  vector contract, Generator V1, Selector V1, metrics and route protocols.
+- Confirmed formal completed branches=`0/1296`, failed parent=`P1S3P-046`,
+  Candidate execution=0, provider inference=0, outcome reads=0 and automatic
+  retry=0.
+- Published `P1_S3_S6_R0_T0_EVIDENCE_LOCK_PASS`.
+
+**R0-T1 diagnostic attempts:**
+- Attempt 1 stopped before simulator construction because the diagnostic
+  launch inherited EGL while `CUDA_VISIBLE_DEVICES` was empty. This was
+  classified as a Class A pre-execution launcher error. The first authorized
+  minimal repair changed only the launcher to the frozen S4 Xvfb/GLX runtime.
+- Attempt 2 reached the diagnostic reconstruction path but strict closure
+  capture rejected the fresh pre-restore `robot.torques=None`. This was a
+  diagnostic representation error: a fresh reset before restore is not yet a
+  complete canonical closure. The second authorized minimal repair recorded
+  only available pre-restore fields and marked missing fields without assigning
+  or fabricating simulator state.
+- Attempt 3 completed the physical diagnostic probes but failed before atomic
+  field-inventory publication because `first_mismatch.multi_index` contained
+  `numpy.int64`, which canonical JSON cannot serialize.
+- The two Class A minimal-repair allowances are exhausted. No third repair or
+  diagnostic rerun was performed.
+
+**Preserved partial evidence and boundary:**
+- Preserved three partial stage payloads: S3 authoritative snapshot, reproduced
+  S3 validation restore closure and S4 fresh-runtime pre-base partial capture.
+- The authoritative snapshot and reproduced S3 restore payload files are
+  byte-identical at the NPZ artifact level. This partial fact is not promoted
+  to a final R0 root-cause classification.
+- R0 root-cause class=`NOT_PUBLISHED`; minimal restore repair, targeted/full
+  tests, CPU Guard, 54-parent formal-path preflight, independent validation and
+  refreeze were not run.
+- Reconstruction settle steps in the latest diagnostic=20; formal rollout
+  env.step=0, provider=0, Candidate=0, outcome reads=0.
+- S4 remains `0/1296`; S5, S6, Calibration and Locked remain not run.
+- Further work requires a new explicit Class A diagnostic-report serialization
+  recovery authorization.
+
+**Evidence:**
+- R0 T0 evidence lock SHA256=
+  `9d0c68aae9853b1546cbf5b8db80b8dd074b12f346a24c2c6db3f83add095a04`.
+- Attempt-3 failure lock SHA256=
+  `1793ccbdb9d4f03208ec07af3dc05045fd03ea658b08f73518a0f52cc5c61bd8`.
+- R0 unified BLOCKED status SHA256=
+  `73d08cf11952d56aebb03a3f043992eb8f3127686a24496133889e4e099faa63`.
+
+---
+
+### 2026-07-27 — C3G-P1-S3-S6-R0-R1 serialization recovery test-gate stop
+
+**Task ID:** C3G-P1-S3-S6-R0-R1
+**Final status:** `P1_S3_S6_R0_T1_REEXECUTION_FAILED`
+
+**R1-T0 and bounded implementation:**
+- Re-locked all three R0 diagnostic failures, three partial closure payloads,
+  the original P1S3P-046 failure scene, S3 inventory/validation, S4
+  protocol/T0/order, and the diagnostic/restore/exact-gate implementation
+  hashes. T0 passed 14/14.
+- The only diagnostic data conversion added was recursive
+  `numpy.integer → Python int` at the diagnostic JSON boundary. Python bool,
+  Python int, closure arrays, dtype, shape, bytes, comparison order and
+  mismatch values were not converted.
+- Added a fresh-output, inventory-only launcher that makes R0-T2 root-cause
+  classification unreachable under this authorization.
+
+**R1-T2 test gates:**
+- `py_compile` passed.
+- Targeted tests passed 13/13, covering np.int64, np.int32, nested
+  dict/list/tuple values, Python int/bool preservation, inventory integer
+  sites, closure-byte invariance, mismatch order/value invariance, unsupported
+  type fail-closed behavior, atomic JSON/JSONL writers and no-authorization S4
+  guard.
+- The full test suite failed: 490 passed, 7 failed, 3 warnings.
+- The seven failures were historical T5/R5/R6 tests whose assumptions conflict
+  with current repository state or the full-suite launch environment:
+  existing historical authorization/output artifacts, missing frozen
+  `CONDA_PREFIX` in the full-suite command, and obsolete expected guard error
+  text.
+- The R1 protocol does not authorize waiving, repairing or rerunning a failed
+  full-suite gate. CPU Guard and `git diff --check` were therefore not run
+  after the failure.
+
+**Stop boundary:**
+- The fresh R0-T1 reexecution directory was never created. Physical diagnostic
+  probes, simulator construction and reconstruction steps under R1 all remain
+  zero.
+- Field inventory was not published and independent validation was not run.
+- R0-T2 remains not authorized; restore repair and 54-parent preflight remain
+  not run.
+- Formal S4 remains 0/1296; provider, Candidate and outcome reads remain zero.
+- S5/S6, Calibration and Locked remain not run. No automatic retry occurred.
+
+**Evidence:**
+- R1 full-test gate failure SHA256=
+  `09b7390a8dd47d478627510abeb457a3e8a30796413aab146c900a87d8eb4370`.
+- R1 final status SHA256=
+  `ef445179fec0b9b27d80b7ed01aa0ea2ea8012c889f9e4d59d1e620dbbf83554`.
+
+---
+
+### 2026-07-27 — C3G-P1-S3-S6-R0-R2 seven-failure attribution
+
+**Task ID:** C3G-P1-S3-S6-R0-R2
+**Final status:** `P1_S3_S6_R0_R2_PATCH_NOT_CAUSAL_HISTORICAL_TEST_DEBT_REMEDIATION_REQUIRED`
+
+**Evidence lock and impact audit:**
+- Locked the R1 test-gate failure/status/T0, 13/13 targeted result, complete
+  490 PASS / 7 FAIL node list and tracebacks, current HEAD, pre/post diagnostic
+  hashes, relevant test hashes and all zero-execution boundaries.
+- Registered all seven failures with exact node ID, exception/assertion,
+  expected/actual value, first failing line, traceback, dependency, domain,
+  fixture and execution order.
+- The only production semantic change remains the diagnostic JSON-boundary
+  conversion `numpy.integer → Python int`. None of the seven failed tests
+  imports the diagnostic module or reaches this conversion.
+- Field order, Python bool semantics, bit-pattern representation, unknown-type
+  fail-closed behavior and raw closure payload bytes remain unchanged.
+
+**Unique attribution:**
+- `F. ARTIFACT_OR_HISTORY_DEPENDENT`: 2 tests. Their no-authorization/no-output
+  assumptions conflict with preserved V3 authorization/output history; both
+  exact nodes passed in the locked July-24 JUnit evidence before that history
+  existed.
+- `E. ENVIRONMENT_DEPENDENT`: 4 tests. The R1 full-suite command omitted the
+  frozen `CONDA_PREFIX`, so the runtime contract raised
+  `WRONG_CONDA_PREFIX_ENV` before the intended downstream package checks.
+- `C. STALE_TEST_EXPECTATION`: 1 test. It expects the pre-authorization R6
+  guard status even though the authoritative R6 execution is complete and the
+  guarded implementation now reaches its activation guard.
+- `PATCH_INDUCED_REGRESSION=0`, `ORDER_OR_SHARED_STATE_DEPENDENT=0`,
+  `UNRESOLVED_TEST_FAILURE=0`.
+
+**A/B and disposal boundary:**
+- No exact prepatch/patched Git commit pair exists because the diagnostic and
+  relevant test files are untracked at current HEAD. Creating worktrees would
+  not reproduce the hash-locked states, so worktrees=0 and node reruns=0.
+- No production or test repair was made. No test was deleted, skipped, xfailed
+  or exempted.
+- Independent offline validation passed 18/18.
+- The seven tests remain mandatory. A separately authorized remediation must
+  repair their artifact isolation, runtime prerequisite and stale expectation,
+  then demonstrate a green full suite before R0-T1 can be reauthorized.
+
+**Execution boundary:**
+- R0-T1 inventory execution=0; R0-T2 is not authorized and not run.
+- Physical probes=0; 54-parent preflight=not run; S4 remains 0/1296.
+- Provider inference=0; Candidate execution=0; outcome reads=0.
+- S5/S6, Calibration and Locked remain not run; automatic retry=false.
+
+**Evidence:**
+- R2 T0 evidence lock SHA256=
+  `3a164f2584f3d73eeb87d93e3822a07e08dcc997e3205622f451013904344428`.
+- Seven-failure inventory SHA256=
+  `28efd49bf3a7b40fbc3e10ae0fea0253fae9513964a89fe29e71126ade80bb47`.
+- Failure attribution SHA256=
+  `0b4bc32b5f13af98826f50bcab4c0ca2311f0d4dd72c6e914d4a818af0aa7721`.
+- R2 final status SHA256=
+  `62090444d9408b35472b3f4256358539a6e80680b6028c92e2f8edf671e4e5c0`.
+- Independent validation SHA256=
+  `e4e546873df8c5fcdb313ff6f74c8d3878b0bfcb9d2cd51d1cdb5a848b48384d`.
+
+---
+
+### 2026-07-27 — C3G-P1-S3-S6-R0-R3 full test-suite green recovery
+
+**Task ID:** C3G-P1-S3-S6-R0-R3
+**Final status:** `P1_S3_S6_R0_R3_FULL_TEST_SUITE_GREEN_R0_T1_REAUTHORIZATION_READY`
+
+**Remediation:**
+- Re-locked R2/R1 authorities, the seven exact failures, current HEAD and all
+  affected test/production hashes; R3 T0 passed 12/12.
+- The two history-dependent guard tests now use independent `tmp_path`
+  current/historical authority trees. They no longer read or assert against
+  the live output tree, and preserved historical state cannot masquerade as
+  current authority.
+- The four environment-dependent tests explicitly establish the frozen
+  `CONDA_PREFIX`. Hash, source-path and version guards use deterministic
+  test-owned specs and prerequisites instead of ambient package metadata or
+  copied installed source.
+- The stale R6 test now proves the old authorization status is invalid and the
+  latest formal authority reaches the current activation guard.
+- Only the three attributed test files were changed. No production code,
+  scientific contract, state name, route, threshold, closure or restore logic
+  was modified.
+
+**Validation:**
+- Each of the seven original nodes passed individually.
+- Fixed forward order passed 7/7; reverse order passed 7/7.
+- All three modified files passed 30/30; directly related runtime tests passed
+  4/4.
+- The full suite ran exactly once and passed 497/497 with failed=0,
+  skipped=0 and xfail=0. The three warnings are existing robosuite
+  deprecation warnings.
+- `py_compile`, CPU Guard and `git diff --check` passed. Forbidden
+  skip/xfail scan found zero; production scientific hash drift=0.
+- Independent offline validation passed 19/19.
+
+**Stop boundary:**
+- Serialization patch=`RETAINED`; historical test debt=`REMEDIATED`.
+- R0-T1=`AUTHORIZED_NOT_RUN`; R0-T2=`NOT_AUTHORIZED`.
+- Physical probes, closure inventory and 54-parent preflight were not run.
+- S4 remains 0/1296; S5/S6, Calibration and Locked remain not run.
+- Simulator/provider/Candidate/outcome execution remained zero.
+- Stop and await a new explicit authorization before executing R0-T1.
+
+**Evidence:**
+- R3 T0 evidence lock SHA256=
+  `2d6b27b868839ca1aa7884a33ad7ef04d45dc239ae296f5fcb93d56df1111e9f`.
+- Seven-item disposition matrix SHA256=
+  `0f95eec83ef39e572b8f4e2a279ae0cf158932697755c337eef99ee7040986c2`.
+- Remediation evidence SHA256=
+  `adc77930ac81a4c8bc672a2adfb2ca744fcb1a998358e57f606d29f5fbed0d40`.
+- R3 final status SHA256=
+  `936d1abccf223295b82e16a64be1bca42c4d225a89aa840f18a9544cc4a30373`.
+- Independent validation SHA256=
+  `893a4e4520620a50dadf4ad327876a1e1544d69a2caa14209aa65d4e7e6f1e85`.
+
+---
+
+### 2026-07-29 — C3G-P1-S3-S6-R4 single field-level diagnosis
+
+**Task ID:** C3G-P1-S3-S6-R4
+**Status:** `P1_S3_S6_R4_FIELD_INVENTORY_COMPLETE`
+
+- R4 T0 passed 14/14 with R3 green-suite authority, all R0 failure scenes and
+  partial payloads, S3/S4 authorities, and production hashes exact.
+- P1S3P-046 was diagnosed exactly once in the frozen canonical
+  Python/Xvfb/GLX runtime; automatic retry=false.
+- Published 1218 field rows: 1114 exact, 104 mismatch, 5 missing, 0
+  unexpected, 2 dtype mismatch, 1 shape mismatch and 99 byte mismatch rows.
+- The pre-restore partial stage accounts for 101 mismatch rows. The formal
+  post-restore closure has exactly three mismatching fields:
+  `controller/0/ee_ori_mat`, `controller/0/ee_pos`, and
+  `controller/0/initial_joint`.
+- S3 authoritative, S3 validation-restored, perturbation-applied and S4
+  expected-authority closures are exact. Formal observation identity is exact;
+  two formal closure probes are deterministic.
+- R4 intentionally did not generate a root-cause classification.
+- The outer Xvfb wrapper returned exit 1 only during post-Python cleanup with
+  `kill: No such process`; all artifacts and manifest were already atomically
+  complete, no traceback occurred, and no rerun was performed.
+- Formal S4 remains 0/1296; provider, Candidate, outcome and formal rollout
+  execution remain zero.
+
+---
+
+### 2026-07-29 — C3G-P1-S3-S6-R5 independent validation and root cause
+
+**Task ID:** C3G-P1-S3-S6-R5
+**Status:** `C. RESTORE_ASSIGNMENT_OR_ORDER_MISMATCH`
+
+- The independent inventory validator recomputed field order, row hashes,
+  payload hashes, mismatch indices/bit patterns, aggregate/category counts,
+  original closure bytes and manifest integrity; 13/13 checks passed.
+- The only formal post-restore mismatches are
+  `controller/0/ee_ori_mat`, `controller/0/ee_pos`, and
+  `controller/0/initial_joint`. All three have exact dtype/shape and are
+  assigned in the controller reapply-after-refresh stage.
+- Runtime identity, repeated formal reconstruction determinism, S3 validation
+  restore, perturbation-applied authority and observation identity are exact.
+- The primary classifier and a separately implemented independent classifier
+  both selected `C. RESTORE_ASSIGNMENT_OR_ORDER_MISMATCH`; the independent
+  classification gate passed 4/4.
+- Class C permits only a bounded restore assignment/order repair in R6.
+- Inventory validation SHA256=
+  `746f09ccd3f8f1d49273c6d183a1672ed08a89b9bfc1f6b759946aa78a4ad313`.
+- Root-cause classification SHA256=
+  `a0fe80e79452a6ee46a32f9882087a5424419c4f4d8e1ebee789df42e9dc053e`.
+- Independent classification SHA256=
+  `d7b575906598f734211db5b1b45e282909ed51645e00825ef8718d7c2dc34485`.
+
+---
+
+### 2026-07-29 — C3G-P1-S3-S6-R6 bounded repair hard stop
+
+**Task ID:** C3G-P1-S3-S6-R6
+**Final status:** `P1_S3_S6_R6_MINIMAL_REPAIR_FAILED`
+
+- Repair scope was frozen to Class C restore assignment/order only.
+- Attempt 1 added the final controller-cache replay and a targeted ordering
+  guard, but the targeted suite stopped at 20 PASS / 1 FAIL because the new
+  test omitted `pathlib.Path`. No full suite or physical probe ran in Attempt
+  1; the failure is permanently locked.
+- Attempt 2 changed only that missing test import. Targeted tests passed 21/21;
+  the full suite ran once and passed 498/498 with failed/skipped/xfail=0.
+  `py_compile`, CPU Guard and `git diff --check` passed. Exact gate, S3
+  adapter, S4 runner and all unrelated scientific hashes remained exact.
+- The single P1S3P-046 formal-path revalidation then failed inside
+  `adapter.reset()` at the strict restored-closure hash gate:
+  `restored state closure hash differs from captured snapshot`.
+- The failure occurred before provider inference, Candidate execution,
+  outcome access or formal rollout. One simulator reset was started.
+- Both authorized Class A engineering attempts are consumed. No further code
+  repair, diagnosis, retry, 54-parent preflight or S4 launch was performed.
+- R7, R8, R9 and R10 are not run due to this R6 hard stop.
+- Repair scope SHA256=
+  `4da3996c29a391fcc23637abc6011c62f368e4d344c448772168ca23d9fd3d1d`.
+- Attempt-1 test failure SHA256=
+  `3e0c0a72cd1af27211cc309ccd518026815d682797cb614a9d2e7b6c1aa6cdaf`.
+- P1S3P-046 revalidation failure lock SHA256=
+  `a7865ff73a13de7862af3956cdfadf59b61fea82b616b9450879d9233d509272`.
+- R6 status SHA256=
+  `41a80802608c32e06375a875a522cc641f0bc136971d14565f6b26e677deb299`.
+
+---
+
+### 2026-07-30 — C3G-P1-S3-S6-R6-R1 lifecycle-probe launcher hard stop
+
+**Task ID:** C3G-P1-S3-S6-R6-R1
+**Status:** `P1_S3_S6_R6_R1_LIFECYCLE_PROBE_LAUNCH_FAILED_AWAITING_EXPLICIT_RECOVERY_AUTHORIZATION`
+
+- A fresh versioned R6-R1 output directory and a dedicated, hashable
+  last-writer probe launcher were created.
+- The single launcher exited while importing the frozen robosuite/MuJoCo
+  runtime because `MUJOCO_GL=gl` is invalid for that runtime.
+- Failure occurred before T0 artifact publication, simulator construction,
+  P1S3P-046 reset/restore, and every C0-C12 lifecycle checkpoint.
+- Counters remain simulator reset=0, restore=0, env.step=0, provider=0,
+  Candidate=0, outcome=0, and S4=0/1296.
+- No primary/independent causal classification was published and the new
+  conditional repair allowance was not used.
+- No automatic retry was performed. Re-launch with the frozen formal GLX
+  environment requires a new explicit recovery authorization.
+- Launcher SHA256=
+  `3d1407485b13ee34698982f6e44f54cbb18f65d69d63e1c5e37eaf1a300787f0`.
+
+---
+
+### 2026-07-31 — C3G-P1-S3-S6-R6-R1 launcher recovery hard stop
+
+**Task ID:** C3G-P1-S3-S6-R6-R1 launcher recovery
+**Status:** `P1_S3_S6_R6_R1_LAUNCHER_RECOVERY_FAILED_NO_AUTOMATIC_RETRY`
+
+- The original launch failure remains immutable and exact.
+- A fresh recovery-v2 output was locked to one attempt, frozen
+  `MUJOCO_GL=glx`, and the unchanged R6-R1 scientific gates.
+- The static assignment/call-site audit was atomically published.
+- Runtime identity collection then queried distribution metadata named
+  `mujoco-py`, which is absent in the frozen environment, and raised
+  `PackageNotFoundError`.
+- The failure preceded T0 publication, simulator creation, reset, restore and
+  all C0-C12 checkpoints. Counters remain reset=0, restore=0, env.step=0,
+  provider=0, Candidate=0, outcome=0 and S4=0/1296.
+- No causal classification was published. The conditional repair allowance
+  remains unused; P1S3P-046 and 54-parent validation were not run.
+- Recovery authorization SHA256=
+  `25ff18a64b26532ad945f51ed0ad688f1ed195bea916f6ed3a20253977c7e809`.
+- Static audit SHA256=
+  `58646280b2cb9d0f13fd33be51302b5f5536318f741339a79421f9a38bb907fd`.
+- Recovery launcher SHA256=
+  `3958a24b2a6ee7d795e31b66ba36c5d63d35fdae22fe547956e009d61da65fab`.
+
+---
+
+### 2026-07-31 — C3G-P1-S3-S6-R6-R1 runtime-identity recovery probe hard stop
+
+**Task ID:** C3G-P1-S3-S6-R6-R1 runtime-identity recovery
+**Status:** `P1_S3_S6_R6_R1_RUNTIME_IDENTITY_RECOVERY_PROBE_FAILED_NO_AUTOMATIC_RETRY`
+
+- Both earlier launcher failures remain immutable.
+- The only authorized identity change succeeded: T0 records the installed
+  MuJoCo module source and `__version__`; frozen GLX startup passed.
+- One simulator reset and one restore diagnosis were started. No env.step,
+  provider, Candidate, outcome or S4 branch was executed.
+- C0-C3 were published. During the first controller assignment event, the
+  diagnostic stack serializer accessed `FrameSummary.function`; Python 3.10
+  exposes the attribute as `name`, so the probe stopped before C4-C12.
+- The probe's fallback `J. UNRESOLVED_CONTROLLER_REPLAY_DRIFT` is not an
+  authoritative causal classification because the required lifecycle nodes
+  are incomplete. Independent causal validation was not run.
+- No automatic retry or diagnostic-code repair was performed. The conditional
+  scientific repair allowance remains unused; P1S3P-046 and the 54-parent
+  preflight remain not run.
+- T0 evidence lock SHA256=
+  `83bce19c674799f9717059acb7d60fd012f44bdd872f9f9af90ddc5939a90989`.
+- Lifecycle probe SHA256=
+  `0c5cb69d9f08cdb4cb296318892ff15e3b5654b7c44096797070928c73ddbe4f`.
+
+---
+
+### 2026-07-31 — C3G-P1-S3-S6-R6-R1 diagnostic-stack recovery incomplete probe
+
+**Task ID:** C3G-P1-S3-S6-R6-R1 diagnostic-stack recovery
+**Status:** `P1_S3_S6_R6_R1_DIAGNOSTIC_STACK_RECOVERY_PROBE_INCOMPLETE_NO_AUTOMATIC_RETRY`
+
+- All three prior failure locks remain immutable.
+- The authorized `FrameSummary.function` to `.name` change succeeded at both
+  diagnostic stack serialization sites.
+- The single v4 probe completed one reset and one restore and published 12
+  writer events with no env.step, provider, Candidate, outcome or S4 branch.
+- C0-C7 and C9-C12 were published. C8 was not emitted because this frozen
+  parent has no local RNG state, so `_restore_rng_state` was not invoked.
+- The mandatory C0-C12 completeness gate therefore failed despite no Python
+  exception. The fallback J value is non-authoritative; independent causal
+  validation and conditional repair were not run.
+- No automatic checkpoint repair, retry, P1S3P-046 revalidation or 54-parent
+  preflight was performed.
+- T0 evidence lock SHA256=
+  `8ae2ab6b6faaedc00140d3ba98c8a0ba9e7b5d30214f2b3fdb28142b8c1dca92`.
+- Lifecycle probe SHA256=
+  `660c2168e9c9aaa900132f344b25e07f3c9f9f3029eb6c2eff6f20f9c46b0340`.
+
+---
+
+### 2026-07-31 — C3G-P1-S3-S6-R6-R1 complete lifecycle audit unresolved
+
+**Task ID:** C3G-P1-S3-S6-R6-R1 C8 absent-RNG recovery
+**Final status:** `P1_S3_S6_R6_R1_CONTROLLER_LAST_WRITER_UNRESOLVED`
+
+- All four prior failure locks remain immutable.
+- The absent-RNG C8 checkpoint was emitted immediately before final frozen
+  controller replay without executing or fabricating RNG restoration.
+- The single v5 probe completed C0-C12 exactly once, with one reset, one
+  restore, 12 writer events and zero env.step/provider/Candidate/outcome/S4
+  execution.
+- Every direct assignment event for `ee_ori_mat`, `ee_pos` and
+  `initial_joint` wrote the exact frozen bytes. Nevertheless, the fields were
+  mismatched at the completed replay checkpoint.
+- The controller object remained identical, closure capture did not mutate the
+  fields, and no `update`, `update_initial_joints` or `set_goal` writer event
+  was observed. The current evidence therefore does not uniquely map the
+  indirect overwrite to classes A-G.
+- The independent offline validator recomputed all evidence and passed 16/16;
+  both classifiers selected `J. UNRESOLVED_CONTROLLER_REPLAY_DRIFT`.
+- Under the frozen J gate, the conditional repair allowance was not used.
+  P1S3P-046, 54-parent preflight and S4 formal execution were not run.
+- Lifecycle probe SHA256=
+  `cc6e8a64eb42f82d8e8c4a37c71f802b186596cb22e8285d9f68f122003ee3ef`.
+- Independent validation SHA256=
+  `2e87227f0c4dea0bc08569f252f56474abd7d6b888fcc6f78c32d70504fc62a0`.
+
+---
+
+### 2026-07-31 — C3G-P1-S3-S6-R6-R1 alias-aware root cause identified
+
+**Task ID:** C3G-P1-S3-S6-R6-R1 alias-aware last-writer audit
+**Status:** `P1_S3_S6_R6_R1_ALIAS_ROOT_CAUSE_IDENTIFIED_RESTORE_REPAIR_NOT_AUTHORIZED`
+
+- The v5 unresolved authority and all historical failures were locked before
+  the audit. No historical artifact was overwritten.
+- One fresh reset and one restore diagnostic captured all 120/120 controller
+  assignments across three replay batches, with complete before/after target
+  hashes, ndarray identities, pointers and memory-sharing edges.
+- Runtime identity proves `ee_ori_mat` and `initial_ee_ori_mat` are the same
+  ndarray object; the same holds for `ee_pos/initial_ee_pos` and
+  `initial_joint/joint_pos`.
+- In final replay, assignments 99, 100 and 105 to the sibling fields write
+  through those aliases and overwrite the just-restored target bytes.
+- The unique classification is
+  `CONTROLLER_NDARRAY_ALIAS_IN_PLACE_RESTORE_OVERWRITE`.
+- Independent offline validation passed 17/17 and reconstructed the same three
+  last writers. The outer Xvfb cleanup warning occurred only after Python
+  atomically published complete evidence; no retry was performed.
+- Restore repair was explicitly outside authorization and was not attempted.
+  env.step/provider/Candidate/outcome/S4 remain zero; P1S3P-046 and the
+  54-parent preflight were not run.
+- Alias audit SHA256=
+  `df9594de27e94415ba3d8ab7205e593216274d18391c7943c60755c48771fefa`.
+- Independent validation SHA256=
+  `5d9e4eb71eff6248575846e4e3e6042eff0c242e470f03aac1c9087c7e98eb81`.
+
+---
+
+### 2026-07-31 — C3G-P1-R6R2-S4-S6 Track-A authority reconciliation block
+
+**Task ID:** C3G-P1-R6R2-S4-S6
+**Status:** `P1_R6R2_S4_S6_BLOCKED_ALIAS_ROOT_CAUSE_OUTSIDE_FROZEN_REPAIR_CLASSES`
+
+- The task protocol SHA256 and all current R6-R1/alias-aware authorities were
+  locked before any new mutation or simulator execution.
+- The attachment's early launcher-failure starting state is superseded by the
+  completed v5 lifecycle and independently validated alias audit.
+- The physical cause is uniquely known, but the frozen A3 taxonomy has no
+  alias-in-place restore-overwrite class. Controller identity stability
+  contradicts class 7, and the evidence contradicts classes 1-6 and 8-9.
+- Within the mandatory taxonomy the only valid mapping is class 10
+  `UNRESOLVED`, specifically a protocol taxonomy gap rather than an unknown
+  physical mechanism.
+- The protocol allows A4 only for classes 1-7 and explicitly hard-stops classes
+  8-10. No repair was attempted.
+- Independent authority reconciliation passed 18/18.
+- A5-A7, Tracks B-F, Selector development/freezing, P1S3P-046 revalidation,
+  54-parent preflight and all 1296 S4 branches remain not run.
+- Authority reconciliation SHA256=
+  `646ce95617c2d913779ce61c825dbe1288a7147cc8bb00f1e7321ff6c5b695a9`.
+- Independent validation SHA256=
+  `546154cff7db4f65a2c46be4d7fa3664504350827376cebfedf5fa12d1b8650d`.
+
+**Non-executing recovery design prepared:**
+- Proposed A3 class 11 extension SHA256=
+  `069e36eda0a2e98e2f9c872246f9aac9a4e34525520aaea54fa31c3421553fe6`.
+- Proposed one-repair contract SHA256=
+  `38dbc95a3cdf12326a1b9c82843feb4be298d247cd58c2729200e92fc0651ab8`.
+- Alias repair impact audit SHA256=
+  `9ccf3cda069dcec9bd5e2400ae00b4c9eef73297c49a140112e0a1f9190b8006`.
+- Proposal independent validation passed 15/15; SHA256=
+  `2b7c3557001e79728dbf6a4a99e255b1f2cf422f306d470aa43f1326876daad2`.
+- These artifacts do not authorize or implement the repair.
+
+---
+
+### 2026-07-31 — C3G-P1-R6R2-S4-S6 Class-11 exact-restore recovery complete
+
+**Task ID:** C3G-P1-R6R2-S4-S6 Track A
+**Status:** `P1_R6R2_S4_S6_TRACK_A_EXACT_RESTORE_RECOVERY_COMPLETE`
+
+- The user explicitly authorized Class 11
+  `CONTROLLER_NDARRAY_ALIAS_IN_PLACE_RESTORE_OVERWRITE` and exactly one
+  bounded repair. The quota is consumed; no second repair remains.
+- The only production behavior change is in final frozen controller replay:
+  existing ndarray attributes use `_assign_exact_array`, rebinding each field
+  to `restored.copy()`. Scalar restoration and both earlier controller replay
+  passes remain unchanged.
+- A5 passed: targeted/directly related tests `22/22`; the single formal full
+  suite `499 passed`, with zero failures/skips/xfails and three existing
+  robosuite deprecation warnings; py_compile, CPU Guard and
+  `git diff --check` passed.
+- A6 ran `P1S3P-046` once under the frozen CPU/software-GLX runtime.
+  Closure `203/203`, the three controller byte fields, observation, contacts,
+  timestep and non-terminal identity all passed. env.step/provider/Candidate/
+  outcome remained zero.
+- A7 then ran all 54 parents once, stop-on-first-failure enabled. All
+  `54/54` passed exact closure, observation, contact, timestep and non-terminal
+  gates. Independent validation passed `12/12`.
+- Both A6 and A7 Python children atomically published PASS before the known
+  post-completion `xvfb-run` cleanup warning (`kill: No such process`).
+  Neither execution was retried.
+- Formal S4 remains `0/1296`; Tracks B-F have not yet run.
+- A6 report SHA256=
+  `6b740563102348d359a62a282c79169a9b40dd496ff29ea1c808e80e81a3ffb0`.
+- A7 report SHA256=
+  `c8be5be72ad217c0a7ab3c931696a6aa6e393a14a4f76d5967527385c63e50ff`.
+- A7 independent validation SHA256=
+  `0c3bc817da6154519112582a4b0862d730580a88b123b0f279dfa50e2a4e6370`.
+
+---
+
+### 2026-07-31 — C3G-P1-R6R2-S4-S6 Selector freeze and S4 launch
+
+**Task ID:** C3G-P1-R6R2-S4-S6 Tracks B-E
+**Status:** `P1_R6R2_S4_FORMAL_1296_RUNNING`
+
+- Track B accepted only the field-complete R6 18-parent development dataset.
+  M1, M4 and F7 were excluded from cross-protocol concatenation.
+- Structured V1 remains the primary confirmatory Selector. Residual,
+  Base-relative Listwise and Hierarchical are frozen secondary explorations.
+  Observable-only is fail-closed as `OBSERVABLE_SELECTOR_DATA_INSUFFICIENT`.
+- Development LOPO results: Residual `16/18`, Harm `0`, Rescue `0`;
+  Listwise `11/18`, Harm `5`; Hierarchical `15/18`, Harm `1`.
+  These development results do not alter the frozen held-out protocol.
+- Exactly 270 predictions (`54 parents × 5 selectors`) were frozen before S4.
+  Independent portfolio validation passed `16/16`; S3/S4 outcome access,
+  simulator, provider and Candidate execution were zero during development.
+- Fresh S4 control validation passed `10/10`; service health was healthy and
+  live identity SHA256 remained
+  `ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64`.
+- The one-time 1296-branch execution is running from the frozen order with
+  historical reuse `0`, automatic retry `false`, and outcome-blind monitoring.
+  Progress snapshot at publication: `3/1296` complete manifests; no
+  infrastructure failure lock.
+
+---
+
+### 2026-07-31 — C3G-P1-R6R2-S4-S6 offline X1-X10 complete
+
+**Task ID:** C3G-P1-R6R2-S4-S6 X1-X10
+**Final status:** `P1_R6R2_OFFLINE_X1_X10_COMPLETE_INDEPENDENT_VALIDATION_PASS`
+
+- X1 confirmed the held-out S3 cohort has `54` parents, `18` registered
+  type-by-severity-by-sign cells, exactly `3` parents per cell and `54` unique
+  geometry fingerprints.
+- X2 audited all `270 = 54 × 5` frozen Selector decisions. Structured V1
+  selected C1 for 6 parents and C2 for 48; Residual selected C2 for all 54;
+  Base-relative Listwise selected Base/C2/C5/C6 for 6/16/11/21; Hierarchical
+  selected Base/C2 for 21/33. Observable-only remained fail-closed for all 54.
+- X3 reproduced every frozen learned-Selector prediction (`54/54` for each of
+  Residual, Listwise and Hierarchical). Structured V1 remained sign-invariant.
+  Counterfactual sign flips changed 0/29/3 decisions for
+  Residual/Listwise/Hierarchical, respectively.
+- The first independent validation correctly remained preserved as `15/16
+  FAIL`: its X3 identity check used an over-broad character-substring rule and
+  misclassified the legitimate geometry feature
+  `parent_geometry_MID_GEOMETRY` because `MID` contains `id`. No actual parent
+  identity/key/hash/fingerprint feature was present. A predicate-only recovery
+  changed no feature, model, prediction or scientific evidence; independent
+  recovery validation passed `12/12`.
+- X4 found all Residual and Hierarchical cohort rows inside their frozen support
+  gate (`54/54`; nearest standardized distance median `2.7758`, maximum
+  `4.6515`, threshold `6`). Therefore this audit supplies no empirical
+  unsupported-row fallback case; the fail-closed result is vacuous for this
+  cohort.
+- X5 passed all `6/6` synthetic frozen-route precedence/falsification cases.
+- X6 found that, for 54 paired parents and zero Harm, at least 6 Rescues
+  (`11.11%`) are required for an exact two-sided McNemar p-value below 0.05.
+  This sensitivity result does not replace the frozen scientific gate.
+- X7 ran 5,000 fixed-seed parent-level bootstrap replicates over five synthetic
+  Rescue/Harm scenarios. Bootstrap and Newcombe zero-exclusion decisions
+  disagreed in 3/5 scenarios, so both interval methods must remain visible in
+  final reporting.
+- X8 passed `6/6` Class-11 offline regressions, including alias-overwrite
+  reproduction, exact ndarray rebind, dtype preservation, final-replay-only
+  scope and unchanged scalar semantics.
+- X9 passed `6/6`: formal evaluation remains K=8, while the training taxonomy
+  remains effective K=7 with Candidate 2/7 merged only for learning.
+- X10 passed `8/8` infrastructure checks at an outcome-blind snapshot of
+  `96/1296` complete manifests: service health/identity exact, liveness true,
+  retry disabled, execution/manifest counts equal, no failure lock and zero
+  branch artifact/outcome reads.
+- All X1-X10 tasks were pure offline operations: simulator reset, env.step,
+  provider action request, Candidate execution, S4 outcome read and Selector
+  refit/mutation were all zero.
+- At this progress-file update, S4 remained alive with `101/1296` complete
+  manifests and no detected infrastructure failure lock. No S4 scientific
+  outcome was read.
+- X1-X10 protocol SHA256=
+  `b33bec3b47d5e1d58ea24283c9f313dad1cbf136eee3be95ded716ea4bacad17`.
+- Recovery independent-validation SHA256=
+  `351693c66776b4fd683166eba615a46f2fe5b358f4519513e87428850a7ef03d`.
+
+---
+
+### 2026-07-31 — Q2 offline Y6→Y1→Y2→Y3→Y4→Y5→Y7→Y8 complete
+
+**Task ID:** C3G-Q2-OFFLINE-Y1-Y8
+**Final status:** `Y1_Y8_OFFLINE_SEQUENCE_COMPLETE_VALIDATION_PASS`
+
+- Y6 identified a required three-root downstream mapping: frozen authority data stays under the S3/S4 authority root, while monitor/checkpoint/S5-S6 control artifacts and formal branch evidence belong to the fresh recovery roots. Three downstream scripts are affected; no production repair was applied during active S4.
+- Y1 established that the formal executor consumes geometric offsets and wrist yaw but does not consume declared preclose, extra-hold or lift-scale mechanisms. C2/C4/C6 preclose and C7 preclose/hold/lift therefore lack executable witnesses in the current formal path.
+- Y2 recomputed historical R6 realized equivalence from intervention duration and trace hashes: all 54 parent-repeat groups have `K_eff=7`; only C2/C7 duplicate, equal in 54/54 groups; duplicate ratio is 12.5%.
+- Y3 froze a strict executable-contract schema and standalone validator; all 12 synthetic fail-closed tests passed.
+- Y4 evaluated eight synthetic paired scenarios. For the Q2 design, the recommended locked cohort is 108 parents with a planning target of at least 12 distributed Rescues and zero Harm. This is a design target, not a guaranteed result or a replacement for the frozen gate.
+- Y5 statically selected one LIBERO Spatial, Object and Goal task. Runtime identity, object tracking, stage evidence, restore and policy-service compatibility remain explicitly unvalidated.
+- Y7 published unpopulated specifications for six figures and five tables without reading current S4 outcomes.
+- Y8 found the closest novelty collisions in RecoveryChaining and Rewind-IL. The defensible claim is the joint executable-contract, realized-quotient, risk-bounded corrective-prefix selector with frozen-policy handoff—not conformal prediction, training-free operation or recovery switching alone.
+- Validation passed: all JSON canonical-parse, isolated scripts `py_compile`, scoped `git diff --check`, and Y3 tests 12/12. Simulator reset, env.step, provider request, Candidate execution, Selector mutation and current-S4 outcome use were all zero.
+- Transparency: one Y1 semantic text search traversed current S4 branch-summary paths but emitted no outcome value; Y2 schema inspection displayed co-located already-published historical R6 outcomes, while the equivalence computation excluded outcome fields. Both incidents are permanently disclosed in the completion manifest.
+- Outcome-blind S4 snapshot at this update: `358/1296` complete manifests, runner PID `3271812` alive, no failure-lock filename detected. No branch content or scientific outcome was opened for this snapshot.
+- Authoritative bundle: `outputs/c3g_q2_offline_y1_y8_v1/`.
+
+---
+
+### 2026-07-31 — S4-parallel Z1-Z10 offline sequence complete
+
+**Task ID:** C3G-Q2-OFFLINE-Z1-Z10
+**Final status:** `Z1_Z10_OFFLINE_SEQUENCE_COMPLETE_ALL_GATES_PASS`
+
+- Z1 froze the current 54-parent S5/S6 statistical definitions, uncertainty, publication order and route precedence. The future 108-parent Q2-V2 threshold was explicitly excluded from reinterpretation of current S4.
+- Z2 produced an independent input-injected validator with no production-output default or production aggregator import; 12/12 synthetic tests passed. The initial 11/12 fixture error and its fixture-only correction are preserved.
+- Z3 prepared an unapplied path-only patch for the completion validator, S5/S6 finalizer and independent validator. All 10 synthetic root-mapping checks passed; the three production-script hashes remained unchanged.
+- Z4/Z5 completed result-free Methods and Related Work/novelty-defense drafts.
+- Z6 froze the QCRC-V2 producer-consumer-witness contract and realized quotient protocol; 12/12 fail-closed tests passed.
+- Z7 generated an outcome-free 108-slot locked registry: 3 tasks × 3 families × 3 severities × 2 signs × 2 parents, exactly 54 cells and 2 slots per cell.
+- Z8 implemented a simulator-free role/predicate task adapter for the three selected tasks; 12/12 static tests passed. Runtime object handles, observations, predicates, restore, contact and policy health remain unvalidated.
+- Z9 rendered six synthetic-placeholder figures in PDF/PNG using existing matplotlib 3.10.8 and visually checked the method-flow and risk-coverage figures. No formal result is present.
+- Z10 prepared a non-published eight-section artifact-release skeleton, evidence access log and reproducibility checklist; 10/10 validation checks passed.
+- Unified validation passed: all JSON and JSONL parse, all isolated scripts compile, and scoped `git diff --check` passes.
+- Simulator reset, env.step, provider request, Candidate execution, Selector mutation, current-S4 branch-content access and outcome access were all zero. The Z3 patch was not applied and production scientific code was not modified.
+- Outcome-blind S4 snapshot at this update: `424/1296` complete manifests, PID `3271812` alive, zero failure/block filenames detected.
+- Authoritative bundle: `outputs/c3g_q2_offline_z1_z10_v1/`.
+
+---
+
+### 2026-08-01 — S4 suffix recovery complete; S5/S6 frozen route published
+
+**Task ID:** C3G-P1-S4-S6 suffix recovery and finalization
+**Final status:** `CANDIDATE_2_FIXED_SAFE_BASELINE_FROZEN`
+
+- The original S4 hard stop remains permanently preserved at an exact complete
+  prefix of `1278/1296`; the excluded incomplete coordinate remains excluded.
+  Automatic retry remained false.
+- An outcome-blind audit accepted all `1278/1278` prefix branch bundles for
+  exact reuse. The frozen pi0.5 service passed three health checks, three exact
+  identity checks and three fixed-action equivalence probes.
+- A one-time fresh suffix execution completed the exact remaining `18/18`
+  coordinates in frozen execution order. It reused neither the incomplete
+  branch nor any historical branch outside the accepted prefix.
+- The Python runner atomically published
+  `P1_S4_SUFFIX_18_COMPLETE_PENDING_INTEGRATION`. After publication, the outer
+  `xvfb-run` wrapper returned code 1 while attempting to kill an already-exited
+  Xvfb PID. This post-completion cleanup anomaly is recorded separately; no
+  branch failure lock was produced and no retry was performed.
+- Exact integration produced `1296 = 54 parents x 8 arms x 3 repeats` unique
+  formal branches. All registered manifests/files, frozen order, parent and
+  Candidate identities, service identity and post-terminal boundaries passed.
+  All `432/432` parent-arm cells were repeat-stable.
+- Recovery validation passed as
+  `P1_S4_SUFFIX_RECOVERY_RESOLVED_FULL_1296_PASS`; independent S4 completion
+  validation passed `15/15` as
+  `P1_S4_1296_COMPLETION_INDEPENDENT_VALIDATION_PASS`.
+- Parent-level frozen S5 success was: Base `22/54` (40.74%), Candidate 2
+  `43/54` (79.63%), K2 `[1,5]` `52/54` (96.30%), phase heuristic `44/54`
+  (81.48%), and Oracle@8 `54/54` (100%).
+- Relative to Candidate 2, the phase heuristic produced one Rescue and zero
+  Harm, but the Rescue occurred in only one sign-stratified cell
+  (`object_translation|medium|-1`). It therefore failed the preregistered
+  requirement for Rescue in at least two cells. The exact one-sided McNemar
+  p-value was `0.5`; the parent-bootstrap 95% interval for phase-minus-C2 was
+  `[0, 0.05556]`. This does not establish a reliable Selector improvement.
+- Realized action audit confirmed formal K=8 but effective K=7 for every
+  parent-repeat; Candidate 2 and Candidate 7 were exactly action-equivalent in
+  `162/162` parent-repeat comparisons.
+- S6 independently recomputed the gate (`10/10`) and passed the
+  post-publication audit (`7/7`). The unique frozen route is
+  `CANDIDATE_2_FIXED_SAFE_BASELINE_FROZEN`; Calibration and Locked remain zero,
+  and no automatic next stage was started.
+- Authoritative control/result bundle:
+  `outputs/c3g_p1_task_perturbation_feasibility_v1/p1_r6r2_s4_s6_formal_execution_v1/`.
+- Recovery bundle:
+  `outputs/c3g_p1_task_perturbation_feasibility_v1/p1_r6r2_s4_suffix_recovery_v1/`.
+
+---
+
+### 2026-08-02 — D0 full-baseline audit and D1 C1/C6 separability diagnostic complete
+
+**Task ID:** C3G-Q2-D0-D1
+**Final status:** `D1_C1_C6_NOT_SEPARABLE_STOP_RISK_CONTRACT_AND_108_COHORT`
+
+- A post-S4 exploratory protocol was frozen before this execution. It records
+  that the C1/C6 pair and the `[1,6]` opportunity had already been seen, so
+  these analyses are diagnostic rather than confirmatory and cannot overwrite
+  the immutable S6 route.
+- D0 audited all eight fixed Candidates at the parent level. Candidate 1 is the
+  independently verified strongest fixed Candidate at `51/54`; Candidate 2 is
+  `43/54`. Relative to C2, C1 has 9 Rescues, 1 Harm and net Rescue `+8`
+  (two-sided exact McNemar `p=0.021484375`). This p-value is descriptive only:
+  the baseline audit is post-S4 exploratory and no multiple-comparison
+  correction was applied.
+- Relative to C1, C6 has 3 Rescues and 7 Harms (net Rescue `-4`; two-sided exact
+  McNemar `p=0.34375`). The unique size-two opportunity union is `[1,6]` at
+  `54/54`, but it is an Oracle-style coverage ceiling, not a deployable
+  single-choice policy.
+- D0 reconfirmed Candidate 2/7 realized-action equivalence in `162/162`
+  parent-repeat comparisons. It also found that the published S5 summary
+  omitted individual fixed-Candidate rows for C1/C3/C4/C5/C6. This does not
+  invalidate S6 under its frozen precedence, but S6 must not be cited as proof
+  that C2 was the global strongest fixed Candidate.
+- D0 independent validation passed `12/12` as
+  `Q2_D0_INDEPENDENT_VALIDATION_PASS`.
+- D1 built a 54-parent C1-anchored dataset using only pre-action parent features
+  and static Candidate contracts. Parent IDs, hashes, outcomes and post-action
+  fields were excluded. Evaluation used LOPO, leave-family-out and
+  leave-sign-out splits; branch-level random splitting was forbidden.
+- The C6-over-C1 label base rate was sparse: 3 Rescues, 7 Harms and 44 ties.
+  None of the four fixed diagnostic models passed the preregistered gate. LOPO
+  results were: cell-zero-harm `48/54` (0 Rescue, 3 Harm),
+  nearest-discordant `50/54` (0 Rescue, 1 Harm), ridge-delta `48/54`
+  (1 Rescue, 4 Harm), and weighted-logistic-rescue `47/54`
+  (0 Rescue, 4 Harm), versus fixed C1 at `51/54`.
+- No model strictly exceeded C1 with zero Harm, Rescues in at least two cells,
+  and non-degrading family/sign holdouts. D1 independent validation passed
+  `13/13` as `Q2_D1_INDEPENDENT_VALIDATION_PASS`.
+- Statistical/methodological fallacy coverage was `11/11 checked`. No Simpson
+  reversal or unit-of-analysis error supports a positive claim; all 54 parents
+  were retained. Base-rate sparsity, post-hoc protocol timing, selected-cohort
+  scope and uncorrected exploratory comparisons require caution. No causal
+  claim is made.
+- Decision: risk-contract derivation is **not authorized**; the 108-parent
+  cohort is **not authorized**; automatic next stage is false. The defensible
+  P1 endpoint remains fixed C1 as the strongest audited fixed Candidate, while
+  `[1,6]` remains only evidence of unrealized conditional opportunity.
+- Simulator reset, `env.step`, provider request, Candidate execution,
+  Calibration and Locked were all zero for D0/D1.
+- Authoritative bundle:
+  `outputs/c3g_p1_task_perturbation_feasibility_v1/p1_q2_d0_d1_baseline_separability_v1/`.
+
+---
+
+### 2026-08-02 — Post-D1 staged research: B0/B1/G1 positive gate; B2 Attempt 1 infrastructure stop
+
+**Task ID:** C3G-POST-D1-B0/B1/G1/B2
+**Current status:** `B2_RECOVERY_V2_READY_AWAITING_EXPLICIT_AUTHORIZATION`
+
+- The Post-D1 evidence/protocol lock passed independent validation `20/20` and
+  froze C1 as the strongest audited fixed reference, `[1,6]` as opportunity
+  only, and the S1→S2→S3 scientific-negative routing policy.
+- The original offline Spatial/Object/Goal task selection failed identity
+  audit `0/3`: those names belong to ordinary LIBERO, while the frozen
+  LIBERO-PRO Position authority contains only `libero_spatial_swap` and
+  `libero_goal_swap`. No simulator result was claimed from this invalid map.
+- An outcome-blind Position-V2 task set was registered: bowl-to-plate,
+  bowl-to-stove, and bottle-to-rack. Runtime compatibility passed `3/3`, and
+  independent validation passed `10/10`; closure, observation and contact were
+  exact after a passive action and restore for every task.
+- B1 rejected direct cross-task reuse of Generator V1. Its formal path is
+  single-task/hash guarded, uses a bowl-specific object tracker and row0/row4
+  black-bowl-relative graphs, and does not consume declared preclose,
+  extra-hold or lift-scale semantics. Historical C2/C7 remain one realized
+  class; B2 was not allowed to reuse V1 under renamed semantics.
+- A new outcome-blind method was frozen and implemented: **Executable
+  Quotient-Constrained Recovery Generator (EQCRG)**. It resolves a task's
+  target-object role, compiles a symmetric bounded SE(3) operator basis through
+  the canonical controller, requires producer→consumer runtime witnesses, and
+  quotients exact realized duplicates before registration.
+- EQCRG unit tests passed `6/6`. Its bounded no-provider runtime witness passed
+  on all three tasks: declared non-Base `K=7` and realized action-prefix
+  `K_eff=7` on each task (`21/21` unique task-class prefixes). Independent
+  validation passed `12/12`. This is positive executability/diversity evidence,
+  not yet a success-rate claim.
+- Six B2 mild `±0.02 m` target-translation parents were registered without
+  outcomes. All `6/6` passed three repeats × 60 passive steps, 2 mm maximum
+  drift gate, repeat equality, and fresh-runtime closure/observation/contact
+  identity. Independent validation passed `12/12`; provider and formal
+  Candidate execution remained zero.
+- The preregistered B2 workload is
+  `3 tasks × 2 parents × 8 arms × 3 repeats = 144 branches`, with Base plus
+  seven EQCRG classes. Attempt 1 stopped during service identity preflight at
+  `0/144`: the runner referenced the obsolete registered V2 client contract,
+  while the live frozen deployment and authoritative current config are V3.
+  The six differing immutable identity fields were reported before fixed-action
+  probes, simulator reset, formal inference, Candidate execution, or outcome
+  access.
+- Attempt-1 failure evidence is locked as
+  `B2_ATTEMPT1_SERVICE_IDENTITY_CONFIG_MISMATCH_LOCKED_ZERO_BRANCHES`, with
+  automatic retry false and no metrics. A minimal recovery patch now points to
+  the existing frozen V3 registration and uses a fresh `recovery_v2` output;
+  the recovery supervisor fails closed unless a new explicit authorization
+  artifact matches the failure-lock and patched-runner hashes.
+- C0 frozen-policy signal-access Attempt 1 also stopped before any provider
+  request because its launcher omitted `PYTHONPATH=.`. It has not been retried
+  and is not classified as a scientific Selector failure.
+- Authoritative Post-D1 bundle:
+  `outputs/c3g_post_d1_staged_research_v1/`.
+
+#### Offline recovery and analysis closure
+
+- B2 Recovery V2 preparation independently passed `11/11`. Reconstructing the
+  patched runner back to the Attempt-1 configuration reproduces the locked
+  Attempt-1 runner SHA256 exactly. The only executable changes are the existing
+  authoritative frozen V3 service registration and fresh `recovery_v2` output
+  paths; scientific protocol, parents, arms, fraction, order and metrics remain
+  unchanged. The supervisor rejects execution without a hash-bound explicit
+  authorization artifact.
+- The exact formal action contract also passed independent validation `12/12`:
+  Base plus seven EQCRG arms; fraction `0.50`; three of six compiled phases;
+  eight controller steps per phase; maximum 24 Candidate-prefix steps; then
+  frozen V3 pi0.5 handoff with execution prefix 10 and terminal boundary zero.
+- B2 completion and analysis were frozen before formal outcomes. The protocol
+  defines parent-level repeat handling, realized-prefix quotient signatures,
+  semantic witness rate, Base-relative Rescue/Harm, task-ranking inversions and
+  the unique B3 routing gate. Completion, aggregation and independent metrics
+  validators refuse to read or aggregate when 144/144 completion evidence is
+  absent.
+- A complete synthetic 144-branch regression fixture passed the independent
+  completion validator (`12/12`), aggregation, route publication and independent
+  metrics validator (`13/13`). Combined EQCRG, service-client and B2 pipeline
+  targeted tests passed `37/37`.
+- The C0 Attempt-1 pre-main launcher failure is now permanently locked with an
+  explicit disclosure that no durable raw launcher log was captured. No output
+  path or provider request existed. A corrected C0 Recovery V2 preparation
+  independently passed `10/10`: it preserves the exact observation and seed
+  plan, supplies the frozen runtime `PYTHONPATH`, uses the already-authoritative
+  frozen V3 service registration, and corrects request accounting to 3 health +
+  10 identity + 7 action HTTP requests. It remains unexecuted and fails closed
+  without explicit authorization.
+- Current waiting states:
+  `B2_RECOVERY_V2_PREPARATION_PASS_AWAITING_EXPLICIT_AUTHORIZATION` and
+  `C0_RECOVERY_V2_PREPARATION_PASS_AWAITING_EXPLICIT_AUTHORIZATION`.
+
+---
+
+### 2026-08-02 — Post-D1 EQCRG literature collision audit and falsification tree frozen
+
+**Task ID:** C3G-POST-D1-NOVELTY-AUDIT-V1
+**Current status:** `EQCRG_HYPOTHESIS_DEFENSIBLE_FORMAL_UTILITY_NOT_YET_VALIDATED`
+
+- A primary-source literature-facing audit compared the emerging method with
+  RecoveryChaining, RACER, Rewind-IL, FAR, ASPIRE, Code as Policies,
+  Robotic Programmer, Discrete Policy and diversity-based trajectory
+  selection.
+- The audit rejects broad novelty claims based only on recovery generation,
+  recovery-to-nominal handoff, semantic-to-controller compilation, action
+  perturbation, trace validation or reusable skill libraries. Each has close
+  prior or concurrent work.
+- The surviving, falsifiable method hypothesis is **outcome-blind executable
+  quotienting for recovery libraries**: every semantic candidate must have a
+  producer, controller consumer and runtime witness; candidates are quotiented
+  by exact realized action/state/contact/event traces before scientific
+  evaluation; both nominal K and effective `K_eff` must be reported.
+- The current three-task `K_eff=7/7` witness is explicitly classified as an
+  integrity/executability result, not a paper-level success claim. B2 must show
+  task-dependent ranking or distinct outcome utility in at least two tasks;
+  otherwise B3 is not justified and EQCRG remains engineering-only.
+- Four falsification layers are frozen: B2 formal pilot, semantic-only
+  contract ablation, compiler/controller quotient ablation, and conditional B3
+  cross-task audit. Selector innovation remains a separate downstream claim
+  and retains the strict grouped-OOF zero-Harm gate.
+- No simulator reset, provider inference, Candidate execution or outcome read
+  was performed for this audit. B2 and C0 Recovery V2 remain unexecuted pending
+  new explicit authorization.
+- Authoritative audit:
+  `outputs/c3g_post_d1_staged_research_v1/offline_novelty_audit_v1/EQCRG_NOVELTY_COLLISION_AUDIT.md`.
+
+#### Existing-evidence contract ablation
+
+- A new outcome-free ablation compared the frozen historical V1 contract audit
+  with the already completed EQCRG runtime witness; it did not run either
+  implementation again.
+- Historical V1 had formal `K=8`, realized `K_eff=7`, duplicate ratio `0.125`,
+  four candidates with partial/major semantic mismatch, and direct runtime
+  compatibility on only `1/3` registered tasks.
+- EQCRG had seven non-Base declared classes and seven unique realized action
+  prefixes on every registered task, `21/21` producer-consumer-witness rows,
+  and duplicate ratio zero within the non-Base library.
+- Independent validation recomputed the comparison and passed `12/12` as
+  `EQCRG_CONTRACT_ABLATION_INDEPENDENT_VALIDATION_PASS`.
+- This is a descriptive integrity ablation, not a randomized outcome ablation:
+  V1 and V2 candidate semantics differ, and no success, Rescue, Harm, ranking
+  or Oracle improvement can be inferred. B2 formal utility remains necessary.
+- Authoritative bundle:
+  `outputs/c3g_post_d1_staged_research_v1/offline_contract_ablation_v1/`.
+
+#### F-N2/F-N3 outcome-blind ablation protocol
+
+- F-N2 now freezes a matched comparison between a pre-quotient semantic
+  registry and the EQCRG quotient registry. Task, parent, numeric operator
+  values, controller, fraction, downstream policy, seed, repeat and order must
+  remain matched; terminal outcomes and arm rankings are forbidden during
+  registry construction.
+- F-N3 freezes five nested evidence layers: descriptor syntax (L0), producer
+  (L1), static controller consumer (L2), exact action-prefix quotient (L3), and
+  full action/state/contact/event quotient (L4). Every layer must be recomputed
+  from the same raw branch evidence.
+- The protocol explicitly rejects a weak demonstration based only on
+  deliberately injected ignored tokens. Such a case validates the auditor but
+  cannot establish scientific value. Advancement requires natural aliases in
+  at least two tasks and a resulting change to cardinality, ranking,
+  multiplicity accounting or the scientific route.
+- The independent validator does not import the protocol builder and passed
+  `13/13`. A second complete generation/validation produced byte-identical
+  protocol and validation hashes.
+- Freeze counters remained simulator reset `0`, env.step `0`, provider `0`,
+  Candidate `0`, outcome read `0`.
+- Authoritative bundle:
+  `outputs/c3g_post_d1_staged_research_v1/fn2_fn3_ablation_protocol_v1/`.
+
+#### Selector scientific-negative route readiness audit
+
+- The S1→S2→S3 route was audited without runtime or outcome access. S1 has a
+  frozen information and evaluation contract but remains blocked on the C0
+  Recovery V2 authorization.
+- S2 and S3 are correctly classified as conditionally authorized research
+  directions rather than ready-to-run experiments. Each requires one newly
+  frozen method after the preceding scientific failure; this prevents parallel
+  post-hoc probe/model shopping.
+- A data-firewall clarification is now explicit: EQCRG/B2 belongs to the B
+  executable-library route. B2 outcomes cannot be retrospectively reused as
+  both S3 development and confirmation evidence. If reached, S3 requires a
+  separate fresh outcome-blind pilot of at most 144 branches.
+- Scientific failures continue automatically through S1→S2→S3 and then the B
+  audit route. Infrastructure failures remain hard stops requiring explicit
+  recovery authorization.
+- Audit artifact:
+  `outputs/c3g_post_d1_staged_research_v1/selector_route_readiness_v1/SELECTOR_NEGATIVE_ROUTE_READINESS_AUDIT.md`.
+
+---
+
+### 2026-08-02 — Post-D1 B2/C0 Recovery V2 explicitly authorized; B2 launched
+
+**Task ID:** C3G-POST-D1-B2-C0-RECOVERY-V2
+**Current status:** `B2_RECOVERY_V2_FORMAL_144_RUNNING`
+
+- The user's explicit dual-recovery authorization was preserved verbatim in
+  separate hash-bound B2 and C0 one-time authorization artifacts.
+- Both authorization artifacts independently matched the preserved Attempt-1
+  lock and current frozen runner hashes. Fresh output, reuse `0`, automatic
+  retry `false`, and infrastructure hard-stop semantics were confirmed.
+- B2 Recovery V2 launched once under the frozen CPU runtime. Its formal T0
+  passed every gate: CPU Guard, three service-health checks, three exact
+  identity checks, three fixed-action probes, six-parent inventory, exact
+  144-coordinate order, parent gate, protocol identity and fresh paths.
+- The supervisor records only liveness and complete-manifest counts while B2
+  is running; no scientific outcome aggregation is permitted before the
+  144/144 completion artifact and independent completion validation.
+- C0 Recovery V2 is authorized but has not started. It remains sequenced after
+  B2 completion, independent validation, frozen aggregation and route
+  publication.
+- B2 recovery root:
+  `outputs/c3g_post_d1_staged_research_v1/b2_eqcrg_pilot_v1/recovery_v2/`.
+
+---
+
+### 2026-08-02 — Q1–Q4 sequential offline audit completed while B2 remained blind
+
+**Task ID:** C3G-POST-D1-Q1-Q4
+**Current status:** `Q4_NOVELTY_AUDIT_COMPLETE_CLAIMS_MUST_BE_NARROWED`
+
+- Q1 independently passed `9/9`. The exact-hash claim `K_eff=7/7/7`
+  collapsed to physically distinguishable cardinalities `3/5/3` at the
+  preregistered 0.5 mm / 0.5 degree tolerance. Exact hashes therefore
+  overstate meaningful diversity and cannot serve as the primary evidence.
+- Q2 independently passed `10/10`. With 10,000 simulations per cell, the
+  frozen B3 design at 18 parents per task was underpowered throughout the
+  registered effect grid after correction for 84 comparisons (power at effect
+  0.20 was 0.0942; at 0.30 it was 0.4402). B3 must be descriptive or reduce to
+  a small preregistered family of primary contrasts.
+- Q3 independently passed `10/10`. The V1 nested class counts were
+  `L0=8, L1=8, L2=4, L3=4`: static consumer/contract inspection produced the
+  main reduction, while the exact quotient added no rejection among L2
+  survivors. L4 remains contingent on complete B2 trajectory evidence.
+- Q4 audited current primary paper text. Recovery-to-nominal handoff collides
+  strongly with RecoveryChaining; policy-internal inter-chunk discrepancy
+  directly collides with Rewind-IL/TIDE; executable program populations,
+  trace-guided repair and reusable skill libraries collide with ASPIRE.
+- The broad algorithm claim is rejected. A narrower claim remains conditional:
+  an outcome-blind audit of declared versus controller-realized, physically
+  distinguishable library cardinality that demonstrably changes ranking,
+  uncertainty, portfolio choice or intervention decisions.
+- Q4 did not read B2 outcomes. During the final Q4 check, B2 Recovery V2 had
+  `92/144` atomically complete branch manifests, both B2 and the sequencing
+  supervisor were alive, and C0 had not started.
+- Authoritative bundles:
+  `outputs/c3g_post_d1_staged_research_v1/q1_tolerance_diversity_v1/`,
+  `outputs/c3g_post_d1_staged_research_v1/q2_b3_power_v1/`,
+  `outputs/c3g_post_d1_staged_research_v1/q3_fn3_l0_l3_v1/`, and
+  `outputs/c3g_post_d1_staged_research_v1/q4_fulltext_novelty_audit_v1/`.
+
+---
+
+### 2026-08-02 — B2 Recovery V2 and C0 Recovery V2 completed in sequence
+
+**Task ID:** C3G-POST-D1-B2-C0-RECOVERY-V2
+**Current status:** `POST_D1_B2_AND_C0_RECOVERY_V2_SEQUENCE_COMPLETE`
+
+- B2 completed `144/144` new formal branches from the fresh Recovery V2
+  output. The independent completion validator passed `12/12`: coordinate
+  order and uniqueness, manifests/files, parent identity, provider-row counts,
+  service identity, terminal boundaries, finite trajectory arrays and
+  recomputed hashes were exact. Reuse and automatic retry remained zero.
+- Frozen aggregation was performed only after completion validation. Its
+  independent metrics/route validator passed `13/13`.
+- Parent-level successes by arm were Base `4/6`, C1 `2/6`, C2 `2/6`, C3
+  `2/6`, C4 `4/6`, C5 `1/6`, C6 `2/6`, C7 `2/6`. Candidate 4 tied Base as
+  strongest fixed; Oracle@8 was also `4/6`.
+- Relative to Base, every non-Base candidate had Rescue `0`. Candidate 4 had
+  Harm `0`; the remaining candidates had Harm `2` or `3`. Thus the pilot does
+  not show aggregate recovery utility beyond Base.
+- All three repeats were outcome- and action-stable. Exact-hash realized
+  `K_eff` was 8 including Base and the 24-step semantic witness rate was 1.0,
+  but Q1 independently shows that exact hashes overstate physical diversity at
+  the registered tolerance.
+- The three-task pilot produced zero task-level cardinality mismatch flags but
+  six pairwise cross-task ranking inversions, all between P2T0 and P2T1. The
+  frozen route is therefore
+  `B2_CROSS_TASK_AUDIT_SIGNAL_PRESENT_B3_PROTOCOL_AUTHORIZED_NOT_RUN`.
+- This route is only a pilot/audit signal. Q2 independently established that a
+  B3 design with 18 parents per task is underpowered for 84 confirmatory
+  comparisons, so B3 must not be launched under an exhaustive confirmatory
+  interpretation without a narrowed preregistered primary contrast family.
+- C0 Recovery V2 then ran once and its independent validator passed `8/8`.
+  Seven fixed probes used no simulator or Candidate outcome. Seed 0 repeated
+  three times with exact action hashes; seeds 1–4 produced four distinct
+  environment-action chunks, with L2 dispersion `2.4268657774`.
+- C0 published `C0_POLICY_INTERNAL_SIGNAL_AVAILABLE_FOR_C1`. No embedding or
+  uncertainty fields were exposed; the available signal is seed-conditioned
+  action variation. C1 was not executed.
+- Authoritative artifacts:
+  `outputs/c3g_post_d1_staged_research_v1/b2_eqcrg_pilot_v1/recovery_v2/`,
+  `outputs/c3g_post_d1_staged_research_v1/c0_signal_access_recovery_v2/`, and
+  `outputs/c3g_post_d1_staged_research_v1/POST_D1_DUAL_RECOVERY_V2_SEQUENCE_STATUS.json`.
+
+---
+
+### 2026-08-02 — S4/S5/S6 completion reconciled and post-S4 Selector search audited
+
+**Task ID:** C3G-P1-S4-S6-POSTHOC-SELECTOR-SEARCH
+**Current status:** `SELECTOR_INNOVATION_NOT_YET_VALIDATED`
+
+- S4 is complete, not running: `1296/1296` formal branches, `54×8×3`, with
+  `432/432` repeat-stable parent-candidate cells. Completion independent
+  validation passed `15/15`; S6 independent recomputation passed `10/10` and
+  post-publication audit passed `7/7`.
+- Parent-level success was Base `22/54`, C2 `43/54`, preregistered phase
+  heuristic `44/54`, K2 `[1,5]` `52/54`, and Oracle@8 `54/54`. The phase
+  heuristic produced Rescue `1`, Harm `0`, but only one rescued sign-stratified
+  cell, so the frozen route correctly retained C2.
+- The later all-baseline audit showed that C1 was the actual strongest fixed
+  candidate at `51/54`; C1 versus C2 had Rescue `9`, Harm `1`, net Rescue `8`,
+  exact two-sided McNemar `p=0.021484375`. The C1/C6 oracle pair covered
+  `54/54`, but C6 versus C1 contained only 3 rescues and 7 harms.
+- D1 had already shown that static C1/C6 selection was not learnable under
+  LOPO, leave-family-out, or leave-sign-out. A newly recomputed prospective
+  audit of the predictions frozen before S4 was consistent with that negative
+  result: Structured V1 `44/54`, Residual `43/54`, Base-relative listwise
+  `40/54`, Hierarchical `35/54`, versus fixed C1 `51/54`.
+- Three earlier outcome-blind Selector mechanisms and two new
+  labeled-development mechanisms were subjected to IdeaSpark coherence and
+  novelty auditing. The outcome-blind mechanisms failed contact validity,
+  rollout/MPC equivalence, or nonlinear attribution validity. The first new
+  swap-equivariant scorer failed because it was canonically equivalent to a
+  fixed-order MLP and could ignore both candidate records through Candidate-ID
+  shortcuts.
+- A post-hoc scan over 212 pre-terminal action features found an apparent
+  `54/54` single-feature separator, but a max-stat label-permutation audit
+  (`1000` permutations) gave `p≈0.643`; it is therefore registered as data
+  dredging evidence, not a positive Selector result.
+- The remaining actionable bottleneck is an input-identifiability problem:
+  static parent features have failed prospectively, while C1/C6 are
+  state-dependent procedural controllers and do not currently expose the
+  assumed one-call, no-`env.step`, same-schema candidate records. Any next
+  Selector must first preregister and collect a genuinely available
+  candidate-conditioned pre-terminal signal, then freeze it before a new blind
+  cohort. No new simulator/provider/Candidate execution was run in this audit.
+- IdeaSpark evidence directories:
+  `ideaspark_run/c3g-post-b2-selector/` and
+  `ideaspark_run/c3g-handoff-compatibility-selector/`.
+
+---
+
+### 2026-08-03 — S1 zero-step compatibility framing closed; exact frozen-observation producer recovered
+
+**Task ID:** C3G-POST-D1-S1-ZACP-R0  
+**Current status:** `S1_INTERNAL_EVIDENCE_SELECTOR_FAILED_ROUTE_TO_S2`
+
+- The post-S4 frozen-prediction prospective audit was materialized and its
+  independent validator passed `9/9`. None of the five predictions frozen
+  before S4 exceeded fixed C1=`51/54`; the strongest was Structured V1 at
+  `44/54`.
+- A third directed IdeaSpark cycle evaluated a zero-step seeded-policy
+  action-convex-hull compatibility diagnostic for C1/C6. The candidate was not
+  accepted: the claimed exact joint direction-transplant DP had no executable
+  recurrence, the existing 54 outcomes were already known and therefore could
+  not become confirmatory after a new seal, and the locked falsification used
+  nonexistent three-task strata instead of the actual three perturbation
+  families.
+- The IdeaSpark run exhausted its three-candidate budget and published
+  `phase_3_failed.md`; no fourth selector may be proposed under the same
+  handoff-compatibility framing. The formal audit verdict was `abandon` even
+  though no retrieved paper exactly subsumed the mechanism.
+- One originally reported engineering blocker was independently disproved.
+  The S3 closure contains the active observable values, while robosuite also
+  appends `robot0_proprio-state` and `object-state` modality aggregates and
+  excludes inactive `world_pose_in_gripper`. Reconstructing those two
+  aggregates in their frozen insertion order reproduced the authoritative
+  provider observation SHA256 for `54/54` parents.
+- The reconstruction was materialized without simulator/provider/Candidate or
+  outcome access. Its independent validator passed `7/7`, including all 54
+  byte payloads, aggregate shapes `[39]` and `[70]`, report self-hash, index
+  hash and zero execution counters.
+- Authoritative artifacts:
+  `outputs/c3g_post_d1_staged_research_v1/s1_observation_reconstruction_v1/`,
+  `outputs/c3g_post_s4_frozen_selector_prospective_audit_v1/`, and
+  `ideaspark_run/c3g-handoff-compatibility-selector/phase_3_failed.md`.
+- Per the frozen three-method ladder, S1 is scientifically closed and work has
+  moved to S2. The new S2 framing is a candidate-independent bounded physical
+  micro-probe with a restore/passive fallback; it must survive a fresh
+  literature/collision audit before any simulator execution, and any pilot is
+  capped at `144` physical branches.
+
+---
+
+### 2026-08-03 — S2 bounded diagnostic-probe framing exhausted before execution
+
+**Task ID:** C3G-POST-D1-S2-BOUNDED-DIAGNOSTIC-PROBE  
+**Current status:** `S2_DIAGNOSTIC_PROBE_SELECTOR_FAILED_ROUTE_TO_S3`
+
+- IdeaSpark completed the full three-candidate information-gain cycle under
+  the S2 framing. All three candidates were rejected by fresh coherence and
+  adversarial audits before a simulator branch was authorized; S2 physical
+  branches, provider calls and Candidate continuations therefore remained
+  zero.
+- Attempt 1, a return-certified contact-onset palindrome, was abandoned after
+  seven executed blockers were upheld: the approach ray did not guarantee
+  target-first contact, no executable wrench producer was named, the partial
+  return gate omitted dynamical state, the 48-parent rare-event design was
+  underpowered, the score/threshold registry was incomplete, the free-space
+  control exceeded the 144-branch budget, and the same cohort was incorrectly
+  used for both feasibility and deployment.
+- Attempt 2, a two-tone intermodulation contact probe, was abandoned after five
+  blockers were upheld. At 20 Hz for two seconds, 40 samples give 0.5 Hz DFT
+  spacing while 1.25/3.75 Hz are off-grid; the Hann-windowed linear dry run
+  already produced `R=3.97549e-4`, invalidating the claimed zero-energy LTI
+  null. The probe also lacked a produced causal link from the registered
+  geometric perturbation to local contact dynamics, had failure-inconsistent
+  branch accounting, did not prove snapshot transition-completeness, and used
+  a point ray as if it certified swept-volume clearance.
+- Attempt 3, a goal-support collision-geometry pulse, directly targeted the
+  perturbed geometry but was still abandoned. It reused the already labeled
+  historical D1 cohort instead of fresh outcome-blind parents, teleported
+  `model.geom_pos` relative to the support body and inertia (a simulator
+  contact-refresh artifact rather than a physical intervention), and excluded
+  families without a unique goal-support collision set/axis.
+- The terminal IdeaSpark artifact records every verdict and triggering check:
+  `ideaspark_run/c3g-reversible-microprobe-selector/phase_3_failed.md`.
+- No S2 candidate is eligible for a formal pilot. Per the frozen autonomous
+  ladder, the research state advances to S3 Generator-V2 opportunity redesign.
+  S3 must use outcome-blind contract/geometry/runtime evidence, merge realized
+  duplicate classes, freeze the generator before outcomes, and use a separate
+  fresh pilot of at most 144 physical branches. Old S4/D1 and B2 outcomes may
+  motivate the question but cannot select or confirm V2 candidates.
+
+---
+
+### 2026-08-03 — S3 Generator-V2 opportunity redesign exhausted before execution
+
+**Task ID:** C3G-POST-D1-S3-GENERATOR-V2-OPPORTUNITY-REDESIGN
+**Current status:** `SELECTOR_NOT_SUPPORTED_AFTER_THREE_PREREGISTERED_METHODS`
+
+- IdeaSpark completed three independently audited Generator-V2 candidate
+  cycles. All three were abandoned at the executable/coherence hard floor
+  before any simulator branch, provider call, Candidate continuation or
+  outcome access was authorized. S3 formal workload therefore remained zero.
+- Attempt 1, an event-quotiented contract graph, required a symbolic runtime
+  interface that the Cartesian-prefix consumer does not accept. Its event
+  preconditions/effects, protected predicates, homotopy/bisimulation labels
+  and lowering compiler had no executable producers. The proposed negative
+  control also increased the registered budget from 144 to 216 branches.
+- Attempt 2, a phase-routed Cartesian codebook, was type-correct but not a
+  controlled routing intervention: the constant control changed operator
+  identities, cross-phase jumps violated its own continuity bound, exact
+  float64 hashes disagreed with the required tolerance-aware behavioral
+  quotient, and the six fresh pilot parents had no exact registered lineage.
+- Attempt 3 used same-multiset permutation pairs to repair the Attempt-2
+  confound, and its nominal `6×8×3=144` accounting was exact. Executed
+  coherence checks nevertheless proved that its registered continuity gate
+  admitted `0/8` arms (`0/48` arm-parent cells): the unspliced reference
+  envelope was zero while every mixed word introduced a five-degree rotation
+  transition. The six claimed B2-disjoint parents were not materialized, and
+  the repository exposed no legal producers for the proposed static IK,
+  swept-link collision and unclipped full-prefix certificates.
+- All blocking findings were upheld by an independent Phase-3 audit. Repairing
+  any attempt would change the generator mechanism rather than make a bounded
+  field-level correction; no candidate was eligible for the 144-branch fresh
+  pilot.
+- The complete terminal ledger is
+  `ideaspark_run/c3g-generator-v2-opportunity-redesign/phase_3_failed.md`.
+  Attempts and negative evidence remain preserved under the same run
+  directory.
+- Per `C3G_POST_D1_STAGED_AUTONOMOUS_AUTHORIZATION.md`, S1, S2 and S3 are now
+  all scientifically closed. The Selector branch terminal state is
+  `SELECTOR_NOT_SUPPORTED_AFTER_THREE_PREREGISTERED_METHODS`; a fourth
+  same-data Selector/Generator search is prohibited. Overall research does
+  not stop: it routes to the B audit-paper line (cross-task executable-library
+  integrity, tolerance-aware realized quotient and baseline-ranking
+  stability). B3 may not be launched as an 84-comparison exhaustive study;
+  its primary contrast family must first be narrowed and preregistered in
+  accordance with the completed Q2 power audit.
+
+---
+
+### 2026-08-03 — B4-O1 multiscale trajectory quotient completed; B4-O2 method framing exhausted
+
+**Task ID:** C3G-POST-D1-B4-O1-O2
+**Current status:** `B4_O1_VALIDATED_NO_ROBUST_MULTISCALE_COLLAPSE_B4_O2_FRAMING_FAILED`
+
+- B4-O1 froze an outcome-blind multiscale trajectory-quotient protocol before
+  distance computation and reused all 144 completed B2 trajectories read-only.
+  The analysis never opened `branch_summary.json`; coordinates came from the
+  directory tree and only `trajectory.npz` channels `actions`, `states` and
+  `target_contacts` were loaded. Simulator, provider, Candidate execution and
+  new outcome reads remained zero.
+- Attempt 1 of the offline analyzer failed before output publication because an
+  unavailable h120 comparison still sliced one arm to 120 steps. The failure
+  was permanently recorded. A bounded repair changed only the diagnostic
+  common-prefix length to `min(requested,len_a,len_b)` while preserving the
+  preregistered rule that a short trace cannot be equivalent at that fixed
+  horizon.
+- The repaired analysis published 2520 pair-horizon distances and 1440
+  quotient rows over horizons 3/24/60/120/full, four tolerance levels,
+  candidate-only/all-arm scopes and connected-component/complete-link rules.
+  Three-repeat partitions were exact and stable.
+- At the primary tolerance, Task0 and Task1 retained candidate-only
+  `K_eff=7/7` at every horizon. Task2 had parent-level h003 `K_eff` values 5
+  and 7, but both parents returned to 7 by h024 and stayed 7 through full
+  rollout. No candidate pair remained equivalent through h120 in any task.
+  The frozen route is `B4_O1_NO_ROBUST_MULTISCALE_QUOTIENT_SIGNAL`.
+- An independent validator did not import the analyzer, reopened all 144 raw
+  NPZ bundles, recomputed all 2520 distances and all primary partitions, and
+  passed `14/14`. This establishes that Q1's three-step command-space collapse
+  does not persist as a cross-task formal-trajectory collapse; it cannot be
+  promoted to the main paper innovation.
+- Authoritative B4-O1 evidence is under
+  `outputs/c3g_post_d1_staged_research_v1/b4_o1_multiscale_trajectory_quotient_v1/`.
+  New scripts are
+  `scripts/audit_c3g_post_d1_b4_o1_multiscale_trajectory_quotient.py` and
+  `scripts/validate_c3g_post_d1_b4_o1_multiscale_trajectory_quotient.py`.
+  Both passed `py_compile`; the active shell did not provide `pytest`, so no
+  full-suite pass is claimed.
+- A new IdeaSpark framing then asked whether high executable/trajectory
+  diversity but zero B2 Rescue could support a contract-behavior-opportunity
+  audit method. Three candidates were independently abandoned before any new
+  execution. The Breakpoint Ledger reduced to virtual-best/oracle-gap
+  statistics plus a confidence sequence; under its own formula, `0/20`
+  Rescue gave upper bound about 0.265 at delta 0.10, requiring about 65
+  all-zero parents to resolve redundancy. Affordance-Switch Twins lacked an
+  outcome-blind A/B twin, swept-volume and affinity producer and understated
+  its workload. Residual Reversal lacked a uniform no-side-effect eight-arm
+  proposal interface, violated the discrete gripper contract, admitted
+  `rho=0`, could not reconstruct its proposals from existing trajectories,
+  omitted millions of provider requests and had no 72-parent producer or
+  power basis.
+- The complete B4-O2 negative ledger is
+  `ideaspark_run/c3g-contract-behavior-opportunity-gap/phase_3_failed.md`.
+  No B4-O2 candidate is eligible for execution, and no fourth mechanism may be
+  proposed under this framing. The overall goal remains active; the next
+  admissible move must change the scientific framing rather than rename
+  diversity/opportunity metrics or assume a nonexistent intervention API.
+
+---
+
+### 2026-08-03 — B3 narrowed-primary preregistration passed; parent gate launcher hard-stopped
+
+**Task ID:** C3G-POST-D1-B3-NARROWED-CONFIRMATORY
+**Current status:** `B3_PARENT_GATE_INFRASTRUCTURE_FAILURE_AWAITING_EXPLICIT_RECOVERY_AUTHORIZATION`
+
+- The authorized B3 workload remains exactly `3 tasks × 18 fresh parents ×
+  8 frozen arms × 3 repeats = 1296`. Formal K8, EQCRG contracts, runner
+  semantics and execution ordering were not changed.
+- To address Q2's underpowered 84-test interpretation, one primary hypothesis
+  was frozen before new parent materialization: the directional Task0–Task1
+  interaction of C3 `EQ_DEPTH_POS` versus C6 `EQ_LATERAL_NEG`, with
+  `Delta=mean_T0[Y(C3)-Y(C6)]-mean_T1[Y(C3)-Y(C6)]<0`. All other 83
+  task-pair/arm-pair interactions are secondary and cannot rescue a failed
+  primary. The n=18 limitation remains explicit: approximately 0.519 power at
+  interaction 0.4 and 0.895 at interaction 0.6 under Q2's unadjusted single
+  primary simulation.
+- Fifty-four outcome-blind coordinates were preregistered using fresh episode
+  indices 1–18 per task, three x-translation severities, two signs and three
+  geometry blocks. B2 episode 0 and all B2 parents are excluded. The static
+  preregistration independent validator passed `14/14`, with simulator,
+  provider, Candidate and outcome counters all zero.
+- The first 54-parent materialization launch used the frozen GLX environment
+  through `xvfb-run -a`. It failed on the first parent during initial renderer
+  construction with `mujoco.FatalError: gladLoadGL error`; completed parents
+  were `0/54`, formal branches `0/1296`, provider/Candidate/outcome were zero,
+  and automatic retry was false. The failure was atomically preserved as
+  `B3_PARENT_GATE_INFRASTRUCTURE_FAILURE.json`.
+- Read-only diagnosis found `/tmp/.X11-unix/X99` dated 2026-07-01, with no
+  `/tmp/.X99-lock`, no owning process reported by `fuser`, and no live Xvfb
+  process. `xvfb-run -a` nevertheless selected `:99`, and GLFW reported that
+  display `:99` could not be opened. This is consistent with a stale X99
+  socket, not a scientific or parent-stability failure.
+- Per the global infrastructure hard-stop/no-auto-retry rule, no second launch
+  was attempted. A bounded recovery would preserve this full failure scene,
+  use a fresh versioned parent-gate output, and change only the launcher to an
+  explicitly unused X display such as `xvfb-run -n 100`; it requires new
+  explicit recovery authorization before any simulator reset.
+- That recovery is now fully prepared but not executed. The materializer gained
+  only a versioned output-root parameter; protocol, planned inventory and
+  execution order remain read-only under the original control root. Display
+  `:100` had no socket or lock at preparation time, the fresh recovery output
+  did not exist, and the independent preparation validator passed `10/10`.
+  Authoritative status:
+  `B3_PARENT_GATE_RECOVERY_V2_PREPARATION_INDEPENDENT_VALIDATION_PASS_AWAITING_AUTHORIZATION`.
+
+---
+
+### 2026-08-03 — Additional Selector search: outcome-blind contract-tube certificate rejected before execution
+
+**Task ID:** C3G-POST-D1-SELECTOR-CONTRACT-TUBE-IDEASPARK
+**Current status:** `CONTRACT_TUBE_SELECTOR_ATTEMPT1_ABANDONED_B3_REMAINS_DECISION_GATE`
+
+- A fresh IdeaSpark cycle tested a selector mechanism materially different
+  from the earlier static-feature, action-hull and active-probe routes. The
+  proposed mechanism split the planned B3 cohort into an outcome-blind
+  physical calibration block and a held-out evaluation block, constructed an
+  arm-specific split-conformal tracking radius, and admitted a non-Base arm
+  only when a robust goal/contact/collision certificate dominated Base. It
+  would have reused the frozen `1296` B3 branches and added no simulator or
+  provider workload.
+- The finite-sample scalar calculation itself was coherent: with `n=18` and
+  `alpha=0.20`, the radius is the 16th ordered parent residual. The mechanism
+  nevertheless failed four load-bearing execution checks. It had no producer
+  mapping the EQCRG end-effector command contract to a test-parent task-object
+  trajectory; a scalar SE(3) radius could not construct a reachable set over
+  discrete contact/collision modes; frozen Base is a provider continuation and
+  has no homologous static contract or lower bound; consequently the full
+  method remained equivalent to the naive endpoint heuristic at the obstacle
+  it claimed to solve.
+- All four findings were upheld by the independent IdeaSpark audit. The C00
+  measurement-object reject lesson was triggered and Attempt 1 was abandoned
+  before simulator, provider, Candidate or outcome access. Evidence is under
+  `ideaspark_run/c3g-robust-goalspace-certificate-selector/attempt_1/`.
+- This negative result strengthens the current decision rule. B3 is the next
+  admissible selector evidence gate, not merely another generator experiment:
+  if its preregistered C3/C6 Task0-vs-Task1 interaction succeeds, a simple
+  task-semantic contract router may be frozen and tested on a separate
+  108-parent cohort; if it fails, the present observable/contract interface
+  supplies no justified selector signal and further same-interface selector
+  mining stops. In that failure branch, the second paper contribution must
+  pivot to an identifiability/executable-library audit rather than claim a
+  learned Selector.
+- B3's aggregation, independent metrics validator, independent completion
+  validator and synthetic statistical regression are already frozen offline.
+  The strong synthetic case recovered `Delta=-2`, permutation
+  `p≈9.9999e-6`, CI `[-2,-2]`; the null case recovered `Delta=0`,
+  `p≈0.5801`, CI approximately `[-0.5556,0.5556]`. These are code-path
+  regressions only, not scientific B3 results. Formal B3 remains `0/1296` and
+  still awaits explicit parent-gate Recovery V2 authorization.
+
+---
+
+### 2026-08-03 — OETA hidden-physics twin audit passed idea and static-feasibility review
+
+**Task ID:** C3G-POST-D1-OETA-STATIC-FEASIBILITY
+**Current status:** `OETA_STATIC_FEASIBILITY_PASS_EXECUTION_NOT_AUTHORIZED`
+
+- IdeaSpark Attempt 2 changed the scientific question from “which larger
+  Selector should be trained?” to “does the registered Selector observation
+  contain enough information to choose among the frozen K8 arms?” The proposed
+  Observation-Equivalent Twin Audit (OETA) creates pairs whose exact
+  pre-action provider-observation bytes, instruction and Candidate contracts
+  are identical, while the target object's hidden sliding friction is changed
+  from `0.5 mu` to `1.5 mu`.
+- For pair `j`, the frozen estimand is
+  `V_obs=max_k(Y_minus_k+Y_plus_k)/2`,
+  `V_full=(max_k Y_minus_k+max_k Y_plus_k)/2`, and
+  `A_j=V_full-V_obs>=0`. A positive paired mean gap is an information-interface
+  limitation: any Selector restricted to the registered observation must use
+  the same arm distribution on both twins. This is not claimed as a new POMDP
+  theorem; the candidate novelty is the byte-identical hidden-physics twin
+  instrument plus an immutable-K8 recovery ceiling.
+- The IdeaSpark mechanism, citation, coherence, kill-switch, expansion and
+  implementability validators all passed. The earlier contract-tube Attempt 1
+  remains permanently abandoned. The Phase-4 compute parser incorrectly read
+  `1008 simulator branches` as `1008 GPU-days`; the actual protocol trains no
+  model and estimates 6–10 service days. This parser artifact is retained and
+  is not silently edited after the audit.
+- A read-only asset audit resolved the multi-geometry ambiguity. The black bowl
+  has 40 collision geoms plus 1 visual-only geom; the wine bottle has 21
+  collision geoms plus 3 visual-only geoms. Therefore the future intervention
+  must modify component 0 of the complete ordered collision-geom set belonging
+  to the target object, hash that ordered vector, and leave torsional/rolling
+  friction and all physical state unchanged. This is one object-level causal
+  factor, not an arbitrary one-geom perturbation.
+- The statistical contract is now frozen as a one-sided 95% pair-level
+  percentile bootstrap with 100,000 resamples and seed `20260806`. With 18
+  pairs, the probability that a bootstrap sample contains no positive-gap pair
+  is about 0.03756 for 3 positive pairs and 0.01085 for 4; hence the separate
+  gate of at least 4 positive pairs across at least 2 tasks is consistent with
+  the lower-bound gate. All 3 identical-physics controls must have exact
+  per-arm side equality and `A_j=0`.
+- The proposed workload is 18 experimental pairs and 3 identical-physics
+  controls, each with 2 sides × 8 arms × 3 repeats: `864+144=1008` formal
+  branches, preceded by exact-identity and passive-stability gates. No OETA
+  simulator reset, env step, provider call, Candidate execution or outcome read
+  has occurred, and execution is explicitly not authorized.
+- The static decision lock is
+  `outputs/c3g_post_d1_staged_research_v1/oeta_observation_equivalent_twins_v1/OETA_STATIC_FEASIBILITY_AND_DECISION_LOCK.json`.
+  Its independent validator imports no builder, parses both source XML assets,
+  recomputes their hashes/counts and the bootstrap threshold, and passed
+  `22/22`.
+- OETA does not replace the already-preregistered B3 decision gate. B3 remains
+  the cheaper first test for task-semantic C3/C6 routing. If B3 supports that
+  interaction, the next primary experiment is a separate semantic-router
+  cohort; if it does not, OETA becomes the strongest defensible diagnostic
+  second contribution for determining whether the failure is caused by
+  insufficient observable information rather than insufficient model capacity.
+
+---
+
+### 2026-08-03 — Policy–Contract Consensus Selector completed with a frozen negative route
+
+**Task ID:** C3G-POST-D1-C1-POLICY-CONTRACT-CONSENSUS
+**Final status:** `POLICY_INTERNAL_SIGNAL_NOT_SUFFICIENT_FOR_C1_C6_SELECTION`
+
+- C0 had already proved that the frozen policy service exposes reproducible
+  seed-conditioned action chunks but no embedding. Under the previously frozen
+  Stage-C authorization, a new Policy–Contract Consensus protocol therefore
+  registered five seeds (`0..4`) for each of the 54 exact reconstructed parent
+  observations. It compares the first ten policy pose actions with the frozen
+  C1 and C6 initial closed-loop control actions and uses the minimum C6-minus-C1
+  alignment margin across seeds as the sole primary score.
+- The first launcher reached no service request because the Codex sandbox
+  denied socket creation. Its T0 and
+  `C1_LAUNCHER_SANDBOX_FAILURE.json` are permanently preserved. Recovery V2
+  changed only the versioned output root and ran outside that socket sandbox;
+  it did not modify the scientific protocol, seeds, observations, Candidate
+  contracts or feature equations.
+- Recovery V2 completed all `54×5=270` provider-only inferences. Service
+  identity remained frozen. It used no simulator, no `env.step`, no Candidate
+  execution and no outcome read during feature production. All 54 action NPZ
+  bundles and 54 outcome-blind feature rows were atomically published; no
+  infrastructure failure artifact exists.
+- The independent feature validator imports neither the probe runner nor the
+  analyzer. It reopened all `54×5×50×7` action arrays and recomputed alignment,
+  robust/mean margins, seed dispersion, within-chunk curvature, gripper margin,
+  row hashes and observation hashes. It passed `12/12` before historical C1/C6
+  labels were opened.
+- The frozen LOPO rule achieved `52/54`, with Rescue=`1`, Harm=`0`, and only
+  three C6 switches. The sole rescued parent was `P1S3P-004`, in cell
+  `object_translation|mild|+1`. Relative to fixed C1=`51/54`, this is only a
+  one-parent gain and fails the gates requiring at least 2 of the 3 C1 misses
+  and at least two rescue cells.
+- Leave-family-out and leave-sign-out both returned to fixed C1 performance
+  (`51/54`, Rescue=`0`, Harm=`0`). The complete LOPO procedure was rerun under
+  10,000 frozen score permutations with seed `20260807`; the one-sided control
+  was `p=0.05519448`, with null success quantiles `[50,51,52]`. It did not pass
+  the frozen `p<0.05` gate.
+- The first offline permutation implementation was stopped before publication
+  because scalar Python threshold loops were needlessly slow. A NumPy
+  vectorization was proven exact against the original implementation on 1,000
+  randomized cases, then the same 10,000 permutations and seed were run once.
+  No provider or physical evidence was repeated.
+- An independent diagnostic validator reimplemented threshold learning,
+  LOPO/holdouts and all 10,000 permutations without importing the analyzer. It
+  passed `10/10` and reproduced success `52/54`, Rescue=`1`, Harm=`0` and
+  `p=0.05519448` exactly.
+- This near-miss must not be converted into a positive claim by changing the
+  threshold, feature subset or alpha on the same 54 labels. A C1/C6 risk
+  contract and independent Selector cohort remain unauthorized. The result is
+  useful mechanistically: frozen-policy action consensus contains weak local
+  information, but not robust cross-family or cross-sign selection evidence.
+  The next non-circular route is OETA's independent information-identifiability
+  test, while B3 remains a separate task-semantic ranking audit rather than a
+  demonstrated recovery Selector.
+
+---
+
+### 2026-08-03 — B3 downstream 1296-branch pipeline frozen and fail-closed validated
+
+**Task ID:** C3G-POST-D1-B3-DOWNSTREAM-PIPELINE
+**Current status:** `B3_DOWNSTREAM_FORMAL_PIPELINE_INDEPENDENT_VALIDATION_PASS_AWAITING_PARENT_GATE_RECOVERY_AUTHORIZATION`
+
+- A dedicated B3 launcher now requires explicit versioned parent and formal
+  run roots. It refuses to create a default run, requires the independent
+  parent-gate status `B3_PARENT_GATE_INDEPENDENT_VALIDATION_PASS_FORMAL_1296_AUTHORIZED`,
+  requires 54 unique parents with every `parent_gate_pass=true`, and verifies
+  all 1296 ordered `(parent,arm,repeat)` coordinates before service or simulator
+  access.
+- The launcher reuses the already exercised B2 EQCRG branch engine without
+  changing candidate semantics, fraction, handoff or terminal behavior. B3
+  adds its own workload, parent authority, CPU Guard, three health/identity and
+  fixed-action probes, fresh-path checks, progress publication, infrastructure
+  hard stop and no-retry completion contract.
+- All formal/downstream hashes are frozen: B3 runner, exercised branch engine,
+  completion validator, metrics aggregator, metrics validator, protocol,
+  execution order, planned parent inventory and parent-gate Recovery V2
+  preparation/validation.
+- The independent downstream validator does not import the formal runner. It
+  parses the runner AST and all 1296 coordinates, recomputes all frozen hashes,
+  checks 24 coordinates per parent, and launches a subprocess without explicit
+  roots to verify fail-closed behavior. The subprocess was rejected with
+  `B3_FORMAL_EXPLICIT_VERSIONED_PATHS_REQUIRED` and created no output.
+- Independent validation passed `14/14`. This task executed zero simulator
+  resets, env steps, provider requests, Candidates, outcomes and formal
+  branches. The parent-gate Recovery V2 remains not authorized, so B3 remains
+  `0/1296`; no runtime launch was attempted.
+
+---
+
+### 2026-08-03 — OETA 21-pair and 1008-coordinate outcome-blind preregistration complete
+
+**Task ID:** C3G-POST-D1-OETA-PREREGISTRATION
+**Current status:** `OETA_PREREGISTRATION_INDEPENDENT_VALIDATION_PASS_AWAITING_EXPLICIT_PAIR_MATERIALIZATION_AUTHORIZATION`
+
+- The OETA protocol registered 18 hidden-friction experimental pairs (six per
+  task) and three identical-physics controls (one per task). It uses fresh
+  episode indices 19–25 per task, excluding B2 episode 0 and every B3 planned
+  episode 1–18, without consulting B2/B3/Candidate outcomes.
+- Experimental sides are fixed at target-object sliding-friction multipliers
+  `0.5` and `1.5`; control sides are independently executed canonical `1.0`
+  twins. The intervention applies to component 0 of the complete ordered
+  collision-enabled geom set below the target-object body. Components 1/2,
+  mass, geometry and all simulator state remain frozen.
+- The complete formal order contains exactly
+  `21 pairs × 2 sides × 8 arms × 3 repeats = 1008` unique coordinates. Formal
+  K remains 8. Pair and coordinate rows have canonical self-hashes and the
+  inventory/order hashes are locked by the protocol.
+- The twin gate requires exact provider-observation bytes, instruction and K8
+  contracts, exact qpos/qvel/closure/RNG/timestep, and only the registered
+  model-friction difference. Both sides must independently pass three exact
+  60-step passive repeats. Cross-side trajectories need not be equal because
+  hidden friction is the intended causal difference.
+- The positive gate remains frozen: one-sided 95% pair-bootstrap lower bound
+  for mean `A` greater than zero, at least four positive-gap experimental pairs
+  spanning at least two tasks, stable formal repeats, and all three controls
+  with per-arm side equality and `A=0`.
+- The independent validator imports no builder and recomputed task/pair counts,
+  episode disjointness, multipliers, all row hashes, all 1008 coordinates,
+  frozen file hashes, bootstrap settings and zero-execution counters. It passed
+  `16/16`.
+- No twin was materialized and no simulator, provider, Candidate or outcome was
+  accessed. OETA physical materialization and formal execution remain not
+  authorized.
+
+---
+
+### 2026-08-03 — OETA materialization, formal execution and analysis implementations frozen offline
+
+**Task ID:** C3G-POST-D1-OETA-OFFLINE-PIPELINE
+**Current status:** `OETA_ANALYSIS_PIPELINE_FROZEN_OFFLINE_NOT_RUN`
+
+- The pair materializer now saves the raw evidence required for an independent
+  gate rather than only aggregate hashes: `126` target-position NPZ files and
+  `126` contact-sequence JSON files for `21 pairs × 2 sides × 3 passive
+  repeats`. Its independent static validator passed `9/9`. No materialization
+  authorization has been issued and no physical probe was run.
+- The formal runner now registers a per-branch
+  `oeta_preaction_identity.json` inside every temporary branch before Candidate
+  execution. It records and checks closure, visible observation, contact and
+  complete target-friction identity, plus zero pre-identity env steps and
+  provider requests. Its independent V2 static validator passed `10/10`.
+- Independent completion validation was implemented without importing the
+  formal runner. It recomputes all `1008` coordinates, manifests, arrays,
+  hashes, provider identity, repeat equality, terminal boundaries and the
+  three identical-physics controls. This is implementation readiness only;
+  the validator has not been run on scientific branches because formal OETA
+  remains `0/1008`.
+- The earlier wording “one-sided 95% interval” is superseded before any outcome
+  access by `OETA_STATISTICAL_CLARIFICATION_V2.json`: inference uses the
+  two-sided 95% pair-level percentile-bootstrap interval (`0.025,0.975`), and
+  the positive route requires its lower endpoint to be strictly greater than
+  zero. The independent unit remains the experimental twin pair; seed,
+  resamples and every other gate are unchanged.
+- Frozen aggregation computes
+  `V_obs=max_k(Y_a,k+Y_b,k)/2`,
+  `V_full=(max_k Y_a,k+max_k Y_b,k)/2`, and `A=V_full-V_obs` for each
+  pair. A separate validator reopens branch summaries and independently
+  recomputes all pair rows, `100000` bootstrap samples, controls, hashes and
+  route without importing the aggregator.
+- Synthetic regression passed: a four-positive-pair/two-task case produced a
+  95% interval `[0.0277778,0.2222222]` and selected the positive route; an
+  all-zero case produced `[0,0]`; a bad identical-physics control and a
+  single-task-only signal both rejected the positive route. These are code
+  tests, not C3G scientific evidence.
+- The offline analysis lock is
+  `outputs/c3g_post_d1_staged_research_v1/oeta_observation_equivalent_twins_v1/OETA_ANALYSIS_PIPELINE_LOCK.json`.
+  Pair materialization, formal execution, outcome aggregation and scientific
+  route publication remain unauthorized and not run.
+
+---
+
+### 2026-08-03 — Tangent-Orbit Lifting cleared IdeaSpark, protocol specification still required
+
+**Task ID:** C3G-POST-B2-TANGENT-ORBIT-LIFTING
+**Current status:** `TOL_IDEA_AUDIT_PASS_PROTOCOL_NOT_FROZEN_EXECUTION_NOT_AUTHORIZED`
+
+- A complete IdeaSpark run examined the remaining unclosed post-B2 mechanism.
+  The proposed Tangent-Orbit Lifting (TOL) keeps frozen pi0.5, its weights,
+  decoder, instruction and seed unchanged. At an exact restored failure state,
+  it queries four symmetric render-only physical counterfactual axes, estimates
+  same-seed central action-response differences, aligns them into a clean-frame
+  tangent, and lifts that tangent into twelve bounded H-step action chunks.
+- The core equations are
+  `d_j=[pi(o_j+;xi)-pi(o_j-;xi)]/(2 delta_j)`,
+  `q=sum_j w_j B_j^-1 d_j`, and
+  `a_m=clip_A(a_0+alpha_m q/(||q||_2+epsilon))`. The mechanism changes the
+  frozen generator's executable support rather than fitting another selector
+  on the same 54 labels.
+- The coherence gate executed numerical and Monte Carlo dry runs and returned
+  `patched` with no unrepaired blockers. The independent five-check novelty and
+  validity audit returned `advance`: all C24 reject lessons were cleared, no
+  retrieved paper or collision hit subsumed the full mechanism, and the
+  falsification contract contains both tangent energy and downstream rescue.
+  Final IdeaSpark validation passed `5/5`.
+- This is not yet an executable experiment protocol. The skeptical-engineer
+  audit found five severe author decisions that must be frozen outcome-blind:
+  the four render axes and valid-pair invariants; every inverse coordinate map;
+  the ordered twelve alpha values; the transition-classifier schema and
+  tolerances; and the tangent-energy/rescue estimand, estimator, ties and
+  uncertainty procedure.
+- Novelty against generic finite-difference policy Jacobian/local behavioral
+  controllability work remains explicitly unverified and requires a targeted
+  full-text scoop check before investment. TOL has not run any simulator,
+  provider, Candidate or outcome and has no execution authorization.
+- The three reviewed cards and all audit evidence are under
+  `ideaspark_run/c3g-post-b2-breakthrough/phase4/`. TOL is a conditional
+  Generator-support innovation, not a demonstrated Selector and not a
+  replacement for the cheaper preregistered B3 gate or the OETA information
+  audit.
+
+---
+
+### 2026-08-03 — TOL stopped after targeted current-literature collision audit
+
+**Task ID:** C3G-POST-B2-TOL-NOVELTY-REAUDIT
+**Final status:** `TOL_NOVELTY_COLLISION_STOP_BEFORE_PROTOCOL_AND_EXECUTION`
+
+- A targeted current-literature search was run before freezing TOL's five open
+  author decisions. The decisive new primary source is Zhang et al.,
+  `arXiv:2607.25516v1`, submitted 2026-07-28: *A Causality-aware
+  Infer-diagnose-refine Framework for Test-time Modality Adaptation in VLA
+  Models*.
+- IDR already uses a frozen VLA at test time, factual/counterfactual visual
+  inputs, action-output differences, L2 effect magnitude and bounded residual
+  action refinement without retraining. It evaluates pi0.5 on LIBERO and other
+  backbones/benchmarks. This source postdates the earlier IdeaSpark retrieval
+  window and materially changes the novelty assessment.
+- TOL's symmetric physical render axes, central differences, inverse coordinate
+  alignment and twelve-candidate orbit remain technical differences, but they
+  no longer support a primary-method novelty claim strong enough for the
+  keep-Q2 objective. TOL is therefore stopped as an incremental variant before
+  protocol freezing or physical execution.
+- The authoritative audit is
+  `outputs/c3g_post_d1_staged_research_v1/tol_novelty_reaudit_v1/TOL_TARGETED_NOVELTY_REAUDIT.json`.
+  TOL used zero simulator resets, env steps, provider calls, Candidate
+  executions and outcome reads. No scientific evidence was discarded; the
+  earlier IdeaSpark pass remains preserved as historical evidence predating
+  this collision check.
+
+---
+
+### 2026-08-03 — OETA passed targeted current-literature novelty re-audit
+
+**Task ID:** C3G-POST-D1-OETA-NOVELTY-V2
+**Current status:** `OETA_TARGETED_NOVELTY_AUDIT_PASS_INSTRUMENT_CLAIM_ONLY_EXECUTION_NOT_AUTHORIZED`
+
+- The same search that stopped TOL was expanded to observation equivalence,
+  hidden dynamics, state aliasing, robust/multi-environment POMDPs and
+  counterfactual VLA benchmarks. Five closest primary sources were verified:
+  IDR, LIBERO-CF/CAG, Training Robots to Evaluate Robots, Multi-Environment
+  POMDPs and Beyond Information Sufficiency.
+- State aliasing and POMDP information limits are established prior concepts
+  and cannot be claimed as new theory. Counterfactual VLA inference is also no
+  longer new after CAG and IDR. The surviving novelty surface is narrower and
+  empirical: byte-identical policy-observation twins differing only in hidden
+  target-object dynamics, exact restore/passive-stability identity gates, and
+  a paired immutable-K8 observation-limited versus full-information recovery
+  ceiling.
+- No closest source combines all four pieces. IDR alters visible modalities and
+  refines actions; LIBERO-CF changes instructions/tasks; LIRF learns an
+  interactive reward policy; ME-POMDP supplies the theoretical ancestor but no
+  VLA recovery instrument; Bhat et al. compare observation coordinate systems
+  during RL training.
+- OETA therefore remains worth formal execution as an instrument/diagnostic
+  contribution, not as a new theorem or demonstrated method improvement. Its
+  positive scientific claim still requires the preregistered 18-pair bootstrap,
+  cross-task and identical-control gates; no outcome exists yet.
+- The audit is recorded in
+  `outputs/c3g_post_d1_staged_research_v1/oeta_observation_equivalent_twins_v1/OETA_TARGETED_NOVELTY_AUDIT_V2.json`.
+  It performed no simulator, provider, Candidate or outcome access. Pair
+  materialization and formal execution remain not authorized.
+
+---
+
+### 2026-08-03 — OETA finite-library identifiability proposition frozen
+
+**Task ID:** C3G-POST-D1-OETA-PROPOSITION-V1
+**Current status:** `OETA_IDENTIFIABILITY_PROPOSITION_FROZEN_BEFORE_OUTCOME_ACCESS`
+
+- For a byte-identical twin pair, any deterministic or randomized Selector
+  restricted to the registered observation must apply the same arm distribution
+  to both sides. Its expected success is bounded exactly by
+  `V_obs=max_k(Y_a,k+Y_b,k)/2`; a side-aware immutable-K8 oracle attains
+  `V_full=(max_k Y_a,k+max_k Y_b,k)/2`. Their difference is therefore an exact
+  finite-library information gap, not merely a heuristic diversity score.
+- With stable binary outcomes, every pair gap is exactly `0` or `0.5`. A gap of
+  `0.5` occurs if and only if both sides have at least one successful K8 arm
+  but their successful-arm sets are disjoint. This gives a concrete physical
+  interpretation: hidden dynamics reverse which recovery intervention works.
+- The preregistered four-positive-pair requirement is the smallest count
+  compatible with a strictly positive 2.5th pair-bootstrap percentile at
+  `n=18`: zero-bootstrap mass is approximately `0.03756` for three positives
+  and `0.01085` for four. The separate two-task gate remains necessary.
+- The proposition and lock are
+  `OETA_IDENTIFIABILITY_PROPOSITION_V1.md` and
+  `OETA_IDENTIFIABILITY_PROPOSITION_LOCK_V1.json` in the OETA control root.
+  They were frozen before materialization or outcome access and explicitly
+  exclude general-POMDP, outside-K8, real-world and learned-Selector claims.
+- An independent exhaustive check enumerated all `2^16=65,536` binary outcome
+  assignments for two sides and eight arms. It recovered gap values exactly
+  `{0,0.5}`, nonnegativity and the disjoint-success-set characterization on
+  every assignment. It also recomputed the two bootstrap zero-mass constants
+  directly and passed `9/9`. No formal outcome was opened.
+### 2026-08-03 — B3 parent-gate Recovery V2 explicitly authorized and running
+
+**Task ID:** C3G-POST-D1-B3-PARENT-GATE-RECOVERY-V2  
+**Current status:** `B3_PARENT_GATE_RECOVERY_V2_RUNNING_SINGLE_ATTEMPT`
+
+- The user's one-time authorization was locked in
+  `B3_PARENT_GATE_RECOVERY_V2_AUTHORIZATION.json`, including the exact Attempt 1
+  GLX failure hash, the frozen parent runner hash, `xvfb-run -n 100`, fresh
+  versioned output, no reuse and `automatic_retry=false`.
+- Attempt 1 remains untouched. Recovery V2 was launched into
+  `parent_gate_recovery_v2` under software GLX on Xvfb display 100. Its T0
+  published `B3_PARENT_GATE_EXECUTION_READY`, crossing the prior
+  `gladLoadGL/X99` infrastructure failure without changing any parent, physical
+  gate or scientific protocol.
+- The independent parent validator previously had a control-root-only path.
+  Before any validation ran, its path interface was boundedly repaired to
+  accept an explicit `--parent-root`; all validation checks and PASS criteria
+  are unchanged. `py_compile`, CLI inspection and `git diff --check` passed.
+- A one-time no-retry supervisor now records outcome-blind parent progress. It
+  will run the independent validator exactly once after publication and will
+  launch the frozen 1296-branch runner into fresh `formal_recovery_v2` only if
+  the validator publishes
+  `B3_PARENT_GATE_INDEPENDENT_VALIDATION_PASS_FORMAL_1296_AUTHORIZED` for
+  54/54 parents. Infrastructure failure or any gate failure hard-stops. A
+  scientific negative result does not stop the complete formal workload.
+- At the last recorded checkpoint, 6/54 parent bundles were atomically
+  complete, no Recovery V2 infrastructure-failure artifact existed, provider
+  requests, Candidate executions and scientific-outcome reads remained zero,
+  and both the parent runner and sequence supervisor were live.
+
+---
+
+### 2026-08-04 — B3 Recovery V2 read-only supervision found parent-gate hard stop
+
+**Task ID:** C3G-POST-D1-B3-RECOVERY-V2-READ-ONLY-SUPERVISION
+**Current status:** `B3_PARENT_GATE_FAIL_FORMAL_EXECUTION_BLOCKED`
+
+- Read-only process inspection at `2026-08-04T12:26:27+08:00` found no live
+  B3 parent runner, sequence supervisor or formal runner. The Recovery V2
+  parent directory contained 54/54 atomic JSON bundles; the formal Recovery V2
+  directory had 0 branch manifests and formal remained `0/1296`.
+- The parent report had already published 52 PASS and two failures,
+  `B3P-0-05` and `B3P-0-17`. Both failures were deterministic across all three
+  passive repeats: maximum target drift was respectively `1.956369864138542 m`
+  and `2.0985599232719 m`, so both had `passive_stable=false`. Fresh restore
+  closure/contact/observation identity, finite traces and repeat equality were
+  preserved.
+- The independent parent validator published
+  `B3_PARENT_GATE_INDEPENDENT_VALIDATION_FAIL_FORMAL_BLOCKED` with 11/14 checks.
+  It confirmed 54 unique parents, three tasks with 18 each, exact episode and
+  severity/sign inventories, exact closure payload hashes, three passive
+  repeats, exact repeat equality, and zero provider/Candidate/outcome access.
+  The all-parent-pass, recomputed drift gate and report-count acceptance checks
+  failed as required by the two unstable parents.
+- The sequence monitor's final event recorded the parent validator exit code 1
+  at `2026-08-03T14:47:24.481633+00:00`. No
+  `B3_RECOVERY_V2_SEQUENCE_STATUS.json` was published after that event. This
+  missing supervisor terminal artifact is preserved as observed state; it was
+  not synthesized or repaired during supervision.
+- Evidence SHA256 values were locked read-only: parent report
+  `081f60d964a23d45cd7af523ce96ec6c061ba4acb13b17e7236ad15469acd0be`,
+  independent validation
+  `f6e432c0b74e574d0479cacdf3b0fdf3adc0521c73711c597663073be560b93c`,
+  failed-parent JSONs `935aee90...b1c` and `75483062...30c`, and sequence
+  monitor `4a27c792...289c`.
+- No protocol, runner, validator, parent bundle or scientific artifact was
+  modified. No process was launched, killed or retried. OETA remained
+  unauthorized and unstarted. Formal B3 execution is blocked; further
+  diagnosis or recovery requires new explicit authorization.
+
+---
+
+### 2026-08-04 — B3 formal start request rejected by frozen parent gate
+
+**Task ID:** C3G-POST-D1-B3-FORMAL-START-REQUEST
+**Current status:** `B3_FORMAL_START_NOT_EXECUTED_PARENT_GATE_BLOCKED`
+
+- The user requested a formal B3 start after Recovery V2 supervision had
+  already established `B3_PARENT_GATE_FAIL_FORMAL_EXECUTION_BLOCKED` and the
+  independent validator had published
+  `B3_PARENT_GATE_INDEPENDENT_VALIDATION_FAIL_FORMAL_BLOCKED`.
+- A read-only recheck at `2026-08-04T12:54:17+08:00` confirmed
+  `all_parent_gate_pass=false`, `formal_not_started_no_retry=true`, zero formal
+  branch manifests and no live B3 formal runner or Recovery V2 supervisor.
+- The frozen formal authorization condition requires the independent parent
+  validator status
+  `B3_PARENT_GATE_INDEPENDENT_VALIDATION_PASS_FORMAL_1296_AUTHORIZED`; that
+  status does not exist. Starting formal would therefore require bypassing or
+  changing a failed scientific gate, which this start request did not
+  authorize.
+- No command was launched, no gate or artifact was modified, no parent was
+  rerun, no outcome was read and OETA remained unstarted. Formal remains
+  `0/1296`. A new explicitly scoped diagnosis/protocol-revision authorization
+  is required before any further B3 execution can be considered.
+
+---
+
+### 2026-08-04 — B3P-0-05/B3P-0-17 passive-drift read-only diagnosis
+
+**Task ID:** C3G-POST-D1-B3-PASSIVE-DRIFT-READ-ONLY-DIAGNOSIS
+**Current status:** `B3_DRIFT_CAUSAL_STAGE_IDENTIFIED_COLLISION_PAIR_STRONGLY_SUPPORTED_EXACT_GEOM_UNRESOLVED`
+
+- The authorized diagnosis read only the frozen materializer/validator,
+  official Position-V2 init table, the 54 existing parent JSON/NPZ bundles and
+  static object assets. It did not construct an adapter, reset or step a
+  simulator, rerun a parent, call the provider, execute a Candidate, read an
+  outcome, change a gate or start formal/OETA.
+- The materializer sequence is exact: canonical adapter reset already performs
+  10 settle steps; B3 then translates the target free joint, performs a second
+  10-step passive settle, and only afterward saves the snapshot and begins the
+  three 60-step passive validations. Both failed snapshots were therefore
+  captured after the registered translation/settle operation.
+- Offline decoding of `sim/flattened_state` proved that the target bowl was
+  already dynamically invalid at snapshot capture. `B3P-0-05` target linear
+  velocity was `[-2.485363,-0.129066,-1.398305] m/s` and full qvel norm was
+  `2.855348`; `B3P-0-17` target linear velocity was
+  `[-1.366622,1.748121,-0.887647] m/s` and full qvel norm was `2.709858`.
+  The matched severe/+x passing parent `B3P-0-11` had target velocity at
+  numerical zero and full qvel norm `0.000947`.
+- The failed snapshot positions were already meters outside the canonical
+  workspace: `[-2.288061,0.148647,1.661479] m` and
+  `[-1.069796,1.776188,1.925761] m`. Thus the later 60-step drift is a
+  deterministic continuation of a pre-snapshot launch, not restore drift and
+  not a marginal violation of the 2 mm passive threshold.
+- The failure is isolated to Task0 severe positive `+0.02 m` x translation:
+  its three geometry-block parents had passive drifts
+  `[1.956369864,0,2.098559923] m`; all other 51 parents were within the frozen
+  threshold. Fresh restore identity and three-repeat equality remain exact.
+- Static reconstruction from the official init table shows that, after the
+  registered translation, the target-bowl to `cookies_1` horizontal center
+  distances for the two failures were `0.081951529 m` and `0.080375878 m`, the
+  two smallest distances among all 18 Task0 parents. The next-smallest Task0
+  parent was stable at `0.089956253 m`, while the matched severe/+x passing
+  parent was `0.098513884 m`.
+- Dynamic direction is consistent with contact separation: the target's xy
+  velocity aligned with the direction away from `cookies_1` with cosine
+  `0.99524` for `B3P-0-05` and `0.77178` for `B3P-0-17`. In `B3P-0-17`,
+  `cookies_1` also carried large nonzero linear velocity
+  `[-0.242936,-0.826953,-0.942110] m/s`; the other free objects remained
+  comparatively stationary except for the recorded collision dynamics.
+- These facts strongly support an intervention-induced target-bowl/
+  `cookies_1` collision impulse during the post-translation settle. The exact
+  first colliding geom pair and penetration depth are `UNRESOLVED`: the frozen
+  materializer stored only contact hashes at snapshot/final boundaries, not
+  named per-step contacts or target trajectories during the second 10-step
+  settle. No stronger exact-geom claim is registered.
+- The authoritative classification is therefore
+  `PRE_SNAPSHOT_POST_TRANSLATION_SETTLE_COLLISION_IMPULSE`, with collision pair
+  `TARGET_BOWL_COOKIES_1_STRONGLY_SUPPORTED_EXACT_GEOM_UNRESOLVED`. It excludes
+  restore serialization, repeat nondeterminism, provider, Candidate, Selector,
+  formal outcome and launcher infrastructure as causes of the gate failure.
+- Evidence identities remained fixed: materializer
+  `0bd9f0be...e541`, validator `92b17f84...cdc0`, official init table
+  `b03c5dcd...5589`, failed closures `949a53a0...4879` and
+  `778848f7...ad5`. Formal remains blocked at `0/1296`; no recovery or protocol
+  revision is authorized by this diagnosis.
+
+---
+
+### 2026-08-04 — B3 Recovery V2 current-state read-only checkpoint
+
+**Task ID:** C3G-POST-D1-B3-RECOVERY-V2-STATUS-CHECKPOINT-2026-08-04
+**Current status:** `B3_PARENT_GATE_FAIL_FORMAL_EXECUTION_BLOCKED_UNCHANGED`
+
+- A read-only checkpoint at `2026-08-04T13:10+08:00` found no live B3 parent
+  runner, Recovery V2 sequence supervisor or B3 formal runner. No process was
+  launched, killed or retried.
+- Recovery V2 still contains 54/54 atomic parent JSON bundles and 54/54 closure
+  NPZ bundles. The frozen parent report remains 52 PASS and two failures,
+  `B3P-0-05` and `B3P-0-17`; its status is
+  `B3_PARENT_GATE_FAIL_FORMAL_EXECUTION_BLOCKED`.
+- The independent validator remains
+  `B3_PARENT_GATE_INDEPENDENT_VALIDATION_FAIL_FORMAL_BLOCKED`, with 11/14
+  checks passing. Provider requests, Candidate executions and outcome reads
+  remain zero; `formal_execution_started=false` and `automatic_retry=false`.
+- `formal_recovery_v2` contains zero files and zero branch manifests, so formal
+  execution remains blocked at `0/1296`. The sequence terminal-status artifact
+  remains absent; the monitor's final event is still validator exit code 1 at
+  `2026-08-03T14:47:24.481633+00:00`.
+- The control-root `B3_PARENT_GATE_INFRASTRUCTURE_FAILURE.json` is the preserved
+  Attempt 1 `gladLoadGL` failure (`completed_parents=0`, SHA256
+  `11d27ab8...88b8`), not a new Recovery V2 failure. No new infrastructure
+  failure artifact was found under `parent_gate_recovery_v2`.
+- Parent-report, independent-validation and sequence-monitor hashes remain
+  respectively `081f60d9...0be`, `f6e432c0...93c` and `4a27c792...289c`.
+  No scientific outcome was opened, no gate/protocol/artifact was changed, and
+  OETA remains unauthorized and unstarted.
+
+---
+
+### 2026-08-04 — Small-paper experiment direction review
+
+**Task ID:** C3G-POST-D1-SMALL-PAPER-EXPERIMENT-DIRECTION-REVIEW
+**Current status:** `OETA_PRIMARY_RECOMMENDED_B3_PAUSED_EXECUTION_NOT_AUTHORIZED`
+
+- This was a read-only planning review of the existing evidence and prior
+  external analysis. It launched no simulator/provider/Candidate process, read
+  no new scientific outcome and authorized no experiment.
+- The small paper is not yet result-complete. It has strong within-cohort
+  opportunity evidence (P1 Oracle@8 `18/18`, Oracle-minus-Base `50 pp`; S4
+  Oracle@8 `54/54`), a completed `1296`-branch selector cohort with no reliable
+  Selector improvement over the strongest fixed arm, a `144`-branch B2
+  cross-task pilot with Oracle equal to Base, and multiple independently
+  validated negative Selector routes. These establish the problem and negative
+  evidence, but not a surviving central paper hypothesis.
+- B3 is no longer recommended as the immediate primary investment. Its formal
+  scientific workload is still `0/1296`, its parent gate is blocked at `52/54`,
+  and even a positive C3/C6 Task0-vs-Task1 interaction would be a two-task
+  ranking signal requiring a further independent router cohort; it would not
+  by itself supply the paper's central contribution.
+- OETA is recommended as the primary paper direction because it directly tests
+  whether the frozen Selector interface lacks information needed to select
+  among immutable K8 recovery arms. Its finite-library proposition,
+  preregistration, static feasibility, current-literature novelty audit and
+  offline pipeline are already frozen; its formal scientific outcome remains
+  completely unknown at `0/1008`.
+- The next experiment gate should therefore be OETA's outcome-blind physical
+  pair materialization followed by independent byte-identity, hidden-factor
+  isolation, exact-restore and passive-stability validation. Formal OETA may be
+  considered only after that gate passes; this planning review does not grant
+  that authorization.
+- If formal OETA later fails any frozen primary requirement (strictly positive
+  bootstrap lower bound, at least four positive-gap pairs, coverage of at
+  least two tasks, or exact identical-physics controls), the current
+  identifiability-paper route should stop. No fourth same-interface Selector,
+  post-hoc gate change or return to broad EQCRG tuning is recommended.
+- If OETA passes, the paper should be framed around an empirical
+  observation-equivalent hidden-dynamics recovery ceiling, with EQCRG and the
+  negative Selector studies as supporting protocol/evidence rather than the
+  main algorithmic contribution. A second hidden-dynamics factor and an
+  information-restoration positive control would then be the highest-value
+  confirmatory extensions for a stronger Q2/RA-L submission.
+
+---
+
+### 2026-08-04 — OETA small-paper hierarchical experiment roadmap
+
+**Task ID:** C3G-POST-D1-OETA-HIERARCHICAL-ROADMAP-V1
+**Current status:** `ROADMAP_FROZEN_AS_RECOMMENDATION_EXECUTION_NOT_AUTHORIZED`
+
+- This task only organized the already-frozen OETA protocol and implementation
+  into serial authorization gates. It did not modify any scientific protocol,
+  create an authorization artifact, launch a simulator/provider/Candidate,
+  inspect a scientific outcome, resume B3 or start OETA.
+
+#### Completed prerequisite block — OETA-P0 offline closure
+
+- Scientific question, 21-pair inventory, `1008`-coordinate order, hidden
+  sliding-friction intervention, finite-library proposition, statistical
+  clarification V2, materializer, formal runner, completion validator,
+  aggregator, independent metrics validator, static feasibility and targeted
+  novelty audit are already frozen offline.
+- P0 is implementation readiness only. Physical pairs remain `0/21` and formal
+  branches remain `0/1008`; no scientific OETA result exists.
+
+#### Big Task OETA-M1 — outcome-blind 21-pair physical gate (next)
+
+1. `M1-01 Authorization lock`: after explicit user authorization, publish a
+   single-use authorization bound to the frozen protocol and planned-inventory
+   hashes, an explicit fresh versioned pair root, and `automatic_retry=false`.
+2. `M1-02 T0/preflight`: verify exact hashes, 21 planned pairs, outcome-blind
+   selection, CPU/render environment and fresh output. Any mismatch stops
+   before simulator reset.
+3. `M1-03 Materialization`: execute the frozen materializer once. Expected
+   workload is 21 pairs, 42 sides, 63 simulator resets and 7,560 passive steps;
+   provider requests, Candidate executions and outcome reads must remain zero.
+4. `M1-04 Passive evidence`: atomically publish 21 pair bundles, 126 raw
+   target-position trajectories and 126 contact sequences. Each pair must pass
+   byte-visible identity, closure identity, exact registered friction-only
+   model difference, three-repeat equality, fresh restore and maximum target
+   drift at most 2 mm.
+5. `M1-05 Independent gate`: run the independent pair validator, which must
+   recompute raw trajectories/contacts without importing the materializer and
+   publish
+   `OETA_PAIR_GATE_INDEPENDENT_VALIDATION_PASS_FORMAL_1008_AWAITING_EXPLICIT_AUTHORIZATION`.
+- M1 PASS requires `21/21`. Any infrastructure failure or one failed pair
+  immediately stops M1, preserves the artifact and forbids automatic retry,
+  formal execution and outcome access. M1 PASS does not automatically
+  authorize M2.
+
+#### Big Task OETA-M2 — frozen formal 1008 execution
+
+1. `M2-01 Formal authorization`: only after M1 independent PASS, require a new
+   explicit single-use authorization bound to protocol, execution-order and
+   pair-validation hashes plus fresh pair/formal roots.
+2. `M2-02 Formal T0`: check 21 accepted pairs/42 sides, all 1,008 unique
+   coordinates, CPU guard, frozen service health/identity and three exact
+   fixed-action probes. Any failure stops before a scientific branch.
+3. `M2-03 Formal run`: execute exactly
+   `21 pairs × 2 sides × K8 × 3 repeats = 1008` branches in frozen order with
+   no reuse and no retry. Publish pre-action closure/visible/contact/friction
+   identity evidence before every Candidate branch.
+4. `M2-04 Read-only supervision`: monitor only process state, atomic completed
+   branch count, progress metadata and failure artifacts. Do not aggregate,
+   compare arms or inspect scientific outcomes while execution is incomplete.
+5. `M2-05 Completion validation`: after `1008/1008`, independently verify all
+   coordinates, manifests, files, identities, repeat stability, terminal
+   boundaries, zero reuse/no retry and control completeness before any metric
+   aggregation.
+- The frozen estimate is approximately 6–10 service days. Any infrastructure
+  failure hard-stops and requires a new bounded recovery authorization; no
+  partial metrics or automatic suffix run is allowed by this roadmap.
+
+#### Big Task OETA-M3 — locked analysis and paper decision
+
+1. `M3-01 Frozen aggregation`: only after independent completion PASS, compute
+   pair-level `V_obs`, `V_full` and `A`, the two-sided 95% pair-bootstrap
+   interval using 100,000 resamples and seed `20260806`, positive-pair count,
+   task coverage and identical-physics controls.
+2. `M3-02 Independent metrics validation`: reopen the completed branch
+   summaries and independently recompute all pair rows, bootstrap samples,
+   controls, hashes and route without importing the aggregator.
+3. `M3-03 Decision publication`: publish exactly one route. Positive requires
+   bootstrap lower endpoint `>0`, at least four positive-gap experimental
+   pairs, at least two tasks with positive gap, stable repeats and all three
+   controls with exact per-arm side equality and `A=0`. Otherwise publish the
+   frozen negative route without reinterpretation.
+- No learned Selector, threshold retuning, pair deletion, imputation or
+  secondary comparison may rescue a failed primary gate.
+
+#### Big Task OETA-M4 — conditional confirmation or stop
+
+- If M3 is positive: freeze a new, non-overlapping confirmatory extension for
+  one second hidden-dynamics factor and an information-restoration positive
+  control. These are separate future protocols; factor choice, cohort and
+  workload must be fixed before their outcomes. A second frozen policy is
+  optional and lower priority than these two extensions.
+- If M3 is negative: stop the current identifiability-paper experiment line.
+  Preserve B3, EQCRG and Selector negatives as technical-report/workshop
+  evidence; do not start a fourth same-interface Selector, resume broad
+  Generator tuning, alter the OETA gate or mine the 83 B3 secondary
+  interactions.
+- B3 remains paused throughout M1–M3. Its failed parent gate is preserved as a
+  secondary task-ranking audit; B3 formal cannot run in parallel with OETA and
+  is not part of the immediate small-paper critical path.
+
+---
+
+### 2026-08-04 — OETA-M1 single-use authorization locked
+
+**Task ID:** C3G-POST-D1-OETA-M1-01-AUTHORIZATION-LOCK
+**Current status:** `OETA_PAIR_MATERIALIZATION_EXPLICITLY_AUTHORIZED_ONCE_NOT_STARTED`
+
+- The user explicitly authorized one outcome-blind 21-pair materialization and
+  its independent pair-gate validation, while prohibiting formal execution,
+  outcome reads, automatic retry, B3 and protocol modification.
+- Read-only preflight found no OETA/B3 runner, no preexisting OETA pair or
+  formal authorization, no pair output root and no X display `:100` socket or
+  lock. The only persistent X server was the unrelated existing `:99`.
+- Frozen identities were locked without modifying the scientific protocol:
+  protocol `ecbb8645...7773`, planned pair inventory `c4726939...1228`,
+  materializer `127b875d...4b9b`, and independent pair validator
+  `3385a73b...d8bb`. The materializer hash exactly matched its V2 implementation
+  lock, whose historical static validation was `9/9 PASS` before authorization.
+- `OETA_PAIR_MATERIALIZATION_AUTHORIZATION.json` now binds one execution to
+  fresh `pair_materialization_v1`, 21 pairs, three 60-step passive repeats per
+  side, `xvfb-run -n 100`, zero provider/Candidate/outcome/formal authority and
+  `automatic_retry=false`.
+- No simulator reset, env step, provider request, Candidate execution, outcome
+  read, formal branch or B3 action occurred in M1-01. M1-02 T0/preflight is the
+  next task; materialization has not started.
+
+---
+
+### 2026-08-04 — OETA-M1 read-only launch preflight passed
+
+**Task ID:** C3G-POST-D1-OETA-M1-02-READ-ONLY-PREFLIGHT
+**Current status:** `OETA_M1_READ_ONLY_PREFLIGHT_PASS_MATERIALIZATION_AUTHORIZED_NOT_STARTED`
+
+- Recomputed protocol, pair-inventory, materializer and validator hashes exactly
+  matched the single-use authorization. The planned inventory contained exactly
+  21 outcome-blind pairs with both B2/B3-outcome selection and Candidate-outcome
+  selection flags false.
+- The fresh `pair_materialization_v1` root, formal authorization, display `:100`
+  socket/lock and all OETA/B3 runner processes were absent. Both frozen scripts
+  parsed successfully without execution. Available filesystem space was about
+  1.65 TB.
+- Authorization invariants were exact: one execution, no retry, no formal,
+  outcome, B3 or protocol-modification authority. The frozen pair root remained
+  absent after preflight.
+- M1-02 used zero simulator resets, env steps, provider requests, Candidates,
+  outcomes and formal branches. M1-03 single materialization is authorized but
+  has not yet started.
+
+---
+
+### 2026-08-04 — OETA-M1 single materialization launched; T0 passed
+
+**Task ID:** C3G-POST-D1-OETA-M1-03-SINGLE-MATERIALIZATION
+**Current status:** `OETA_PAIR_MATERIALIZATION_RUNNING_SINGLE_ATTEMPT_T0_PASS`
+
+- The exact single authorized materializer was launched from the canonical
+  repository with CPU-only guards, software GLX/llvmpipe, absolute
+  `pi0lerobot` interpreter, explicit fresh `pair_materialization_v1` and
+  `xvfb-run -n 100`. No formal or B3 process was launched.
+- The runner atomically published `OETA_PAIR_MATERIALIZATION_READY`; all six T0
+  checks passed: protocol exact, authorization protocol/inventory exact, 21
+  planned pairs, outcome-blind inventory and fresh output. T0 counters were
+  zero simulator resets, env steps, provider requests, Candidate executions
+  and outcome reads; `automatic_retry=false`.
+- The live launcher, Xvfb `:100` and Python materializer were observed. Initial
+  checkpoint contained 0/21 completed pair-evidence bundles, zero failure
+  artifact and no report. This is a running checkpoint, not a completed gate.
+- Supervision is restricted to process state, atomic evidence counts and
+  failure/report artifacts. Scientific outcomes remain inaccessible and formal
+  remains unauthorized.
+
+---
+
+### 2026-08-04 — OETA-M1 running checkpoint and resource advisory
+
+**Task ID:** C3G-POST-D1-OETA-M1-03-SUPERVISION-CHECKPOINT-1
+**Current status:** `OETA_PAIR_MATERIALIZATION_RUNNING_3_OF_21_RESOURCE_ADVISORY_CONTINUE`
+
+- Read-only supervision observed 3/21 atomically complete pair-evidence bundles
+  and the fourth pair starting. Raw passive trajectories and contact sequences
+  grew continuously; no materialization report or infrastructure-failure
+  artifact existed.
+- The Python materializer and Xvfb `:100` remained live with CPU utilization
+  near 100%. RSS reached about 3.69 GB, slightly above three times the early
+  startup reading, so a non-fatal `RESOURCE_ANOMALY` advisory was surfaced.
+  Output was active and no crash/stall evidence existed; no automatic action
+  was taken.
+- Formal, provider, Candidate, outcome and B3 access remained zero/absent.
+  Single-attempt supervision continues without retry or protocol change.
+
+---
+
+### 2026-08-04 — OETA-M1 midpoint supervision checkpoint
+
+**Task ID:** C3G-POST-D1-OETA-M1-03-SUPERVISION-CHECKPOINT-2
+**Current status:** `OETA_PAIR_MATERIALIZATION_RUNNING_10_OF_21`
+
+- The single authorized process reached 10/21 atomically complete pair-evidence
+  bundles and began pair 11. Raw passive evidence reached 62/126 trajectory
+  files with matching contact-sequence growth.
+- No infrastructure-failure or terminal report artifact existed. Python and
+  Xvfb `:100` remained live; CPU stayed active and RSS fluctuated around
+  3.8–4.0 GB without monotonic growth after the earlier advisory.
+- No automatic action or retry occurred. Formal authorization/execution,
+  provider requests, Candidate executions, outcome reads and B3 remained
+  absent. This is a running checkpoint, not a gate result.
+
+---
+
+### 2026-08-04 — OETA-M1 materialization complete; pair gate failed closed
+
+**Task ID:** C3G-POST-D1-OETA-M1-03-TERMINAL
+**Current status:** `OETA_PAIR_GATE_FAIL_FORMAL_EXECUTION_BLOCKED_0_OF_21`
+
+- The one authorized Python materializer completed all 21 planned pairs and
+  atomically published 21 pair-evidence bundles, 21 closure NPZ files, 126 raw
+  target-position trajectories, 126 raw contact sequences, the frozen twin
+  inventory and the terminal report. It used 63 simulator resets and 7,560
+  passive env steps exactly.
+- The terminal report published `OETA_PAIR_GATE_FAIL_FORMAL_EXECUTION_BLOCKED`:
+  0/21 pair gates passed. All 21 pair-visible identities, closure-pair
+  identities and expected model relations passed. Across 42 sides, exact
+  friction arrays/difference indices, passive stability, repeat equality,
+  fresh visible/contact/model restore checks all passed 42/42. The only common
+  failed field was `fresh_restore_closure_exact=false` for 42/42 sides.
+- This is an outcome-blind physical/restore gate failure, not a formal
+  scientific outcome. Provider requests, Candidate executions and outcome
+  reads were all zero; formal never started and B3 remained untouched.
+- No `OETA_PAIR_MATERIALIZATION_INFRASTRUCTURE_FAILURE.json` was published.
+  The outer `xvfb-run` returned 1 only after the Python runner had exited and
+  published all 21 bundles plus the terminal report; Xvfb `:100` and its socket
+  were gone. No retry was performed.
+- The frozen independent validator requires the materializer report status
+  `OETA_PAIR_GATE_PASS_21_OF_21_AWAITING_INDEPENDENT_VALIDATION`. Because the
+  authoritative report is FAIL, invoking it would immediately reject with
+  `OETA_PAIR_REPORT_NOT_PASS` and publish no validation artifact. It was not
+  launched, consistent with the frozen fail-closed gate and the prohibition on
+  protocol modification.
+- Terminal SHA256 identities: authorization `8f206d2a...1649`, T0
+  `4331f161...1c75`, inventory `4fd101c1...c009`, and report
+  `93ed1945...69d8`. Protocol `ecbb8645...7773`, planned inventory
+  `c4726939...1228`, materializer `127b875d...4b9b` and validator
+  `3385a73b...d8bb` remained unchanged.
+- OETA formal remains unauthorized at `0/1008`. No automatic retry, diagnosis,
+  repair or rematerialization is authorized. The next possible task is a new
+  explicitly scoped read-only root-cause diagnosis of the universal fresh
+  closure mismatch; until then OETA-M1 is blocked and all artifacts are
+  preserved.
+
+---
+
+### 2026-08-04 — OETA-M1 frozen independent validator invoked once and rejected
+
+**Task ID:** C3G-POST-D1-OETA-M1-05-INDEPENDENT-VALIDATOR
+**Current status:** `OETA_PAIR_REPORT_NOT_PASS_VALIDATOR_FAIL_CLOSED_NO_ARTIFACT`
+
+- To exhaust the user's original authorization for independent pair-gate
+  validation without changing the protocol, the frozen validator SHA256
+  `3385a73b...d8bb` was invoked exactly once against the immutable
+  `pair_materialization_v1` root.
+- Its mandatory entry condition found the authoritative materializer report
+  status `OETA_PAIR_GATE_FAIL_FORMAL_EXECUTION_BLOCKED`, not the required
+  `OETA_PAIR_GATE_PASS_21_OF_21_AWAITING_INDEPENDENT_VALIDATION`. It exited 1
+  with the exact message `OETA_PAIR_REPORT_NOT_PASS` before raw recomputation.
+- No `OETA_PAIR_GATE_INDEPENDENT_VALIDATION.json` was created. This is a
+  fail-closed validator refusal, not an independent PASS or an independently
+  recomputed FAIL result. The universal 42/42 fresh-closure mismatch remains
+  the blocking materializer evidence.
+- The validator call performed no simulator reset, env step, provider request,
+  Candidate execution or outcome read. It did not rerun materialization, modify
+  any protocol/gate, start formal/B3 or trigger an automatic retry.
+
+---
+
+### 2026-08-04 — OETA-M1 active goal blocked after third consecutive audit
+
+**Task ID:** C3G-POST-D1-OETA-M1-GOAL-BLOCKED-AUDIT
+**Current status:** `OETA_M1_BLOCKED_NEW_EXPLICIT_AUTHORITY_REQUIRED`
+
+- A third consecutive read-only completion audit found the same terminal state:
+  materialization report `OETA_PAIR_GATE_FAIL_FORMAL_EXECUTION_BLOCKED` at
+  0/21, 21 pair bundles, 126 trajectory files, 126 contact files, and no
+  independent-validation artifact.
+- The frozen validator has already been invoked once and refused at its
+  mandatory PASS-report precondition with `OETA_PAIR_REPORT_NOT_PASS`. It
+  cannot publish an independent result for this FAIL report without modifying
+  its protocol semantics, which the user explicitly prohibited.
+- Report `93ed1945...69d8`, inventory `4fd101c1...c009` and validator
+  `3385a73b...d8bb` remained unchanged. No OETA/B3 process, formal
+  authorization or formal output existed; provider, Candidate, outcome,
+  formal and automatic-retry counters remained zero.
+- All in-scope actions under the single-use authorization are exhausted.
+  Completing the missing independent-validation artifact now requires new
+  authority for at least a read-only closure-mismatch diagnosis and, depending
+  on that evidence, a separately scoped protocol/validator recovery. The
+  current active goal is therefore genuinely blocked; no further action was
+  taken.
+
+---
+
+### 2026-08-04 — OETA-M1 read-only closure diagnosis: evidence lock
+
+**Task ID:** C3G-POST-D1-OETA-M1-06-DIAG-EVIDENCE-LOCK
+**Current status:** `READ_ONLY_DIAGNOSIS_IN_PROGRESS_EVIDENCE_IMMUTABLE`
+
+- New user authority is limited to one read-only diagnosis of the universal
+  `fresh_restore_closure_exact=false` result. Rerun, simulator construction,
+  protocol/gate modification, outcome access, formal execution and B3 remain
+  prohibited.
+- The immutable evidence was rechecked at 21 pair bundles and 42 sides. Every
+  pair still has exact visible-pair, closure-pair and expected-model relations;
+  every side still passes fresh visible/contact/model restore, with only fresh
+  closure equality false 42/42. No scientific outcome was inspected.
+- Frozen identities remain unchanged: materializer `127b875d...4b9b`, validator
+  `3385a73b...d8bb`, report `93ed1945...69d8`, inventory
+  `4fd101c1...c009`, and T0 `4331f161...1c75`. No OETA/B3 runner or supervisor
+  process is live.
+- Diagnosis will proceed only by static source tracing and offline reads of the
+  already-published closure/pair artifacts. No retry or downstream execution
+  was initiated.
+
+---
+
+### 2026-08-04 — OETA-M1 read-only closure diagnosis: source trace
+
+**Task ID:** C3G-POST-D1-OETA-M1-06-DIAG-SOURCE-TRACE
+**Current status:** `COMPARISON_EPOCH_MISMATCH_IDENTIFIED`
+
+- Static tracing shows that `LiberoSimulationAdapter.restore_state()` restores
+  the payload, recaptures the full closure, and raises unless its hash exactly
+  equals the frozen snapshot. All 42 fresh restores reached later evidence
+  publication, so this mandatory immediate post-restore equality check passed.
+- OETA then calls `apply_friction()`, whose `refresh()` unconditionally performs
+  `sim.forward()`, `_post_process()` and `_update_observables(force=True)` before
+  comparing `fresh.state_closure_hash()` with the *pre-refresh* snapshot hash.
+  Robosuite's observable update increments `_time_since_last_sample` even under
+  `force=True`, and may also rewrite `_current_observed_value`, `_sampled` and
+  `_current_delay`; all four fields are included in the frozen closure hash.
+- The closure schema does not include `model.geom_friction` (its model section
+  contains `body_pos` and `body_quat`). Therefore the failed closure comparison
+  is not evidence that the requested friction twin was misapplied; the separate
+  full-array/difference-index model checks already passed 42/42.
+- This establishes a comparison-epoch / observable-bookkeeping mismatch after
+  a successful restore, rather than disk corruption or an immediate fresh
+  runtime restore failure. No source, protocol or gate was changed.
+
+---
+
+### 2026-08-04 — OETA-M1 read-only closure diagnosis complete
+
+**Task ID:** C3G-POST-D1-OETA-M1-06-DIAG-COMPLETE
+**Current status:** `ROOT_CAUSE_CONFIRMED_PROTOCOL_RECOVERY_NOT_AUTHORIZED`
+
+- Offline rehashing reconstructed all 21 stored closures exactly: 21/21 hashes
+  match the frozen `closure_sha256` recorded for both sides. Serialization,
+  NPZ loading and the original parent closure are therefore excluded as the
+  source of the universal mismatch.
+- Each stored closure contains 27–31 observables and 108–124 observable fields.
+  Every stored `_time_since_last_sample` is `0.006000000000000278`, with every
+  `_sampled` flag true. The frozen runtime uses a positive 0.002 s simulation
+  timestep and 20 Hz observable sampling (0.05 s period). OETA's extra forced
+  refresh therefore deterministically changes every observable sampling clock
+  to approximately 0.008 s without crossing the sampling-period reset. At
+  least 27–31 closure-covered fields differ before the final hash comparison.
+- Root cause: OETA compares a post-friction/post-refresh closure against the
+  pre-friction/pre-refresh parent snapshot. This is a temporal gate-semantics
+  defect, not passive physical drift, fresh-runtime restore failure, model
+  application failure or infrastructure failure. The internal immediate
+  post-restore closure check had already passed on every side; visible,
+  contact, model, passive-stability and repeat-equality checks remain 42/42.
+- The exact post-refresh payload was not persisted, so no claim is made about
+  additional changed fields from `_post_process()` or sensor recomputation;
+  they are unnecessary to explain the hash failure. The observable-clock
+  mutation alone is sufficient and is fixed by source/runtime semantics.
+- No rerun, retry, simulator construction, protocol/gate edit, outcome read,
+  formal launch or B3 action occurred. OETA formal remains unauthorized at
+  0/1008; no OETA/B3 process is live and the infrastructure-failure artifact is
+  absent.
+- A next step would require new, separate authority for a versioned design-only
+  recovery: freeze closure equality at the immediate post-restore epoch before
+  `apply_friction()/refresh()`, while retaining the existing post-application
+  model/visible/contact checks. Only after independent static validation should
+  any one-shot rematerialization be considered. That recovery was not started.
+
+---
+
+### 2026-08-04 — OETA Recovery V2 frozen and statically validated
+
+**Task ID:** C3G-POST-D1-OETA-M1-RV2-01-FREEZE-STATIC-VALIDATION
+**Current status:** `OETA_RECOVERY_V2_STATIC_PASS_PAIR_EXECUTION_AWAITING_EXACT_COMMAND_CONFIRMATION`
+
+- The new user instruction `让OETA跑起来` authorizes a versioned recovery path.
+  The original materializer, validator, failed `pair_materialization_v1` and all
+  prior failure records remain immutable.
+- Recovery V2 preserves the frozen scientific protocol, 21-pair inventory,
+  workload, friction/model checks, passive stability, repeat equality and
+  post-application visible/contact/model reconstruction checks. Its only gate
+  semantic change is to compare closure at the immediate post-restore epoch,
+  before intentional friction application and observable refresh.
+- Static inspection found the same old epoch mismatch in the formal runner.
+  A separate versioned formal entrypoint was prepared with the identical epoch
+  correction, but formal authorization remains absent and no provider,
+  Candidate, outcome or formal execution occurred.
+- Independent static validation passed 14/14 without importing the materializer
+  or constructing a simulator. Pair output root
+  `pair_materialization_recovery_v2` remains fresh. Automatic retry is false;
+  infrastructure failure remains a hard stop.
+- Frozen SHA256 identities: recovery protocol `67c7ad86...7df6`, pair
+  authorization `de6b492e...9777`, materializer `6b6829e2...1463`, existing
+  independent validator `3385a73b...d8bb`, formal recovery entrypoint
+  `8a5ff8c3...c428`, and static validation report `fc079922...ed9`.
+- Academic Research Suite run-mode requires showing and confirming the exact
+  execution command before simulator execution. No pair process has started at
+  this checkpoint.
+
+---
+
+### 2026-08-04 — C3G Q2+ paper-readiness and experiment-route audit
+
+**Task ID:** C3G-PAPER-READINESS-20260804-01
+**Current status:** `CURRENT_ROUTE_NOT_Q2_PLUS_READY_OPPORTUNITY_GATE_REQUIRED_BEFORE_FORMAL_OETA_OR_B3`
+
+- This was a read-only scientific-progress audit. No simulator, provider,
+  Candidate, outcome, B3 formal, OETA pair execution or OETA formal execution
+  was started. Recovery V2 remains statically validated but unexecuted.
+- The file's early current-state overview predates the later OETA diagnosis and
+  Recovery V2 preparation. For this audit, later append-only records and frozen
+  artifacts were treated as authoritative; prior records were not rewritten or
+  deleted.
+- Positive evidence is currently task-local: R6 had Base `9/18`, C2 `16/18`
+  and Oracle@8 `18/18`; held-out S4 completed `1296/1296` with Base `22/54`,
+  C1 `51/54`, K2 `[1,5]` `52/54` and Oracle@8 `54/54`. This establishes a
+  strong fixed-prefix recovery opportunity on the original task family.
+- The state-level selector claim is not supported. Three preregistered selector
+  routes did not reliably beat fixed C1; the terminal status remains
+  `SELECTOR_NOT_SUPPORTED_AFTER_THREE_PREREGISTERED_METHODS`. The later
+  policy-contract LOPO rule reached `52/54` versus C1 `51/54`, but had only one
+  discordant rescue, permutation `p=0.0552`, and reverted to `51/54` under
+  leave-family/sign checks. A fourth same-interface selector search is not
+  recommended.
+- Cross-task B2 is the main scientific warning: formal execution completed
+  `144/144`, but Base and Oracle@8 were both `4/6`, and every non-Base arm had
+  Rescue `0/6`. Because the independent unit count is only six, this is a
+  futility warning rather than proof of universal absence; the exact one-sided
+  95% upper bound for a `0/6` rescue probability is approximately `0.393`.
+- B3 has no scientific outcome: parent materialization is `54/54`, gate pass is
+  `52/54`, independent validation failed `11/14`, and formal remains
+  `0/1296`. Its two failures expose parent-construction physical-validity risk.
+  Even a repaired positive B3 result would test only a narrow two-task
+  candidate-ranking interaction while B2 has not established candidate utility.
+- OETA has no scientific outcome: original pair materialization is `21/21` but
+  failed only because of the confirmed closure comparison-epoch defect; formal
+  remains `0/1008`. Recovery V2 corrects that infrastructure semantic and
+  passes static validation `14/14`, but it has not run. Its current one-policy,
+  three-task, one-hidden-factor design is a diagnostic instrument, not yet a
+  standalone Q2+ contribution.
+- Objective paper-readiness verdict: current manuscript route is
+  `REJECT_OR_WEAK_REJECT`, with high reproducibility/internal rigor but low
+  external validity and an unresolved central premise. The recommendation is
+  to reframe the question as separating **candidate opportunity** from
+  **information identifiability**, not to replace the selector model.
+- Next mandatory scientific gate recommended for preregistration is a fresh
+  multi-task `Opportunity/Futility Gate`: use structurally diverse unseen tasks,
+  fixed parent construction, immutable K8, task-level inference and no selector
+  training. A suggested minimum is four tasks and eight parents per task with
+  two repeats. A suggested continuation rule is Oracle-minus-Base at least
+  `20 pp` on at least `3/4` tasks; the exact threshold must be frozen before
+  execution. Failure stops the present main-paper route.
+- OETA-M1 Recovery V2 may be executed only as the already prepared low-cost
+  outcome-blind instrument gate under its required exact-command confirmation.
+  OETA formal `1008` should remain on hold until the Opportunity/Futility Gate
+  passes. If it passes, a Q2+ OETA should add at least one independent hidden
+  factor, realistic factor levels, stronger controls, an information-restoration
+  or active-probe positive control, broader task coverage and preferably a
+  second frozen policy. B3 formal is lower priority and remains blocked.
+- If the Opportunity/Futility Gate fails, the advised terminal route is to stop
+  large formal B3/OETA spending and publish the completed work, if desired, as
+  a narrower technical report/workshop study of executable recovery-library
+  auditing and negative selector evidence. No experiment protocol was changed
+  by this recommendation-only audit.
+
+---
+
+### 2026-08-04 — OFG-R1 T0 authority lock completed
+
+**Task ID:** C3G-OFG-R1-T0
+**Current status:** `OFG_T0_AUTHORITY_LOCK_INDEPENDENT_VALIDATION_PASS_T1_AUTHORIZED`
+
+- The user-authorized `C3G-OFG-R1_CURRENT_K8_MULTITASK_OPPORTUNITY_FUTILITY_GATE`
+  was reviewed before runtime execution. It is scientifically suitable as an
+  opportunity/futility gate for a preregistered eligible parent cohort, with
+  one mandatory claim boundary: because each task will deliberately contain
+  six Base failures and two Base successes, Base success is 25% by design and
+  Oracle-minus-Base is not an estimate of natural-distribution task uplift.
+  The frozen 20 pp route gate is unchanged.
+- T0 locked the pre-task `C3G_PROGRESS.md` SHA256
+  `7b88dcbac28650a373d1fbb01a9d40407997417bac9087b71bc6681db1b0b84d`,
+  the frozen policy identity, current K8 source, B2 branch engine and the
+  authoritative S4/C1/Selector/B2/B3/OETA artifacts.
+- The authority lock passed all 10 internal checks. It confirmed S4 `1296/1296`,
+  C1 `51/54`, B2 `144/144` with Oracle@8 `4/6`, the negative Selector state,
+  B3 parent gate `52/54` and OETA Recovery V2 static PASS but unexecuted.
+- No B3 parent/formal, OETA pair/formal or old/new Opportunity runner was live.
+  B3 is now explicitly `PAUSED_SECONDARY_AUDIT_NO_FORMAL_EXECUTION` with formal
+  `0/1296`; OETA formal is `FROZEN_PENDING_OPPORTUNITY_GATE_0_OF_1008`.
+- The independent non-importing validator passed `12/12`, including exact
+  artifact hashes, state labels, zero runtime counters, no automatic retry and
+  no forbidden runner. T1 task preregistration is authorized.
+- T0 runtime counters: simulator resets `0`, env.steps `0`, provider requests
+  `0`, Candidate executions `0`, outcome reads `0`, formal branches `0`,
+  automatic retry `false`.
+- Authoritative files:
+  `outputs/c3g_ofg_r1_v1/t0_authority_lock/OFG_T0_AUTHORITY_LOCK.json`
+  (SHA256 `9d626e91...ad30`), `OFG_T0_AUTHORITY_LOCK.md`
+  (`ccd1ccc6...b1fe`) and
+  `OFG_T0_AUTHORITY_LOCK_INDEPENDENT_VALIDATION.json`
+  (`8a59537e...a6dc`). Source hashes are lock script `67a62390...e6d`
+  and independent validator `71c2dbbd...555`.
+
+---
+
+### 2026-08-04 — OFG-R1 T1 task set and Base screen preregistered
+
+**Task ID:** C3G-OFG-R1-T1A
+**Current status:** `OFG_TASK_PREREGISTRATION_INDEPENDENT_VALIDATION_PASS_BASE_SCREEN_READY`
+
+- Four primary and two ordered reserve tasks were frozen before any new Base or
+  Candidate outcome. Primary tasks are Position-V2 spatial task 2, goal task 2,
+  goal task 6 and spatial task 4; reserves are goal task 4 then spatial task 3.
+  R6/S4 task spatial-5 and B2/B3/OETA tasks spatial-0, goal-1 and goal-9 are
+  excluded from the registry.
+- The six-task static registry covers both authorized suites, three target
+  object types (`akita_black_bowl`, `wine_bottle`, `cream_cheese`), two target
+  relations (`on`, `in`) and six registered structural categories. Every task
+  is compatible with the frozen K8 top-grasp contract; no drawer-only, stove
+  toggle or push-only task was admitted.
+- The Base-only screen freezes 30 init rows per task in SHA256 order, two Base
+  repeats per row, and stops only after six stable Base failures plus two stable
+  Base successes. A `1/2` row is unstable, excluded and never receives a third
+  repeat. Infrastructure failure is a hard stop and automatic retry is false.
+- Reserve substitution is fixed by rank and occurs only after a primary
+  exhausts its 30-row screen. The final four tasks must still retain two suites,
+  three target-object types and two relations; otherwise T1 publishes a real
+  task-support blocker rather than weakening coverage.
+- Independent non-importing validation passed `19/19`, including exact official
+  task-map/assets, excluded-task identities, coverage, 180 ordered screen rows,
+  frozen registry/order hashes, zero Candidate/formal authority and the explicit
+  case-control estimand boundary.
+- T1A runtime counters: simulator resets `0`, env.steps `0`, provider requests
+  `0`, Candidate executions `0`, Candidate outcome reads `0`.
+- Frozen SHA256 identities: registry `55ec8c3b...96dc`, Base protocol
+  `662084bc...ecd8`, 180-row order `1cc27ed2...0db6`, independent validation
+  `cdd6c7bb...f5f1`, preregistration source `e2ac8dfe...8ad1`, validator
+  `a09ae91e...0f06`.
+
+---
+
+### 2026-08-04 — OFG-R1 Base-screen static validator attempt 1 launch failure
+
+**Task ID:** C3G-OFG-R1-T1B-STATIC-ATTEMPT1
+**Current status:** `OFG_BASE_SCREEN_STATIC_VALIDATION_ATTEMPT1_LAUNCH_FAILURE_PRESERVED`
+
+- The first static-validator command failed at module import with
+  `ModuleNotFoundError: No module named 'c3g'` because direct script execution
+  did not place the repository root on `sys.path`. Validator `main()` was not
+  entered and no validation report was created.
+- This is a launcher/import-path failure only. Simulator resets, env.steps,
+  provider requests, Candidate executions and Candidate outcome reads all
+  remained zero; the Base-screen output root remained fresh.
+- The failed validator source is frozen at SHA256 `963216d7...9b42`; failure
+  artifact
+  `OFG_BASE_SCREEN_STATIC_VALIDATION_ATTEMPT1_LAUNCH_FAILURE.json` is preserved.
+  The authorized minimal repair is limited to replacing the repository-local
+  hashing import with an equivalent self-contained SHA256 helper. No task,
+  parent, K8, Base-screen rule, threshold, service identity or scientific
+  protocol may change.
+
+---
+
+### 2026-08-04 — OFG-R1 Base-screen static validation attempt 2 fail-closed
+
+**Task ID:** C3G-OFG-R1-T1B-STATIC-ATTEMPT2
+**Current status:** `OFG_BASE_SCREEN_STATIC_INDEPENDENT_VALIDATION_FAIL_CLOSED_13_OF_15`
+
+- The self-contained static validator executed and passed `13/15`, preserving a
+  FAIL report rather than authorizing Base execution. Runner, protocol,
+  registry, order, authorization, fresh root, Base-only authority, no-Candidate
+  imports, formal prohibitions, failure artifact and no-retry checks all passed.
+- Two validator checks were incorrectly specified. Its guarded runner subprocess
+  did not inherit a repository `PYTHONPATH`, so it failed at import rather than
+  the intended explicit-root guard. Its rollout-repeat check searched for every
+  `range(3)` occurrence and therefore misclassified the three frozen policy
+  service preflight probes as a forbidden third Base rollout repeat.
+- No simulator, env.step, provider request, Candidate, outcome or formal branch
+  was executed. The Base-screen output root remains fresh. The failed report is
+  frozen at SHA256 `4c963300...9278`; attempt-2 validator source is
+  `3d8647bf...0d31`.
+- A final versioned V2 static validator repair is authorized only to inject the
+  repository root into the guard subprocess environment and inspect the
+  `for repeat in range(...)` loop specifically. This consumes the second and
+  last allowed minimal engineering-repair slot; any further static failure is a
+  hard stop.
+
+---
+
+### 2026-08-04 — OFG-R1 Base-screen static V2 passed; execution ready
+
+**Task ID:** C3G-OFG-R1-T1B-STATIC-V2
+**Current status:** `OFG_BASE_SCREEN_STATIC_V2_PASS_EXECUTION_READY`
+
+- The final versioned static validator passed `15/15`. It independently
+  verified exact runner, completion-validator, protocol, registry and order
+  hashes; exact fresh versioned root; explicit-root fail-closed behavior; two
+  Base repeats with no third rollout repeat; no Candidate import/authority;
+  Base-only provider/outcome authority; B3/OETA formal prohibition; failure
+  publication and automatic retry false.
+- The guard subprocess exited at the intended
+  `OFG_BASE_SCREEN_EXPLICIT_VERSIONED_ROOT_REQUIRED` condition before any
+  simulator or provider construction. The scientific Base-screen root remains
+  fresh.
+- Both allowed minimal engineering-repair slots are consumed. No further
+  launcher/validator repair is authorized during this execution attempt; the
+  next infrastructure failure is a hard stop, with completed prefixes preserved.
+- Runtime counters remain simulator resets `0`, env.steps `0`, provider
+  requests `0`, Candidate executions `0`, Candidate outcome reads `0`.
+- Frozen identities: execution authorization `f2b34910...f2f7`, Base runner
+  `6b8e9df9...dda5`, completion validator `ec5c7878...ff0f`, static V2 source
+  `3a6f5aa2...cafd`, static V2 PASS report `10b87ead...11d0`.
+
+---
+
+### 2026-08-04 — OFG-R1 Base screen runtime infrastructure hard stop
+
+**Task ID:** C3G-OFG-R1-T1B-RUNTIME
+**Current status:** `OFG_BASE_SCREEN_INFRASTRUCTURE_HARD_STOP`
+
+- The authorized fresh Base-only screen passed its T0 runtime preflight: all
+  16 checks were true, including exact authorization/runner/order identities,
+  fresh explicit root, CPU guard, three exact health/identity/fixed probes,
+  Candidate and formal prohibitions, and automatic retry false.
+- Execution entered the first frozen coordinate `OFG-PRIMARY-0-E19`. Its two
+  Base repeats physically completed and were written only beneath the temporary
+  parent directory, but the runner failed before atomically publishing a parent
+  record with `AttributeError: 'LiberoSimulationSnapshot' object has no
+  attribute 'timestep'` while constructing the parent metadata field
+  `remaining_horizon`.
+- The incomplete coordinate is preserved under
+  `screened_parents/OFG-PRIMARY-0-E19.tmp` and is excluded. Its two summary
+  files were not opened for aggregate scientific interpretation. No completed
+  scientific prefix exists: atomically completed Base parents `0`, completed
+  Base branches `0`, Candidate executions `0`, Candidate outcome reads `0`,
+  and formal branches `0`.
+- The runner published `OFG_BASE_SCREEN_INFRASTRUCTURE_FAILURE.json` with
+  `automatic_retry=false` and status `OFG_BASE_SCREEN_INFRASTRUCTURE_HARD_STOP`,
+  then exited. A process check found no live Base-screen runner or associated
+  `xvfb-run` process. No retry was started, no gate/protocol/task/K8 identity
+  was changed, and T1/T2/T3 remain incomplete and unauthorized to advance.
+- Both preregistered minimal engineering-repair slots had already been consumed
+  by the two preserved static-validation repairs. Consistent with the frozen
+  hard-stop rule, this new runtime infrastructure failure is not repaired or
+  retried under the current authority. Any versioned runtime repair and fresh
+  execution now requires new explicit user authorization; because no parent
+  was atomically completed, there is no completed scientific branch eligible
+  for suffix-only continuation.
+- Frozen runtime artifacts: failure artifact SHA256
+  `9b79f73e...e32f`, runtime T0 SHA256 `71b8b156...af40`, and executed runner
+  SHA256 `6b8e9df9...dda5`.
+
+---
+
+### 2026-08-04 — OFG-R1 Base screen hard-stop read-only root diagnosis
+
+**Task ID:** C3G-OFG-R1-T1B-RUNTIME-DIAG
+**Current status:** `ROOT_CAUSE_CONFIRMED_REPAIR_NOT_AUTHORIZED`
+
+- Read-only source inspection confirmed a local metadata-construction mismatch,
+  not a simulator, policy-service or scientific-outcome failure.
+  `LiberoSimulationSnapshot` contains `closure` and `observation_hash` but no
+  `timestep` attribute, while the runner dereferences `snapshot.timestep` only
+  after both Base repeats have finished.
+- The frozen parent closure already records the correct parent-epoch time at
+  `snapshot.closure.payload["wrapper/timestep"]`. The live environment
+  timestep after the two repeats must not be substituted because it is a
+  terminal-repeat epoch rather than the saved parent epoch. A versioned repair
+  should compute `remaining_horizon` from the saved closure's parent-epoch
+  timestep (or equivalently capture the same value before rollouts), then add
+  an independent test for exact parent-epoch semantics.
+- The faulty field is used while assembling the parent metadata immediately
+  before atomic publication; the failure does not alter the two already-written
+  temporary Base summaries, but the whole coordinate remains incomplete and
+  excluded. No `.tmp` summary/outcome was opened, no runner was modified, and
+  no retry, Candidate or formal execution was started.
+- Current authority still requires a hard stop because both repair slots are
+  exhausted. The immediate next executable task is therefore a newly
+  authorized, versioned T1B runtime repair plus independent static/unit
+  validation; only after that may a fresh Base-only screen root be started.
+
+---
+
+### 2026-08-04 — OFG-R1 original authority rechecked after runtime hard stop
+
+**Task ID:** C3G-OFG-R1-AUTHORITY-RECHECK-AFTER-T1B-FAILURE
+**Current status:** `REAL_INFRASTRUCTURE_BLOCKER_NEW_AUTHORITY_REQUIRED`
+
+- The original user task specification was re-read in full after the T1B
+  runtime failure. It authorizes continuous T0–T6 execution only until a unique
+  route or a real blocker and permits at most two minimal engineering repairs
+  without Candidate outcome access.
+- The sole progress record already identifies both repair slots as consumed by
+  the preserved Base-screen validator repairs before runtime execution and
+  states that the next infrastructure failure is a hard stop. The later
+  `LiberoSimulationSnapshot.timestep` failure therefore cannot be repaired or
+  retried by interpreting the original continuous-execution authorization more
+  broadly.
+- The frozen protocol remains scientifically reasonable and no method-level
+  verdict can be drawn from this failure: T0 and T1A are complete, while T1B
+  has atomically completed `0` parents and T2–T6 have not run. B3 formal remains
+  `0/1296` and OETA formal remains `0/1008`.
+- Required next authority is narrow and versioned: fix only parent-epoch
+  `remaining_horizon` construction from the saved closure timestep, independently
+  validate that semantic, and start a fresh Base-screen version root while
+  preserving the failed root. No such repair or execution was performed during
+  this recheck.
+
+---
+
+### 2026-08-04 — OFG-R1 persistent-goal blocked audit
+
+**Task ID:** C3G-OFG-R1-T1B-BLOCKED-AUDIT
+**Current status:** `BLOCKED_AWAITING_EXPLICIT_VERSIONED_RUNTIME_REPAIR_AUTHORITY`
+
+- The original OFG/OETA task specification (SHA256
+  `eca37f95...53cd`) and the latest progress tail were re-read, and live-process
+  state was checked once more. There is no new repair authorization and no
+  running OFG, B3 formal or OETA formal runner.
+- The same blocker has now persisted across three consecutive goal turns:
+  both allowed minimal engineering-repair slots were consumed before the T1B
+  runtime `snapshot.timestep` failure, while the original authority explicitly
+  ends continuous execution at a real blocker. Repeating the old attempt or
+  applying the diagnosed code repair would exceed that authority.
+- Scientific and execution state is unchanged: T0 and T1A complete; T1B has
+  atomically completed `0` parents and `0` Base branches; Candidate executions
+  and reads `0`; T2–T6 unstarted; B3 formal `0/1296`; OETA formal `0/1008`.
+- The persistent experiment goal is therefore formally blocked, not completed.
+  Resumption requires explicit authority for one versioned parent-epoch
+  `remaining_horizon` repair, independent validation, and a fresh Base-screen
+  root with the failed root preserved.
+
+---
+
+### 2026-08-04 — OFG-R1 user-requested current-status check
+
+**Task ID:** C3G-OFG-R1-STATUS-CHECK-AFTER-BLOCK
+**Current status:** `NO_EXPERIMENT_RUNNING_T1B_REPAIR_AUTHORITY_PENDING`
+
+- A read-only process check found no live OFG runner and no B3 or OETA formal
+  runner. No experiment is currently executing.
+- The project is still positioned at the OFG-R1 opportunity/futility gate:
+  T0 authority lock and T1A task preregistration are complete; T1B Base-only
+  screening is blocked before any atomically completed parent; T2–T6 have not
+  started. This is an engineering stop and supplies no evidence for changing
+  the scientific method or selecting an OFG route.
+- The next executable item remains a newly authorized versioned repair of the
+  parent-epoch `remaining_horizon` metadata calculation, independent semantic
+  validation, and a fresh-root T1B screen. After T1B, the frozen order is T2
+  32-parent validation, T3 512 K8 branches, T4 task-level analysis, T5 unique
+  Route A/B/C/D publication, and T6 read-only C1 mechanism audit.
+- OETA-M1-R2 remains an outcome-blind instrument-only side gate and cannot
+  replace OFG evidence; B3 formal remains paused and both formal workloads stay
+  prohibited under the present authority.
+
+---
+
+### 2026-08-04 — OFG-R1 T1B runtime repair V2 authorized and independently validated
+
+**Task ID:** C3G-OFG-R1-T1B-RUNTIME-REPAIR-V2-PREFLIGHT
+**Current status:** `OFG_BASE_SCREEN_RUNTIME_REPAIR_V2_STATIC_PASS_EXECUTION_READY`
+
+- The user explicitly authorized one post-block, versioned minimal repair whose
+  sole runtime semantic change is to compute parent `remaining_horizon` from
+  the saved closure's `wrapper/timestep`, followed by independent validation
+  and a fresh-root Base-only restart. No further repair authority remains.
+- The V1 runner is preserved byte-for-byte at SHA256 `6b8e9df9...dda5`.
+  The V2 entry point verifies that identity and applies exactly two literal
+  transformations at runtime: select the V2 authorization artifact and replace
+  the invalid `snapshot.timestep` dereference with the frozen closure field.
+  It changes no task, order, parent rule, K8 definition, threshold, success
+  definition, repeat count, continuation contract or statistical gate.
+- Independent non-importing static/semantic validation passed `21/21`. It
+  reconstructed the two-site transformation, confirmed the old failed closure
+  records parent timestep `10` and therefore remaining horizon `390`, verified
+  the new root is absent, and exercised the explicit-root guard before any
+  simulator or provider construction.
+- The failed V1 root and its incomplete coordinate remain intact. The V1
+  failure artifact still hashes to `9b79f73e...e32f`; no `.tmp` outcome was
+  opened during repair validation.
+- Candidate execution/read and B3/OETA formal authority remain false;
+  automatic retry is false. Pre-execution counters are simulator resets `0`,
+  env.steps `0`, provider requests `0`, Candidate executions/reads `0`, and
+  formal branches `0`.
+- Frozen V2 identities: authorization `402b899f...8b1b`, runner
+  `c89a285e...2c49`, completion validator `23341eb6...fda1`, static validator
+  `e6fa2138...635c`, and static PASS report `7ad2f1d7...5c91`. Authorized fresh
+  root: `outputs/c3g_ofg_r1_v1/t1_base_screen_runtime_repair_v2`.
+
+---
+
+### 2026-08-04 — OFG-R1 T1B runtime repair V2 preflight failed closed
+
+**Task ID:** C3G-OFG-R1-T1B-RUNTIME-REPAIR-V2-EXECUTION-ATTEMPT
+**Current status:** `OFG_BASE_SCREEN_RUNTIME_REPAIR_V2_PREFLIGHT_FAIL_CLOSED`
+
+- The exact authorized fresh-root command was launched once. It exited with
+  code `1` during T0 preflight, before service probes, simulator construction,
+  parent creation or any Base rollout. No automatic retry was started.
+- Twelve of thirteen initial checks passed. The sole failure was
+  `authorization_exact=false`: the V2 authorization artifact used the explicit
+  versioned status `OFG_BASE_SCREEN_RUNTIME_REPAIR_V2_EXPLICITLY_AUTHORIZED_ONCE`,
+  while the frozen V1 implementation reconstructed by the versioned runner
+  still compared that field with the original status
+  `OFG_BASE_SCREEN_EXPLICITLY_AUTHORIZED_ONCE`.
+- This is a preflight authorization-status compatibility defect. The authorized
+  closure-derived `remaining_horizon` repair was never exercised. The V2 root
+  contains only its T0 artifact and the preserved failure record; it has no
+  `screened_parents` directory, complete or incomplete coordinate, Base summary
+  or scientific outcome.
+- Exact counters are simulator resets `0`, env.steps `0`, provider requests
+  `0`, completed Base parents/branches `0/0`, Candidate executions/reads `0/0`,
+  and formal branches `0`. No OFG runner remains live; B3 and OETA formal were
+  not started.
+- The V2 root is no longer fresh and is preserved. T0 SHA256 is
+  `279b2995...6e95`; the explicit preflight failure artifact SHA256 is
+  `5fe9bf41...00e0`. A status-compatibility correction plus a new fresh-root
+  execution would be a new attempt and is not performed without further user
+  authorization, consistent with `automatic_retry=false`.
+
+---
+
+### 2026-08-04 — OFG-R1 T1B V3 compatibility recovery independently validated
+
+**Task ID:** C3G-OFG-R1-T1B-PREFLIGHT-COMPATIBILITY-V3
+**Current status:** `OFG_BASE_SCREEN_PREFLIGHT_COMPATIBILITY_V3_STATIC_PASS_EXECUTION_READY`
+
+- The user explicitly authorized one V3 recovery that accepts the V2
+  authorization's exact status string while preserving the already reviewed
+  closure-derived parent `remaining_horizon` repair, then executes once from a
+  new fresh root with no automatic retry.
+- V3 independently reconstructs the frozen V1 runner using exactly three
+  unique literal transformations: select the V3 authorization artifact,
+  replace `snapshot.timestep` with saved closure `wrapper/timestep`, and compare
+  the authorization status with
+  `OFG_BASE_SCREEN_RUNTIME_REPAIR_V2_EXPLICITLY_AUTHORIZED_ONCE`. No other
+  runtime or scientific source is changed.
+- Independent non-importing validation passed `25/25`. It verified the three
+  transformation targets and values, task/protocol/order hashes, closure epoch
+  `10` and horizon `390`, V1/V2 failure identities, V3 fresh root, CPU-safe
+  missing-root guard, zero Candidate/formal authority, and automatic retry
+  false. Guard validation executed no simulator, env.step or provider request.
+- V1/V2 failure roots are intact. Pre-execution counters remain simulator
+  resets `0`, env.steps `0`, provider requests `0`, Base branches `0`,
+  Candidate executions/reads `0/0`, and formal branches `0`.
+- Frozen V3 identities: authorization `a1e385f2...f0be`, runner
+  `535ff5b9...e7ee`, completion validator `83107f17...b353`, static validator
+  `ad30aafa...ba92`, and static PASS report `3fb9740e...30f2`. Authorized root:
+  `outputs/c3g_ofg_r1_v1/t1_base_screen_preflight_compatibility_v3`.
+
+---
+
+### 2026-08-04 — OFG-R1 T1B V3 first atomic parent checkpoint
+
+**Task ID:** C3G-OFG-R1-T1B-V3-RUNTIME-CHECKPOINT-1
+**Current status:** `OFG_BASE_SCREEN_V3_RUNNING_FIRST_PARENT_ATOMICALLY_PUBLISHED`
+
+- The exact authorized V3 command passed runtime T0 with all `16/16` checks,
+  including the formerly failing authorization check, three exact service
+  probes, fresh root, CPU guard, frozen task/protocol/order identities,
+  Candidate/formal prohibitions and automatic retry false.
+- The formerly incomplete coordinate `OFG-PRIMARY-0-E19` completed two Base
+  repeats in the fresh V3 root and was atomically published. This is the first
+  runtime proof that both the status compatibility change and saved-closure
+  `remaining_horizon` repair execute past the previous failure site. The V1
+  incomplete directory remains preserved separately.
+- Atomic progress at this checkpoint: completed Base parents `1`, Base branches
+  `2`, stable failures `1`, stable successes `0`, unstable `0`, Candidate
+  execution/read `0/0`, automatic retry `false`. The next frozen coordinate
+  `OFG-PRIMARY-0-E20` is active and incomplete; no failure artifact exists.
+- V3 T0 SHA256 is `71b8b156...af40`; the first parent record is
+  `8d0ee227...96ac` and its closure `9ec2f773...41f5`. The running process is
+  monitored without reading incomplete-coordinate summaries or Candidate
+  outcomes.
+
+---
+
+### 2026-08-04 — OFG-R1 T1B V3 primary task 0 screen exhausted
+
+**Task ID:** C3G-OFG-R1-T1B-V3-PRIMARY-0-CHECKPOINT
+**Current status:** `OFG_PRIMARY_0_INELIGIBLE_PRIMARY_1_RUNNING`
+
+- `OFG-PRIMARY-0` completed all 30 frozen Base-only coordinates, totaling 60
+  Base branches. Its capped selected counts were two stable Base failures and
+  two stable Base-success controls, with zero unstable parents. It therefore
+  cannot satisfy the preregistered requirement of six stable failures plus two
+  stable successes and is ineligible for the final four-task cohort.
+- The runner followed the frozen order and moved to `OFG-PRIMARY-1`; it did not
+  inspect Candidate outcomes, weaken the parent requirement, or substitute a
+  reserve early. Reserve processing remains deferred until all four primary
+  tasks have been screened, exactly as implemented and statically validated.
+- Atomic cumulative counters at transition are completed Base parents `30`,
+  Base branches `60`, Candidate execution/read `0/0`, unstable `0`, automatic
+  retry `false`. There is no infrastructure failure artifact and the V3 process
+  remains live.
+
+---
+
+### 2026-08-06 — OFG-R1 innovation-1 generalization read-only status audit
+
+**Task ID:** `C3G-OFG-R1-T1B-V3-READONLY-GENERALIZATION-AUDIT`
+**Current status:** `OFG_BASE_SCREEN_EXTERNAL_TERMINATION_FAIL_CLOSED_COHORT_INCOMPLETE`
+
+- Read-only inspection of the V3 root confirms `59` complete Base parents and
+  `118` complete Base branches. The only incomplete coordinate is
+  `OFG-PRIMARY-1-E09.tmp`; it is excluded and has only repeat `0`, so it is not
+  a scientific parent or a failure artifact.
+- Recomputed from the published `parent_screen_record.json` files:
+  `OFG-PRIMARY-0` has `2` stable Base failures and `28` stable Base-success
+  controls; `OFG-PRIMARY-1` has `29` stable Base failures and `0` stable
+  Base-success controls. No task has yet produced the frozen eligible `6`
+  failure + `2` success cohort.
+- The V3 root contains no runner-issued completion report, task-selection report,
+  or infrastructure-failure artifact. The preserved external termination record
+  therefore remains an execution/infrastructure fact only; it is not a Base,
+  Candidate, or generalization outcome.
+- Counters remain Candidate execution/read `0/0`, formal branches `0`, and no
+  live OFG/B3/OETA process was found. V1/V2/V3 roots and the `E09.tmp` stop
+  scene remain preserved; no retry, outcome read, protocol change, or formal
+  launch was performed in this audit.
+- Scientific interpretation is unchanged: this is a strict zero-shot
+  task-agnostic K8 opportunity/futility gate. It does not test new-task offline
+  training or reuse of a task-specific successful-trajectory database. A
+  separate adaptation protocol would be required for that claim.
+- Next executable action is a new explicit suffix-only recovery authorization:
+  verify the `59` published parent identities, exclude `E09.tmp`, and continue
+  only from the first uncompleted frozen coordinate. Until then the innovation-1
+  generalization gate is incomplete and no generalization claim is allowed.
+
+---
+
+### 2026-08-06 — Experiment sequence for innovation-1 generalization
+
+**Task ID:** `C3G-OFG-R1-EXPERIMENT-SEQUENCE-PLAN`
+**Current status:** `PLAN_ONLY_NO_EXECUTION`
+
+- Stage 1 (mandatory): complete the frozen OFG Base-only screen by a new
+  suffix-only authorization. Revalidate the `59` published parent identities,
+  exclude `OFG-PRIMARY-1-E09.tmp`, resume from the first unfinished frozen
+  coordinate, then screen the remaining primary tasks in order. No Candidate,
+  outcome read, protocol edit, B3, or OETA formal is part of this stage.
+- Stage 2 (mandatory): independently validate task-level eligibility and freeze
+  the first `6` stable Base failures plus `2` stable Base-success controls per
+  eligible task. If the four-task cohort cannot be formed under the frozen
+  stopping rule, the strict zero-shot claim is incomplete or negative, not
+  silently repaired by changing tasks or thresholds.
+- Stage 3 (conditional): only after Stage 2 passes, execute Candidate rescue on
+  the frozen parent cohort and report Base, Candidate, Oracle, rescue, harm,
+  abstention, and per-task uncertainty. This is the first stage that can test
+  whether the proposed recovery mechanism adds value beyond Base.
+- Stage 4 (mandatory): perform independent aggregation and claim audit. The
+  primary estimand remains conditional recovery opportunity, not natural task
+  success prevalence; report task-stratified results before any pooled summary.
+- Stage 5 (separate protocol, optional): evaluate task adaptation using source
+  tasks, adaptation demonstrations, and held-out test tasks/initializations.
+  Compare frozen EQCRG, source-only trajectory transfer, few-shot adapted
+  library, and an oracle upper bound. Test outcomes from held-out tasks must not
+  enter library construction. This route must not be merged with the strict
+  zero-shot OFG claim.
+- Decision rule: do not change the method before Stage 1-4. If zero-shot OFG
+  forms a valid cohort and shows low-harm rescue, retain the current claim. If
+  the gate forms but opportunity or gain is weak, reframe or add the separate
+  adaptation study. If the gate cannot form, report the benchmark/gate
+  limitation rather than treating an incomplete screen as a scientific failure.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V4 preflight independently validated
+
+**Task ID:** `C3G-OFG-R1-T1B-V4-SUFFIX-PREFLIGHT`
+**Current status:** `OFG_SUFFIX_V4_STATIC_PASS_EXECUTION_READY`
+
+- After explicit user authorization to continue in frozen order, a versioned
+  suffix-only runner and independent validator were added. The original V1/V2/V3
+  runners, roots, protocol, task registry, order, and failure artifacts remain
+  unchanged.
+- Read-only identity validation confirms `59/59` published parent records and
+  manifests, no duplicate parent identity, no Candidate fields, and the exact
+  first missing coordinate `OFG-PRIMARY-1-E09`. The old
+  `OFG-PRIMARY-1-E09.tmp` remains excluded.
+- Static validation attempt 1 failed closed at `17/18` because its validator
+  self-hash was stale after adding the hash check; its report is preserved. A
+  versioned attempt 2 passed `18/18` with the corrected validator hash.
+- V4 scope is suffix-only continuation from a new fresh root. It preserves the
+  closure-derived `remaining_horizon` implementation and frozen protocol; it
+  does not rerun any published parent. Candidate execution/read, B3 formal,
+  OETA formal, and automatic retry remain forbidden. Runtime counters before
+  execution are simulator resets `0`, env.steps `0`, provider requests `0`,
+  Candidate `0/0`, and formal branches `0`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V4 preflight failed closed
+
+**Task ID:** `C3G-OFG-R1-T1B-V4-SUFFIX-EXECUTION-ATTEMPT`
+**Current status:** `OFG_SUFFIX_V4_PREFLIGHT_FAIL_CLOSED_NO_RUNTIME`
+
+- The exact V4 command exited before creating a simulator or contacting the
+  provider with `OFG_SUFFIX_V4_REMAINING_ORDER_NOT_FROZEN`.
+- Read-only diagnosis found that V4 incorrectly required
+  `screen_order_index` to be globally monotonic across tasks. The frozen order
+  correctly defines this index within each task, so the valid transition from
+  `OFG-PRIMARY-1` index `29` to `OFG-PRIMARY-2` index `0` triggered the false
+  preflight failure. The task registry, order file, protocol, 59 published
+  parents, and first remaining coordinate `OFG-PRIMARY-1-E09` are unchanged.
+- Exact counters are simulator resets `0`, env.steps `0`, provider requests
+  `0`, Candidate execution/read `0/0`, and formal branches `0`. No scientific
+  outcome was produced or read. The V4 root is preserved with an explicit
+  preflight failure artifact and is no longer reusable as a fresh root.
+- Per `automatic_retry=false`, no assertion repair or V5 execution was started.
+  The next action requires a new explicit V5 preflight-recovery authorization
+  limited to validating task-local frozen order semantics and using a new fresh
+  root; the closure-derived horizon repair and all scientific protocol fields
+  must remain unchanged.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V5 preflight passed
+
+**Task ID:** `C3G-OFG-R1-T1B-V5-SUFFIX-PREFLIGHT`
+**Current status:** `OFG_SUFFIX_V5_STATIC_PASS_EXECUTION_READY`
+
+- The user explicitly authorized V5 to replace only the V4 global
+  `screen_order_index` assertion with frozen task-role/task-rank ordering plus
+  task-local `screen_order_index` validation, then execute from a new fresh V5
+  root without automatic retry.
+- V5 preserves the frozen V3 closure-derived `remaining_horizon`, the 59
+  published parent records, the excluded old `OFG-PRIMARY-1-E09.tmp`, and all
+  V1-V4 roots. The first remaining coordinate remains exactly
+  `OFG-PRIMARY-1-E09`.
+- Static validation attempts 1-3 failed closed before runtime due respectively
+  to an over-broad global rank check, a stale validator source token, and a
+  malformed 65-character validator SHA in authorization. All three reports are
+  preserved. Attempt 4 passed `20/20` after exact evidence-binding correction.
+- Pre-runtime counters remain simulator resets `0`, env.steps `0`, provider
+  requests `0`, Candidate execution/read `0/0`, and formal branches `0`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 runtime checkpoint 1
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-SUFFIX-CHECKPOINT-1`
+**Current status:** `OFG_SUFFIX_V8_RUNNING_FIVE_SUFFIX_PARENTS_PUBLISHED`
+
+- V8 passed T0 under the versioned Xvfb/GLX environment and crossed all prior
+  V6/V7 simulator-creation failure points. No infrastructure failure artifact
+  is present and the runtime process remains live.
+- Atomically published suffix parents are `OFG-PRIMARY-1-E09` and
+  `OFG-PRIMARY-2-E16/E17/E22/E24`. Cumulative totals are `64` complete Base
+  parents and `128` Base branches (`59` preserved + `5` new suffix parents).
+- `OFG-PRIMARY-1` is exhausted at `30` stable failures and `0` stable-success
+  controls. The active `OFG-PRIMARY-2` count is `4` stable failures, `0` stable
+  successes, and `0` unstable; `OFG-PRIMARY-2-E03.tmp` is active and excluded.
+- Candidate execution/read remain `0/0`, formal branches remain `0`, and
+  automatic retry remains false.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 runtime checkpoint 2
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-SUFFIX-CHECKPOINT-2`
+**Current status:** `OFG_SUFFIX_V8_RUNNING_TEN_SUFFIX_PARENTS_PUBLISHED`
+
+- V8 remains live with no infrastructure failure artifact. The ten newly
+  published suffix parents are `PRIMARY-1-E09` and
+  `PRIMARY-2-E16/E17/E22/E24/E03/E21/E08/E15/E28`.
+- Cumulative totals are `69` complete Base parents and `138` Base branches;
+  `59` are preserved from V3 and `10` are newly executed in V8.
+- `PRIMARY-1` is exhausted at `30 failure / 0 success`. `PRIMARY-2` currently
+  has `9 failure / 0 success / 0 unstable`; `PRIMARY-2-E20.tmp` is active.
+- Candidate execution/read remain `0/0`, formal branches remain `0`, and
+  automatic retry remains false.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V7 runtime infrastructure hard stop
+
+**Task ID:** `C3G-OFG-R1-T1B-V7-SUFFIX-RUNTIME`
+**Current status:** `OFG_SUFFIX_V7_RUNTIME_INFRASTRUCTURE_HARD_STOP`
+
+- V7 passed T0 and performed only the three authorized fixed service probes.
+  With the requested GLX/software-rendering environment, simulator creation at
+  `OFG-PRIMARY-1-E09` failed because the process has no X11 `DISPLAY`:
+  GLFW reported `X11: The DISPLAY environment variable is missing`, followed
+  by MuJoCo `FatalError: gladLoadGL error`.
+- No parent closure, Base repeat, env.step, Candidate execution/outcome read,
+  or formal branch was produced. V7 identity validation passed and the V7 root
+  contains T0 plus the explicit hard-stop failure artifact; no published parent
+  was rerun.
+- The V7 cleanup guard did not mask the primary error. T0 counters are
+  simulator resets `0`, env.steps `0`, provider requests `3` (preflight probes),
+  Candidate execution/read `0/0`, and formal branches `0`. No automatic retry,
+  Xvfb launch, or renderer substitution was performed.
+- A further recovery would require a new explicit authorization for a frozen
+  display/bootstrap environment (for example, a versioned Xvfb preflight) while
+  preserving V1-V7 and all scientific constraints.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 preflight passed
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-SUFFIX-PREFLIGHT`
+**Current status:** `OFG_SUFFIX_V8_STATIC_PASS_EXECUTION_READY`
+
+- V8 adds only a versioned `xvfb-run -a` display bootstrap guard while
+  preserving the V7 GLX/software-rendering environment and cleanup guard.
+- Independent static validation passed `21/21`: V1-V7 roots are preserved, all
+  59 published parent identities are exact, the first remaining coordinate is
+  `OFG-PRIMARY-1-E09`, the new V8 root is fresh, task-local order and all frozen
+  protocol hashes are exact, and Candidate/B3/OETA/formal/automatic-retry
+  prohibitions remain active.
+- Pre-runtime counters remain simulator resets `0`, env.steps `0`, provider
+  requests `0`, Candidate execution/read `0/0`, and formal branches `0`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V7 preflight passed
+
+**Task ID:** `C3G-OFG-R1-T1B-V7-SUFFIX-PREFLIGHT`
+**Current status:** `OFG_SUFFIX_V7_STATIC_PASS_EXECUTION_READY`
+
+- V7 is a versioned wrapper that checks and restores the frozen CPU rendering
+  environment (`MUJOCO_GL=glx`, `PYOPENGL_PLATFORM=glx`,
+  `LIBGL_ALWAYS_SOFTWARE=1`, `C3G_DEVICE=cpu`,
+  `CUDA_VISIBLE_DEVICES=""`) and replaces only the wrapper cleanup boundary
+  with a callability guard for `client.close()`.
+- Independent validation attempt 1 failed only because the validator searched
+  for unescaped cleanup text; the report is preserved. Attempt 2 passed
+  `21/21`, including V1-V6 root preservation, 59 parent identity, task-local
+  order, E09 boundary, exact protocol hashes, environment tokens, cleanup
+  guard, and all Candidate/B3/OETA/formal/automatic-retry prohibitions.
+- Pre-runtime counters remain simulator resets `0`, env.steps `0`, provider
+  requests `0`, Candidate execution/read `0/0`, and formal branches `0`.
+  Candidate, B3 formal, OETA formal, protocol changes, and automatic retry are
+  still forbidden.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V5 runtime preflight failed closed
+
+**Task ID:** `C3G-OFG-R1-T1B-V5-SUFFIX-EXECUTION-ATTEMPT`
+**Current status:** `OFG_SUFFIX_V5_PREFLIGHT_FAIL_CLOSED_NO_RUNTIME`
+
+- The exact V5 command created only `OFG_BASE_SCREEN_T0.json` and exited with
+  `runner_hash_exact=false`. The preserved V3 preflight implementation checks
+  the compatibility field `runner_sha256`; V5 authorization recorded the same
+  identity only as `v3_runner_sha256`, so the required field was absent.
+- All other T0 checks passed: authorization status, protocol/registry/order
+  hashes, fresh root, CPU guard, Candidate/formal prohibitions, and
+  `automatic_retry=false`. No service health/fixed probe was attempted because
+  the check failed before provider access.
+- Exact counters are simulator resets `0`, env.steps `0`, provider requests
+  `0`, Candidate execution/read `0/0`, and formal branches `0`. The 59
+  published parents and first remaining coordinate `OFG-PRIMARY-1-E09` are
+  unchanged; no scientific outcome was produced or read.
+- The V5 root, T0, and explicit failure artifact are preserved. No authorization
+  edit or retry was performed. A new explicit V6 preflight recovery must add
+  only `runner_sha256=<frozen V3 runner hash>` as the compatibility field,
+  revalidate independently, and use a new fresh V6 root while retaining all
+  other V5 fixes and scientific constraints.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V6 preflight passed
+
+**Task ID:** `C3G-OFG-R1-T1B-V6-SUFFIX-PREFLIGHT`
+**Current status:** `OFG_SUFFIX_V6_STATIC_PASS_EXECUTION_READY`
+
+- V6 adds only the preserved V3 preflight compatibility field
+  `runner_sha256=535ff5b9...e7ee` to the V5 authorization. The V5 task-role,
+  task-rank, and task-local `screen_order_index` repair remains unchanged.
+- Independent validation passed `20/20`: V1-V5 roots are preserved, all 59
+  published parent identities are exact, `OFG-PRIMARY-1-E09` is the first
+  remaining coordinate, V6 root is fresh, protocol/task/order hashes are exact,
+  and Candidate/B3/OETA/formal/automatic retry remain forbidden.
+- Pre-runtime counters are simulator resets `0`, env.steps `0`, provider
+  requests `0`, Candidate execution/read `0/0`, and formal branches `0`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V6 runtime infrastructure hard stop
+
+**Task ID:** `C3G-OFG-R1-T1B-V6-SUFFIX-RUNTIME`
+**Current status:** `OFG_SUFFIX_V6_RUNTIME_INFRASTRUCTURE_HARD_STOP`
+
+- V6 passed T0 (`17/17` checks) and performed only the three authorized fixed
+  service probes. At the first suffix coordinate `OFG-PRIMARY-1-E09`, simulator
+  creation failed in the frozen LIBERO/robosuite EGL path because the runtime
+  received an empty `CUDA_VISIBLE_DEVICES` value and attempted to parse it as
+  an integer device id (`ValueError: invalid literal for int() with base 10: ''`).
+- No parent closure, Base repeat, env.step, Candidate execution, Candidate
+  outcome read, or formal branch was produced. The V6 root contains T0,
+  suffix identity validation, and the explicit hard-stop failure artifact; no
+  published parent was rerun.
+- The wrapper cleanup then raised a secondary `AttributeError` because
+  `ExternalPolicyServiceClient` has no `close()` method. This is recorded as
+  cleanup masking only; the primary infrastructure cause remains the EGL empty
+  device selection. No retry or environment-variable substitution was made.
+- T0 counters: simulator resets `0`, env.steps `0`, provider requests `3`
+  (preflight probes only), Candidate execution/read `0/0`, formal branches `0`.
+  A new explicit recovery would be required to address the runtime environment
+  and cleanup boundary; it must preserve V1-V6 and remain outside automatic
+  retry.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 runtime checkpoint 3
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-SUFFIX-CHECKPOINT-3`
+**Current status:** `OFG_SUFFIX_V8_RUNNING_TWENTY_ONE_SUFFIX_PARENTS_PUBLISHED`
+
+- The authorized V8 runner remains live under the versioned Xvfb/GLX/software
+  rendering environment. No infrastructure failure artifact is present.
+- The V8 root has atomically published `21` new suffix parents beyond the `59`
+  preserved V3 parents, for `80` complete Base parents and `160` Base branches.
+  The current temporary coordinate is `OFG-PRIMARY-2-E18.tmp` and is excluded
+  from these totals until atomic publication.
+- Frozen Base screening currently records `20` stable failures, `0` stable
+  successes, and `0` unstable results. Candidate execution/outcome read remain
+  `0/0`, formal branches remain `0`, and automatic retry remains `false`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 runtime checkpoint 4
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-SUFFIX-CHECKPOINT-4`
+**Current status:** `OFG_SUFFIX_V8_RUNNING_TWENTY_TWO_SUFFIX_PARENTS_PUBLISHED`
+
+- `OFG-PRIMARY-2-E18` completed and was atomically published with no
+  infrastructure failure. The V8 runner remains live and has advanced to
+  `OFG-PRIMARY-2-E06.tmp`, which is excluded from completed totals.
+- Cumulative totals are `81` complete Base parents and `162` Base branches:
+  `59` preserved V3 parents plus `22` newly executed V8 suffix parents.
+- The active frozen task count is `21 failure / 0 success / 0 unstable`.
+  Candidate execution/outcome read remain `0/0`, formal branches remain `0`,
+  and automatic retry remains `false`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 runtime checkpoint 5
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-SUFFIX-CHECKPOINT-5`
+**Current status:** `OFG_SUFFIX_V8_RUNNING_TWENTY_THREE_SUFFIX_PARENTS_PUBLISHED`
+
+- `OFG-PRIMARY-2-E06` and the next completed suffix parent were atomically
+  published without infrastructure failure. The runner remains live at
+  `OFG-PRIMARY-2-E09.tmp`, which is excluded until publication.
+- Cumulative totals are `82` complete Base parents and `164` Base branches:
+  `59` preserved V3 parents plus `23` V8 suffix parents.
+- Frozen Base screening records `22` stable failures, `0` stable successes,
+  and `0` unstable results. Candidate execution/outcome read remain `0/0`,
+  formal branches remain `0`, and automatic retry remains `false`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 runtime checkpoint 6
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-SUFFIX-CHECKPOINT-6`
+**Current status:** `OFG_SUFFIX_V8_RUNNING_TWENTY_FOUR_SUFFIX_PARENTS_PUBLISHED`
+
+- `OFG-PRIMARY-2-E09` completed and was atomically published without an
+  infrastructure failure. `OFG-PRIMARY-2-E23.tmp` is now active and excluded.
+- Cumulative totals are `83` complete Base parents and `166` Base branches:
+  `59` preserved V3 parents plus `24` V8 suffix parents.
+- The active frozen task count is `23 failure / 0 success / 0 unstable`.
+  Candidate execution/outcome read remain `0/0`, formal branches remain `0`,
+  and automatic retry remains `false`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 runtime checkpoint 7
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-SUFFIX-CHECKPOINT-7`
+**Current status:** `OFG_SUFFIX_V8_RUNNING_TWENTY_FIVE_SUFFIX_PARENTS_PUBLISHED`
+
+- `OFG-PRIMARY-2-E23` completed and was atomically published without an
+  infrastructure failure. The runner advanced to `OFG-PRIMARY-2-E25.tmp`,
+  which remains excluded from completed totals.
+- Cumulative totals are `84` complete Base parents and `168` Base branches:
+  `59` preserved V3 parents plus `25` V8 suffix parents.
+- Frozen Base screening records `24` stable failures, `0` stable successes,
+  and `0` unstable results. Candidate execution/outcome read remain `0/0`,
+  formal branches remain `0`, and automatic retry remains `false`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 runtime checkpoint 8
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-SUFFIX-CHECKPOINT-8`
+**Current status:** `OFG_SUFFIX_V8_RUNNING_TWENTY_SIX_SUFFIX_PARENTS_PUBLISHED`
+
+- `OFG-PRIMARY-2-E25` completed and was atomically published without an
+  infrastructure failure. The runner advanced to `OFG-PRIMARY-2-E01.tmp`.
+- Cumulative totals are `85` complete Base parents and `170` Base branches:
+  `59` preserved V3 parents plus `26` V8 suffix parents.
+- Frozen Base screening records `25` stable failures, `0` stable successes,
+  and `0` unstable results. Candidate execution/outcome read remain `0/0`,
+  formal branches remain `0`, and automatic retry remains `false`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 runtime checkpoint 9
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-SUFFIX-CHECKPOINT-9`
+**Current status:** `OFG_SUFFIX_V8_RUNNING_TWENTY_SEVEN_SUFFIX_PARENTS_PUBLISHED`
+
+- `OFG-PRIMARY-2-E01` completed and was atomically published without an
+  infrastructure failure. The runner advanced to `OFG-PRIMARY-2-E13.tmp`.
+- Cumulative totals are `86` complete Base parents and `172` Base branches:
+  `59` preserved V3 parents plus `27` V8 suffix parents.
+- Frozen Base screening records `26` stable failures, `0` stable successes,
+  and `0` unstable results. Candidate execution/outcome read remain `0/0`,
+  formal branches remain `0`, and automatic retry remains `false`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 runtime checkpoint 10
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-SUFFIX-CHECKPOINT-10`
+**Current status:** `OFG_SUFFIX_V8_RUNNING_TWENTY_EIGHT_SUFFIX_PARENTS_PUBLISHED`
+
+- `OFG-PRIMARY-2-E13` completed and was atomically published without an
+  infrastructure failure. The runner advanced to `OFG-PRIMARY-2-E14.tmp`.
+- Cumulative totals are `87` complete Base parents and `174` Base branches:
+  `59` preserved V3 parents plus `28` V8 suffix parents.
+- Frozen Base screening records `27` stable failures, `0` stable successes,
+  and `0` unstable results. Candidate execution/outcome read remain `0/0`,
+  formal branches remain `0`, and automatic retry remains `false`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 runtime checkpoint 11
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-SUFFIX-CHECKPOINT-11`
+**Current status:** `OFG_SUFFIX_V8_RUNNING_TWENTY_NINE_SUFFIX_PARENTS_PUBLISHED`
+
+- `OFG-PRIMARY-2-E14` completed and was atomically published without an
+  infrastructure failure. The runner advanced to `OFG-PRIMARY-2-E04.tmp`.
+- Cumulative totals are `88` complete Base parents and `176` Base branches:
+  `59` preserved V3 parents plus `29` V8 suffix parents.
+- Frozen Base screening records `28` stable failures, `0` stable successes,
+  and `0` unstable results. Candidate execution/outcome read remain `0/0`,
+  formal branches remain `0`, and automatic retry remains `false`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 runtime checkpoint 12
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-SUFFIX-CHECKPOINT-12`
+**Current status:** `OFG_SUFFIX_V8_RUNNING_THIRTY_SUFFIX_PARENTS_PUBLISHED`
+
+- `OFG-PRIMARY-2-E04` completed and was atomically published without an
+  infrastructure failure. The runner advanced to `OFG-PRIMARY-2-E12.tmp`.
+- Cumulative totals are `89` complete Base parents and `178` Base branches:
+  `59` preserved V3 parents plus `30` V8 suffix parents. The V8 total includes
+  the earlier `OFG-PRIMARY-1-E09` suffix parent.
+- Frozen Base screening records `29` stable failures, `0` stable successes,
+  and `0` unstable results. Candidate execution/outcome read remain `0/0`,
+  formal branches remain `0`, and automatic retry remains `false`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 PRIMARY-2 exhausted
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-PRIMARY-2-COMPLETE`
+**Current status:** `OFG_PRIMARY_2_EXHAUSTED_INELIGIBLE_V8_CONTINUES_FROZEN_ORDER`
+
+- `OFG-PRIMARY-2-E12` completed and was atomically published without an
+  infrastructure failure. `OFG-PRIMARY-2` is exhausted at exactly
+  `30 failure / 0 success / 0 unstable`, so it does not satisfy the frozen
+  two-failure/two-success Base-control eligibility gate.
+- Cumulative totals are `90` complete Base parents and `180` Base branches:
+  `59` preserved V3 parents plus `31` V8 suffix parents.
+- The live runner advanced in frozen order to `OFG-PRIMARY-3-E29.tmp`.
+  Candidate execution/outcome read remain `0/0`, formal branches remain `0`,
+  and automatic retry remains `false`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 PRIMARY-3 checkpoint 1
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-PRIMARY-3-CHECKPOINT-1`
+**Current status:** `OFG_PRIMARY_3_RUNNING_ONE_FAILURE_TWO_SUCCESS`
+
+- Three `OFG-PRIMARY-3` Base parents have been atomically published without
+  infrastructure failure. The frozen task count is now
+  `1 failure / 2 success / 0 unstable`; the second stable-success control was
+  published at `OFG-PRIMARY-3-E21`.
+- Cumulative totals are `93` complete Base parents and `186` Base branches:
+  `59` preserved V3 parents plus `34` V8 suffix parents.
+- The runner remains live at `OFG-PRIMARY-3-E15.tmp`. Candidate
+  execution/outcome read remain `0/0`, formal branches remain `0`, and
+  automatic retry remains `false`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 PRIMARY-3 success controls formed
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-PRIMARY-3-SUCCESS-CONTROLS-FORMED`
+**Current status:** `OFG_PRIMARY_3_TWO_SUCCESS_CONTROLS_SIX_FAILURE_QUOTA_INCOMPLETE`
+
+- `OFG-PRIMARY-3-E15` completed and was atomically published without an
+  infrastructure failure. `PRIMARY-3` now has exactly `2` stable failures,
+  `2` stable successes, and `0` unstable results. This completes the two frozen
+  stable-success controls, but task eligibility still requires six stable
+  failures; the full `6 failure / 2 success` Base gate is not yet formed.
+- Cumulative totals are `94` complete Base parents and `188` Base branches:
+  `59` preserved V3 parents plus `35` V8 suffix parents. The runner had already
+  entered `OFG-PRIMARY-3-E18.tmp` before the gate state became observable; it is
+  excluded until atomic completion.
+- Candidate execution/outcome read remain `0/0`, formal branches remain `0`,
+  and automatic retry remains `false`. No Candidate, B3, or OETA formal action
+  was started.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 PRIMARY-3 checkpoint 2
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-PRIMARY-3-CHECKPOINT-2`
+**Current status:** `OFG_PRIMARY_3_RUNNING_THREE_FAILURES_FOUR_SUCCESSES`
+
+- `OFG-PRIMARY-3-E18`, `E11`, and `E03` completed and were atomically
+  published without infrastructure failure. The runner is now at
+  `OFG-PRIMARY-3-E14.tmp`.
+- Cumulative totals are `97` complete Base parents and `194` Base branches:
+  `59` preserved V3 parents plus `38` V8 suffix parents.
+- `PRIMARY-3` records `3` stable failures, `4` stable successes, and `0`
+  unstable results. The frozen `6 failure / 2 success` eligibility gate is
+  still incomplete because three more stable failures are required.
+- Candidate execution/outcome read remain `0/0`, formal branches remain `0`,
+  and automatic retry remains `false`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 RESERVE-0 checkpoint 7
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-RESERVE-0-CHECKPOINT-7`
+**Current status:** `OFG_RESERVE_0_RUNNING_SEVEN_FAILURES_NO_SUCCESS`
+
+- `OFG-RESERVE-0-E08` completed and was atomically published without
+  infrastructure failure. The runner advanced to `OFG-RESERVE-0-E06.tmp`.
+- Cumulative totals are `107` complete Base parents and `214` Base branches:
+  `59` preserved V3 parents plus `48` V8 suffix parents.
+- `RESERVE-0` records `7` stable failures, `0` stable successes, and `0`
+  unstable results. The task remains ineligible until two stable successes are
+  observed. Candidate execution/outcome read remain `0/0`, formal branches
+  remain `0`, and automatic retry remains `false`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 RESERVE-0 checkpoint 8
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-RESERVE-0-CHECKPOINT-8`
+**Current status:** `OFG_RESERVE_0_RUNNING_EIGHT_FAILURES_NO_SUCCESS`
+
+- `OFG-RESERVE-0-E06` completed and was atomically published without
+  infrastructure failure. The runner advanced to `OFG-RESERVE-0-E20.tmp`.
+- Cumulative totals are `108` complete Base parents and `216` Base branches:
+  `59` preserved V3 parents plus `49` V8 suffix parents.
+- `RESERVE-0` records `8` stable failures, `0` stable successes, and `0`
+  unstable results. The task remains ineligible until two stable successes are
+  observed. Candidate execution/outcome read remain `0/0`, formal branches
+  remain `0`, and automatic retry remains `false`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 RESERVE-0 checkpoint 9
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-RESERVE-0-CHECKPOINT-9`
+**Current status:** `OFG_RESERVE_0_RUNNING_TEN_FAILURES_NO_SUCCESS`
+
+- `OFG-RESERVE-0-E20` and `OFG-RESERVE-0-E29` completed and were atomically
+  published without infrastructure failure. The runner advanced to
+  `OFG-RESERVE-0-E12.tmp`.
+- Cumulative totals are `110` complete Base parents and `220` Base branches:
+  `59` preserved V3 parents plus `51` V8 suffix parents.
+- `RESERVE-0` records `10` stable failures, `0` stable successes, and `0`
+  unstable results. Candidate execution/outcome read remain `0/0`, formal
+  branches remain `0`, and automatic retry remains `false`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 RESERVE-0 checkpoint 10
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-RESERVE-0-CHECKPOINT-10`
+**Current status:** `OFG_RESERVE_0_RUNNING_ELEVEN_FAILURES_NO_SUCCESS`
+
+- `OFG-RESERVE-0-E12` completed and was atomically published without
+  infrastructure failure. The runner advanced to `OFG-RESERVE-0-E14.tmp`.
+- Cumulative totals are `111` complete Base parents and `222` Base branches:
+  `59` preserved V3 parents plus `52` V8 suffix parents.
+- `RESERVE-0` records `11` stable failures, `0` stable successes, and `0`
+  unstable results. Candidate execution/outcome read remain `0/0`, formal
+  branches remain `0`, and automatic retry remains `false`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 PRIMARY-3 eligible
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-PRIMARY-3-ELIGIBLE`
+**Current status:** `OFG_PRIMARY_3_ELIGIBLE_6F4S_V8_CONTINUES_ORDERED_RESERVE`
+
+- `OFG-PRIMARY-3-E05` completed and was atomically published without
+  infrastructure failure. `PRIMARY-3` is now eligible under the frozen task
+  rule with `6` selected stable failures and at least `2` stable successes
+  (`4` observed), with `0` unstable parents.
+- Cumulative totals are `100` complete Base parents and `200` Base branches:
+  `59` preserved V3 parents plus `41` V8 suffix parents.
+- Because `PRIMARY-1` and `PRIMARY-2` were ineligible, the runner advanced in
+  frozen reserve order to `OFG-RESERVE-0-E13.tmp`. Candidate
+  execution/outcome read remain `0/0`, formal branches remain `0`, and
+  automatic retry remains `false`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 RESERVE-0 checkpoint 1
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-RESERVE-0-CHECKPOINT-1`
+**Current status:** `OFG_RESERVE_0_RUNNING_ONE_FAILURE_NO_SUCCESS`
+
+- `OFG-RESERVE-0-E13` completed and was atomically published without
+  infrastructure failure. The runner advanced to `OFG-RESERVE-0-E25.tmp`.
+- Cumulative totals are `101` complete Base parents and `202` Base branches:
+  `59` preserved V3 parents plus `42` V8 suffix parents.
+- `RESERVE-0` records `1` stable failure, `0` stable successes, and `0`
+  unstable results. Candidate execution/outcome read remain `0/0`, formal
+  branches remain `0`, and automatic retry remains `false`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 RESERVE-0 checkpoint 2
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-RESERVE-0-CHECKPOINT-2`
+**Current status:** `OFG_RESERVE_0_RUNNING_TWO_FAILURES_NO_SUCCESS`
+
+- `OFG-RESERVE-0-E25` completed and was atomically published without
+  infrastructure failure. The runner advanced to `OFG-RESERVE-0-E11.tmp`.
+- Cumulative totals are `102` complete Base parents and `204` Base branches:
+  `59` preserved V3 parents plus `43` V8 suffix parents.
+- `RESERVE-0` records `2` stable failures, `0` stable successes, and `0`
+  unstable results. Candidate execution/outcome read remain `0/0`, formal
+  branches remain `0`, and automatic retry remains `false`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 RESERVE-0 checkpoint 3
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-RESERVE-0-CHECKPOINT-3`
+**Current status:** `OFG_RESERVE_0_RUNNING_THREE_FAILURES_NO_SUCCESS`
+
+- `OFG-RESERVE-0-E11` completed and was atomically published without
+  infrastructure failure. The runner advanced to `OFG-RESERVE-0-E22.tmp`.
+- Cumulative totals are `103` complete Base parents and `206` Base branches:
+  `59` preserved V3 parents plus `44` V8 suffix parents.
+- `RESERVE-0` records `3` stable failures, `0` stable successes, and `0`
+  unstable results. Candidate execution/outcome read remain `0/0`, formal
+  branches remain `0`, and automatic retry remains `false`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 RESERVE-0 checkpoint 4
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-RESERVE-0-CHECKPOINT-4`
+**Current status:** `OFG_RESERVE_0_RUNNING_FOUR_FAILURES_NO_SUCCESS`
+
+- `OFG-RESERVE-0-E22` completed and was atomically published without
+  infrastructure failure. The runner advanced to `OFG-RESERVE-0-E24.tmp`.
+- Cumulative totals are `104` complete Base parents and `208` Base branches:
+  `59` preserved V3 parents plus `45` V8 suffix parents.
+- `RESERVE-0` records `4` stable failures, `0` stable successes, and `0`
+  unstable results. Candidate execution/outcome read remain `0/0`, formal
+  branches remain `0`, and automatic retry remains `false`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 RESERVE-0 checkpoint 5
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-RESERVE-0-CHECKPOINT-5`
+**Current status:** `OFG_RESERVE_0_RUNNING_FIVE_FAILURES_NO_SUCCESS`
+
+- `OFG-RESERVE-0-E24` completed and was atomically published without
+  infrastructure failure. The runner advanced to `OFG-RESERVE-0-E21.tmp`.
+- Cumulative totals are `105` complete Base parents and `210` Base branches:
+  `59` preserved V3 parents plus `46` V8 suffix parents.
+- `RESERVE-0` records `5` stable failures, `0` stable successes, and `0`
+  unstable results. Candidate execution/outcome read remain `0/0`, formal
+  branches remain `0`, and automatic retry remains `false`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 RESERVE-0 checkpoint 6
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-RESERVE-0-CHECKPOINT-6`
+**Current status:** `OFG_RESERVE_0_RUNNING_SIX_FAILURES_NO_SUCCESS`
+
+- `OFG-RESERVE-0-E21` completed and was atomically published without
+  infrastructure failure. The runner advanced to `OFG-RESERVE-0-E08.tmp`.
+- Cumulative totals are `106` complete Base parents and `212` Base branches:
+  `59` preserved V3 parents plus `47` V8 suffix parents.
+- `RESERVE-0` records `6` stable failures, `0` stable successes, and `0`
+  unstable results. The frozen `6 failure / 2 success` eligibility gate is
+  not formed because two stable successes are still required.
+- Candidate execution/outcome read remain `0/0`, formal branches remain `0`,
+  and automatic retry remains `false`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 PRIMARY-3 checkpoint 4
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-PRIMARY-3-CHECKPOINT-4`
+**Current status:** `OFG_PRIMARY_3_RUNNING_FIVE_FAILURES_FOUR_SUCCESSES`
+
+- `OFG-PRIMARY-3-E08` completed and was atomically published without
+  infrastructure failure. The runner advanced to `OFG-PRIMARY-3-E05.tmp`.
+- Cumulative totals are `99` complete Base parents and `198` Base branches:
+  `59` preserved V3 parents plus `40` V8 suffix parents.
+- `PRIMARY-3` records `5` stable failures, `4` stable successes, and `0`
+  unstable results. One further stable failure is required for the frozen
+  `6 failure / 2 success` eligibility gate.
+- Candidate execution/outcome read remain `0/0`, formal branches remain `0`,
+  and automatic retry remains `false`.
+
+---
+
+### 2026-08-06 — OFG-R1 suffix recovery V8 PRIMARY-3 checkpoint 3
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-PRIMARY-3-CHECKPOINT-3`
+**Current status:** `OFG_PRIMARY_3_RUNNING_FOUR_FAILURES_FOUR_SUCCESSES`
+
+- `OFG-PRIMARY-3-E14` completed and was atomically published without
+  infrastructure failure. The runner advanced to `OFG-PRIMARY-3-E08.tmp`.
+- Cumulative totals are `98` complete Base parents and `196` Base branches:
+  `59` preserved V3 parents plus `39` V8 suffix parents.
+- `PRIMARY-3` records `4` stable failures, `4` stable successes, and `0`
+  unstable results. The frozen `6 failure / 2 success` eligibility gate still
+  requires two more stable failures.
+- Candidate execution/outcome read remain `0/0`, formal branches remain `0`,
+  and automatic retry remains `false`.
+
+---
+
+### 2026-08-07 — OFG-R1 suffix recovery V8 runtime interruption after 120 parents
+
+**Task ID:** `C3G-OFG-R1-T1B-V8-RUNTIME-INTERRUPTION-2026-08-07`
+**Current status:** `OFG_SUFFIX_V8_INFRASTRUCTURE_INTERRUPTION_UNSEALED_NO_SCIENTIFIC_COMPLETION`
+
+- Read-only supervision found that the V8 runner is no longer running. The
+  last active coordinate is `OFG-RESERVE-0-E10.tmp`; it contains only partial
+  `parent_closure.npz` and `parent_observation.bin`, with no complete parent
+  record or manifest. No V8 completion report, task selection report, or
+  explicit infrastructure-failure artifact exists.
+- The last atomically published totals are `120` complete Base parents and
+  `240` Base branches: `59` preserved V3 parents plus `61` V8 suffix parents.
+  Per-task Base classifications currently are: `PRIMARY-0 = 2F/28S`,
+  `PRIMARY-1 = 30F/0S`, `PRIMARY-2 = 30F/0S`, `PRIMARY-3 = 6F/4S`, and
+  `RESERVE-0 = 20F/0S`.
+- `PRIMARY-3` is the only currently eligible task under the frozen `6F/2S`
+  rule. `PRIMARY-0/1/2` are ineligible; `RESERVE-0` is unfinished and has no
+  success control. Candidate execution/outcome read remain `0/0`, formal
+  branches remain `0`, and automatic retry remains `false`.
+- This interruption leaves the strict OFG selection/completion gate unsealed;
+  no scientific Candidate result may be inferred from it. Any continuation
+  requires explicit authorization and a fresh versioned recovery root while
+  preserving this partial V8现场 and all prior roots.
+
+---
+
+### 2026-08-07 — C3G paper-progress assessment after OFG V8 interruption
+
+**Task ID:** `C3G-PAPER-PROGRESS-ASSESSMENT-20260807-01`
+**Current status:** `TASK_LOCAL_OPPORTUNITY_ESTABLISHED_STRICT_ZERO_SHOT_GENERALIZATION_UNSUPPORTED`
+
+- The completed P1-R6 formal evidence is scientifically usable for a
+  task-local/parent-conditioned opportunity claim: `432/432` branches were
+  independently validated; Base was `9/18`, Oracle@8 `18/18`, and the best
+  safe fixed candidate was `16/18` with Rescue `7` and Harm `0`. This does not
+  establish cross-task generalization or a universally effective selector.
+- The frozen OFG Base-only screen provides the current external-validity
+  evidence: `PRIMARY-0 = 2F/28S`, `PRIMARY-1 = 30F/0S`, `PRIMARY-2 = 30F/0S`,
+  `PRIMARY-3 = 6F/4S`, and the unfinished `RESERVE-0 = 20F/0S`. Only
+  `PRIMARY-3` is eligible under the frozen `6F/2S` task gate; Candidate was
+  never executed, so no rescue or harm claim is available for OFG.
+- Under the frozen selection implementation, three failed primary tasks can
+  receive at most two reserve replacements, while the support gate requires
+  four eligible tasks. Therefore the strict four-task OFG cohort is already
+  structurally unattainable from the observed primary outcomes; finishing the
+  interrupted reserve screen can seal the audit but cannot turn this route
+  into a positive four-task zero-shot result.
+- Paper-readiness judgment: high internal reproducibility and a credible
+  task-local recovery opportunity, but the main cross-task/zero-shot claim is
+  unsupported and the information-identifiability line (B3/OETA) has no new
+  scientific outcome. The current route is not Q2+ submission-ready; the
+  defensible fallback is a narrower technical/negative study unless a separate
+  adaptation/generalization protocol is executed.
+- Recommended scientific direction is a separate protocol, not a silent reuse
+  of the old success library on held-out tasks: construct a source-task library
+  offline, keep held-out task outcomes out of library construction, and compare
+  frozen transfer, source-only trajectory transfer, few-shot target adaptation,
+  and an oracle on held-out tasks. This must not be merged with the strict
+  zero-shot OFG claim.
+
+---
+
+### 2026-08-07 — Generator generalization validation design recommendation
+
+**Task ID:** `C3G-GENERATOR-GENERALIZATION-DESIGN-20260807-01`
+**Current status:** `DESIGN_RECOMMENDED_NOT_AUTHORIZED_NOT_EXECUTED`
+
+- Current evidence separates three claims. Generator V1 has only same-task
+  utility evidence (`2/4` rescued parents in its 96-branch development gate)
+  and is not a cross-task method. EQCRG has cross-task executability evidence
+  (`K_eff=7` on each of three tasks) but the six-parent B2 utility pilot observed
+  Base=Oracle@8=`4/6` and non-Base Rescue=`0/6`; this is a small-sample futility
+  warning, not proof of universal uselessness. OFG executed no Candidate.
+- The recommended primary research question is whether a Generator frozen from
+  source-task successful trajectories can produce useful K8 recovery coverage
+  on held-out target tasks without any target-task trajectory or outcome.
+  Target instruction, role-resolved object geometry, current parent observation,
+  and frozen source library are allowed; target demonstrations, target outcomes,
+  and outcome-guided candidate changes are prohibited in the zero-shot arm.
+- Generator coverage must be tested before Selector quality. The primary
+  estimand is task-stratified `Oracle@8 - Base` on fresh held-out parents;
+  executability/witness rate, realized `K_eff`, conditional Rescue, Harm on
+  Base-success parents, and action rejection are secondary. Required equal-K
+  controls are geometry-only EQCRG, source-only trajectory transfer, a
+  role-shuffled/source-label-shuffled negative control, and a target-library
+  upper bound built from demonstrations disjoint from evaluation parents.
+- Use leave-one-task-out source/target splits and retain every preregistered
+  target task in the natural paired Base-versus-Generator analysis. Do not
+  require every task to yield a post-selected `6F/2S` cohort; that gate confounds
+  Generator utility with Base prevalence. Conditional Rescue/Harm remains
+  task-stratified where the relevant Base parent type exists.
+- If source-only zero-shot transfer is weak, run a separately frozen adaptation
+  curve with `0/1/2/4` target-task successful demonstrations and a full
+  target-library upper bound, all evaluated on disjoint held-out parents. Let
+  `rho_s=(Oracle_s-Oracle_0)/(Oracle_full-Oracle_0)` quantify how much of the
+  target-library gap is recovered by `s` demonstrations.
+- Decision rule: strong source-only performance supports zero-shot Generator
+  generalization; rapid recovery by `1-4` demonstrations supports a few-shot
+  adaptation claim and does not require a full new library per task; improvement
+  only with the full target library means the Generator is task-specific; failure
+  even with the target-library upper bound falsifies the current Generator family
+  and should stop Selector/OETA/B3 spending for this route.
+- This is a recommendation only. No task registry, Generator, library, threshold,
+  simulator, provider, Candidate, Selector, B3, OETA, or formal experiment was
+  modified or started.
+
+---
+
+### 2026-08-07 — Plain-language Generator/world-frame clarification
+
+**Task ID:** `C3G-GENERATOR-WORLD-FRAME-CLARIFICATION-20260807-01`
+**Current status:** `READ_ONLY_EXPLANATION_TASK_CLASS_TEMPLATES_PROPOSED_NOT_RUN`
+
+- Generator V1 should be understood as a task-specific successful-motion
+  recipe, not a universal trajectory. F5's world-frame experiment was a
+  same-task matched control: Full/OC/World/Blind/Hold stable rescue parents were
+  `2/2/2/1/0`; OC and World had equal parent coverage, so it did not prove
+  object-centric representation superior to world-frame replay and did not test
+  new-task transfer.
+- A defensible generalization hypothesis is to transfer normalized,
+  object-role/event schemas (for example top-grasp, side-contact, lateral-slip
+  correction) rather than copy raw world-frame trajectories. Task classes must
+  be frozen from source geometry/failure factors before held-out target outcomes;
+  target classes with unseen contact topology should be marked out-of-support,
+  not silently forced into a source template.
+- Each new task therefore does not automatically need a full new success library:
+  a covered class can use a source template, an unfamiliar but related class can
+  use a small disjoint adaptation set, and a genuinely new class may require a
+  new library or an abstention. This is a transfer/adaptation distinction, not
+  a way to relabel task-specific success as zero-shot generalization.
+- OFG means Opportunity/Futility Gate. It is an inexpensive Base-only
+  pre-screen: on each new task it checks whether there are enough Base failures
+  to rescue and Base successes to measure harm. It does not run Generator or
+  Candidate and cannot by itself say the Generator works or fails.
+- The proposed next experiment is a held-out class split comparing
+  world-frame replay, object-centric schema transfer, EQCRG geometry-only,
+  source-library transfer, and a disjoint target-library upper bound. Primary
+  outputs are candidate executability/coverage and per-task rescue opportunity;
+  Selector and online adaptation are separate later questions.
+
+---
+
+### 2026-08-07 — Ordered post-OFG Generator experiment roadmap
+
+**Task ID:** `C3G-POST-OFG-GENERATOR-ROADMAP-20260807-01`
+**Current status:** `ORDERED_ROADMAP_RECOMMENDED_NOT_AUTHORIZED_NOT_EXECUTED`
+
+- Task 0 is a read-only OFG structural-stop audit: preserve the interrupted V8
+  root, validate the `120` published parents, and record that three failed
+  primaries plus at most two reserves cannot form the frozen four-task cohort.
+  This closes the old zero-shot route without Candidate execution or claiming a
+  Generator result.
+- Big Task G1 is a source-library support audit. Inventory every successful
+  trajectory/template by source task, object role, contact topology, recovery
+  phase and failure geometry. If the existing library is only task5 row0/row4,
+  it cannot define a multi-task generalized template; collect additional source
+  successes before any held-out target test.
+- Big Task G2 is outcome-blind class/template construction. Freeze physical
+  classes from source metadata rather than target outcomes, produce matched
+  world-frame and object-centric schemas plus geometry-only EQCRG, quotient
+  realized duplicates, and require exact producer-consumer runtime witnesses.
+- Big Task G3 is the first scientific Generator test: use at least four
+  preregistered held-out target tasks, no target demonstrations/outcomes, fresh
+  evaluation parents, and equal K8 budgets for world-frame, object-centric
+  source-template and EQCRG families with shared Base. Run power analysis before
+  fixing parent/repeat counts. Primary evidence is task-level Oracle@8-Base and
+  source-template versus world-frame coverage; Selector is excluded.
+- Big Task G4 is conditional adaptation. Only if the zero-shot arm is weak but a
+  disjoint target-library upper bound is positive, execute a frozen `0/1/2/4`
+  demonstration curve on held-out parents. This determines whether no new
+  library, a small adaptation set, or a full task-specific library is required.
+- Big Task G5 is conditional support-aware safety. Only after Generator coverage
+  is positive, test an outcome-blind in-support detector and abstention against
+  always-intervene and Base. A new Selector is considered only when a material
+  Oracle-versus-safe-fixed gap and cross-task ranking reversals remain.
+- Big Task G6 is the Q2+ confirmatory study: expand a passed design to at least
+  six to eight held-out target tasks across multiple physical classes, use fresh
+  parents and task-level inference, then independently validate and audit claims.
+  B3 and OETA formal remain lower priority until G3 passes.
+- Immediate recommended small task is G1-A: a simulator-free, outcome-read-only
+  source-library inventory and support matrix. No experiment, protocol, task,
+  Generator, Selector, B3 or OETA process was modified or started by this plan.
+
+---
+
+### 2026-08-07 — Task 0 OFG structural-stop audit completed
+
+**Task ID:** `C3G-OFG-R1-STRUCTURAL-STOP-AUDIT-ATTEMPT-2`
+**Current status:** `OFG_STRUCTURAL_STOP_AUDIT_PASS_T2_NOT_AUTHORIZED`
+
+- A fresh simulator-free audit was independently executed after preserving the
+  attempt-1 import failure. The audit artifact is
+  `outputs/c3g_ofg_r1_v1/t1_structural_stop_audit_attempt2/OFG_STRUCTURAL_STOP_AUDIT.json`
+  (SHA256
+  `e15acd94047bca355e22729f5bdc01e4b7ec862662c3efbdefab9ab53403074b`).
+- All `120` published Base parents and `240` Base branches passed record-hash,
+  manifest-file-hash, frozen registry identity, frozen task-order identity,
+  two-repeat completeness, and no-Candidate checks. The roots contain `59` V3
+  parents and `61` V8 suffix parents.
+- The interrupted `OFG-RESERVE-0-E10.tmp` was read-only snapshotted before and
+  after the audit. Its two original files and metadata were unchanged; no
+  complete record or manifest was present and the coordinate remains excluded.
+- Per-task counts are `PRIMARY-0=2F/28S`, `PRIMARY-1=30F/0S`,
+  `PRIMARY-2=30F/0S`, `PRIMARY-3=6F/4S`, `RESERVE-0=20F/0S`, and
+  `RESERVE-1=0F/0S`. Only `PRIMARY-3` is eligible under frozen `6F/2S`.
+  The structural proof is
+  `1 eligible primary + min(3 failed primary, 2 reserves) = 3 < 4 required`.
+- Runner process snapshot was empty. Simulator start, provider requests,
+  Candidate executions, Candidate outcome reads, and formal branches remain
+  zero; automatic retry remains false. This closes the old OFG route without
+  any scientific Generator claim.
+
+---
+
+---
+
+### 2026-08-07 — OFG structural-stop audit attempt 1 preflight failure
+
+**Task ID:** `C3G-OFG-R1-STRUCTURAL-STOP-AUDIT-ATTEMPT-1`
+**Current status:** `OFG_STRUCTURAL_STOP_AUDIT_PREFLIGHT_IMPORT_FAILURE_NO_AUTOMATIC_RETRY`
+
+- The independently versioned read-only auditor was materialized at
+  `scripts/audit_c3g_ofg_r1_structural_stop.py` with SHA256
+  `e0934b58d54902e10d28faaeb45469cc69ae1cb22b5b7b7e021640c4bb7ccb71`.
+  It is designed to recompute record/manifest hashes for all complete parents,
+  validate frozen registry/order identities, snapshot `OFG-RESERVE-0-E10.tmp`
+  before and after the audit, and prove the frozen four-task structural stop.
+- Attempt 1 stopped during Python import preflight with
+  `ModuleNotFoundError: No module named 'c3g'`. The process resolved the script
+  through `/home/__compress_data/yixiuhong/C3G`, while the package root was not
+  on the module search path. The failure occurred before parent traversal and
+  before publication of a scientific audit artifact.
+- Simulator starts, provider requests, Candidate executions, Candidate outcome
+  reads, and formal branches were all `0`. No B3, OETA formal, Selector, or new
+  experiment was started. `OFG-RESERVE-0-E10.tmp` still contains only its two
+  original files with unchanged timestamps; no V8 parent was modified.
+- Failure artifact:
+  `outputs/c3g_ofg_r1_v1/t1_structural_stop_audit_attempt1/OFG_STRUCTURAL_STOP_AUDIT_PREFLIGHT_FAILURE.json`.
+  Automatic retry is `false`; Task 0 remains incomplete. A versioned import-path
+  compatibility recovery and a single fresh audit attempt require explicit
+  authorization before G1 begins.
+
+---
+
+### 2026-08-07 — G1 Generator library support audit completed
+
+**Task ID:** `C3G-G1-GENERATOR-LIBRARY-SUPPORT-AUDIT-20260807-01`
+**Current status:** `G1_LIBRARY_SUPPORT_AUDIT_PASS_TASK5_ONLY_NO_GENERALIZED_TEMPLATE`
+
+- The simulator-free audit artifact is
+  `outputs/c3g_g1_generator_library_support_audit/G1_GENERATOR_LIBRARY_SUPPORT_AUDIT.json`
+  (SHA256
+  `508e95b1605e842a1e5ec3d938a6777e0c585b856756f1658a1c9f72a1b5c5c4`).
+- The successful trajectory library has exactly one source task:
+  `libero_spatial_swap/task5`, instruction “pick up the black bowl on the
+  ramekin and place it on the plate”, target relation `on`, source support
+  `glazed_rim_porcelain_ramekin_1`, goal support `plate_1`, with rows `0` and
+  `4` and three exact repeats per row. The two canonical templates differ in
+  gripper/contact ordering (`OPEN_CONTACT_THEN_CLOSE` and
+  `PRECLOSE_THEN_CONTACT`), but both support only that same task.
+- No template explicitly declares a portable `top-grasp` or `side-contact`
+  class. Both contain the same pregrasp, alignment, contact, stable-grasp,
+  initial-lift, and handoff phases. Task5 development failures include
+  `NO_CONTACT` (rows 1, 3, 5) and `FAILED_GRASP` (row 2); these are failure
+  labels, not additional successful-library support.
+- World-frame and object-centric F5 families are same-task matched controls;
+  each rescued two task5 parents and neither supplies a second source task.
+  EQCRG is an outcome-blind seven-operator geometry compiler, not a success
+  trajectory library. Its static prefix witness covers three task identities,
+  but the direct cross-task semantic audit passes only P2T0 and rejects P2T1/P2T2
+  because of task5-specific object/tracker bindings and missing role compiler.
+- Therefore `generalized_class_count=0`: no physical category is supported by
+  at least two distinct source tasks plus a held-out target. G3 zero-shot
+  Generator execution is not yet scientifically admissible. G2 must register
+  the mechanism classes and mark unsupported classes explicitly, followed by
+  source-task expansion before the held-out experiment.
+- G1 used no simulator, provider, Candidate execution, outcome read, or retry.
+
+---
+
+### 2026-08-07 — G2 outcome-blind recovery class/template registry completed
+
+**Task ID:** `C3G-G2-RECOVERY-CLASS-TEMPLATE-REGISTRY-20260807-01`
+**Current status:** `G2_OUTCOME_BLIND_CLASS_TEMPLATE_REGISTRY_PASS_SOURCE_EXPANSION_REQUIRED`
+
+- The registry artifact is
+  `outputs/c3g_g2_recovery_class_template_registry/G2_RECOVERY_CLASS_TEMPLATE_REGISTRY.json`
+  (SHA256
+  `f3b753195876b2beaa0445e677ab3981255da826dfff6989adb5dbe29a9576f4`).
+- Eight physical mechanism classes were registered without target outcomes:
+  `CONTACT_ORDER`, `DEPTH_OFFSET`, `WRIST_ORIENTATION_OFFSET`,
+  `LATERAL_OFFSET`, `TOP_GRASP_APPROACH`, `SIDE_CONTACT`,
+  `SOURCE_SUPPORT_CHANGE`, and `GOAL_SUPPORT_CHANGE`. Every class has an
+  explicit support state; none is labeled generalized.
+- Three equal-budget K8 families are frozen at the registry level: shared Base
+  plus seven World-frame candidates, shared Base plus seven Object-centric
+  source-template candidates, and shared Base plus the seven EQCRG operators.
+  This is a static template contract only; no Candidate was executed.
+- `CONTACT_ORDER`, `SOURCE_SUPPORT_CHANGE`, and `GOAL_SUPPORT_CHANGE` have only
+  one source task (task5). Depth, yaw, lateral, and top-grasp classes currently
+  have geometry operators but no multi-task successful-trajectory support.
+  `SIDE_CONTACT` is unsupported and must abstain rather than borrow a task5
+  template.
+- G3 remains blocked: it requires at least four source tasks, while G1 found
+  one. At least three additional source tasks and a disjoint held-out target
+  split must be frozen before zero-shot execution. G4 remains unauthorized.
+- G2 used no simulator, provider, target outcome, Candidate execution, or retry.
+
+---
+
+### 2026-08-07 — G3 split/power preflight attempt 1 failed closed
+
+**Task ID:** `C3G-G3-SPLIT-POWER-PREFLIGHT-ATTEMPT-1`
+**Current status:** `G3_SPLIT_POWER_PREFLIGHT_FAIL_CLOSED_PRIOR_STATIC_REFERENCES_REQUIRE_CLASSIFICATION`
+
+- Attempt 1 proposed four source and four disjoint held-out target tasks and
+  verified the core workload arithmetic (`1408` branches for shared Base plus
+  three K8 families; `1856` with a full shuffled K8 control). It did not start
+  source collection, target simulation, provider calls, or Candidate execution.
+- The fail-closed check required zero historical references to each target task.
+  All four targets appeared in five preserved F2-T1 position-task transplant
+  artifacts, so the zero-reference check failed. Read-only diagnosis found these
+  are task-definition/environment identity audits with `policy_called=false`,
+  `candidate_generated=false`, and no rollout outcome; they are not scientific
+  target outcome exposure, but attempt 1 did not distinguish the two classes.
+- Failure artifact:
+  `outputs/c3g_g3_zero_shot_preflight/G3_SOURCE_HELDOUT_SPLIT_AND_POWER_PREFLIGHT.json`
+  (SHA256
+  `888e6efa62bea4b69cc52ccd380d879cd39f08a3cd635a80a9c4637845a69629`).
+  The artifact is preserved. A versioned preflight may accept exact identity-only
+  references while continuing to require zero Base/Candidate outcome references.
+
+---
+
+### 2026-08-07 — G3 split/power preflight attempt 2 passed
+
+**Task ID:** `C3G-G3-SPLIT-POWER-PREFLIGHT-ATTEMPT-2`
+**Current status:** `G3_SPLIT_POWER_PREFLIGHT_V2_PASS_SOURCE_COLLECTION_REQUIRED_NOT_EXECUTED`
+
+- The versioned attempt-2 artifact is
+  `outputs/c3g_g3_zero_shot_preflight/attempt2/G3_SOURCE_HELDOUT_SPLIT_AND_POWER_PREFLIGHT_V2.json`
+  (SHA256
+  `fc976e311efcba6044b4c58c304217b7adf62bac3dde9a77bb92ff927877fa68`).
+  The attempt-1 failure artifact remains byte-exact at SHA256
+  `888e6efa62bea4b69cc52ccd380d879cd39f08a3cd635a80a9c4637845a69629`.
+- Attempt 2 freezes four source tasks and four disjoint held-out target tasks.
+  The five historical references shared by all targets are accepted only as
+  exact-hash F2-T1 task/environment identity authorities. Every authority has
+  `policy_called=false`, `candidate_generated=false`, no loaded local policy,
+  no trained selector/critic, and zero Base/Candidate rollout-outcome fields.
+  Any reference outside this five-file hash allowlist fails closed.
+- The held-out analysis partition is explicit: spatial task6, spatial task7,
+  and goal task8 are the positive zero-shot pilot partition; goal task3 contains
+  unsupported `SIDE_CONTACT` and is an out-of-support abstention challenge. It
+  must not be counted as positive transfer evidence.
+- The provisional workload remains `1408` branches for shared Base plus three
+  seven-arm non-Base K8 families and `1856` with the full shuffled K8 negative
+  control. Four targets are pilot-only (`minimum two-sided sign-test p=0.125`),
+  and the parent count is not yet formally locked.
+- Independent validation artifact:
+  `outputs/c3g_g3_zero_shot_preflight/attempt2/G3_SOURCE_HELDOUT_SPLIT_AND_POWER_PREFLIGHT_V2_INDEPENDENT_VALIDATION.json`
+  (SHA256
+  `e757d175c0a5566916223404cf0a407ab3e2315e517449d594027c030a6258d2`),
+  with `22/22 PASS`. It independently rescanned historical references, recomputed
+  artifact/input/asset/authority hashes, verified split roles and workload
+  arithmetic, and confirmed all downstream gates remain closed.
+- This task started no simulator, provider, Base rollout, Candidate, Selector,
+  B3, OETA formal, or G4 process and read zero target outcome fields. Automatic
+  retry remains false. The next authorized sequence item is source-library
+  expansion and independent source identity/stability validation; G3 Candidate
+  execution remains blocked.
+
+---
+
+### 2026-08-07 — G3 source-library expansion pre-registration passed
+
+**Task ID:** `C3G-G3-SOURCE-LIBRARY-EXPANSION-PREREGISTRATION-20260807-01`
+**Current status:** `G3_SOURCE_LIBRARY_EXPANSION_PROTOCOL_PASS_TASK3_BASE_COLLECTION_READY`
+
+- The frozen protocol is
+  `outputs/c3g_g3_source_library_expansion/preregistration/G3_SOURCE_LIBRARY_EXPANSION_PROTOCOL.json`
+  (SHA256
+  `f4cca33b8fdeebae8746945f23a3022026018ad1ef849594f4a5c543386d3b6f`).
+  The one-time authorization is
+  `outputs/c3g_g3_source_library_expansion/preregistration/G3_SOURCE_LIBRARY_EXPANSION_AUTHORIZATION.json`
+  (SHA256
+  `7142f80a6455130fc98062850119704a37db32fc5eba3316ccbbc8631c91a117`).
+- Existing source support is frozen and independently rechecked: task5 uses
+  row0/row4 with three exact repeats each; task2 uses the first two stable
+  successes in frozen task-local order (`OFG-PRIMARY-0-E20`, `E29`); task4 uses
+  (`OFG-PRIMARY-3-E29`, `E21`). All selected OFG parents have exact manifests,
+  stable Base repeats, and zero Candidate execution/outcome reads.
+- Task3 (`libero_spatial_swap/task3`) is the only source task requiring new
+  collection. Its 30 coordinates are frozen by the original OFG task-local
+  order. The Base-only runner executes two repeats per parent, stops after two
+  stable successes, and fails source support closed after exhausting 30 rows if
+  fewer than two stable successes are obtained. No Candidate, target outcome,
+  parameter tuning, substitution, or automatic retry is allowed.
+- Independent validation artifact:
+  `outputs/c3g_g3_source_library_expansion/preregistration/G3_SOURCE_LIBRARY_EXPANSION_INDEPENDENT_VALIDATION.json`
+  (SHA256
+  `625bfbb6552aeeea1f68acfb857a076dd3d4a0825487911457f4ee72d086a838`),
+  `14/14 PASS`. Execution root remains fresh; simulator/provider counts are 0
+  for this pre-registration task. The next step is the single authorized task3
+  Base-only source collection.
+
+---
+
+### 2026-08-07 — G3 task3 source collection attempt 1 failed at import preflight
+
+**Task ID:** `C3G-G3-SOURCE-TASK3-BASE-COLLECTION-ATTEMPT-1`
+**Current status:** `G3_SOURCE_TASK3_BASE_COLLECTION_PREFLIGHT_IMPORT_FAILURE_NO_AUTOMATIC_RETRY`
+
+- The one authorized task3 Base-only source collection command stopped before
+  protocol read, provider health, simulator creation, or any rollout with
+  `ModuleNotFoundError: No module named 'c3g'`.
+- Failure artifact:
+  `outputs/c3g_g3_source_library_expansion/task3_base_collection_v1/G3_TASK3_BASE_COLLECTION_FAILURE.json`.
+  The runner SHA256 is
+  `7bf7e4b982b923c7820fce14b1cc17a7d0202b1a6c32ca0f581ccb745b8f4b0b` and the
+  authorization SHA256 remains
+  `7142f80a6455130fc98062850119704a37db32fc5eba3316ccbbc8631c91a117`.
+- Execution boundary is all zero: simulator starts `0`, provider requests `0`,
+  completed parents `0`, Candidate executions/outcome reads `0`, target outcome
+  fields read `0`. No output parent was created and no existing source or OFG
+  artifact was modified.
+- This is an infrastructure failure, not evidence that task3 lacks stable
+  successes. Automatic retry remains false. Any import-path compatibility
+  recovery and a new fresh task3 root require explicit recovery authorization;
+  source-library support, template freezing, G3 Candidate, G4, G5, G6, B3,
+  OETA formal, and Selector remain blocked.
+
+---
+
+### 2026-08-07 — G3 task3 Base collection V2 import recovery validated
+
+**Task ID:** `C3G-G3-SOURCE-TASK3-BASE-COLLECTION-V2-IMPORT-RECOVERY`
+**Current status:** `PASS_TASK3_BASE_V2_READY_NOT_EXECUTED`
+
+- The versioned V2 wrapper adds only the repository root to `sys.path` before
+  loading the byte-exact V1 runner and rebinds output files to the fresh root
+  `outputs/c3g_g3_source_library_expansion/task3_base_collection_v2`. The V1
+  runner remains unchanged at SHA256
+  `7bf7e4b982b923c7820fce14b1cc17a7d0202b1a6c32ca0f581ccb745b8f4b0b`.
+- V2 recovery runner:
+  `scripts/run_c3g_g3_source_library_task3_base_v2.py` (SHA256
+  `7f9bd074a75f752a3801bacc42cddcccd6447195d30383f2e52100a975c3405f`).
+  Recovery authorization:
+  `outputs/c3g_g3_source_library_expansion/preregistration/G3_SOURCE_LIBRARY_TASK3_BASE_V2_AUTHORIZATION.json`
+  (SHA256
+  `9dd98dc40d2a21b15436bc899c702b2b4775e76359b2fba251de1d5e8cdea877`).
+- Independent validation artifact:
+  `outputs/c3g_g3_source_library_expansion/preregistration/G3_SOURCE_LIBRARY_TASK3_BASE_V2_INDEPENDENT_VALIDATION.json`
+  (SHA256
+  `a386d9b1df8e0a304c58fd869c42b29fc18d089814740cda63ffcebb06ee5289`),
+  `16/16 PASS`. The validator imported the frozen V1 module after the exact
+  path insertion and independently confirmed the V2 root remains fresh.
+- Original protocol SHA256
+  `f4cca33b8fdeebae8746945f23a3022026018ad1ef849594f4a5c543386d3b6f`,
+  30-row order, two repeats per parent, stop after two stable successes,
+  thresholds, success definition, Candidate prohibition, target-outcome
+  prohibition, and `automatic_retry=false` are unchanged. V1 failure artifact
+  remains exact at SHA256
+  `851a50e40e8fa2623e3ba098bf361b9a512e7764e68240e446a4fae46a5a8c61`.
+- This recovery validation used no provider or simulator and did not execute a
+  Base parent. The next action is the one authorized V2 Base-only collection.
+
+---
+
+### 2026-08-07 — G3 task3 Base collection V2 stopped at simulator dependency import
+
+**Task ID:** `C3G-G3-SOURCE-TASK3-BASE-COLLECTION-V2-ATTEMPT-1`
+**Current status:** `G3_SOURCE_TASK3_BASE_COLLECTION_INFRASTRUCTURE_HARD_STOP_LIBERO_IMPORT_NO_AUTOMATIC_RETRY`
+
+- The V2 wrapper successfully passed its import-path recovery and completed the
+  frozen provider preflight (`health=3`, identity exact, fixed probe exact).
+  The first source coordinate was `OFG-RESERVE-1-E24`, but simulator adapter
+  reset stopped at `from libero.libero.envs import OffScreenRenderEnv` with
+  `ModuleNotFoundError: No module named 'libero'`.
+- Failure artifact:
+  `outputs/c3g_g3_source_library_expansion/task3_base_collection_v2/G3_TASK3_BASE_COLLECTION_FAILURE.json`
+  (SHA256
+  `b79fecb9e91e6be09740bb6588ba261708f0ae7510e43d039490619f3c72e2c5`).
+  V2 T0 records three provider preflight requests and zero simulator resets;
+  Candidate executions, Candidate outcome reads, target outcome fields and
+  completed parents are all zero.
+- The fresh root contains only T0, the failure artifact, and the preserved
+  partial directory `screened_parents/OFG-RESERVE-1-E24.tmp`; no complete parent
+  record or manifest was published. The partial directory is retained as
+  failure evidence. The earlier V1 import failure remains unchanged at SHA256
+  `851a50e40e8fa2623e3ba098bf361b9a512e7764e68240e446a4fae46a5a8c61`.
+- This is an infrastructure failure, not a task3 source-success result. No
+  automatic retry, environment substitution, dependency installation, or
+  protocol modification was performed. A new explicit recovery authorization
+  is required before any further task3 collection; template freezing, G3
+  Candidate, G4, G5, G6, B3, OETA formal and Selector remain blocked.
+
+---
+
+### 2026-08-07 — Current experiment status snapshot after task3 V2 infrastructure stop
+
+**Task ID:** `C3G-STATUS-SNAPSHOT-20260807-01`  
+**Current status:** `G3_TASK3_CANONICAL_LIBERO_RUNTIME_V3_AUTHORIZED_NOT_RUN`
+
+This section is an additive status snapshot. All earlier records and failure
+artifacts remain authoritative and unchanged.
+
+#### Completed and independently checked
+
+- OFG-R1 structural-stop audit is archived: 120 Base parents and 240 Base
+  branches were read-only checked; the four-task cohort could not be formed.
+  Artifact SHA256:
+  `e15acd94047bca355e22729f5bdc01e4b7ec862662c3efbdefab9ab53403074b`.
+- G1 generator-library support audit is complete. The usable success library
+  is still task-local (`libero_spatial_swap/task5`, row0/row4); no generalized
+  trajectory class supported by two source tasks has been established.
+  Artifact SHA256:
+  `508e95b1605e842a1e5ec3d938a6777e0c585b856756f1658a1c9f72a1b5c5c4`.
+- G2 outcome-blind recovery-class/template registry is complete. Eight
+  mechanism classes and three equal-budget K8 template families are registered;
+  no class is labeled generalized, and `SIDE_CONTACT` is unsupported/abstain.
+  Artifact SHA256:
+  `f3b753195876b2beaa0445e677ab3981255da826dfff6989adb5dbe29a9576f4`.
+- G3 held-out split/power preflight attempt-2 passed independent validation
+  (`22/22 PASS`). Four source tasks and four disjoint held-out target tasks are
+  frozen. The three in-support pilot targets are spatial task6, spatial task7,
+  and goal task8; goal task3 is an out-of-support `SIDE_CONTACT` abstention
+  challenge and cannot count as positive transfer evidence. Planned workload is
+  1408 branches, or 1856 including the shuffled control.
+  Main artifact SHA256:
+  `fc976e311efcba6044b4c58c304217b7adf62bac3dde9a77bb92ff927877fa68`;
+  independent validation SHA256:
+  `e757d175c0a5566916223404cf0a407ab3e2315e517449d594027c030a6258d2`.
+- G3 source-library expansion pre-registration passed independent validation
+  (`14/14 PASS`). Existing source support is frozen for task5, task2, and task4;
+  task3 requires one bounded Base-only collection for two stable successes.
+  Protocol SHA256:
+  `f4cca33b8fdeebae8746945f23a3022026018ad1ef849594f4a5c543386d3b6f`;
+  authorization SHA256:
+  `7142f80a6455130fc98062850119704a37db32fc5eba3316ccbbc8631c91a117`.
+
+#### Task3 source-library collection state
+
+- V1 failed before protocol execution because `c3g` was not importable;
+  failure artifact SHA256:
+  `851a50e40e8fa2623e3ba098bf361b9a512e7764e68240e446a4fae46a5a8c61`.
+- V2 import-path recovery was independently validated (`16/16 PASS`) and then
+  executed once. Provider preflight passed, but the first frozen coordinate
+  (`OFG-RESERVE-1-E24`) stopped during simulator reset with
+  `ModuleNotFoundError: No module named 'libero'`. Failure artifact SHA256:
+  `b79fecb9e91e6be09740bb6588ba261708f0ae7510e43d039490619f3c72e2c5`.
+  Execution counts were: provider preflight requests `3`, simulator resets
+  `0`, completed parents `0`, Candidate executions `0`, target outcome reads
+  `0`. The partial `.tmp` parent directory is retained.
+- The latest user authorization is limited to **one fresh V3 canonical-LIBERO
+  runtime recovery**: use only the frozen canonical Python/runtime, do not
+  install dependencies, and do not change protocol, order, thresholds, success
+  definition, or retry behavior. This authorization is
+  `AUTHORIZED_NOT_RUN`; no V3 runner, authorization artifact, root, or
+  execution result exists yet.
+
+#### Scientific interpretation and gates
+
+- The Generator currently has only task-local utility evidence. Cross-task
+  zero-shot generalization is **not established** and must not be claimed.
+- G3 source support is incomplete because task3 has not yielded two stable
+  Base successes. Therefore G3 Candidate execution and all downstream
+  generalization claims remain closed.
+- G4, G5, G6, new Selector work, B3 formal (`0/1296`), and OETA formal remain
+  not started/blocked. No runner or supervisor is currently running.
+- No scientific outcome fields were read in the G1/G2/G3 preparation or task3
+  infrastructure attempts. No automatic retry, dependency installation,
+  protocol change, task reorder, threshold change, Candidate launch, B3 launch,
+  or OETA formal launch occurred.
+
+#### Frozen next sequence
+
+1. Execute the single authorized fresh V3 canonical-LIBERO runtime recovery for
+   task3 Base-only source collection.
+2. On any infrastructure failure, stop immediately, preserve the fresh root and
+   failure artifact, and append the failure to this file; do not retry.
+3. Only after task3 source support is obtained (or fails closed after the frozen
+   30-row exhaustion) perform independent source-library identity/stability
+   validation.
+4. Only after G3 source and split gates pass may the pre-registered G3
+   Base/Candidate/held-out evaluation be considered. B3, OETA formal, and a new
+   Selector remain closed until that gate is explicitly passed and separately
+   authorized.
+
+---
+
+### 2026-08-07 — Expert-review integration and corrected continuation plan
+
+**Task ID:** `C3G-EXPERT-REVIEW-INTEGRATION-20260807-01`  
+**Current status:** `PLANNING_ONLY_NO_NEW_EXECUTION`
+
+This is a planning record only. It introduces no scientific outcome, does not
+alter any frozen protocol, and does not authorize a runner.
+
+#### Corrected interpretation of the current paper evidence
+
+- The strongest positive result is the frozen same-cohort recovery result:
+  Base `22/54` (`40.74%`) versus frozen Candidate 2 `43/54` (`79.63%`), with
+  Oracle@8 `54/54` (`100%`). This is evidence that short-horizon recovery
+  opportunity exists under the tested perturbation protocol; it is not yet
+  evidence for cross-task Generator generalization.
+- The result is repeat-stable at `432/432` parent-arm cells and passed the
+  published independent validation gates. C1 `51/54` is post-S4 exploratory
+  and must not replace the prospective C2 result as the primary claim.
+- Three prospective Selector routes failed to beat the fixed arm. F4/F5 also
+  found no task5-specific incremental rescue attributable to the trajectory
+  graph or object-centric representation (`UniqueGraphRescue=0`; geometry-only
+  matched the full graph in the audited task5 comparison). These are useful
+  negative/mechanistic findings, but they do not by themselves prove that all
+  cross-task recovery is impossible.
+- G1 found `generalized_class_count=0`; G3 held-out Candidate execution has
+  not begun. Therefore the claim “Generator has cross-task zero-shot
+  generalization” remains unsupported.
+
+#### Tasks explicitly corrected or deprioritized
+
+- **Do not start B3 formal 1296.** Its parent gate is blocked at `52/54`; the
+  two failed parents are a physical parent-construction/stability problem, not
+  a Generator or Selector result, and B3 does not directly test the central
+  Generator hypothesis.
+- **Do not start OETA formal or another Selector search at this stage.** OETA
+  remains blocked at the closure gate, and the existing Selector evidence is
+  already a repeated prospective negative. Reopening either line requires a
+  separate scientific rationale and explicit authorization after the Generator
+  decision gate.
+- **Do not treat task3 V1/V2 failures as source-task scientific failures.** They
+  are infrastructure hard stops. The single canonical-LIBERO V3 recovery
+  remains `AUTHORIZED_NOT_RUN`.
+- **Do not copy the expert review’s suggested `goal task2/6/4` cohort directly
+  into G3.** The frozen G3 artifact defines source tasks as
+  `libero_spatial_swap/task2`, `task3`, `task4`, `task5`, and held-out targets as
+  spatial task6/task7 plus goal task3/task8. Any alternative reuse of historical
+  OFG parents must be a new pre-registered split amendment with disjointness,
+  role hashes, and independent validation before target outcomes are read.
+
+#### Correct continuation sequence
+
+**Big Task 0 — Offline evidence lock (no simulator)**
+
+1. Audit whether the S4/R6 candidate implementation reads privileged object pose
+   or target-state information at runtime. Publish a binary dependency result.
+2. Recompute the prospective Base/C2 table, paired effect size, confidence
+   interval, and exact McNemar test. Keep C1 `51/54` explicitly exploratory.
+3. Publish a class-by-source support matrix from G1/G2. A class is not
+   generalized unless supported by at least two distinct source tasks.
+
+**Big Task 1 — One bounded infrastructure gate**
+
+4. Run the already authorized fresh V3 canonical-LIBERO task3 Base-only
+   recovery. No dependency installation, protocol change, automatic retry,
+   Candidate launch, or target-outcome read is permitted.
+5. If V3 succeeds, independently validate source identity/stability and freeze
+   the four-source library. If V3 fails, preserve the root and stop; only then
+   request an explicit amendment deciding between a three-source pilot or
+   ending the Generator line.
+
+**Big Task 2 — Re-registered decisive held-out comparison**
+
+6. Before any target Candidate outcome is read, freeze a layered design that
+   reports Base, conditional Oracle@K, best fixed source-template arm, deployed
+   fixed arm plus abstention, equal-budget geometry-only EQCRG, and a
+   magnitude-matched shuffled/blind control.
+7. Keep target task6/task7/task8 as in-support pilot targets and goal task3 as
+   an out-of-support abstention challenge, unless a separately validated split
+   amendment is approved.
+8. Use parent-level paired analysis, task-stratified reporting, exact McNemar
+   tests with multiplicity control, risk difference/Wilson intervals, and
+   explicit Harm and abstention gates. Oracle@K is an opportunity upper bound,
+   never the deployed method result.
+
+**Big Task 3 — Go/no-go decision**
+
+9. Continue the Generator claim only if held-out conditional opportunity is
+   demonstrated and source-template beats equal-budget geometry-only by the
+   pre-registered effect threshold. If opportunity transfers but the library
+   does not add value, rewrite the method as bounded geometry-based recovery.
+10. If held-out opportunity itself is absent, stop the zero-shot line and report
+    task-local/few-shot adaptation only. If privileged information or Harm
+    violates the safety gate, stop deployment claims until corrected.
+
+**Big Task 4 — Optional adaptation study (conditional)**
+
+11. Only if the zero-shot line is negative but the project is retained, run a
+    separately named `k=0/1/2/4/full` in-task adaptation curve with disjoint
+    demonstrations and evaluation parents. Do not call this zero-shot
+    generalization.
+
+---
+
+### 2026-08-07 — Evidence-corrected closure estimate and publication-risk plan
+
+**Task ID:** `C3G-CLOSURE-ESTIMATE-20260807-01`  
+**Current status:** `PLANNING_ONLY_EVIDENCE_CORRECTED_NO_NEW_EXECUTION`
+
+This estimate is an inference from the frozen records and the observed S4
+throughput; it is not a scientific result and does not authorize execution.
+
+#### Corrections adopted from the evidence review
+
+- S4 `22/54 -> 43/54` is explicitly a single-task,
+  `libero_spatial_swap/task5`, injected-perturbation cohort.
+- The realized intervention is a fixed-duration bounded Cartesian offset plus
+  wrist-yaw prefix followed by frozen-policy continuation; unconsumed semantic
+  labels such as preclose/extra-hold/lift-scale are not claimed as executed
+  mechanisms.
+- Main-text candidate diversity must use tolerance-aware `K_eff=3/5/3`; the
+  exact-hash `K=7` count is an appendix contrast only.
+- Selector conclusion is “no reliable, cross-family/sign robust gain under the
+  registered observation interface”; it is not “every Selector is numerically
+  below C2,” because Structured V1 reached `44/54` versus C2 `43/54`.
+- Oracle@8=`54/54` is reported only as an upper bound under a candidate-axis /
+  injected-perturbation alignment; it is not general recovery evidence.
+
+#### Evidence-weighted progress estimate (not a branch-count percentage)
+
+- Within-task recovery phenomenon and repeat-stable S4 formal evidence:
+  `COMPLETE`.
+- G1/G2 library audit, class registry, and G3 split preflight:
+  `COMPLETE_FOR_DESIGN`.
+- Cross-task Generator utility: approximately `10–20%` complete; only split and
+  source-library preparation exist, with no held-out Candidate outcome.
+- Support-aware abstention: approximately `30–40%` complete; registry,
+  producer-consumer witnesses, and tolerance quotient exist, but held-out
+  abstention/Harm evidence is missing.
+- Revised, boundary-focused paper evidence: approximately `55–65%` complete.
+  Original “cross-task trajectory-library Generator” paper claim:
+  approximately `30–40%` complete and currently unsupported.
+
+#### Corrected task checklist
+
+1. **BT0-1 privileged dependency audit** — pending, global blocker, no simulator.
+2. **BT0-2 prospective statistics and C1 exploratory separation** — pending.
+3. **BT0-3 source-support matrix and tolerance-aware K_eff report** — pending.
+4. **BT0-4 offline F4/F5/M2 mechanism synthesis** — pending, no simulator.
+5. **ENV_SMOKE_PREFLIGHT amendment** — prepare and independently validate as a
+   new preflight gate; it does not modify the already frozen V3 execution rule.
+6. **Task3 canonical-runtime V3** — authorized, not run; one fresh attempt only.
+7. **Source-library freeze/validation or explicit three-source amendment** —
+   conditional on task3 V3.
+8. **G3 layered comparison preregistration** — must freeze Base, Oracle@K,
+   source-template, geometry-only, shuffled/blind, Harm, and abstention before
+   any target Candidate outcome is opened.
+9. **R-B natural-failure extension** — optional additive cohort using only
+   explicitly verified outcome-blind historical Base-failure parents; it cannot
+   replace the frozen G3 held-out split.
+10. **G3 R-A/H-1/AB-1 execution and independent validation** — conditional on
+    the preregistered gate.
+11. **M-1 amplitude sweep and M-2 trajectory-divergence analysis** — optional
+    mechanism strengthening; M-2 is offline and should precede large execution.
+12. **Second frozen policy pilot** — high-value publication-strengthening option,
+    approximately 48 branches, conditional on privileged audit and runtime
+    availability.
+13. **B3 formal, OETA formal, and another Selector** — remain paused and are not
+    on the closure-critical path.
+
+#### Runtime-based calendar estimate
+
+The completed S4 formal run took about 25.7 hours for 1296 branches
+(`~50 branches/hour`). Under the same runtime, before infrastructure overhead:
+
+- V3 task3 collection (`<=60` Base branches): roughly 1–3 hours;
+- R-B reduced core (`~960–1,440` branches): roughly 19–29 hours;
+- full R-A plus Harm/Abstention (`~1,900–2,200` branches): roughly 38–44 hours;
+- expanded R-A + R-B + Harm + Abstention (`~3,400` branches): roughly 2.8–3.0
+  days of simulator time.
+
+Adding preflight, independent validation, failure preservation, statistics, and
+paper tables gives the following practical estimates from 2026-08-07:
+
+- **Minimum closure of the revised paper:** about 7–12 calendar days, if BT0
+  passes, V3 succeeds or a three-source amendment is accepted, and the reduced
+  R-B/G3 comparison is decisive.
+- **二区-strengthened closure:** about 2–4 weeks, adding R-A/H-1/AB-1,
+  amplitude/trajectory mechanism checks, and preferably the second-policy pilot.
+- **Original broad zero-shot Generator claim:** no honest completion date can be
+  promised; it remains contingent on H-A and H-B both passing. If H-B fails,
+  that claim is closed rather than extended indefinitely.
+
+These are calendar ranges, not guarantees. Any infrastructure hard stop pauses
+the clock and must be recorded before a new authorization is considered.
+
+---
+
+### 2026-08-07 — Codex executable next-task order issued
+
+**Task ID:** `C3G-NEXT-TASK-ORDER-20260807-01`  
+**Current status:** `TASK_ORDER_ISSUED_NO_EXECUTION`
+
+This task order is an execution specification only. It does not start a runner,
+does not read new scientific outcomes, and does not change a frozen protocol.
+Each small task must append its own status, artifact paths, hashes, validation
+result, and stop/go decision to this file before the next small task begins.
+
+#### Global execution rules
+
+1. Preserve every previous root and failure artifact. Never overwrite or delete
+   V1/V2/V3 or any earlier failure scene.
+2. No automatic retry. A launcher/import/display/runtime failure is a hard stop
+   for that small task and must be recorded before any new authorization.
+3. Do not alter task order, K, K0/K1, thresholds, success definition, frozen
+   Base policy, provider identity, or scientific estimand without a separately
+   hashed amendment and independent validation.
+4. Supervisor/monitor may inspect only liveness, counters, atomic completion
+   markers, and failure artifacts. It must not inspect scientific outcome fields
+   unless the task card explicitly permits outcome analysis.
+5. Candidate, B3 formal, OETA formal, and new Selector execution are closed
+   until the task card below explicitly opens them.
+6. A single authorization covers exactly one bounded execution root and one
+   protocol version. It never authorizes a retry or a downstream task.
+7. If a task requires a single authorization and all stated preconditions pass,
+   issue/record that authorization immediately, then execute only that task.
+   If a precondition fails, do not authorize execution.
+
+## Big Task BT0 — Offline evidence lock (zero simulator)
+
+**Objective:** Make the existing paper claims reviewer-safe before spending any
+new simulator budget.
+
+### BT0-S1 — Privileged-observation dependency audit
+
+- **Inputs:** S4/R6 candidate generator source, provider request schema,
+  branch summaries, action-path audit artifacts.
+- **Allowed:** static source inspection, schema inspection, hash comparison,
+  read-only logging audit; no simulator, provider, Candidate, or outcome read.
+- **Forbidden:** modifying generator, replacing object-pose calls, rerunning S4,
+  or declaring deployment readiness from incomplete evidence.
+- **Output:**
+  `outputs/c3g_bt0_evidence_lock/BT0_PRIVILEGED_DEPENDENCY_AUDIT.json` and an
+  independent validator artifact.
+- **Acceptance:** binary classification `OBSERVATION_ONLY` or
+  `PRIVILEGED_DEVELOPMENT_UPPER_BOUND`, with field-level evidence and hashes.
+- **Stop:** if privileged dependency is unresolved, stop all formal scientific
+  execution and mark the S4 result as development upper bound pending a bounded
+  non-privileged comparison.
+
+### BT0-S2 — Prospective result and statistical re-tabulation
+
+- **Inputs:** frozen S4 parent-level records and independent validation.
+- **Allowed:** read-only computation of Base/C2, Rescue/Harm, exact McNemar,
+  risk difference, Wilson interval, and parent-clustered bootstrap.
+- **Forbidden:** using C1 to redefine the deployed arm, post-hoc arm selection,
+  reading target outcomes from any not-yet-opened cohort.
+- **Output:**
+  `outputs/c3g_bt0_evidence_lock/BT0_PROSPECTIVE_STATISTICS.json`.
+- **Acceptance:** C2 remains the prospective primary; C1 `51/54` is labeled
+  exploratory; Oracle@8 is labeled an upper bound only.
+
+### BT0-S3 — Realized semantics and tolerance-aware diversity correction
+
+- **Inputs:** Y1/Q1/F4/F5 artifacts and candidate action hashes.
+- **Allowed:** offline audit only.
+- **Output:**
+  `BT0_REALIZED_SEMANTICS_AND_KEFF.json` with main-text `K_eff=3/5/3` and
+  exact-hash `K=7` as an appendix comparison.
+- **Acceptance:** unconsumed labels (preclose, extra-hold, lift-scale) are not
+  presented as executed consumers.
+
+### BT0-S4 — Source support matrix and mechanism synthesis
+
+- **Inputs:** G1/G2 artifacts, F4/F5, EQCRG witnesses.
+- **Allowed:** build a class × source-task matrix and mechanism summary.
+- **Output:** `BT0_SOURCE_SUPPORT_MATRIX.json` and `BT0_MECHANISM_SYNTHESIS.md`.
+- **Acceptance:** a class is `generalized` only with successful support from at
+  least two distinct source tasks; `SIDE_CONTACT` remains unsupported/abstain.
+
+### BT0-S5 — Offline trajectory-divergence analysis (M-2)
+
+- **Inputs:** existing F4/F5/B2 trajectory records.
+- **Allowed:** compute post-intervention distance to source-success trajectories;
+  no rerun.
+- **Output:** `BT0_M2_HANDOFF_TRAJECTORY_DIVERGENCE.json`.
+- **Acceptance:** report whether successful branches approach source trajectories
+  or merely leave the failure basin; do not infer causality beyond the recorded
+  cohort.
+
+**BT0 gate:** S1–S5 independently validated. If S1 is unresolved, do not
+authorize BT1 scientific collection.
+
+## Big Task BT1 — Canonical runtime recovery and task3 source collection
+
+### BT1-S1 — ENV_SMOKE_PREFLIGHT preparation
+
+- **Purpose:** prevent another import/display failure from consuming a scientific
+  authorization.
+- **Scope:** canonical Python, LIBERO import, Xvfb/display, one simulator reset,
+  one provider health/identity/fixed-probe check.
+- **Output:** versioned preflight script, authorization, and independent
+  validation artifact.
+- **Forbidden:** installing dependencies, modifying protocol, reading outcomes.
+- **Authorization:** issue one authorization only after independent validation;
+  it covers the smoke preflight root only.
+- **Stop:** any failed check; do not launch V3.
+
+### BT1-S2 — Task3 V3 Base-only collection
+
+- **Precondition:** BT0 gate passed and BT1-S1 passed.
+- **Existing authorization:** the user’s canonical-LIBERO V3 authorization is
+  already recorded as `AUTHORIZED_NOT_RUN`; use one fresh V3 root only.
+- **Scope:** frozen 30-row task-local order, two repeats per parent, stop after
+  two stable successes or exhaustion.
+- **Forbidden:** Candidate, target outcome, dependency installation, task/order/
+  threshold/success changes, automatic retry.
+- **Output:** fresh V3 root, complete parent records only for valid completions,
+  failure artifact on hard stop.
+- **Success gate:** at least two stable successes with exact identity/repeat
+  validation.
+- **Failure branches:**
+  - fewer than two stable successes after 30 rows → fail source support closed;
+  - infrastructure failure → preserve root and stop immediately.
+
+### BT1-S3 — Source library freeze and independent validation
+
+- **If V3 succeeds:** freeze four-source library, source support matrix, source
+  parent hashes, and no-target-outcome declaration.
+- **If V3 fails scientifically:** prepare a three-source amendment before any
+  target outcome is opened; affected classes become single-source/unsupported.
+- **If V3 fails infrastructure:** prepare no third retry; only a new bounded
+  preflight/amendment may be authorized.
+- **Output:** `G3_SOURCE_LIBRARY_FREEZE_V3.json` or
+  `G3_SOURCE_LIBRARY_3SOURCE_AMENDMENT.json`, plus independent validation.
+
+## Big Task BT2 — Re-registered decisive comparison
+
+**Objective:** distinguish source-template value from generic bounded geometry.
+
+### BT2-S1 — Optional additive R-B split amendment
+
+- **Scope:** previously Base-only, Candidate-free `goal2/goal6/goal4` parents may
+  be added as a natural-failure boundary cohort.
+- **Important:** additive only; never replace frozen G3 source or held-out roles.
+- **Required before target outcome:** disjointness proof, historical-reference
+  classification, new split hash, arm/order/threshold hash, independent
+  validation.
+- **Authorization:** one authorization for amendment validation only; a separate
+  one for execution.
+
+### BT2-S2 — Arm and estimator freeze
+
+Freeze before any new Candidate outcome is opened:
+
+- Base;
+- object-centric source-template;
+- world-frame source-template;
+- EQCRG geometry-only;
+- magnitude-matched shuffled/blind;
+- time-matched hold;
+- optional retrieval-only replay only if budget remains.
+
+Freeze parent-level unit, two repeats plus third repeat only on inconsistency,
+exact McNemar/Holm procedure, Wilson intervals, bootstrap, Harm, and abstention
+metrics.
+
+### BT2-S3 — Cohort materialization
+
+- **R-B natural-failure:** use verified historical Base-failure parents first;
+  target is mechanism/failure-regime transfer, not positive performance by
+  assumption.
+- **AB-1:** goal3 `SIDE_CONTACT` abstention challenge; never count as positive
+  transfer evidence.
+- **R-A:** spatial6/spatial7/goal8 in-support held-out pilot; target Base screen
+  must be Candidate-blind.
+- **H-1:** Base-success parents for Harm; if unavailable, record the limitation
+  rather than substituting contaminated parents.
+
+### BT2-S4 — One-time execution authorizations
+
+Issue/record one authorization per bounded cohort, only after BT2-S1–S3
+independent validation:
+
+1. `AUTH-RB-001` — R-B only;
+2. `AUTH-AB1-001` — AB-1 only;
+3. `AUTH-RA-001` — R-A only;
+4. `AUTH-H1-001` — H-1 only.
+
+Each authorization forbids automatic retry and downstream cohort launch. Any
+infrastructure failure consumes that cohort attempt and requires a new explicit
+authorization after diagnosis.
+
+## Big Task BT3 — Independent validation and scientific analysis
+
+For every cohort:
+
+1. Validate branch count/order, parent identity, repeat consistency, candidate
+   contract, realized tolerance-aware K_eff, safety filters, and boundary counts.
+2. Only after validator pass open outcome fields for analysis.
+3. Compute Base → Oracle@K → Best-fixed → Deployed, plus Harm and Abstention.
+4. Report task-stratified results first, pooled results second.
+5. Update `C3G_PROGRESS.md` immediately after each cohort and validation.
+
+### BT3 decision gates
+
+- **GO for Generator claim:** H-A and H-B both pass under pre-registered
+  thresholds; then expand to more held-out tasks.
+- **Geometry-only pivot:** H-A passes but H-B fails; remove trajectory-library
+  semantic claim and promote bounded geometry basin steering.
+- **Stop zero-shot:** H-A fails; do not add more source tasks merely to rescue the
+  claim. Optional k-shot adaptation becomes a separate study.
+- **Safety stop:** Harm exceeds Base by more than 5 percentage points and
+  abstention does not suppress it; do not claim deployability.
+- **Abstention stop:** abstention rate/precision is below the pre-registered
+  threshold or abstention leaves Harm; downgrade the abstention contribution.
+
+## Big Task BT4 — High-value strengthening (conditional)
+
+### BT4-S1 — Amplitude sweep M-1
+
+Only after BT0 and the first decisive cohort. Fixed parent, direction, and
+protocol; amplitudes `{0.25x, 0.5x, 1.0x, 1.5x, 2.0x}`; approximately 120 branches.
+Use to distinguish magnitude/basin effects from semantic template effects.
+
+### BT4-S2 — Second frozen-policy pilot
+
+Only if BT0 privileged audit passes. One additional frozen policy, approximately
+12 parents × 2 repeats × 2 arms = 48 branches. This is the highest-value
+publication-strengthening experiment after the decisive G3 comparison.
+
+### BT4-S3 — Conditional k-shot adaptation
+
+Run only if zero-shot is negative but the project is retained. Use disjoint
+demonstration/evaluation parents and label the result `in-task few-shot recovery
+library adaptation`, never zero-shot generalization.
+
+## Big Task BT5 — Paper closure package
+
+### BT5-S1 — Evidence table lock
+
+Lock primary/secondary/exploratory labels, all negative findings, failure
+artifacts, K_eff correction, privileged limitation, single-policy/sim-only
+limitations, and target leakage statement.
+
+### BT5-S2 — Figures and tables
+
+Minimum figures/tables:
+
+1. Base/C2 prospective result;
+2. four-layer mechanism ladder;
+3. Selector reliability boundary;
+4. source-support/K_eff matrix;
+5. held-out R-A/R-B/AB-1 outcome decomposition;
+6. Harm/abstention trade-off;
+7. Go/No-Go boundary diagram.
+
+### BT5-S3 — Final closure review
+
+The paper is experimentally closed only when:
+
+- BT0 complete;
+- V3 source gate resolved;
+- at least one decisive held-out/natural-failure comparison is independently
+  validated;
+- Harm and abstention are reported or explicitly marked unmeasured;
+- all main claims are aligned with prospective evidence;
+- no unresolved infrastructure failure is being treated as a scientific result.
+
+#### Authorization policy summary
+
+Current immediately available authorization: task3 canonical-LIBERO V3,
+`AUTHORIZED_NOT_RUN`, one fresh root only. Future authorizations are issued one
+at a time after the corresponding preflight and independent validation. A single
+authorization never covers retries, multiple cohorts, B3, OETA formal, or a new
+Selector. 
+
+---
+
+### 2026-08-07 — BT0-S1 privileged-observation dependency audit completed
+
+**Task ID:** `C3G-BT0-S1-PRIVILEGED-DEPENDENCY-AUDIT-20260807-01`  
+**Current status:** `BT0_GLOBAL_BLOCKER_PRIVILEGED_DEVELOPMENT_UPPER_BOUND`
+
+- Main audit artifact:
+  `outputs/c3g_bt0_evidence_lock/BT0_PRIVILEGED_DEPENDENCY_AUDIT.json`
+  (file SHA256
+  `994bea29f31503fd64c6f0c35debd1fe3dd22006edc9c8fb699ca37b017bab50`).
+- Independent validator:
+  `outputs/c3g_bt0_evidence_lock/BT0_PRIVILEGED_DEPENDENCY_INDEPENDENT_VALIDATION.json`
+  (file SHA256
+  `6a2ee981921f638a4d092ab9376c63f5a383b51dd7488ac6abe4e7e054e5c4ca`),
+  status `PASS` with all 11 checks passing.
+- The audited S4 formal branch table has 1296 rows. Candidate index `0` (Base)
+  has zero object-pose/graph-target reads, while candidates `1..7` have
+  `1134/1134` non-Base rows with object-pose reads; frozen Candidate 2 has
+  `162/162` parent-repeat rows with object-pose reads and `162/162` with
+  graph-target reads. The direct source audit also found the candidate path
+  calling `_world_poses(adapter)`, which accesses `inner.sim.data.body_xpos` and
+  `body_xquat` through the simulator object lookup.
+- The audit copied only dependency telemetry and identity fields; it recorded
+  `outcome_fields_read=0`, `simulator_started=0`, `provider_requests=0`, and
+  `candidate_executions=0`. No rerun or source modification occurred.
+- Scientific classification is
+  `PRIVILEGED_DEVELOPMENT_UPPER_BOUND`, not a runtime failure and not a new
+  rollout outcome. The S4 `22/54 -> 43/54` result cannot yet be presented as a
+  deployable observation-only result.
+- BT0 is now a global blocker. Do not start task3 V3, G3 Candidate, B3 formal,
+  OETA formal, or a new Selector until BT0-S2–S5 finish and a bounded
+  non-privileged comparison or an explicit claim downgrade is registered.
+
+---
+
+### 2026-08-07 — BT0-S2–S4 evidence registration and Codex continuation task sheet
+
+**Task ID:** `C3G-BT0-TASK-SHEET-20260807-01`  
+**Current status:** `PLANNING_ONLY_BT0_S5_PENDING_NO_NEW_EXECUTION`
+
+This record registers already-generated, independently checked offline artifacts
+and provides the next executable task order. It does not authorize a simulator,
+provider, Candidate, B3, OETA, or Selector run.
+
+#### Registered BT0 artifacts
+
+- BT0-S2 prospective statistics: main artifact
+  `69c7e2bec303e10f4a64bd7d1bfd3d09ff08a61b5b2d29b46a18aaa15567677e`,
+  validator `403e94b797790835fd3265d668f416bfb7e1cfff27219c53b2e89bc4d90550a2`.
+  Result: Base `22/54`, C2 `43/54`, Rescue `26`, Harm `5`, risk difference
+  `+0.3888889`, exact two-sided McNemar `p=0.00019219517707824707`;
+  C2 remains prospective primary, C1 `51/54` exploratory only.
+- BT0-S3 realized semantics/K_eff: main artifact
+  `dcf1f0753abb9c6d46db46c783b8c66aa74da0c54464ecb887e3a6f65ab7bd50`,
+  validator `4537f3d666efa7879bdff8f1ade4d1fde3e1362b09544680fe01ea452e2c674a`.
+  Result: main-text tolerance-aware `K_eff=3/5/3`; exact-hash `K=7` appendix
+  comparison; only bounded Cartesian offset, wrist-yaw prefix, fixed duration,
+  and handoff to frozen policy are realized mechanisms.
+- BT0-S4 source-support matrix: main artifact
+  `a0b8e954c7a54a507d6fc5e10423eca75ffcf53f509872904953264f2c458c12`,
+  validator `a45a7657273420b444836dc39970ba40d9cd8ae37f73688bce3979cd3c6860fe`.
+  Result: source task count `1`, generalized class count `0`,
+  `SIDE_CONTACT=UNSUPPORTED_ABSTAIN`; G3 Candidate remains closed.
+
+#### Next task order (execution is gated)
+
+1. **BT0-S5 / M-2 common-state audit and divergence analysis (offline only).**
+   Search F4-A1A, F4/F5, and B2 artifacts for a shared pose/state schema;
+   compare coordinate frames, units, timestep alignment, and valid masks.
+   If a common schema exists, compute pre/post-intervention distance to source
+   success trajectories with bootstrap summaries. If not, publish
+   `M2_INSUFFICIENT_COMMON_STATE_SCHEMA_FAIL_CLOSED` and list missing fields;
+   never fabricate a distance or infer causality. Independent validation is
+   mandatory before the next gate.
+2. **BT0 gate compilation.** Verify S1–S5 artifact hashes, validator results,
+   forbidden-field counters, and the privileged-dependency classification.
+   Decision must be either (a) an explicit claim downgrade to development
+   upper-bound, or (b) a separately designed and independently validated
+   bounded non-privileged comparison. Until one is recorded, BT1 is blocked.
+3. **BT1-S1 canonical runtime smoke preflight (one fresh root).** Prepare a
+   versioned preflight using frozen Python/LIBERO runtime only; check import,
+   display/Xvfb, one simulator reset, and provider identity/health/fixed probe.
+   No dependency installation, protocol edit, outcome read, or retry. Issue one
+   smoke-preflight authorization only after independent validation; any failed
+   check consumes that root and hard-stops.
+4. **BT1-S2 task3 V3 Base-only collection (existing one-time authorization).**
+   Only after BT0 and BT1-S1 pass, use a new V3 root, frozen 30-row order,
+   two repeats per parent, stop after two stable successes or exhaustion.
+   Candidate and target outcomes remain closed. Preserve all partial/failure
+   artifacts; no automatic retry.
+5. **BT1-S3 source-library freeze.** Independently validate task identity,
+   parent disjointness, repeat stability, and no-target-outcome declaration.
+   On success freeze the four-source library. On scientific insufficiency,
+   prepare a three-source amendment; on infrastructure failure, do not attempt
+   a third run without a new bounded preflight and explicit authorization.
+6. **BT2-S1–S2 decisive comparison preregistration.** Freeze Base,
+   source-template, equal-budget geometry-only, magnitude-matched shuffled/blind,
+   conditional Oracle@K, Harm, and abstention estimands; freeze parent-level
+   pairing, repeats, exact McNemar/Holm, Wilson intervals, bootstrap, and all
+   role/order hashes before opening any target outcome.
+7. **BT2-S3 cohort materialization and BT2-S4 one-time authorizations.**
+   Validate disjointness and role hashes, then authorize bounded cohorts one at a
+   time: `AUTH-RB-001`, `AUTH-AB1-001`, `AUTH-RA-001`, `AUTH-H1-001`. A runtime
+   failure stops only that cohort and requires a new explicit authorization after
+   diagnosis; downstream cohorts do not auto-launch.
+8. **BT3 validation and analysis.** For each cohort, validate branch/order,
+   parent/repeat identity, candidate contract, tolerance-aware K_eff, safety
+   filters, and abstention/Harm counters before opening outcome fields. Report
+   task-stratified results first, then pooled results; keep Oracle@K as an upper
+   bound.
+9. **BT3 go/no-go.** Continue a zero-shot Generator claim only if conditional
+   opportunity transfers and source-template beats equal-budget geometry-only
+   under the frozen effect threshold, with Harm controlled. If geometry-only
+   transfers but source-template does not, pivot the paper claim to bounded
+   geometry-based basin steering. If opportunity does not transfer, close the
+   zero-shot claim and run only a separately labeled k-shot adaptation study.
+10. **BT4 optional strengthening.** Only after the decisive comparison: M-1
+    amplitude sweep; offline M-2 if not already sufficient; and, if the
+    privileged audit is resolved and resources allow, a second frozen-policy
+    pilot. These are not closure-critical before the first go/no-go.
+11. **BT5 paper closure.** Lock primary/secondary/exploratory labels, include
+    all negative results and failure artifacts, report K_eff correction,
+    privileged limitation, single-policy/sim-only limits, and target leakage
+    statement; then produce figures/tables and a final claim–evidence alignment
+    review.
+
+#### Authorization rule for this task sheet
+
+No new authorization is issued in this planning record. When a gated execution
+task becomes eligible, Codex must issue exactly one authorization for exactly
+one fresh root, record its hash and scope in this file, and stop on any
+infrastructure failure. An authorization never covers retries or downstream
+tasks.
+
+---
+
+### 2026-08-07 — BT0-S5 M-2 common-state schema audit completed
+
+**Task ID:** `C3G-BT0-S5-M2-COMMON-STATE-AUDIT-20260807-01`  
+**Current status:** `M2_INSUFFICIENT_COMMON_STATE_SCHEMA_FAIL_CLOSED`
+
+- Audit script:
+  `scripts/audit_c3g_bt0_m2_common_state_schema.py`  
+  SHA256 `e77cbdeea851ca220ce167907f90cc6500e84670d017ee5ce3d7487cba0c6105`.
+- Main artifact:
+  `outputs/c3g_bt0_evidence_lock/BT0_M2_HANDOFF_TRAJECTORY_DIVERGENCE.json`  
+  SHA256 `be01c422ac3218aebb8a0d4ff61a8c1915bc79c867d3a36fbbe0f88ac46f2757`.
+- Independent validator:
+  `scripts/validate_c3g_bt0_m2_common_state_schema.py`  
+  SHA256 `9bc28b4a1db54ee9b64c43c5d8b3b03d5a5d3f9b298183e3baea564da7ce4ee1`.
+- Validation artifact:
+  `outputs/c3g_bt0_evidence_lock/BT0_M2_HANDOFF_TRAJECTORY_DIVERGENCE_INDEPENDENT_VALIDATION.json`  
+  SHA256 `835e3e008bf6150ca7d7192a4086fccfc6a1bb141de74d0cfe218190ce5f5763`,
+  status `PASS` with `11/11` checks passing.
+
+#### Evidence boundary
+
+- F4-A1A exposes six registered per-step numeric trajectory arrays with named
+  EEF/object pose fields (`eef_pose`, `bowl_pose`, `ramekin_pose`, `plate_pose`).
+- F5 contains `300` step-row files and `82482` rows, but no `.npz`/`.npy`
+  numeric trajectory payload; its rows contain action/evidence/hash fields only.
+- B2 contains `144` branch trajectory files with flattened `states` plus
+  `actions`/`target_contacts`, but no state-index-to-semantic field map that can
+  be aligned to F4-A1A; the parent closure is a named single-state snapshot,
+  not a common per-step trajectory schema.
+- Missing fields are explicitly recorded as: F5 per-step numeric pose/state
+  arrays; B2 state-index semantic map; shared orientation convention; shared
+  object identity and timestep alignment.
+
+#### Scientific and safety result
+
+- `common_named_per_step_state_schema=false`.
+- `distance_analysis_performed=false` and `distance_analysis_eligible=false`.
+- No trajectory distance, convergence claim, or causal inference is reported.
+- `outcome_fields_read=0`, `simulator_started=0`, `provider_requests=0`,
+  `candidate_executions=0`, `automatic_retry=false`, and
+  `protocol_modified=false`.
+- BT0-S5 is complete as a fail-closed audit. BT0 must proceed to a gate
+  compilation/claim-downgrade decision; it does not authorize task3 V3,
+  G3 Candidate, B3, OETA formal, or a new Selector.
+
+---
+
+### 2026-08-07 — BT0 gate compiled with explicit privileged claim downgrade
+
+**Task ID:** `C3G-BT0-GATE-CLAIM-DOWNGRADE-20260807-01`  
+**Current status:** `BT0_COMPLETE_WITH_PRIVILEGED_CLAIM_DOWNGRADE`
+
+- Gate compiler:
+  `scripts/audit_c3g_bt0_gate_claim_downgrade.py`  
+  SHA256 `caa8bc687eb1431641d09e1cf6f22898d5b37f0d0691d0866ba03a55bfb89654`.
+- Gate artifact:
+  `outputs/c3g_bt0_evidence_lock/BT0_GATE_CLAIM_DOWNGRADE.json`  
+  SHA256 `63dae20cf268f16fbea6c1a61b5d04be62e22240b9782d89107efafb8f4af803`.
+- Independent validator:
+  `scripts/validate_c3g_bt0_gate_claim_downgrade.py`  
+  SHA256 `1ff11abf3ed7fb3e0498967424dece94a457b769ddd2d08d8d93ac1fc66e2b6f`.
+- Validation artifact:
+  `outputs/c3g_bt0_evidence_lock/BT0_GATE_CLAIM_DOWNGRADE_INDEPENDENT_VALIDATION.json`  
+  SHA256 `eb4abfa5fffd9d33e93020cae3dd6e5f9f789e57d6452016f4807f5e278a8b35`,
+  status `PASS` with `13/13` checks passing.
+
+#### Registered claim boundary
+
+- S4 recovery is registered as `PRIVILEGED_DEVELOPMENT_UPPER_BOUND_ONLY`.
+- Observation-only/deployable performance is `UNSUPPORTED`.
+- Cross-task zero-shot Generator generalization is
+  `UNSUPPORTED_PENDING_G3_HELD_OUTCOME`.
+- M-2 source-trajectory convergence is `UNMEASURABLE_FAIL_CLOSED`.
+- Oracle@K remains an opportunity upper bound only.
+- A bounded non-privileged comparison remains mandatory before any deployable
+  or observation-only claim.
+
+#### Release and authorization boundary
+
+- task3 source collection may proceed only as **development-only** work and only
+  after BT1-S1 smoke preflight passes.
+- Candidate execution, target-outcome reads, G3 Candidate, B3 formal, OETA
+  formal, and new Selector remain closed.
+- `authorization_issued=false`; this offline gate does not issue a runner
+  authorization and does not consume the existing task3 V3 authorization.
+- All execution counters remain zero; no protocol or scientific estimand was
+  modified.
+
+---
+
+### 2026-08-07 — BT1-S1 ENV_SMOKE_PREFLIGHT preparation attempt 1 failed closed
+
+**Task ID:** `C3G-BT1-S1-ENV-SMOKE-PREFLIGHT-ATTEMPT1-20260807-01`  
+**Current status:** `BT1_S1_STATIC_PREFLIGHT_FAIL_CLOSED_NO_AUTHORIZATION`
+
+- Preparation script:
+  `scripts/prepare_c3g_bt1_env_smoke_preflight.py`  
+  SHA256 `ad2a81a0ada8c778a8ea584ff955203ed5e2e365a4e567c39a932ad73b98c926`.
+- Prepared protocol:
+  `outputs/c3g_bt1_env_smoke_preflight/BT1_ENV_SMOKE_PREFLIGHT_PROTOCOL.json`  
+  SHA256 `fc32c5a004a16f0428bcf899c752c7d23ad3d2961414a3ae47510bf0de0bef56`.
+- Static validator:
+  `scripts/validate_c3g_bt1_env_smoke_preflight_static.py`  
+  SHA256 `7495cc3cabb20af7bfd6a163d69e820f22400e4035134301ad759de5b17dc925`.
+- Preserved static-validation artifact:
+  `outputs/c3g_bt1_env_smoke_preflight/BT1_ENV_SMOKE_PREFLIGHT_STATIC_INDEPENDENT_VALIDATION.json`  
+  SHA256 `54872b77e305117d4319f2a6bc02a9c6a9937dbc1ed318dd0cb41092ea1e6dee`,
+  status `BT1_ENV_SMOKE_PREFLIGHT_STATIC_FAIL_CLOSED`, `14/15` checks.
+
+#### Failure and boundary
+
+- The guard test failed because the first draft attempted to read the not-yet-
+  issued authorization file before enforcing the explicit fresh-root guard.
+- No simulator was started, no LIBERO import/reset occurred, no provider request
+  occurred, no outcome field was read, and no candidate/formal branch ran.
+- `authorization_issued=false`; no single-use smoke authorization was issued.
+- The failed artifact is preserved. The runner source was corrected so the
+  explicit-root guard executes first, but this correction is **not** an automatic
+  retry; a new bounded preparation attempt requires a separately recorded
+  authorization/amendment before validation or execution.
+- Task3 V3, G3 Candidate, B3, OETA formal, and new Selector remain closed.
+
+#### Post-failure integrity check (read-only)
+
+- On 2026-08-07, the corrected smoke-preflight runner, preparer, and static
+  validator passed Python syntax compilation.
+- The failed `14/15` static-validation artifact remains unchanged; no
+  `BT1_ENV_SMOKE_PREFLIGHT_AUTHORIZATION.json` exists and no `attempt_1` result
+  root was created.
+- This check is not a new preflight, does not consume authorization, and does
+  not change the stop state above.
+
+---
+
+### 2026-08-07 — BT1-S1 attempt 2 authorization boundary registered
+
+**Task ID:** `C3G-BT1-S1-ATTEMPT2-AUTHORIZATION-BOUNDARY-20260807-01`  
+**Current status:** `WAITING_FOR_EXPLICIT_NEW_BOUNDED_AUTHORIZATION`
+
+- The corrected runner is syntactically valid, but the previous `14/15`
+  static-validation failure remains the authoritative result for attempt 1.
+- A future attempt 2 must use a new fresh root and a new versioned protocol/hash;
+  it may only verify canonical Python, LIBERO import, Xvfb/display, one
+  simulator reset, and one provider health/identity/fixed probe.
+- It must not install dependencies, alter the G3 protocol, read target outcome,
+  launch Candidate, launch B3/OETA/Selector, or retry attempt 1 in place.
+- No smoke-preflight authorization is issued in this record. The existing task3
+  V3 authorization remains `AUTHORIZED_NOT_RUN` and cannot be consumed until a
+  separately validated smoke preflight passes.
+
+---
+
+### 2026-08-07 — BT1-S1 ENV_SMOKE_PREFLIGHT attempt 2 preparation failed closed
+
+**Task ID:** `C3G-BT1-S1-ENV-SMOKE-PREFLIGHT-ATTEMPT2-20260807-01`  
+**Current status:** `BT1_S1_ATTEMPT2_PREPARATION_FAIL_CLOSED_NO_AUTH_ISSUED`
+
+- User authorization was received for exactly one attempt 2, but the versioned
+  static-validator wrapper failed before independent validation with
+  `BT1_ENV_SMOKE_ATTEMPT2_STATIC_TARGET_MISSING`.
+- Attempt-2 protocol was created and preserved:
+  `outputs/c3g_bt1_env_smoke_preflight/BT1_ENV_SMOKE_PREFLIGHT_ATTEMPT2_PROTOCOL.json`  
+  SHA256 `557710e86a1ece6dd65237da136791271b4c8decd9dba70c5a11bff55967ebd2`.
+- Attempt-2 runner wrapper:
+  `scripts/run_c3g_bt1_env_smoke_preflight_attempt2.py`  
+  SHA256 `ae6be794307f619a8bdb8bd88755d9e9cd5e302061ecbd802f4b1809366e8670`.
+- Attempt-2 static-validator wrapper:
+  `scripts/validate_c3g_bt1_env_smoke_preflight_attempt2_static.py`  
+  SHA256 `8f93abd35e4279adf40a5475770916165462b226a9d5b9e7327a4d87b9113e2c`.
+- Preparation script:
+  `scripts/prepare_c3g_bt1_env_smoke_preflight_attempt2.py`  
+  SHA256 `84284f6f2800af8878943ebf69f8793a6d85ceaf7c8d88266885614d000b07a3`.
+- Preserved failure artifact:
+  `outputs/c3g_bt1_env_smoke_preflight/BT1_ENV_SMOKE_PREFLIGHT_ATTEMPT2_PREPARATION_FAILURE.json`.
+
+#### Boundary
+
+- No independent static validation artifact was produced for attempt 2.
+- No authorization file was issued or consumed.
+- No simulator, LIBERO import/reset, Xvfb runtime check, provider request,
+  Candidate, B3, OETA, Selector, or scientific outcome read occurred.
+- The authorized attempt is therefore stopped at preparation. Fixing the
+  wrapper and running it again requires a new explicit bounded authorization;
+  it is not an automatic retry.
+
+---
+
+### 2026-08-07 — BT1-S1 attempt 3 static pass, authorization helper fail-closed
+
+**Task ID:** `C3G-BT1-S1-ENV-SMOKE-PREFLIGHT-ATTEMPT3-20260807-01`  
+**Current status:** `BT1_S1_ATTEMPT3_AUTHORIZATION_PREPARATION_FAIL_CLOSED`
+
+- Attempt-3 protocol preparation succeeded.
+- Independent static validation passed `17/17`:
+  `outputs/c3g_bt1_env_smoke_preflight/BT1_ENV_SMOKE_PREFLIGHT_ATTEMPT3_STATIC_INDEPENDENT_VALIDATION.json`  
+  SHA256 `fbb9beadea5ca023cdc755cb119c6acee181ddb69c3c434be9b13950426fda41`.
+- Protocol:
+  `outputs/c3g_bt1_env_smoke_preflight/BT1_ENV_SMOKE_PREFLIGHT_ATTEMPT3_PROTOCOL.json`  
+  SHA256 `c617e566ad31db60ff21403b8313e761649cec2d23628c9e4bd94944f588254e`.
+- Authorization helper:
+  `scripts/authorize_c3g_bt1_env_smoke_preflight_attempt3.py`  
+  SHA256 `6e0807fac2fdbf0315e660d56032676d7d91ec08375b6b2e860454bec0f7bbed`.
+- Preserved failure artifact:
+  `outputs/c3g_bt1_env_smoke_preflight/BT1_ENV_SMOKE_PREFLIGHT_ATTEMPT3_AUTHORIZATION_FAILURE.json`.
+
+#### Failure and stop boundary
+
+- Static validator emitted the exact status
+  `BT1_ENV_SMOKE_PREFLIGHT_ATTEMPT3_STATIC_PASS_EXECUTION_READY`.
+- The authorization helper incorrectly expected
+  `BT1_ENV_SMOKE_ATTEMPT3_STATIC_PASS_EXECUTION_READY`, so no authorization
+  file was issued.
+- No simulator, LIBERO import/reset, Xvfb runtime check, provider request,
+  outcome read, Candidate, B3, OETA, or Selector ran.
+- The attempt is stopped under the no-automatic-retry rule. A corrected
+  authorization helper requires a new explicit bounded authorization before any
+  further validation or runtime execution.
+
+---
+
+### 2026-08-07 — BT1-S1 attempt 3 runtime infrastructure hard stop
+
+**Task ID:** `C3G-BT1-S1-ENV-SMOKE-PREFLIGHT-ATTEMPT3-RUNTIME-20260807-01`  
+**Current status:** `BT1_S1_ATTEMPT3_INFRASTRUCTURE_HARD_STOP_XDYPINFO_MISSING`
+
+- Attempt-3 static validation passed `17/17`.
+- The one-time attempt-3 authorization was issued and independently
+  revalidated `12/12` before execution.
+- Execution command used the canonical Python
+  `/home/yixiuhong/.conda/envs/pi0lerobot/bin/python`, Xvfb `:99`, and the
+  frozen CPU/GLX environment.
+- Runtime stopped before LIBERO import/reset because canonical Python could not
+  find the executable `xdpyinfo`:
+  `FileNotFoundError: [Errno 2] No such file or directory: 'xdpyinfo'`.
+- Failure artifact:
+  `outputs/c3g_bt1_env_smoke_preflight/attempt_3/BT1_ENV_SMOKE_PREFLIGHT_FAILURE.json`  
+  SHA256 `7c2a78c3666219431a06f89755fbecb298d856990f4f781d43ab99d9d9bc7b17`.
+- T0 artifact SHA256:
+  `6ba3e0de92469da6469be9118730864949930f4e85e4ec02f3fa7d5c50d6263b`.
+- Counters at hard stop: `simulator_resets=0`, `env_steps=0`,
+  `provider_requests=0`, `outcome_fields_read=0`, `candidate_executions=0`,
+  `automatic_retry=false`.
+- The attempt-3 fresh root and all prior attempt1/2 artifacts are preserved.
+  No task3 V3, Candidate, B3, OETA formal, or new Selector was started.
+- This is an infrastructure failure, not a scientific negative result. Any fix
+  (for example, a versioned absolute-path display probe) requires a new explicit
+  bounded authorization; no automatic retry is permitted.
+
+### 2026-08-07 — Class-conditional Generator generalization direction assessed
+
+**Task ID:** `C3G-PLANNING-CLASS-CONDITIONAL-GENERALIZATION-20260807-01`  
+**Current status:** `ADVISORY_ROUTE_FEASIBLE_NOT_YET_EVIDENCED_NO_EXECUTION`
+
+- A narrower claim that the Generator transfers within a pre-registered,
+  mechanism-defined task class is methodologically viable, but it is not
+  supported by current evidence. BT0 records `source task count=1` and
+  `generalized class count=0`; BT1 task3 has not run because the latest smoke
+  preflight stopped on the missing `xdpyinfo` infrastructure probe.
+- The class must be defined before target outcomes are opened and by recovery
+  mechanism/interface (for example contact topology, failure mechanism, action
+  geometry, object-target relation, and observation/action interface), not by
+  post-hoc success clustering or a broad dataset label.
+- Zero-shot class-conditional transfer requires a source-only frozen library and
+  fully held-out target tasks. Adding successful target trajectories creates a
+  separate k-shot/adaptation condition and cannot be counted as zero-shot
+  generalization.
+- The decisive comparison must include Base, frozen source-template Generator,
+  equal-budget geometry-only, shuffled/blind control, and Oracle@K upper bound,
+  with task-level pairing, K_eff, Rescue, Harm, abstention, and exact paired
+  tests. If source-template does not beat geometry-only, the claim must pivot to
+  bounded geometry-based basin steering rather than trajectory-library
+  semantic generalization.
+- No simulator, provider, Candidate, B3, OETA, or Selector execution was
+  authorized or performed by this planning entry.
+
+### 2026-08-07 — Innovation-1 class-conditional generalization experiment analysis
+
+**Task ID:** `C3G-PLANNING-INNOVATION-1-CLASS-GENERALIZATION-20260807-02`  
+**Current status:** `ADVISORY_EXPERIMENT_PLAN_READY_NOT_AUTHORIZED`
+
+- 本次只完成进度与目录证据的只读分析；没有 simulator、provider、Candidate、B3、OETA 或
+  Selector 执行，也没有读取新的 outcome。
+- 当前科学路线应收窄为：`Generator V2 在一个预注册、机制定义的任务类内进行 zero-shot
+  held-out task generalization`，而不是继续扩大 Selector 搜索。依据是 C1 internal-evidence
+  selector 已发布 `POLICY_INTERNAL_SIGNAL_NOT_SUFFICIENT_FOR_C1_C6_SELECTION`，而 BT0
+  `source_task_count=1`、`generalized_class_count=0` 尚不足以支持泛化 claim。
+- 建议的最小可证伪实验顺序已冻结为：
+  `BT1 环境 smoke 修复/新授权 → source-library expansion → held-out target gate →
+  预注册 zero-shot pilot (≤144 branches) → 仅 pilot PASS 才进行正式 cross-task audit`。
+- 泛化类必须由预先指定的 recovery mechanism/interface 定义（contact topology、failure
+  mechanism、action geometry、object/target relation、observation/action interface），
+  不得按 outcome 聚类或事后按成功轨迹命名。至少需要 `≥2` 个独立 source tasks 加 `≥1`
+  个完全 held-out target task；目标任务成功轨迹不得进入 zero-shot source library。
+- Pilot 必须包含 Base、frozen source-template Generator、equal-budget geometry-only、
+  shuffled/blind negative control 与 Oracle@K upper bound；主要报告 task-paired Rescue/Harm、
+  K_eff、semantic witness rate、ranking stability、abstention 与 exact paired tests。若
+  source-template 不优于 geometry-only，则将 claim 降级为 bounded geometry-based basin
+  steering，不称为 trajectory-library semantic generalization。
+- 下一小任务建议固定为：`BT1-S1-DISPLAY-PROBE-REPAIR-PREFLIGHT`；它只验证绝对路径显示探针、
+  canonical Python、LIBERO import/reset、Xvfb 与 provider identity/fixed probe，不启动正式
+  Candidate 或泛化实验。该小任务需要新的显式 bounded authorization，不能自动重试最近一次
+  `BT1_S1_ATTEMPT3_INFRASTRUCTURE_HARD_STOP_XDYPINFO_MISSING`。
+
+### 2026-08-07 — BT1-S1 display-probe repair request audit
+
+**Task ID:** `C3G-BT1-S1-DISPLAY-PROBE-REPAIR-PREFLIGHT-REQUEST-20260807-01`  
+**Current status:** `BLOCKED_EXISTING_ATTEMPT3_AUTHORITY_CONSUMED_NO_XDPYINFO_BINARY`
+
+- 用户请求启动该 preflight；只读检查确认 attempt-3 的一次性授权已消耗
+  (`remaining_authority=0`)，且 attempt-3 已在 `xdpyinfo` 缺失处硬停止。
+- 当前系统不存在 `/usr/bin/xdpyinfo`、`/usr/local/bin/xdpyinfo` 或 `/bin/xdpyinfo`；仅有
+  `/usr/bin/Xvfb`、`/usr/bin/xset`、`/usr/bin/xrandr` 等替代显示工具。
+- 未重跑 attempt-3、未修改其 protocol/runner hash、未安装依赖、未启动 simulator/provider，
+  也未读取 outcome。此前失败现场与授权文件均保持不变。
+- 若继续修复，必须登记新的 versioned attempt（建议使用绝对路径 `/usr/bin/xset` 或
+  `/usr/bin/xrandr` 作为显示可用性探针），重新做 protocol/static validation，并取得新的
+  bounded authorization；这不是 attempt-3 的自动 retry。
+
+### 2026-08-07 — BT1-S1 display-probe repair attempt 4 complete
+
+**Task ID:** `C3G-BT1-S1-DISPLAY-PROBE-REPAIR-PREFLIGHT-20260807-02`  
+**Current status:** `BT1_S1_ATTEMPT4_PREFLIGHT_PASS_DOWNSTREAM_STILL_CLOSED`
+
+- 新建独立 versioned attempt-4，未修改 attempt-1/2/3 的 runner、protocol、authorization
+  或失败现场。
+- 将显示探针从缺失的 `xdpyinfo` 改为现有绝对路径 `/usr/bin/xset -display :99 q`；不安装依赖。
+- attempt-4 protocol static validation：`19/19 PASS`。
+- 一次性 authorization independent validation：`12/12 PASS`。
+- 唯一一次 runtime smoke：`BT1_ENV_SMOKE_PREFLIGHT_PASS`。
+- runtime counters：`simulator_resets=1`、`env_steps=10`、`provider_requests=1`、
+  `outcome_fields_read=0`、`candidate_executions=0`、`automatic_retry=false`。
+- canonical LIBERO import、display probe、provider health、provider identity 和 fixed-probe
+  action hashes 均通过；fixed hashes 与 frozen authority 完全一致。
+- 该结果只解除环境 smoke blocker；没有授权或启动 task3 collection、B3 formal、OETA formal
+  或新的 Selector。下一步必须重新进行 task3 source-library expansion 的独立 protocol/
+  authorization gate，且仍不得读取 target outcome 以外的未来字段。
+
+### 2026-08-07 — Innovation-1 follow-up experiment plan generated
+
+**Task ID:** `C3G-PLANNING-INNOVATION-1-FOLLOWUP-EXPERIMENTS-20260807-03`  
+**Current status:** `PLAN_READY_G3_NEXT_RUN_NOT_EXECUTED`
+
+- 已生成正式计划：`C3G_INNOVATION1_GENERALIZATION_EXPERIMENT_PLAN.md`。
+- 计划将创新点一收窄为单一机制定义任务类内的 Generator zero-shot held-out
+  generalization；首选类为 `CONTACT_ORDER` / object-centric pick-and-place。
+- 冻结实验顺序：`G3-A Base-only source expansion → G3-B class/held-out split freeze →
+  G3-C outcome-blind executable Generator audit → G3-D ≤144-branch zero-shot pilot →
+  G3-E conditional confirmatory held-out evaluation`。
+- 当前下一可运行小任务为 `G3_TASK3_BASE_COLLECTION_V2`；它已有独立协议验证和一次性授权，
+  但尚未生成 completion artifact。BT1 smoke 通过只解除环境阻塞，不自动启动 G3、B3、OETA
+  或 Selector。
+- 计划明确了 Base、source-template Generator、geometry-only、shuffled/blind control、
+  Abstain 和 Oracle@K 对照，以及 Rescue/Harm、K_eff、witness、ranking stability 和
+  held-out exact paired tests。所有 negative route 与失败证据必须保留。
+
+### 2026-08-07 — G3-A Task3 Base collection recovery sequence
+
+**Task ID:** `C3G-G3-A-TASK3-BASE-COLLECTION-RECOVERY-20260807-01`  
+**Current status:** `V5_RUNTIME_IN_PROGRESS_OUTCOME_BLIND`
+
+- 原 V2、V3、V4 recovery 现场均保留：分别为 `libero` import failure、静态校验器 fail-closed、
+  以及 frozen authority schema mismatch；三次均在 simulator reset 前停止，Candidate/outcome=0。
+- V5 已恢复原始 collector 所要求的 frozen protocol/runner/validator identity，并绑定 canonical
+  `/home/yixiuhong/.conda/envs/pi0lerobot/bin/python` 与 fresh `task3_base_collection_v5` root。
+- V5 protocol/static gate `11/11 PASS`，一次性 authorization 已登记；范围仍为最多 30 rows、
+  每 parent 两 repeats、两 stable successes 即停止、Base-only、无 target outcome。
+- 当前 runtime 已完成 3 parents / 6 Base branches，均为 `stable_failure`；第 4 个 parent
+  `OFG-RESERVE-1-E06` 正在执行，尚未发布 completion 或科学 route。
+
+#### G3-A runtime monitor update (2026-08-07)
+
+- V5 当前已原子完成 4 parents / 8 Base branches，均为 `stable_failure`；stable successes=0。
+- 当前 active coordinate 为 `OFG-RESERVE-1-E16`，仍在 frozen rollout；process alive，未检测到
+  exception、provider failure 或 outcome read。
+- G3-B/G3-C/G3-D/G3-E 保持未启动；不得因当前 failure prefix 修改 source split、任务类或 stop rule。
+
+#### G3-A runtime monitor update 2 (2026-08-07)
+
+- V5 已完成 5 parents / 10 Base branches，全部为 `stable_failure`；stable successes=0。
+- 当前仍在按 Task3 frozen order 继续执行后续 parent；runtime process alive，未产生 Candidate、
+  target outcome 或 automatic retry。
+
+#### G3-A runtime monitor update 3 (2026-08-07)
+
+- V5 已完成 6 parents / 12 Base branches，全部为 `stable_failure`；stable successes=0。
+- 当前 active coordinate 为 `OFG-RESERVE-1-E25`，仍在 frozen rollout；completion、source-support
+  route 和 independent completion validation 尚未发布。
+- G3-B/G3-C/G3-D/G3-E 继续保持关闭，直到 G3-A 达到两个 stable successes 或 30-row stop。
+
+#### G3-A runtime monitor update 4 (2026-08-07)
+
+- V5 已完成 7 parents / 14 Base branches，全部为 `stable_failure`；stable successes=0。
+- runtime 仍按预注册 frozen order 运行；没有 Candidate、target outcome 或 automatic retry。
+
+#### G3-A runtime monitor update 5 (2026-08-07)
+
+- `OFG-RESERVE-1-E25` 已完成原子收尾并计入；V5 当前为 8 parents / 16 Base branches，全部
+  `stable_failure`，stable successes=0。
+- 当前 active coordinate 为 `OFG-RESERVE-1-E19`；G3-B/G3-C/G3-D/G3-E 仍未启动。
+
+#### G3-A runtime monitor update 6 (2026-08-07)
+
+- `OFG-RESERVE-1-E19` 已完成并计入；V5 当前为 9 parents / 18 Base branches，全部
+  `stable_failure`，stable successes=0。
+- 当前 active coordinate 为 `OFG-RESERVE-1-E27`；仍严格使用 Base-only frozen order。
+
+#### G3-A runtime monitor update 7 (2026-08-07)
+
+- `OFG-RESERVE-1-E27` 已完成并计入；V5 当前为 10 parents / 20 Base branches，全部
+  `stable_failure`，stable successes=0。
+- 当前 active coordinate 为 `OFG-RESERVE-1-E09`；G3-B/G3-C/G3-D/G3-E 仍未启动。
+
+### 2026-08-07 — Innovation-1 follow-up experiment program V2 generated
+
+**Task ID:** `C3G-PLANNING-INNOVATION-1-FOLLOWUP-EXPERIMENTS-20260807-04`  
+**Current status:** `G3_A_IN_PROGRESS_G3_B_TO_G3_E_CLOSED`
+
+- 已基于当前 V5 runtime snapshot、G3 split/power preflight V2、BT0 source-support
+  matrix 和 BT1-S1 attempt-4 smoke evidence 生成后续实验方案：
+  `C3G_INNOVATION1_FOLLOWUP_EXPERIMENTS_V2.md`。
+- 方案保留当前 V5 现场：11/30 completed parents、22 Base branches、stable
+  successes=0、stable failures=11、Candidate=0、target outcome reads=0；未停止或重用
+  V5 root，也未把 `.tmp` 目录计入结果。
+- 方案新增一个关键 split consistency gate：当前冻结 manifest 中
+  `CONTACT_ORDER` 没有显式 held-out target，不能直接作为本轮语义泛化主类；建议的替代
+  类为 outcome-blind 可验证的 `SOURCE_SUPPORT_CHANGE`，候选 source 为 Task2/3/4/5，
+  in-support held-out 目标为 Task6/7，`libero_goal_swap/task3` 只作 `SIDE_CONTACT`
+  abstention challenge，Task8 不纳入该机制类主 claim。该替代类必须通过新的 versioned
+  class/split preflight 和独立验证，不能原地修改已冻结的 G3 manifest。
+- 后续冻结顺序为：V5 完成 → 独立 source-support 验证 → corrected class/split freeze
+  → outcome-blind Generator witness audit → 首个 144-branch held-out pilot → 仅通过
+  预注册 gate 后追加第二 held-out fold。G3-B/G3-C/G3-D/G3-E、B3、OETA 和新 Selector
+  在 Gate A 前均保持关闭；不自动重试、不读取 target outcome 改协议或候选顺序。
+
+#### G3-A runtime monitor update 8 (2026-08-07)
+
+- 文档生成期间 V5 又完成 `OFG-RESERVE-1-E09`；最新为 12 parents / 24 Base
+  branches，全部 `stable_failure`，stable successes=0。
+- V5 进程仍存活，当前仍按 frozen Task3 order 运行；没有 Candidate execution、target
+  outcome read 或 automatic retry。G3-B/G3-C/G3-D/G3-E 继续保持关闭。
+
+### 2026-08-07 — G3-A V5 independent completion validator prepared
+
+**Task ID:** `C3G-G3-A-TASK3-V5-INDEPENDENT-COMPLETION-VALIDATOR-20260807-01`  
+**Current status:** `VALIDATOR_PREPARED_NOT_RUN_UNTIL_V5_TERMINAL_ARTIFACT`
+
+- 新增只读 validator：`scripts/validate_c3g_g3_source_library_task3_base_v5_completion.py`。
+- validator 会独立重算 protocol/authorization/runner identity、T0 boundary、每个 parent 的
+  两次 repeat、action/state/trajectory/provider-row hash、record hash、completion/failure
+  counters 和 `automatic_retry=false`；忽略 `.tmp` 目录。
+- 不启动 simulator、不调用 provider、不执行 Candidate、不读取 target outcome、不修改 V5
+  collector 或其 root。对已完成的 `OFG-RESERVE-1-E00` 做的只读单 parent probe 为 PASS。
+- validator 只有在 V5 发布 completion 或 failure artifact 后才用于 Gate A；当前 V5 仍在运行，
+  因此未写入最终 independent-validation result。
+
+#### G3 split-route correction (2026-08-07)
+
+- 后续路线已与用户授权的核心目标对齐：`CONTACT_ORDER` 仍是本轮 primary class。
+  由于当前 V2 manifest 没有显式 CONTACT_ORDER held-out target，G3-B 必须先做新的
+  versioned outcome-blind class/split preflight 和 independent validation，不能原地修改
+  已冻结 manifest，也不能直接把 `SOURCE_SUPPORT_CHANGE` 当作替代结果。
+- `SOURCE_SUPPORT_CHANGE` 仅登记为 CONTACT_ORDER preflight 失败后的 contingency route；
+  在没有新的显式 route 选择前不启动该路线。
+
+#### G3-A runtime monitor update 9 (2026-08-07)
+
+- V5 已原子完成 14 parents / 28 Base branches，均为 `stable_failure`；stable successes=0、
+  unstable=0。进程保持运行。
+- 当前没有 completion/failure artifact；V5 independent completion validator 保持未运行，
+  不会在 active root 上形成最终 gate 结论。
+
+#### G3-A runtime monitor update 10 (2026-08-07)
+
+- V5 已原子完成 15 parents / 30 Base branches，全部 `stable_failure`；stable successes=0、
+  unstable=0。当前仍存在 active V5 process，尚未发布 terminal completion/failure artifact。
+- 已达到 30 Base branches，但这对应 15 个 parent rows；冻结上限仍是 30 parent rows（两次
+  repeat/parent）。必须等待 runner 原子收尾并发布 completion artifact；在此之前不做 Gate A
+  判定、不启动 G3-B/Candidate/target outcome。
+
+#### G3-A validator monitor update (2026-08-07)
+
+- 已在 V5 仍运行期间执行一次只读 independent validator；结果为
+  `IN_PROGRESS`，15 个已完成 parent 全部通过逐 parent integrity checks，Gate A=false
+  仅因为 terminal completion artifact 尚未发布且 stable successes=0。
+- validator 自身 simulator/provider/Candidate/target outcome 执行计数均为 0；该中间 artifact
+  不得当作最终 scientific completion，V5 结束后必须重新执行 validator。
+
+#### G3-A runtime monitor update 11 (2026-08-07)
+
+- V5 已完成 16/30 parent rows（32 Base branches），全部 `stable_failure`；stable successes=0、
+  unstable=0，runtime process alive。
+- collection 继续严格使用预注册 order；当前没有 completion/failure artifact，G3-B 至 G3-E
+  仍关闭。
+
+### 2026-08-07 — G3-A V5 independent validator V1 boundary mismatch preserved; V2 passes in-progress checks
+
+**Task ID:** `C3G-G3-A-TASK3-V5-INDEPENDENT-VALIDATOR-RECOVERY-V2-20260807-01`  
+**Current status:** `V2_IN_PROGRESS_VALIDATION_PASS_TERMINAL_ARTIFACT_PENDING`
+
+- 保留 V1 中间 validator artifact。V1 将 V5 wrapper protocol 的
+  `protocol_sha256` 错误地当作 wrapper 自哈希；实际该字段按冻结设计指向原始
+  `G3_SOURCE_LIBRARY_EXPANSION_PROTOCOL.json`，故 V1 的两个 protocol checks=false
+  是 validator contract mismatch，不是 V5 runtime 或 scientific failure。
+- 创建 versioned V2 wrapper：
+  `scripts/validate_c3g_g3_source_library_task3_base_v5_completion_v2.py`。V2 使用
+  原始 frozen protocol hash，保留 V1 artifact，不覆盖旧结果。
+- V2 在 17/30 completed parents 时的所有 18/18 integrity/boundary checks 为 PASS；
+  status 为 `IN_PROGRESS`、Gate A=false 的唯一原因是 terminal completion/failure artifact
+  尚未发布，stable successes=0。V2 不启动 simulator/provider、不读取 target outcome、
+  不执行 Candidate 或 retry。
+
+#### G3-A runtime monitor update 12 (2026-08-07)
+
+- V5 已完成 18/30 parent rows（36 Base branches），全部 `stable_failure`；stable successes=0、
+  unstable=0，进程仍存活。
+- V2 validator artifact 仍只作中间监控证据；V5 未发布 completion/failure artifact，故 Gate A
+  仍未判定，G3-B 至 G3-E 继续关闭。
+
+#### G3-A runtime monitor update 13 (2026-08-07)
+
+- V5 当前仍为 18/30 parent rows、36 Base branches、stable_successes=0；active atomic
+  coordinate 为 `OFG-RESERVE-1-E26.tmp`，process alive 且 CPU 正常占用。
+- `.tmp` 目录没有被计入完成结果；没有自动重试、Candidate、target outcome 或任何 protocol
+  / split 修改。
+
+#### G3-A runtime monitor update 14 (2026-08-07)
+
+- V5 已完成 19/30 parent rows（38 Base branches），全部 `stable_failure`；stable_successes=0、
+  unstable=0。当前 active atomic coordinate 为 `OFG-RESERVE-1-E11.tmp`，process alive。
+- 当前仍未发布 terminal completion/failure artifact；G3-B 至 G3-E 继续关闭。
+
+#### G3-A runtime monitor update 15 (2026-08-07)
+
+- V5 已完成 20/30 parent rows（40 Base branches），全部 `stable_failure`；stable_successes=0、
+  unstable=0。当前 active atomic coordinate 为 `OFG-RESERVE-1-E29.tmp`，process alive。
+- 继续按 fixed 30-row order 运行，不提前停止或改写 source/target split。
+
+#### G3-A runtime monitor update 16 (2026-08-07)
+
+- V5 仍为 20/30 parent rows（40 Base branches），全部 `stable_failure`；active coordinate
+  仍为 `OFG-RESERVE-1-E29.tmp`，PID 259510 存活且 CPU 正常。
+- 当前没有异常栈或 infrastructure hard-stop artifact；按 no-automatic-retry 规则继续等待该
+  parent 的原子收尾。
+
+#### G3-A runtime monitor update 17 (2026-08-07)
+
+- V5 已完成 21/30 parent rows（42 Base branches），全部 `stable_failure`；stable_successes=0、
+  unstable=0，PID 259510 仍存活。
+- 当前没有 terminal artifact，继续按 frozen order，不启动后续 G3 gates。
+
+#### G3-A runtime monitor update 18 (2026-08-07)
+
+- V5 已完成 22/30 parent rows（44 Base branches），全部 `stable_failure`；stable_successes=0、
+  unstable=0。当前 active atomic coordinate 为 `OFG-RESERVE-1-E21.tmp`，PID 259510 存活。
+- 仍没有 terminal completion/failure artifact；不提前触发 Gate A 或任何 target-side 实验。
+
+#### G3-A runtime monitor update 19 (2026-08-07)
+
+- V5 已完成 23/30 parent rows（46 Base branches），全部 `stable_failure`；stable_successes=0、
+  unstable=0。当前 active atomic coordinate 为 `OFG-RESERVE-1-E17.tmp`，PID 259510 存活。
+
+#### G3-A runtime monitor update 20 (2026-08-07)
+
+- V5 已完成 24/30 parent rows（48 Base branches），全部 `stable_failure`；stable_successes=0、
+  unstable=0。当前 active atomic coordinate 为 `OFG-RESERVE-1-E08.tmp`，PID 259510 存活。
+- 仍没有 terminal completion/failure artifact；继续冻结路线。
+
+#### G3-A runtime monitor update 21 (2026-08-07)
+
+- V5 已完成 25/30 parent rows（50 Base branches），全部 `stable_failure`；stable_successes=0、
+  unstable=0。当前 active atomic coordinate 为 `OFG-RESERVE-1-E02.tmp`，PID 259510 存活。
+- 仍无 Candidate、target outcome 或 automatic retry；剩余 5 个 parent rows 继续按预注册 order
+  执行。
+
+#### G3-A runtime monitor update 22 (2026-08-07)
+
+- V5 已完成 26/30 parent rows（52 Base branches），全部 `stable_failure`；stable_successes=0、
+  unstable=0。当前 active atomic coordinate 为 `OFG-RESERVE-1-E01.tmp`，PID 259510 存活。
+- 剩余 4 个 parent rows；terminal artifact 尚未发布，继续保留所有失败记录。
+
+#### G3-A runtime monitor update 23 (2026-08-07)
+
+- V5 已完成 27/30 parent rows（54 Base branches），全部 `stable_failure`；stable_successes=0、
+  unstable=0。当前 active atomic coordinate 为 `OFG-RESERVE-1-E28.tmp`，PID 259510 存活。
+- 剩余 3 个 parent rows；继续等待 runner 原子收尾和 terminal artifact。
+
+#### G3-A runtime monitor update 24 (2026-08-07)
+
+- V5 已完成 28/30 parent rows（56 Base branches），全部 `stable_failure`；stable_successes=0、
+  unstable=0。当前 active atomic coordinate 为 `OFG-RESERVE-1-E13.tmp`，PID 259510 存活。
+- 剩余 2 个 parent rows；未触发任何 Candidate、target outcome 或 automatic retry。
+
+#### G3-A runtime monitor update 25 (2026-08-07)
+
+- V5 已完成 29/30 parent rows（58 Base branches），全部 `stable_failure`；stable_successes=0、
+  unstable=0。当前 active atomic coordinate 为 `OFG-RESERVE-1-E23.tmp`，PID 259510 存活。
+- 剩余 1 个 parent row；完成后等待 runner 发布 terminal completion artifact，再执行 V2 终态验证。
+
+### 2026-08-07 — G3-A terminal reconciliation and G3-B CONTACT_ORDER split pass
+
+**Task ID:** `C3G-G3-A-B-RECONCILIATION-SPLIT-20260807-05`  
+**Current status:** `G3_A_TASK3_NEGATIVE_RECONCILED_G3_B_PASS_G3_C_PENDING`
+
+- Task3 V5 已按冻结 30-row order 完成并发布
+  `outputs/c3g_g3_source_library_expansion/task3_base_collection_v5/G3_TASK3_BASE_COLLECTION_COMPLETION.json`：
+  30 parents / 60 Base branches，stable success=0、stable failure=30、unstable=0；
+  simulator reset=30、env steps=23400、provider requests=2343，Candidate=0、target outcome=0、
+  automatic retry=false。状态为 `G3_SOURCE_TASK3_SOURCE_SUPPORT_INSUFFICIENT_STOP`。
+- 终态独立 validator V3 通过 21/21；V1/V2 validator 失败现场保留，根因是 validator 的
+  protocol-hash/list-order contract，而不是 Task3 runtime failure。
+- 在不使用 target outcome 替代 Task3 负分支的前提下，source-only reconciliation V1 以早已注册的
+  Task4 与 Task5 作为两个 CONTACT_ORDER sources，独立验证 PASS 8/8。
+- 新的 CONTACT_ORDER source/held-out split V1 固定 source=Task4/Task5、held-out=Task6/Task7、
+  Task6 primary / Task7 confirmatory、每 target 两个 parent 和 K=8 arm map；独立验证 PASS 10/10。
+  此阶段 simulator/provider/Candidate/target outcome 计数均为 0。
+
+### 2026-08-07 — G3-C outcome-blind Generator audit V1 failure preserved; V2 pass
+
+**Task ID:** `C3G-G3-C-CONTACT-ORDER-GENERATOR-AUDIT-20260807-06`  
+**Current status:** `G3C_V2_OUTCOME_BLIND_GENERATOR_AUDIT_PASS_G3D_READY_NOT_EXECUTED`
+
+- V1 先完成 protocol/static validation 并签发一次 bounded authorization；在四个 canonical
+  reset/settle 后 fail-closed。失败原因是 `_task_target` 假设运行时只存在一个 bowl，但四个任务
+  均有 `akita_black_bowl_1` 和 `akita_black_bowl_2`。V1 的 reset=4、settle env steps=40、
+  Candidate=0、provider=0、target outcome=0；失败 artifact 保留在
+  `outputs/c3g_g3_contact_order_generator_audit/v1/`，没有自动 retry。
+- 只读 BDDL diagnosis 确认四个任务官方 `goal_state` 都是
+  `on(akita_black_bowl_1, plate_1)`。V2 因此冻结“official BDDL first-goal subject” selector，
+  不依赖 rollout outcome；V1 failure、V2 protocol、static validation 和新的一次性 authorization
+  均保留为 versioned artifacts。
+- V2 运行并独立验证 PASS：Task4/5 source 与 Task6/7 held-out 各有 9 个 semantic declarations，
+  共 36 rows。每个任务 `declared K=9`、`realized K_eff=7`、duplicate quotient=2；两个
+  source-template nominal declarations 与 geometry nominal 的重复行为被显式记录而非隐藏。
+- 每个 row 都记录 `semantic token → value producer → controller consumer → runtime witness`，
+  action/state/contact hashes 可独立重算。V2 计数为 simulator reset=4、settle env steps=40、
+  candidate env step/execution=0、provider=0、target outcome=0、automatic retry=false。
+- G3-D 尚未授权/执行。下一任务是 outcome-blind `G3-D PILOT PREFLIGHT`：冻结 source/target
+  parent materialization、八 arm 的 physical-vs-analysis accounting、branch order、repeat/metrics
+  和 no-outcome selection boundary；在其独立验证和新的 bounded authorization前不得启动 held-out
+  Candidate rollout 或读取 target outcome。
+
+### 2026-08-07 — G3-D CONTACT_ORDER pilot protocol frozen
+
+**Task ID:** `C3G-G3-D-PILOT-PREFLIGHT-PROTOCOL-20260807-07`  
+**Current status:** `G3D_PROTOCOL_FROZEN_PARENT_MATERIALIZATION_PENDING`
+
+- 新增 `scripts/preregister_c3g_g3_contact_order_pilot_v1.py`，并生成
+  `outputs/c3g_g3_contact_order_pilot/v1/G3_CONTACT_ORDER_PILOT_PROTOCOL_V1.json`、planned parent
+  inventory 与 frozen execution order。该小任务未启动 simulator/provider/Candidate，也没有读取
+  target outcome。
+- 协议固定 Task4/Task5 source sanity 与 Task6 primary held-out；每 task 两 parent、8 arm、3
+  repeats，注册算术为 144 个坐标，顺序为 task → parent → arm → repeat。
+- `ORACLE_AT_K` 被显式登记为 18 个 analysis-only 坐标，不得 physical rollout；本轮授权所需的
+  physical Candidate 上限因而为 126。source/geometry/control/abstain mapping、目标选择边界、
+  Harm/abstention gate 与 no-automatic-retry 均已在 target outcome 前冻结。
+- 下一小任务：只进行 6 个 parent 的 canonical restore/passive stability materialization 和独立
+  preflight validation；在其 PASS 前不签发 G3-D authorization、不开启 Candidate rollout。
+
+### 2026-08-07 — G3-D preflight attempt 1 launcher failure preserved
+
+**Task ID:** `C3G-G3-D-PILOT-PREFLIGHT-ATTEMPT1-LAUNCH-20260807-08`  
+**Current status:** `G3D_PREFLIGHT_ATTEMPT1_LAUNCH_FAIL_NO_SIMULATOR_STARTED`
+
+- `scripts/validate_c3g_g3_contact_order_pilot_v1.py` 的首次启动在 module import 阶段以
+  `ModuleNotFoundError: No module named 'c3g'` 停止；原因是 active Python 未将 repository root
+  加入 `PYTHONPATH`。失败记录保留为
+  `outputs/c3g_g3_contact_order_pilot/v1/G3_CONTACT_ORDER_PILOT_PREFLIGHT_ATTEMPT1_LAUNCH_FAILURE.json`。
+- 该失败发生在 adapter/import 前，simulator reset=0、env step=0、provider=0、Candidate=0、
+  target outcome=0、automatic retry=false；planned parents、protocol 和 formal output 均未改变。
+- 已只读确认显式 `PYTHONPATH=/home/yixiuhong/C3G` 可 import `c3g`。下一次是新的、带显式
+  PYTHONPATH 的 versioned launch，不是对失败 command 的 silent retry。
+
+### 2026-08-07 — G3-D preflight attempt 2 renderer failure preserved
+
+**Task ID:** `C3G-G3-D-PILOT-PREFLIGHT-ATTEMPT2-20260807-09`  
+**Current status:** `G3D_PREFLIGHT_ATTEMPT2_RUNTIME_FAIL_NO_PARENT_ARTIFACT`
+
+- 使用 canonical `/home/yixiuhong/.conda/envs/pi0lerobot/bin/python` 后，执行在第一个
+  `adapter.reset()` 的 robosuite EGL context 初始化处停止：空 `CUDA_VISIBLE_DEVICES` 被解析为
+  device index，抛出 `ValueError`。失败记录保留为
+  `outputs/c3g_g3_contact_order_pilot/v1/G3_CONTACT_ORDER_PILOT_PREFLIGHT_ATTEMPT2_RUNTIME_FAILURE.json`。
+- 该次没有完成任何 parent 原子 artifact；provider=0、Candidate=0、target outcome=0、
+  automatic retry=false。原因与历史已接受的 GLX/Xvfb launcher contract 一致，下一次仅切换
+  renderer launcher，不修改 protocol、parent order 或 output root。
+
+### 2026-08-07 — G3-D preflight V1 source-closure contract failure preserved
+
+**Task ID:** `C3G-G3-D-PILOT-PREFLIGHT-V1-CLOSURE-CONTRACT-20260807-10`  
+**Current status:** `G3D_PREFLIGHT_V1_SOURCE_CLOSURE_CONTRACT_FAIL_CLOSED`
+
+- 在已通过的软件 GLX/Xvfb launcher 后，V1 的 `G3D-T4-P0` 在 source closure restore gate
+  fail-closed。根因是 V1 planned inventory 将 Task4 `parent_closure.npz` 的**文件 SHA256**填入了
+  `LiberoStateClosure.state_hash` 字段；`load_snapshot` 正确拒绝该不匹配。
+- 失败现场保留为
+  `outputs/c3g_g3_contact_order_pilot/v1/G3_CONTACT_ORDER_PILOT_PREFLIGHT_ATTEMPT3_SOURCE_CLOSURE_CONTRACT_FAILURE.json`。
+  运行到一个 adapter reset 后即停止；没有 env step、provider、Candidate 或 target outcome read，也
+  没有 parent 原子 artifact 或自动重试。
+- V1 protocol/144-coordinate order 不改写、不覆盖。下一小任务是 versioned V2 preflight：将
+  source closure file hash 与 closure state hash 分离并重新冻结 inventory；Task/parent/arm/repeat
+  order、阈值及 target outcome boundary 不变。
+
+### 2026-08-07 — G3-D preflight V2 implementation-gate failure reconciled
+
+**Task ID:** `C3G-G3-D-PILOT-PREFLIGHT-V2-VALIDATION-20260807-11`  
+**Current status:** `G3D_V2_PREFLIGHT_FAIL_CLOSED_RECONCILED`
+
+- V2 完成 6/6 parent materialization；所有 static/order/hash/no-outcome checks 通过，但
+  `all_parent_gate_pass=false`。逐 parent 只读诊断显示三次 trajectory hash、contact hash 和
+  finite checks 均稳定；失败来自两个 validator contract 错误：把 robot state 前缀当作目标物体
+  漂移，以及 fresh restore 后先更新 observables 再比较 closure/observation identity。
+- V2 失败现场保留于
+  `outputs/c3g_g3_contact_order_pilot/v2/G3_CONTACT_ORDER_PILOT_PREFLIGHT_V2_FAILURE_RECONCILIATION.json`；
+  不将其登记为科学上的 parent instability。provider=0、Candidate=0、target outcome=0、
+  automatic retry=false。
+- 已建立 V3 versioned preflight：使用目标 bowl world-position drift，并在 restore 后不做额外
+  observable mutation；V2 目录和失败记录保留，不覆盖。V3 通过独立验证后才允许一次性授权。
+
+### 2026-08-07 — C3G 后续任务清单 Phase 0 采用：P0-1 输入契约 fail-closed
+
+**Task ID:** `C3G-P0-1-CONFOUND-INPUT-CONTRACT-20260807-01`  
+**Current status:** `P0_1_UNRESOLVED_COORDINATE_FRAME_CONTRACT_FAIL_CLOSED`
+
+- 新路线要求在任何新仿真前完成“winning arm 方向 × 注入扰动方向”的反扰动 confound 检验。
+  对既有 S4 的 1296 行 / 54 parent 作零仿真、零 outcome 读取审计后确认：数据只提供三类扰动、
+  `direction_sign`、语义标签和冻结 selector 输出。后续追溯确认 parent inventory 中确有
+  world/object 平移和 vector file，candidate contract 中确有 `T_bowl_eef`；但冻结协议没有
+  定义将 object-to-EEF 变换映射为可与 world 平移比较的 arm-direction 的坐标转换/降维规则。
+- 因此不能从现有 outcome 或 post-hoc best arm 反推 `CONFOUNDED` / `PARTIAL` / `CLEAN`。审计
+  明确以 `UNRESOLVED` fail-closed，要求先建立 outcome-blind 的跨坐标系 arm-direction
+  语义契约并冻结 hash。
+- 产物：`outputs/c3g_phase0_followup_v1/P0_1_CONFOUND_INPUT_CONTRACT.json`；独立 validator
+  `P0_1_CONFOUND_INPUT_CONTRACT_INDEPENDENT_VALIDATION.json` 为 `PASS`。计数为 simulator=0、
+  provider=0、Candidate=0、outcome read=0。
+- 既有 BT0 特权依赖审计仍有效：S4 C2 是 `PRIVILEGED_DEVELOPMENT_UPPER_BOUND`；既有全类
+  realized-semantics 审计仅支持容差感知 `K_eff=3/5/3`，不能替代本 P0-1 的方向关联输入。
+
+#### P0-1 applicability reconciliation (2026-08-07)
+
+- 新增零仿真适用性审计，读取冻结 S4 branch rows 与 candidate contract，独立 validator 为 PASS。
+  54 个 parent 的冻结 selector 选择 arm 2 共 48 个、arm 1 共 6 个；arm 2 相对自身 nominal
+  reference 的 contact translation 为零，恰为 48/48。它的区别是 `preclose-then-contact` 的
+  CONTACT_ORDER 语义，不是有方向的 Cartesian 反扰动。
+- 因此 `P0_1_NOT_APPLICABLE_FROZEN_S4_WINNER_NOT_CARTESIAN_DIRECTIONAL_OPERATOR`：新任务包中
+  “winning arm 方向与注入方向秩相关”的检验不能直接用来裁决当前 S4 主臂。不得把“不适用”
+  写成 CLEAN 或 CONFOUNDED；需为 CONTACT_ORDER 另行预注册可检验的机制判据。
+- 产物：`outputs/c3g_phase0_followup_v1/P0_1_APPLICABILITY_AUDIT.json`，独立验证
+  `P0_1_APPLICABILITY_AUDIT_INDEPENDENT_VALIDATION.json`；simulator/provider/Candidate/outcome
+  read 计数均为 0。
+
+### 2026-08-07 — G3-D V3 preflight PASS, pilot reclassified as instrumentation-only
+
+**Task ID:** `C3G-G3-D-V3-PREFLIGHT-AND-PHASE0-REDIRECT-20260807-12`  
+**Current status:** `P0_1_P0_3_COMPLETE_G3D_INSTRUMENTATION_ONLY`
+
+- V3 parent preflight 独立验证 PASS：6/6 parent gate、12 simulator resets、60 settle steps、1080 passive validation steps；provider=0、Candidate=0、target outcome=0、automatic retry=false。artifact：`outputs/c3g_g3_contact_order_pilot/v3/G3_CONTACT_ORDER_PILOT_PREFLIGHT_V3.json`。
+- 根据新的方法学裁定，V3 **没有签发** `G3_CONTACT_ORDER_PILOT_AUTHORIZATION_V3.json`；原 144 坐标只保留为 instrumentation contract，不产生科学 go/no-go，也不读取 Task6 outcome。
+- 零仿真 P0-1/P0-3 已完成，权威目录为 `outputs/c3g_phase0_diagnostics_v2/`；V1 registry-key mismatch 失败现场保留在 `outputs/c3g_phase0_diagnostics_v1/P0_DIAGNOSTICS_V1_REGISTRY_KEY_FAILURE.json`。
+- P0-1 描述性结果：92 个非中性 winning-arm 代理中 opposite=49、same=43；标记 `strong_negative_confounded=true`，但不当作因果结论。
+- P0-3 结果：CONTACT_ORDER 的 runtime witness 只是 source-template/geometry nominal 的共享 geometry consumer，独立 semantic consumer=false、semantic_distinct=false；因此 `g3b_contact_order_allowed=false`。SOURCE_SUPPORT_CHANGE/GOAL_SUPPORT_CHANGE 也没有独立 consumer；SIDE_CONTACT 为 unsupported/abstain。
+- 新路线文件：`C3G_INNOVATION1_RSG_REORIENTED_PLAN_V1.md`。在剩余 Phase-0 零仿真任务（P0-2/P0-4/P0-5/P0-6/P0-7）完成并独立验证前，暂停 P1-1、G3-D formal Candidate、新 held-out outcome read 和 G3-A 追加 source search。
+
+### 2026-08-07 — Follow-up task list v1.0 draft intake and formalization boundary
+
+**Task ID:** `C3G-FOLLOWUP-V1-DRAFT-INTAKE-20260807-13`  
+**Current status:** `DRAFT_ACCEPTED_NO_PHASE_AUTHORIZATION`
+
+- 已读取用户提供的《C3G 后续任务清单 v1.0》。它明确是 `DRAFT — 待人工审阅后逐 Phase 冻结`，因此不构成 P1/P2/P3/P4 的 science authorization；已创建状态对齐文件 `C3G_FOLLOWUP_TASK_LIST_V1_RECONCILIATION.md`。
+- 原 G3-A Task3 已在 2026-08-07 终态失败（30 parent / 60 Base branches、0 stable success）；它不能被草案中的“暂停或重新执行”措辞覆盖，也不会再次消耗 source-search 预算。
+- 先前 P0-1 V2（49 opposite / 43 same）是 semantic-polarity proxy，缺少清单要求的 C1..C7 物理向量、family-stratified rank correlation 与 fixed-seed permutation p；只能标为 `PRELIMINARY`，不得触发 `CONFOUNDED/PARTIAL/CLEAN` science gate。
+- 先前 P0-3 V2 已显示 CONTACT_ORDER 无独立 consumer，方向上支持暂停 G3-B；但尚缺输入 manifest、逐类 source-hash audit 与不 import runner 的独立 validator，亦只能标为 `PRELIMINARY`。
+- 仅允许继续 Phase-0 formalization（P0-1 V3/P0-3 V3 及 P0-2/4/5/6/7），不启动 P1-2/P1-1 或任何 Candidate/outcome science execution。
+
+### 2026-08-07 — P0-2 privileged-pose dependency reconciliation
+
+**Task ID:** `C3G-P0-2-PRIVILEGED-POSE-DEPENDENCY-AUDIT-20260807-01`  
+**Current status:** `P0_2_PRIVILEGED_DEPENDENCY_CONFIRMED_DEVELOPMENT_ONLY`
+
+- 对既有 BT0 privileged-dependency audit 和其 independent validation 做了只读、版本化的
+  Phase-0 reconciliation；没有 import runner、启动 simulator、调用 provider、执行 Candidate
+  或读取新的 outcome。新审计产物为
+  `outputs/c3g_phase0_followup_v1/P0_2_PRIVILEGED_POSE_DEPENDENCY_AUDIT.json`。
+- 重新计算并冻结了 BT0 audit 中两个 source file hash 和 S4 branch-row hash；BT0 audit/status、
+  zero-execution counters、`automatic_retry=false` 及
+  `PRIVILEGED_DEVELOPMENT_UPPER_BOUND` 边界全部通过。
+- 独立 validator `scripts/validate_c3g_phase0_p02_privileged_pose_dependency.py` 通过，产物为
+  `outputs/c3g_phase0_followup_v1/P0_2_PRIVILEGED_POSE_DEPENDENCY_INDEPENDENT_VALIDATION.json`。
+  该结果只确认历史 S4 C2 的 privileged dependency 与 claim downgrade，不解除 Phase-0 或
+  BT1 scientific authorization。
+
+### 2026-08-07 — P0-3 producer/consumer/runtime-witness reconciliation
+
+**Task ID:** `C3G-P0-3-RECONCILIATION-20260807-14`  
+**Current status:** `P0_3_RECONCILED_CONTACT_ORDER_BLOCKED`
+
+- 完成零仿真、outcome-blind reconciliation；独立 validator `PASS`，且 validator 未 import
+  audit runner。
+- 发布 8 类 × producer / semantic-consumer / runtime-witness 矩阵：
+  `outputs/c3g_phase0_followup_v1/P0_3_RECONCILIATION_AUDIT.json`。
+- 发布独立验证：
+  `outputs/c3g_phase0_followup_v1/P0_3_RECONCILIATION_INDEPENDENT_VALIDATION.json`。
+- 关键裁定：G3-C V2 中的 `consumer` 字段证明的是共享 controller 被调用，不等于
+  CONTACT_ORDER 的语义专用消费者。对每个 task，`SOURCE_TEMPLATE_TASK4/5` 与
+  `GEOMETRY_NOMINAL` 的 action prefix、target transform 和 execution signature hash 均一致，
+  因而 CONTACT_ORDER 没有独特的 executable/runtime semantic witness，`g3b_eligible=false`。
+- 矩阵中仅 `DEPTH_OFFSET`、`WRIST_ORIENTATION_OFFSET`、`LATERAL_OFFSET` 同时满足三项
+  条件；`TOP_GRASP_APPROACH` 只有共享几何路径，`SIDE_CONTACT` 没有 producer，
+  `SOURCE_SUPPORT_CHANGE` 与 `GOAL_SUPPORT_CHANGE` 只有 metadata/source-template 声明，
+  均不具备 G3-B 资格。
+- 计数：simulator=0、provider=0、Candidate=0、target outcome read=0、automatic retry=false。
+
+### 2026-08-07 — P0-7 statistical restatement V2 repair
+
+**Task ID:** `C3G-P0-7-STATISTICAL-RESTATEMENT-V2-INDEPENDENT-20260807-01`  
+**Current status:** `P0_7_V2_PARENT_LEVEL_STATISTICS_PASS_ORIGINAL_VALIDATOR_FAIL_PRESERVED`
+
+- 原 `P0_7_STATISTICAL_RESTATEMENT_INDEPENDENT_VALIDATION.json` 的 FAIL 记录保留；只读诊断确认
+  原因是 artifact/validator 字段契约漂移（容差 K_eff 字段和 exploratory-isolation 命名），不是
+  S4 数据或统计计算失败。
+- 新 V2 使用新输出根文件，不覆盖旧 artifact：
+  `outputs/c3g_phase0_followup_v1/P0_7_STATISTICAL_RESTATEMENT_V2.json`。
+  V2 明确报告 parent-level C2 vs Base：22 vs 43 successes、rescue=26、harm=5、net discordant=21、
+  exact one-sided McNemar p=`9.609758853912354e-05`，并锁定 tolerance-aware K_eff=`3/5/3`；C1=51/54
+  仍标为 exploratory，不能作为 confirmatory arm。
+- 独立 V2 validator `scripts/validate_c3g_phase0_p07_statistics_v2.py` PASS，产物为
+  `P0_7_STATISTICAL_RESTATEMENT_V2_INDEPENDENT_VALIDATION.json`。本轮仅读取已发布的 1296 条
+  historical S4 rows，新增 simulator/provider/Candidate/target outcome=0，automatic_retry=false。
+
+### 2026-08-07 — P0-2 evidence-hash reconciliation and P0-3 V3 formal matrix
+
+**Task IDs:** `C3G-P0-2-PRIVILEGED-POSE-DEPENDENCY-AUDIT-20260807-01`, `C3G-P0-3-REALIZED-SEMANTICS-V3-20260807-01`  
+**Current status:** `P0_2_CONFIRMED_DEVELOPMENT_ONLY_P0_3_FORMALIZED_CONTACT_ORDER_BLOCKED`
+
+- P0-2 对既有 BT0 privileged-pose audit/validator 做了另一次只读 hash reconciliation：BT0
+  source files 与 S4 branch rows 均仍等于冻结 hash；独立 validator PASS。该重核不改变既有
+  `P0_2_PRIVILEGED_DEPENDENCY_AUDIT.json` 的 C1..C7 裁定，只新增可追踪的
+  `P0_2_PRIVILEGED_POSE_DEPENDENCY_AUDIT.json` evidence binding。
+- P0-3 V3 冻结 G2 eight-class registry、G3-C V2 protocol/report 及 witness-path source hashes。
+  G3-C witness 对 source templates 和 `GEOMETRY_NOMINAL` 都执行 `EQ_NOMINAL`，并使用固定
+  `(-1,-1,+1)` gripper sequence，未将 declaration semantic token/mode 路由至 controller。
+  因而 CONTACT_ORDER 继续为
+  `BLOCKED_NO_INDEPENDENT_CONTACT_ORDER_EXECUTION_WITNESS`，不允许启动 G3-B/G3-D science。
+- 新增工件：`outputs/c3g_phase0_followup_v1/P0_3_REALIZED_SEMANTICS_V3.json` 与
+  `P0_3_REALIZED_SEMANTICS_V3_INDEPENDENT_VALIDATION.json`；后者 PASS 且未 import runner。
+  本次 P0-2/P0-3 审计执行计数均为 simulator=0、provider=0、Candidate=0、new outcome read=0。
+
+### 2026-08-07 — P0-7 S4 parent-level statistical restatement
+
+**Task ID:** `C3G-P0-7-STATISTICAL-RESTATEMENT-20260807-17`  
+**Current status:** `P0_7_S4_PARENT_LEVEL_STATISTICS_RESTATED`
+
+- 从冻结 S4 1296 行按 54 个 parent、8 个 arm、3 个 deterministic repeat 重算；432/432
+  parent-arm cells repeat-stable，repeats 未作为独立样本。
+- C2 vs Base 配对表为 rescue=26、harm=5、both-success=17、both-fail=6；success 为
+  Base=22/54、C2=43/54，净 discordant=21，risk difference=0.3888889，单侧 exact
+  McNemar `p=9.609758853912354e-05`。并发布 Wilson 边际区间、保守 Newcombe-Wilson difference
+  区间及固定 seed 的 10,000 次 parent-clustered bootstrap 区间。
+- C1=51/54 明确隔离为 post-S4 best-arm exploratory，不得作为 confirmatory evidence。
+- `K2_[1,5]` 的 oracle union 为 52/54；union 对 Base-success parent 的 harm=0，但 C1、C5
+  两个单臂组件各有 1 个 Base-success harm event（共 2 个 component harm events），两者不能
+  混写。该结果只作 two-arm oracle diagnostic。
+- K_eff 主文口径采用冻结 tolerance-aware `3/5/3`；exact-hash `K=7` 仅作 appendix 对照。
+- S5 缺失单臂表以冻结 S4 1296 行生成完整的 C0..C7 parent-level descriptive table，未新建
+  仿真行或补造 outcome。
+- 首次 validator 预期值不一致的失败现场已保留在
+  `outputs/c3g_phase0_followup_v1/p0_7_attempt1_failure_archive/`；修订后独立 validator `PASS`。
+- 计数：new simulator=0、provider=0、new Candidate=0、new target rollout=0、automatic retry=false。
+
+### 2026-08-07 — P0-4 recovery-set historical-data availability audit
+
+**Task ID:** `C3G-P0-4-RECOVERY-SET-AVAILABILITY-20260807-18`  
+**Current status:** `P0_4_UNIFIED_DATASET_CONTRACT_INCOMPLETE_FAIL_CLOSED`
+
+- 对 R6(432)、S4(1296)、F5、F4 的冻结 branch-row schema 做只读字段覆盖审计。R6/S4 均有
+  perturbation type、direction sign、magnitude、geometry fingerprint 和 outcome；F4/F5 不具有与
+  R6/S4 可对齐的 direction/magnitude perturbation contract。
+- 四个 artifact 也没有共同的 observable residual vector，故无法对
+  `cos(Δ, residual)` 作可解释的 S-2 拟合；以 failure/stage label 替代 residual 将改变问题定义，
+  未被采用。
+- 因此未构造伪统一数据集、未运行 S-1 amplitude fit 或 S-2 direction fit、未决定是否将 Phase-2
+  扫描从 192 减至 96。需先冻结 versioned outcome-blind schema/adapter。
+- 产物：`outputs/c3g_phase0_followup_v1/P0_4_RECOVERY_SET_AVAILABILITY_AUDIT.json`；独立验证：
+  `P0_4_RECOVERY_SET_AVAILABILITY_INDEPENDENT_VALIDATION.json` 为 `PASS`（未 import runner）。
+- 计数：simulator=0、provider=0、Candidate=0、target outcome read=0、automatic retry=false。
+
+### 2026-08-07 — P0-5 G3-D exact-power audit
+
+**Task ID:** `C3G-P0-5-G3D-POWER-20260807-16`  
+**Current status:** `P0_5_G3D_UNDERPOWERED_FOR_TASK_LEVEL_INFERENCE_INSTRUMENTATION_ONLY`
+
+- 对原 G3-D 设计（3 task × 2 parent × 8 arm × 3 repeat = 144 coordinate）作零仿真、
+  outcome-blind exact McNemar 可达性审计；独立单位严格为 parent，repeats 不作为独立样本。
+- 每个 task 只有 2 个 parent，即使 2 个 discordant parent 都为 benefit，单侧 exact p 仍为
+  0.25，无法获得 task-level 显著性。三 task 仅能 pooled 为 6 parent；也需要 6/6 全部
+  benefit-discordant 才到达 p=1/64=0.015625，且尚未考虑 Holm 校正。
+- 结论：原 G3-D 不得作为 science go/no-go，固定为 `INSTRUMENTATION_ONLY_NOT_A_SCIENCE_GO_NO_GO`；
+  不签发新 science execution authorization。
+- 产物：`outputs/c3g_phase0_followup_v1/P0_5_G3D_POWER_AUDIT.json`；独立验证：
+  `P0_5_G3D_POWER_INDEPENDENT_VALIDATION.json` 为 `PASS`（未 import runner）。
+- 计数：simulator=0、provider=0、Candidate=0、target outcome read=0、automatic retry=false。
+- 因此 CONTACT_ORDER 的 G3-B 仍保持阻断；未启动 G3-D pilot、Candidate 或新的 target rollout。
+
+### 2026-08-07 — P0-2 C1..C7 privileged pose dependency audit
+
+**Task ID:** `C3G-P0-2-PRIVILEGED-DEPENDENCY-20260807-15`  
+**Current status:** `P0_2_PRIVILEGED_DEPENDENCY_CONFIRMED_DEVELOPMENT_UPPER_BOUND`
+
+- 基于当前 generator 源码与冻结 S4 telemetry 的只读审计，C1..C7 的 7 个 arm 各有 162 行，
+  每行均报告 `object_pose_reads > 0` 与 `graph_target_reads > 0`；因此所有臂均分类为
+  `RUNTIME_PRIVILEGED`，不是 `ROLE_RESOLUTION_ONLY`。
+- 当前 `f4_task5_generator.py` 仍直接访问 simulator object body pose/quaternion，并在 candidate
+  action path 中调用 world-pose helper；源码与 archived telemetry 相互印证。
+- 主 S4 C1..C7 performance claim 统一定位为
+  `PRIVILEGED_DEVELOPMENT_UPPER_BOUND`。在引入并验证非特权 comparator 前，不能把它表述为
+  deployable performance。
+- 产物：`outputs/c3g_phase0_followup_v1/P0_2_PRIVILEGED_DEPENDENCY_AUDIT.json`；独立验证：
+  `P0_2_PRIVILEGED_DEPENDENCY_INDEPENDENT_VALIDATION.json` 为 `PASS`（未 import runner）。
+- 计数：simulator=0、provider=0、Candidate=0、target outcome read=0、automatic retry=false。

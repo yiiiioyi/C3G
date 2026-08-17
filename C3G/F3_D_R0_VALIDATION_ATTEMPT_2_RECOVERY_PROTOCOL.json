@@ -1,0 +1,51 @@
+{
+  "schema_version": "c3g_f3_d_r0_validation_attempt_2_recovery_protocol_v1",
+  "status": "F3_D_R0_VALIDATION_ATTEMPT_2_EXECUTED_ONCE_COMPLETE",
+  "execution_authorization": "EXPLICIT_USER_AUTHORIZATION_RECEIVED",
+  "authorization_received_at_local": "2026-07-17 Asia/Shanghai",
+  "execution_result": "F3_D_R0_INDEPENDENT_VALIDATION_PASS",
+  "execution_attempt_count": 1,
+  "base_audit_source_commit": "8d98c5b061e0394fd744ceecf168b62f83636132",
+  "attempt_1": {
+    "status": "F3_D_R0_INDEPENDENT_VALIDATION_FAILED",
+    "failure_classification": "VALIDATOR_SOURCE_SCOPE_STRING_CHECK_IMPLEMENTATION_ERROR",
+    "scientific_evidence_drift": false,
+    "passed_scientific_checks": 18,
+    "total_scientific_checks": 19,
+    "failed_check": "identity_get_and_broken_pipe_evidence_exact",
+    "failed_validation_sha256": "a678fb7c3f27abd2e3e2f6613b77c8b4e722de77bbcb1235191e7d0b66725544",
+    "failed_manifest_sha256": "99e05e6d59606fe95e421fb9ae15b79cb59d26ce78bec4258d17dff03aab8927",
+    "must_preserve": true
+  },
+  "unique_root_cause": {
+    "incorrect_check": "required the entire client source file to exclude identity = client.identity()",
+    "why_incorrect": "that expression exists in an unrelated run_service_preflight helper",
+    "correct_check": "within ExternalPolicyServiceClient.infer only, identity = self.identity() must precede build_inference_payload",
+    "allowed_change_scope": "validator source-scope check and attempt-1 failure preservation only"
+  },
+  "immutable_r0_artifacts_sha256": {
+    "outputs/f3_d_timeout_recovery/F3_D_R0_EVIDENCE_LOCK.json": "01ea959867e35830eb7ed82c81df6f6c4d664ed8cee5d3f8471e963011f5c0d1",
+    "outputs/f3_d_timeout_recovery/F3_D_R0_TIMEOUT_ROOT_CAUSE.json": "52fecb229602c871d9a14ae481ef913d94087cc699d09e1520a6e3886a6546e9",
+    "outputs/f3_d_timeout_recovery/F3_D_R0_RESUME_ELIGIBILITY.json": "396c283b9f6863e7166d9839cb886cfa42ea92758ff5096f83f88a58249658b7",
+    "outputs/f3_d_timeout_recovery/F3_D_R1_RESUME_PROTOCOL.json": "bd6375077a67781f86e2ae9b4e6e86074a118be55402a59137c8454013926d2f"
+  },
+  "attempt_2_source_sha256": {
+    "c3g/experiments/f3_d_timeout_recovery.py": "e11cf73ab3b0aada2531cfa513ed251cf0126d77060a4b9a8326868a42f5888a",
+    "c3g/experiments/f3_d_timeout_recovery_validation.py": "520efb54ccdc55319248a43d2fcebc70fdd8cf7b6813de1eefd6bae694da4561",
+    "scripts/run_f3_d_timeout_recovery_audit.py": "b6fda9890ba6afb69992201bee2856aeb0021ee19e256d4e1cd4c56dee532ee2",
+    "scripts/validate_f3_d_timeout_recovery_audit.py": "14f2160e7ff708d7dfe9cc150dbbc8e75b3f036e5120256c183993d580fcfbc0",
+    "tests/test_f3_d_timeout_recovery.py": "7904748676e853f924456ade82a365bb0be4b6ff626d2c5dec63d5a654342bf3"
+  },
+  "attempt_2_boundaries": {
+    "rerun_r0_collector": false,
+    "simulator_reset": false,
+    "environment_step": false,
+    "provider_request": false,
+    "service_lifecycle_change": false,
+    "r1_execution": false,
+    "automatic_retry": false,
+    "critic_training": false,
+    "formal_held_out_access": false
+  },
+  "exact_command_after_authorization": "/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/validate_f3_d_timeout_recovery_audit.py"
+}

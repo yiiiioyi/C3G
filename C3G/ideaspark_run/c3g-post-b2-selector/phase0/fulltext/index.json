@@ -1,0 +1,119 @@
+{
+  "user_ref:title:Rewind-IL: Online Failure Detection and State Respawning for Imitation Learning": {
+    "file": "fulltext/user_ref_title_Rewind-IL__Online_Failure_Detection_and_State_Respawning_for_Imitation_Learning.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:arxiv_id:2604.16683": {
+    "file": "fulltext/user_ref_arxiv_id_2604.16683.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "html_arxiv",
+    "intro_chars": 4148,
+    "method_chars": 14981,
+    "warning": null
+  },
+  "openalex:W7117277364": {
+    "file": "fulltext/openalex_W7117277364.md",
+    "title": "Cube Bench: A Benchmark for Spatial Visual Reasoning in MLLMs",
+    "tier": "T2",
+    "source_used": "pdf_paper_url_pymupdf",
+    "intro_chars": 5309,
+    "method_chars": 351,
+    "warning": null
+  },
+  "openalex:W4403677337": {
+    "file": "fulltext/openalex_W4403677337.md",
+    "title": "Adaptable Recovery Behaviors in Robotics: A Behavior Trees and Motion Generators (BTMG) Approach for Failure Management",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 5411,
+    "method_chars": 10144,
+    "warning": null
+  },
+  "openalex:W4405785864": {
+    "file": "fulltext/openalex_W4405785864.md",
+    "title": "Revisiting Reward Design and Evaluation for Robust Humanoid Standing and Walking",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 3898,
+    "method_chars": 6168,
+    "warning": null
+  },
+  "openalex:W4415368602": {
+    "file": "fulltext/openalex_W4415368602.md",
+    "title": "Generalization and Informativeness of Weighted Conformal Risk Control Under Covariate Shift",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 4126,
+    "method_chars": 23127,
+    "warning": null
+  },
+  "openalex:W7126256334": {
+    "file": "fulltext/openalex_W7126256334.md",
+    "title": "Is Collaboration Worth It? A Decision-Oriented Survey in Multi-Agent Systems",
+    "tier": "T2",
+    "source_used": "failed",
+    "intro_chars": 1815,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "openalex:W4412731234": {
+    "file": "fulltext/openalex_W4412731234.md",
+    "title": "A Continuous, Differentiable, Probability-Expressed Harm Risk Estimator for Robot Actions in Dynamic Human-Centric Environments",
+    "tier": "T2",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "openalex:W4410298195": {
+    "file": "fulltext/openalex_W4410298195.md",
+    "title": "Trusting a Disobedient Robot: Rejecting a Command for Constructive Reasons Improves Evaluations of Trust",
+    "tier": "T2",
+    "source_used": "failed",
+    "intro_chars": 899,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "openalex:W4403509480": {
+    "file": "fulltext/openalex_W4403509480.md",
+    "title": "Can service robots recover themselves? The effect of service recovery agents and robot service failure types on customer response",
+    "tier": "T2",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "openalex:W7170714602": {
+    "file": "fulltext/openalex_W7170714602.md",
+    "title": "Large Language Models for Agentic NetOps and AIOps: Architectures, Evaluation, and Safety",
+    "tier": "T2",
+    "source_used": "pdf_paper_url_pymupdf",
+    "intro_chars": 4153,
+    "method_chars": 9302,
+    "warning": null
+  },
+  "openalex:W7162496031": {
+    "file": "fulltext/openalex_W7162496031.md",
+    "title": "Auditable LLM Autonomy for Operational Decision-Making: Big Data Evidence and Decision Traces",
+    "tier": "T2",
+    "source_used": "failed",
+    "intro_chars": 1511,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "openalex:W4414035058": {
+    "file": "fulltext/openalex_W4414035058.md",
+    "title": "You Don't Bring Me Flowers: Mitigating Unwanted Recommendations Through Conformal Risk Control",
+    "tier": "A",
+    "source_used": "html_arxiv",
+    "intro_chars": 3842,
+    "method_chars": 12037,
+    "warning": null
+  }
+}

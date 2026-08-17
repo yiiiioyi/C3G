@@ -1,0 +1,41 @@
+{
+  "selected_gaps": [
+    {
+      "gap": "The retrieved leaves do not jointly account for interface executability, behavioral non-equivalence, and limited-sample complementarity as properties of the same candidate portfolio, so satisfying one can silently destroy another under a fixed branch budget — stakes: researchers can report diverse but unusable portfolios or executable but redundant ones, wasting scarce fresh rollouts and obscuring which failure prevents deployment.",
+      "chosen_pattern_id": "assumption_audit_and_pivot",
+      "anchor_alternates": [],
+      "companion_pattern": "generative_process_redesign",
+      "companion_rationale": "Auditing nominal operator identity as the presumed source of diversity yields the permutation-pair object O: two phase words with the same operator multiset but different assignments. generative_process_redesign consumes O to produce a runnable eight-arm Cartesian recovery generator through the unchanged OSC engine, with static feasibility gates and a tolerance-aware realized quotient.",
+      "selection_rationale": "This remains the load-bearing method gap because executability, behavioral identity, and budgeted complementarity must be settled by the same generator rather than by post-hoc arm selection. The audit move isolates phase assignment from operator identity, while the generative companion turns four fixed permutation pairs into the complete visible 144-branch pilot; it must preserve the existing compiler/consumer, admit arms only through pre-execution geometry and action checks, use a tolerance-aware state/action/contact quotient, and register six parents disjoint from B2."
+    }
+  ],
+  "coherence_thread_type": "n_a",
+  "deliverable_coverage": "method — assumption_audit_and_pivot identifies operator identity as the confound, and companion generative_process_redesign ships the runnable permutation-paired generator through the unchanged Cartesian OSC engine.",
+  "composition_note": "",
+  "pattern_saturation": {
+    "assumption_audit_and_pivot": {
+      "share": 0.2,
+      "saturation_band": "untested",
+      "selection_note": "untested lane — differentiation_from_lit must substantively defend the choice"
+    },
+    "generative_process_redesign": {
+      "share": 0.4,
+      "saturation_band": "mid_frequency",
+      "selection_note": ""
+    }
+  },
+  "deferred_gaps": [
+    {
+      "gap": "Across the retrieved frontier, a nominally large recovery set can have a much smaller effective size because multiple task, pose, contact, or descriptor specifications become infeasible or collapse to the same behavior when interpreted by the frozen controller; no retrieved leaf establishes the number of distinct executable behaviors available before outcomes may be used — stakes: practitioners can spend most of a 144-branch pilot repeatedly executing one behavior under different names, while scientific comparisons can mistake syntactic variety for recovery coverage.",
+      "reason": "fails removal test — the anchor generator's preflight admission and tolerance-aware realized quotient already expose nominal-versus-effective size"
+    },
+    {
+      "gap": "When candidate outcomes are hidden from the generator, pairwise difference in the generator's representation does not establish portfolio-level complementarity over the downstream policy's unknown failure modes; no retrieved leaf shows that the surviving candidates create nonredundant opportunities for a safety-aware selector rather than interchangeable risks — stakes: a selector may appear conservative while having no genuinely different fallback, and conclusions about safe recovery can fail to transfer whenever the frozen policy maps candidate descriptions differently.",
+      "reason": "future work — the six-parent pilot measures recovery-opportunity union but cannot establish safety-aware selection over unknown failure modes"
+    },
+    {
+      "gap": "No retrieved leaf tests whether nominal task, descriptor, grasp, or contact identity is a valid proxy for behavioral identity after an immutable controller and runtime consume the candidate — stakes: the field's diversity and coverage claims can rest on an unexamined proxy, invalidating comparisons across generators and blocking principled definitions of effective recovery-set size.",
+      "reason": "fails removal test — the anchor's matched permutation ablation and tolerance-aware consumer-trace quotient directly test the proxy"
+    }
+  ]
+}

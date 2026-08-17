@@ -1,0 +1,39 @@
+{
+  "automatic_retries": 0,
+  "files": {
+    "EXTERNAL_POLICY_SERVICE_RECOVERY_INDEPENDENT_VALIDATION.json": {
+      "bytes": 4436,
+      "sha256": "40bfd98f257a61884fbbe9549bc09cfd7acc173e500b9bee81d11032442e5031"
+    },
+    "EXTERNAL_POLICY_SERVICE_RECOVERY_REPORT.json": {
+      "bytes": 8756,
+      "sha256": "08cf4a0f4039cb7195f5f87c7e00be86f63d363e568e66efb5139b3166d8ff75"
+    },
+    "EXTERNAL_POLICY_SERVICE_RECOVERY_REPORT.md": {
+      "bytes": 2085,
+      "sha256": "52536a3451a4790a95ed8bf8bde25d33413a45cad7b7201692d55c560c2a6499"
+    },
+    "EXTERNAL_POLICY_SERVICE_RECOVERY_ROUTE.json": {
+      "bytes": 494,
+      "sha256": "23ac8adc1e9057bc491f77f2384cb5b567e03769bd181a4a379a51eea0ecbbbf"
+    },
+    "action_validation.json": {
+      "bytes": 113679,
+      "sha256": "0ccd7cecdb086029b870b8feeff424e6ed0fe4910083a0fc166c330820953523"
+    },
+    "health.raw": {
+      "bytes": 135,
+      "sha256": "dc1418cc84268335465b98230c76be145d0ebd8d7fbf7aa089911188dcaa8b2b"
+    },
+    "identity.raw": {
+      "bytes": 984,
+      "sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64"
+    }
+  },
+  "published_at": "2026-07-23T14:49:00+08:00",
+  "route": "EXTERNAL_POLICY_SERVICE_RECOVERY_PASS",
+  "schema_version": "c3g_external_policy_service_recovery_manifest_v1",
+  "service_pid": 3428507,
+  "service_started_by_codex": true,
+  "start_attempts": 1
+}

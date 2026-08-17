@@ -1,0 +1,18 @@
+{
+  "schema_version": "c3g_f4_b_visual_keypoint_generator_protocol_draft_v1",
+  "status": "DRAFT_NOT_AUTHORIZED_NOT_RUN",
+  "activation_gate": "F4-A2 privileged OCS-C3G stable rescue >= 1/4",
+  "method_role": "deployable student generator",
+  "inputs_allowed": ["RGB", "visual keypoints", "point tracking", "robot proprioception", "task instruction"],
+  "inputs_forbidden": ["simulator object pose", "simulator contact state", "simulator grasp state", "privileged labels at deployment"],
+  "teacher_supervision_allowed": ["offline privileged object-frame targets", "offline segment labels", "offline outcome verification"],
+  "student_contract": {
+    "predicts": ["object-frame skill targets", "segment transition confidence", "gripper events", "initial lift target"],
+    "closed_loop_recompute_every_actions": 5,
+    "stable_initial_lift_before_pi05_handoff": true,
+    "k8_semantics_inherited_from": "F4_OCS_C3G_METHOD_PROTOCOL.json"
+  },
+  "opportunity_gate_required_before_critic": true,
+  "critic_training_authorized": false,
+  "formal_held_out_authorized": false
+}

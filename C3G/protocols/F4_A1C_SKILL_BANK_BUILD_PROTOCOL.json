@@ -1,0 +1,107 @@
+{
+  "schema_version": "c3g_f4_a1c_skill_bank_build_protocol_v1",
+  "task_id": "F4-A1c",
+  "status": "FROZEN_NOT_AUTHORIZED_NOT_RUN",
+  "purpose": "segment independently validated A1a trajectories with frozen A1b thresholds and build two canonical object-centric skill templates",
+  "input_gate": {
+    "A1a_status": "F4_A1A_RAW_SUCCESS_COLLECTION_PASS",
+    "A1a_independent_validation": "F4_A1A_INDEPENDENT_VALIDATION_PASS",
+    "A1b_status": "F4_A1B_THRESHOLD_CALIBRATION_PASS",
+    "A1b_independent_validation": "F4_A1B_INDEPENDENT_VALIDATION_PASS",
+    "threshold_manifest_frozen_before_start": true,
+    "other_inputs_forbidden": true
+  },
+  "runtime_boundaries": {
+    "simulator": false,
+    "provider": false,
+    "failure_parent": false,
+    "candidate_or_rescue_outcome": false,
+    "critic": false
+  },
+  "stage_enum": [
+    "S0_MOVE_TO_PREGRASP",
+    "S1_ALIGN_WITH_BOWL",
+    "S2_DESCEND_TO_CONTACT",
+    "S3_CLOSE_AND_HOLD",
+    "S4_VERIFY_GRASP",
+    "S5_INITIAL_LIFT",
+    "S6_HANDOFF_TO_PI05"
+  ],
+  "s6_semantic_role": "HANDOFF_CONTINUATION",
+  "stage_boundary_authority": "only frozen A1b numerical thresholds and raw events; no manual video labeling",
+  "zero_duration_stage_policy": {
+    "allowed_if_entry_condition_already_satisfied": true,
+    "entry_condition_already_satisfied_field_required": true,
+    "stage_may_not_be_deleted": true
+  },
+  "required_segment_fields": [
+    "stage",
+    "start_timestep",
+    "end_timestep",
+    "duration",
+    "entry_condition",
+    "completion_condition",
+    "timeout_condition",
+    "entry_condition_already_satisfied",
+    "start_T_bowl_eef",
+    "end_T_bowl_eef",
+    "gripper_event",
+    "contact_events",
+    "grasp_events",
+    "lift_events",
+    "executed_action_row_indices"
+  ],
+  "canonical_template_rules": {
+    "source_rows": [0, 4],
+    "repeat_requirement": "all A1a repeat-exact fields exact across repeats 0,1,2",
+    "template_source": "repeat 0 only after exactness passes",
+    "template_ids": ["source_template_row0", "source_template_row4"],
+    "required_fields": [
+      "pregrasp_anchor_T_bowl_eef",
+      "aligned_approach_pose_T_bowl_eef",
+      "contact_target_T_bowl_eef",
+      "gripper_close_event",
+      "close_hold_duration",
+      "stable_grasp_verification_interval",
+      "initial_lift_target_bowl_relative",
+      "initial_lift_target_world_relative",
+      "event_aligned_object_frame_trajectory",
+      "stage_durations",
+      "stage_completion_conditions"
+    ],
+    "free_motion_before_pregrasp_fixed_action_replay_forbidden": true,
+    "future_connector": "bounded SE(3) connector from target parent current EEF to retargeted pregrasp anchor"
+  },
+  "offline_validation": [
+    "both templates finite and complete",
+    "pregrasp contact and lift anchors inside resolved workspace",
+    "object-frame path continuous under resolved limits",
+    "translation and geodesic rotation increments within frozen limits",
+    "gripper event order open then close then hold",
+    "stable grasp precedes initial lift",
+    "initial lift precedes S6 handoff",
+    "row0 and row4 template identities are distinguishable",
+    "template diversity is based on skill parameters and paths rather than file encoding",
+    "raw action hash is not the sole diversity evidence"
+  ],
+  "skill_budget": {
+    "source": "A1b frozen algorithm and A1c measured S0-through-S5 durations",
+    "corrective_skill_budget": "maximum accepted S0-through-S5 source duration + 20 actions",
+    "per_segment_timeout": "maximum source segment duration + 5 actions",
+    "pi05_continuation_reserve_actions": 100,
+    "required_remaining_horizon": "corrective_skill_budget + 100"
+  },
+  "pass_gate": {
+    "valid_templates": "2/2",
+    "complete_stage_sequences": "2/2",
+    "stable_contact_templates": "2/2",
+    "stable_grasp_templates": "2/2",
+    "stable_initial_lift_templates": "2/2",
+    "invalid_se3_transforms": 0,
+    "privileged_provider_intersection": [],
+    "privileged_future_critic_intersection": []
+  },
+  "success_status": "F4_A1C_OBJECT_CENTRIC_SKILL_BANK_PASS",
+  "next_status": "F4_A2_PRIVILEGED_OCS_C3G_UPPER_BOUND_AUTHORIZED_NOT_RUN",
+  "automatic_f4_a2_execution": false
+}

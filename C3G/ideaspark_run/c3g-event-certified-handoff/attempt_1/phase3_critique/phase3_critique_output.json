@@ -1,0 +1,91 @@
+{
+  "gap_closure_reject_check": {
+    "entries": [
+      {
+        "gap": "No reviewed method jointly provides: (1) a semantic contract proving that every declared recovery option is executable and behaviorally distinct, (2) an observable physical-event termination rule for handoff to a frozen policy, (3) safe abstention when the certificate is unsupported, and (4) a falsifiable harm/coverage guarantee without tuning on the evaluated candidate outcomes.",
+        "main_pattern": "structural_prior_encoding",
+        "sub_pattern": "C13 (Encode Structure by Construction)",
+        "tactical_failure_mode_quoted": "The recurring reject shape (drawn from a healthy 12-paper Reject sample) is assembling existing relational-learning components — message passing plus attention plus sequential state tracking, or a domain-derived graph plus a standard GNN — into a problem-specific architecture, then claiming the encoded relational structure as the contribution without proving it. The construction typically carries no guarantee (no expressiveness, recovery, identifiability, or uniqueness result) that its wiring actually captures the claimed structural property.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "Combining borrowed modules (global plus local streams, attention plus state tracking) with no genuinely new mechanism reads as incremental even when the combination is sensible.",
+            "candidate_match": "borderline",
+            "reasoning": "The method combines standard trace equivalence, exact binomial bounds, telemetry guards, and abstention, but the typed contract-and-quotient artifact may still constitute a domain-specific mechanism rather than merely a borrowed-module assembly."
+          },
+          {
+            "lesson_quoted": "A domain-grounded architecture lacking any theoretical guarantee that its wiring captures the claimed structure — and lacking a uniqueness or identifiability argument — leaves reviewers unable to credit the structural claim.",
+            "candidate_match": "yes",
+            "reasoning": "The graph wiring is claimed to certify semantic identity, yet P2 explicitly says that trace/action equivalence predicting identical downstream behavior is untested, and no soundness, uniqueness, or identifiability result links G_k or the quotient to behavioral semantics."
+          },
+          {
+            "lesson_quoted": "Inheriting the core operator and its constraints from prior work and merely porting them to a new domain collapses the contribution to assembly unless the incremental piece is delineated explicitly.",
+            "candidate_match": "no",
+            "reasoning": "The candidate delineates its incremental artifact as a typed event/action contract plus a replay-witness quotient rather than presenting a named inherited operator as novel."
+          },
+          {
+            "lesson_quoted": "Inflated or balanced evaluation protocols can mask that a hand-crafted structural heuristic already outperforms the learned construction in the realistic distribution, removing the motivation for added complexity.",
+            "candidate_match": "no",
+            "reasoning": "The locked robot evaluation is not described as balanced or inflated, and the method explicitly compares against the current raw-candidate fixed-0.50 route at matched accepted-episode coverage."
+          },
+          {
+            "lesson_quoted": "Omitting closely-related SOTA baselines and the simplest correlation or heuristic comparison makes any claimed structural advantage unverifiable.",
+            "candidate_match": "borderline",
+            "reasoning": "The raw fixed-0.50 route and margin-permutation control are present, but no non-graph event-threshold abstention baseline isolates whether compiling graph topology adds value beyond the same calibrated predicates."
+          },
+          {
+            "lesson_quoted": "Proposing a new construction or task without analyzing the information loss it introduces (compressing histories into profiles, projecting away radial distance) invites doubt about whether the encoded structure helps or hurts.",
+            "candidate_match": "yes",
+            "reasoning": "Quotienting finite registered replay signatures can discard distinctions outside that suite, but the candidate offers no bound or characterization of this information loss and only labels downstream equivalence as an untested falsification target."
+          }
+        ],
+        "verdict": "triggered"
+      }
+    ],
+    "verdict": "triggered",
+    "reasoning": "The sole gap closure, pairing the stated semantic-contract gap with structural_prior_encoding, triggers the lesson that a domain-grounded wiring needs a guarantee that it captures the claimed structure. The information-loss lesson also carries weight because finite-suite quotienting may merge candidates that differ outside the registered witnesses without any bound on that loss."
+  },
+  "recipe_application_check": {
+    "entries": [
+      {
+        "gap": "No reviewed method jointly provides: (1) a semantic contract proving that every declared recovery option is executable and behaviorally distinct, (2) an observable physical-event termination rule for handoff to a frozen policy, (3) safe abstention when the certificate is unsupported, and (4) a falsifiable harm/coverage guarantee without tuning on the evaluated candidate outcomes.",
+        "sub_pattern": "C13 (Encode Structure by Construction)",
+        "tactical_pattern_quoted": "This cluster's move is to make the relational connectivity topology itself the encoded structural prior: define which entities link to which (and under what relation type), then run message-passing/propagation over that wiring so a specific structural quantity is captured by construction rather than relearned by a generic dense or attention model. The load-bearing object is always the graph/relation wiring or a statistic over it, not a transformation-group symmetry.",
+        "instantiation_in_core_mechanism": "Steps 2–3 compile controller functions and telemetry-guarded transitions into G_k and compare realized trace signatures, but they neither run a topology-matched message-passing/propagation operator nor name and certify a graph statistic captured by the wiring; the mechanism therefore enacts the parent's generic encode-structure idea without C13's distinctive move.",
+        "verdict": "bypassed"
+      }
+    ],
+    "verdict": "bypassed",
+    "reasoning": "The sole entry drives the aggregate: the contract graph is used as a schema and reachability record, not as a relational topology over which a matched propagation operator captures a named statistic by construction."
+  },
+  "anti_pattern_check": {
+    "composition_set": [
+      "structural_prior_encoding",
+      "architectural_operator_substitution"
+    ],
+    "matched_pattern_id": null,
+    "required_mitigation_quoted": null,
+    "mitigation_substantively_delivered": "n/a",
+    "reasoning": "None of the three documented reject-favored pairs matches because the composition does not contain heterogeneous_decomposition."
+  },
+  "paper_pointed_threat": {
+    "threat_paper_id": "openalex:W7154426909",
+    "threat_source": "collision_hits",
+    "threat_channel": "signature",
+    "subsumption_argument": "CORA already supplies statistically calibrated execute/abstain decisions with a user-specified risk budget in a post-policy, pre-action safeguard, so it subsumes any broad claim that risk-controlled abstention around a frozen decision policy is itself novel. It does not, on the retrieved evidence, construct typed physical-event contract graphs, quotient robot recovery candidates by executable trace/action witnesses, or certify a fixed-boundary handoff into a frozen manipulation policy; the candidate's narrower graph-quotient and physical-handoff contribution therefore remains distinct.",
+    "addressable_via": "not_needed",
+    "parametric_family_concern": "Runtime assurance and supervisory switching is an obvious older family not covered by the retrieved pool; a scoop-check should query ‘Simplex architecture runtime assurance’ and ‘hybrid automata guard-based policy switching’."
+  },
+  "falsification_structure_check": {
+    "minimal_experiment_named": "yes",
+    "outcome_metric_named": "yes",
+    "load_bearing_variable": "the episode-level certificate margin m_q at the fixed boundary",
+    "negative_control_target": "outcome_metric",
+    "verdict": "sound",
+    "reasoning": "The locked C3G comparison names harm and task-success directions, and permuting m_q at matched acceptance predicts downstream harm returning toward the raw fixed-0.50 baseline."
+  },
+  "blocking_findings_disposition": [],
+  "verdict": "abandon",
+  "verdict_layer": "hard_floor",
+  "verdict_rationale": "gap_closure_reject_check.entries[0].reject_lessons_evaluated[1].lesson_quoted is triggered because the candidate gives no theoretical guarantee or identifiability argument connecting contract-graph wiring to behavioral semantics; entries[0].reject_lessons_evaluated[5].lesson_quoted is also triggered because finite-suite quotienting has unanalyzed information loss. Independently, recipe_application_check.entries[0].verdict is bypassed: the core mechanism does not perform C13's topology-matched propagation or certify a named graph statistic, so the documented reject trigger activates the hard floor despite a sound falsification structure and no exact paper overlap.",
+  "revision_targets": []
+}

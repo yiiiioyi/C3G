@@ -1,0 +1,72 @@
+{
+  "base_qualification": {
+    "candidate_outcome_task_selection_forbidden": true,
+    "minimum_failures_per_pilot_task": 4,
+    "preferred_success_rate_max": 0.6,
+    "preferred_success_rate_min": 0.3,
+    "selection_evidence": "base_policy_only",
+    "success_rate_max": 0.7,
+    "success_rate_min": 0.2
+  },
+  "critic_training_authorized": false,
+  "deferred_benchmarks": [
+    "VLA-Arena",
+    "LIBERO-X",
+    "RoboCasa365",
+    "RoboTwin 2.0",
+    "ManiSkill-HAB"
+  ],
+  "development_only": true,
+  "failure_recoverability_gate": {
+    "action_recoverable_fraction_min": 0.6,
+    "privileged_state_labels_offline_only": true,
+    "privileged_state_selector_input_forbidden": true
+  },
+  "frozen_at": "2026-07-15T05:56:35.526475+00:00",
+  "generator_revision": {
+    "development_parents_only": true,
+    "held_out_parent_revalidation_required": true,
+    "maximum_revision_count": 1,
+    "one_hyperparameter_only": true
+  },
+  "opportunity_gate": {
+    "candidate_budget_k": 8,
+    "mean_effective_k_min": 5.0,
+    "opportunity_at_8_min": 0.2,
+    "oracle_at_8_minus_base_min_pp": 8.0
+  },
+  "pilot": {
+    "expand_when_base_failures_below": 8,
+    "expanded_unique_parent_count": 40,
+    "initial_unique_parent_count": 20,
+    "same_parents_across_candidate_families": true,
+    "terminal_closed_loop": true
+  },
+  "primary_benchmark": {
+    "name": "LIBERO-PRO",
+    "official_repository": "https://github.com/Zxy-MLlab/LIBERO-PRO",
+    "perturbation": "Position",
+    "suite_scope_rule": "checkpoint_training_scope_only"
+  },
+  "protocol_sha256": "df1d55e657d8a93b35b002a21086be5acf4dc31a1a89349cbcc17ad3e71e7fe2",
+  "schema_version": "c3g_hard_benchmark_selection_protocol_v1",
+  "secondary_held_out_benchmark": {
+    "name": "LIBERO-Plus",
+    "official_repository": "https://github.com/sylvestf/LIBERO-plus",
+    "perturbations": [
+      "Layout",
+      "Robot Initial State"
+    ],
+    "training_split_authorized": false
+  },
+  "selector_training_authorized": false,
+  "status": "F1_BENCHMARK_PROTOCOL_FROZEN",
+  "terminating_statuses": [
+    "GO_SELECTOR_DATASET_COLLECTION",
+    "REVISE_GENERATOR_ONCE",
+    "DATASET_TOO_EASY",
+    "DATASET_NOT_ACTION_RESCUABLE",
+    "BENCHMARK_INCOMPATIBLE",
+    "PIPELINE_BLOCKED"
+  ]
+}

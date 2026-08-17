@@ -1,0 +1,29 @@
+{
+  "schema_version": "c3g_f4_a1_r0_launch_failure_v1",
+  "task_id": "F4-A1-R0",
+  "attempt": 1,
+  "failed_at": "2026-07-18T00:11:30+08:00",
+  "status": "F4_A1_R0_PIPELINE_BLOCKED_LAUNCH_IMPORT_FAILURE",
+  "command": "python scripts/run_f4_a1_r0_protocol_repair.py",
+  "working_directory": "/home/yixiuhong/C3G",
+  "exit_code": 1,
+  "git_commit": "9b9d87e051de8a945040ba1c05957c0423da836d",
+  "failure_phase": "launcher import before protocol builder entry",
+  "exception": "ModuleNotFoundError: No module named 'c3g'",
+  "root_cause": "direct Python script execution places scripts/ rather than repository root on sys.path",
+  "formal_output_directory_created": false,
+  "partial_protocol_results_computed": false,
+  "automatic_retry": false,
+  "execution_counts": {
+    "simulator_resets": 0,
+    "environment_steps": 0,
+    "provider_requests": 0,
+    "successful_rollouts": 0,
+    "candidate_branches": 0,
+    "f4_a2_branches": 0,
+    "critic_training_runs": 0
+  },
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"scripts/run_f4_a1_r0_protocol_repair.py\", line 4, in <module>\n    from c3g.experiments.f4_a1_r0_protocol_repair import run_repair\nModuleNotFoundError: No module named 'c3g'\n",
+  "repair_prepared_not_executed": "both launchers insert the resolved repository root before importing c3g; formal rerun requires new explicit authorization"
+}

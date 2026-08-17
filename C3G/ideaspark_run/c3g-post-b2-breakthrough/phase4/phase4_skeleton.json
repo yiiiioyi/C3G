@@ -1,0 +1,740 @@
+{
+  "title": "Tangent-Orbit Lifting for Frozen-Policy Robot Recovery",
+  "title_zh": "<TODO[title_zh]: Chinese translation; keep proper nouns and method acronyms in English>",
+  "method_name": "<TODO[method_name]: short handle for the proposed method, e.g. 'Persistent Baseline GRPO (PB-GRPO)'>",
+  "hook": "A frozen pi0.5 policy can have zero useful diversity across decoder seeds yet expose a task-enabling recovery direction through its response to paired, physically structured scene perturbations. On LIBERO-Pro, we predict that extrapolating this response tangent yields nonzero Base-relative oracle-any rescue where ordinary C3G candidates yield zero.",
+  "abstract_draft": "<TODO[abstract_draft]: 150-250 words. Order: problem → bottleneck (cite ≥ 1 Phase 0 paper) → contribution (one sentence) → falsification prediction → expected outcome.>",
+  "motivation": {
+    "problem_framing": "<TODO[motivation.problem_framing]: 2-3 paragraphs framing the user's problem. Reference the bottleneck_statement from Phase 1 and the closest_adjacent papers. NOT a category label.>",
+    "why_now": "<TODO[motivation.why_now]: one paragraph on what makes this gap timely. Cite the most recent Phase 0 papers (within last 4-12 months) that get close but stop short.>",
+    "why_prior_stopped": [
+      {
+        "paper_id": "semanticscholar:4c590291dbbefa850d56864639a8fa4d2ada7b8b",
+        "venue_year": "IEEE/RJS International Conference on Intelligent RObots and Systems 2024",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[0].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[0].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[0].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      },
+      {
+        "paper_id": "semanticscholar:8a340822717cb795e448631529d2fefbc588809c",
+        "venue_year": "IEEE International Conference on Robotics and Automation 2024",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[1].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[1].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[1].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      },
+      {
+        "paper_id": "semanticscholar:256d0ee85480fbece495fa5b67501b7c9eb3ef57",
+        "venue_year": "arXiv 2025-11",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[2].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[2].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[2].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      },
+      {
+        "paper_id": "openalex:W7124117795",
+        "venue_year": "arXiv (Cornell University) 2026",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[3].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[3].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[3].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      }
+    ],
+    "what_changes_when_gap_closes": "<TODO[motivation.what_changes_when_gap_closes]: 2-3 sentences naming downstream consequences. NOT \"better numbers\" — name the specific capability or theoretical statement that becomes available>"
+  },
+  "core_claim": "<TODO[core_claim]: one sentence; should mirror the candidate's hook stripped to its load-bearing assertion>",
+  "sub_claims": "<TODO[sub_claims]: list of {id, statement, supports_which_aspect}; 2-4 entries>",
+  "key_equations": "<TODO[key_equations]: optional 3-6 equations; each {id, linked_step_id, latex, description, description_zh}. Emit [] (literal empty list) for a pure-prose candidate.>",
+  "method_flow": {
+    "high_level_pipeline": "<TODO[method_flow.high_level_pipeline]: 3-5 sentences narrating the method end-to-end as a story: input → key transformation → output>",
+    "steps": "<TODO[method_flow.steps]: derive from candidate.core_mechanism_steps; emit a list where each entry is {step_id, title, what_changes, why_this_step, linked_component, linked_falsification, input, output}. Each step_id MUST be S1, S2, ... in reading order. linked_component ∈ {theory, engineering, both}; linked_falsification ∈ {metric_specification, mechanism_distinguisher, both}.>",
+    "design_reasoning_echo": "<TODO[method_flow.design_reasoning_echo]: one paragraph echoing or condensing candidate.core_mechanism_reasoning>"
+  },
+  "plain_motivation_en": "<TODO[plain_motivation_en]: plain-language English rendering of motivation for a reader outside this subfield. Simplify LANGUAGE only — never drop the load-bearing mechanism. Spell out every abbreviation on first use.>",
+  "plain_motivation_zh": "<TODO[plain_motivation_zh]: Chinese 普通版 counterpart. Same content; keep identifiers/symbols/acronyms in English.>",
+  "plain_method_steps_en": "<TODO[plain_method_steps_en]: list of {step_id, what_to_do, why_this_makes_sense}; SAME step_ids and SAME order as method_flow.steps.>",
+  "plain_method_steps_zh": "<TODO[plain_method_steps_zh]: Chinese 普通版 counterpart; English for identifiers/symbols/acronyms.>",
+  "plain_method_modules_en": "<TODO[plain_method_modules_en]: group the CONTRIBUTION steps into named modules; list of {module_id, purpose_oneline, step_ids}.>",
+  "plain_method_modules_zh": "<TODO[plain_method_modules_zh]: Chinese 普通版 counterpart.>",
+  "falsification_prediction": "On the existing C3G failure seeds in LIBERO-Pro with frozen pi0.5, compare Base, the original seed-sampled C3G set, and the 12-member tangent orbit from identical restored states; measure Base-relative oracle-any task-success rescue and tolerance-stable physical transition classes. If the mechanism works, tangent-orbit oracle-any rescue is strictly above the observed zero of C3G and increases with the named load-bearing variable, task-aligned tangent energy ||q||_2. As a negative control, permute the association between the four physical perturbation axes and the inverse action-coordinate blocks before forming q while preserving query count, response norms, and clipping; downstream oracle-any task-success rescue should return to the original C3G/Base level even if nominal action diversity remains high. A positive control uses the true paired clean-state residual e with only q and alpha=1 and should recover most of any aggregate rescue, distinguishing the task-aligned tangent from generic candidate multiplication.",
+  "compute_budget": "18 GPU-day on one 80GB-class GPU for frozen pi0.5 paired queries and full LIBERO-Pro replay campaign; $0 API because pi0.5 and MuJoCo/LIBERO run locally.",
+  "almost_prior_paper_id": "semanticscholar:8a340822717cb795e448631529d2fefbc588809c",
+  "almost_prior_venue_year": "IEEE International Conference on Robotics and Automation 2024",
+  "what_step_was_missed": "RACER would have needed to preserve the actor unchanged and turn each perturbation pair into a same-seed finite-difference basis whose extrapolated action chunks are executed directly, rather than converting perturbation trajectories into supervised recovery data for training.",
+  "feasibility_validation": {
+    "compute": {
+      "verdict": "feasible",
+      "rationale": "GPU line ≈ 18 vs 150 GPU-day (12%) → feasible; API line ≈ $0 vs $10000 (0%) → feasible. Overall (worse line) → feasible."
+    },
+    "data": {
+      "verdict": "<TODO[feasibility_validation.data.verdict]: feasible | tight | infeasible>",
+      "rationale": "<TODO[feasibility_validation.data.rationale]: one sentence: required data sources accessible; if any closed/private, name a public substitute>"
+    },
+    "theoretical": {
+      "verdict": "<TODO[feasibility_validation.theoretical.verdict]: feasible | tight | infeasible | n/a (only when the candidate has no theoretical contribution)>",
+      "rationale": "<TODO[feasibility_validation.theoretical.rationale]: one sentence; if tight, name the missing prerequisite>"
+    },
+    "engineering": {
+      "verdict": "<TODO[feasibility_validation.engineering.verdict]: feasible | tight | infeasible | n/a (only when the candidate has no engineering contribution)>",
+      "rationale": "<TODO[feasibility_validation.engineering.rationale]: one sentence; if tight, name the binding implementation cost>"
+    },
+    "falsification": {
+      "verdict": "<TODO[feasibility_validation.falsification.verdict]: feasible | tight | infeasible>",
+      "rationale": "<TODO[feasibility_validation.falsification.rationale]: one sentence: the falsification_prediction experiment is concrete enough to run with available tooling>"
+    },
+    "overall": "<TODO[feasibility_validation.overall]: feasible | tight | infeasible>"
+  },
+  "differentiation_from_lit": [
+    {
+      "paper_id": "semanticscholar:4c590291dbbefa850d56864639a8fa4d2ada7b8b",
+      "venue_year": "IEEE/RJS International Conference on Intelligent RObots and Systems 2024",
+      "delta": "RecoveryChaining learns primitive recovery actions and terminal nominal options from simulator rollouts, whereas this candidate constructs an extrapolative H-step action-response tangent solely from paired queries to an unchanged VLA and tests whether that tangent adds productive frozen-policy support."
+    },
+    {
+      "paper_id": "semanticscholar:8a340822717cb795e448631529d2fefbc588809c",
+      "venue_year": "IEEE International Conference on Robotics and Automation 2024",
+      "delta": "RACER turns perturbation-induced corrections and rich language into actor-training data, while this candidate uses symmetric perturbation renders only at inference to synthesize new action chunks without demonstrations, labels, a supervisor, or weight updates."
+    },
+    {
+      "paper_id": "semanticscholar:256d0ee85480fbece495fa5b67501b7c9eb3ef57",
+      "venue_year": "arXiv 2025-11",
+      "delta": "MoE-DP learns phase-specialized experts and a router inside a retrained diffusion policy, whereas this candidate holds the entire pi0.5 generator fixed and expands its executable action set by finite-differencing the existing conditioning interface."
+    },
+    {
+      "paper_id": "openalex:W7124117795",
+      "venue_year": "arXiv (Cornell University) 2026",
+      "delta": "PALM trains affordance and progress representations that alter policy generation, whereas this candidate requires no learned progress or affordance module and derives a local action basis from counterfactual object-pose responses of the already frozen policy."
+    }
+  ],
+  "reviewer_concerns_and_responses": [
+    {
+      "attack": "Un-retrieved mechanism family flagged by the audit (parametric knowledge, not in the retrieved pool): The mechanism resembles local policy linearization / Jacobian-based control using zeroth-order finite differences; a dedicated scoop-check should query \"finite-difference policy Jacobian\" and \"local behavioral controllability\" in robot manipulation and test-time adaptation. — novelty vs this family is UNVERIFIED; run a targeted scoop-check on that vocabulary before investing.",
+      "severity": "non_blocking",
+      "response": "<TODO[reviewer_concerns_and_responses[0].response]: 1-2 sentences: state what a scoop-check on the named family must establish for the candidate's delta to survive (do NOT claim the check already passed)>",
+      "fields_changed_to_address": []
+    }
+  ],
+  "domain_landscape": {
+    "n_papers": 15,
+    "pattern_distribution": [
+      {
+        "pattern_id": "assumption_audit_and_pivot",
+        "count": 2,
+        "share": 0.13,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "architectural_operator_substitution",
+        "count": 4,
+        "share": 0.27,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "generative_process_redesign",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "unify_into_shared_representation",
+        "count": 1,
+        "share": 0.07,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "count": 4,
+        "share": 0.27,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering",
+        "count": 5,
+        "share": 0.33,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "structural_prior_encoding",
+        "count": 4,
+        "share": 0.27,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "algebraic_equivalence_unification",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition",
+        "count": 5,
+        "share": 0.33,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "decompose_and_delegate",
+        "count": 8,
+        "share": 0.53,
+        "saturation_band": "saturated"
+      },
+      {
+        "pattern_id": "relax_discrete_search_to_continuous",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "adapt_via_conditioning",
+        "count": 8,
+        "share": 0.53,
+        "saturation_band": "saturated"
+      },
+      {
+        "pattern_id": "characterize_limit_then_surpass",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "targeted_self_supervised_objective",
+        "count": 3,
+        "share": 0.2,
+        "saturation_band": "mid_frequency"
+      }
+    ],
+    "candidate_uses": [
+      {
+        "pattern_id": "generative_process_redesign",
+        "role": "closes Gap 1",
+        "sub_pattern_id": "C24 (Liberate a Fixed Generative Component)",
+        "saturation_in_domain": "untested"
+      }
+    ],
+    "position_note": "<TODO[domain_landscape.position_note]: one sentence describing how the candidate's chosen patterns sit relative to the area's pattern usage; descriptive, not prescriptive>"
+  },
+  "literature_breakdown": {
+    "summary": {
+      "n_phase0_total": 29,
+      "n_phase0_on_topic": 21,
+      "n_phase0_outside_taxonomy": 8,
+      "n_phase3_collision": 56
+    },
+    "phase0_by_pattern": [
+      {
+        "pattern_id": "adapt_via_conditioning",
+        "pattern_name": "Adapt by Conditioning, Not Retraining",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:adf2864e8e4d29599ed69022994d4e58d4b0b5e9",
+            "title": "Phase-Conditioned Imitation Learning with Autonomous Failure Recovery for Robust Deformable Object Manipulation",
+            "venue_year": "IEEE/ASME transactions on mechatronics 2026",
+            "bottleneck_targeted": "State aliasing and contact-failure recovery using phase and force"
+          },
+          {
+            "paper_id": "openalex:W7078768069",
+            "title": "ChatThero: An LLM-Supported Chatbot for Behavior Change and Therapeutic Support in Addiction Recovery",
+            "venue_year": "arXiv (Cornell University) 2025",
+            "bottleneck_targeted": "Persistent stressor-aware therapeutic support"
+          }
+        ]
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot",
+        "pattern_name": "Audit and Pivot an Assumption",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:c2ab190c67a63734ad93e41d36972219a722084c",
+            "title": "Robust Slip Detection Using Magnetic Tactile Sensors During Dynamic Robotic Manipulation via Stray Magnetic Fields Compensation",
+            "venue_year": "IEEE Sensors Journal 2025",
+            "bottleneck_targeted": "Separating true tactile slip from stray-field confounding"
+          }
+        ]
+      },
+      {
+        "pattern_id": "decompose_and_delegate",
+        "pattern_name": "Decompose and Delegate to Solvers",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:bb9d1e2de8d4a982b5c8d0e407abadfe11432246",
+            "title": "Closed-Loop Open-Vocabulary Mobile Manipulation with GPT-4V",
+            "venue_year": "IEEE International Conference on Robotics and Automation 2024",
+            "bottleneck_targeted": "Closed-loop replanning and module-level failure diagnosis"
+          },
+          {
+            "paper_id": "semanticscholar:d5a979c7c93b28c111387baae9efc652abcafb4e",
+            "title": "RoboDexVLM: Visual Language Model-Enabled Task Planning and Motion Control for Dexterous Robot Manipulation",
+            "venue_year": "IEEE/RJS International Conference on Intelligent RObots and Systems 2025",
+            "bottleneck_targeted": "Open-vocabulary long-horizon planning and dexterous grasping"
+          },
+          {
+            "paper_id": "semanticscholar:a3512cf0141a4a88c98ac6e3d88ae09a28f667c4",
+            "title": "Enhancing Humanoid Robot functionality through vision-based navigation with fall recovery and object manipulation",
+            "venue_year": "Journal of Innovations in Engineering Education 2025",
+            "bottleneck_targeted": "Integrated navigation, fall recovery and manipulation"
+          },
+          {
+            "paper_id": "semanticscholar:3e70433fec5209000598761c3d246acf4d82dc15",
+            "title": "TCoT: Trajectory Chain-of-Thoughts for Robotic Manipulation with Failure Recovery in Vision-Language-Action Model",
+            "venue_year": "AAAI Conference on Artificial Intelligence 2026",
+            "bottleneck_targeted": "Intermediate task planning, failure detection and recovery for VLA models"
+          },
+          {
+            "paper_id": "semanticscholar:251fad87fe4f627535ba32a29eae343803fa5605",
+            "title": "STAR: A Foundation Model-driven Framework for Robust Task Planning and Failure Recovery in Robotic Systems",
+            "venue_year": "Int. J. Artif. Intell. Robotics Res. 2025",
+            "bottleneck_targeted": "Dynamic knowledge-graph planning and autonomous task recovery"
+          },
+          {
+            "paper_id": "openalex:W4416246949",
+            "title": "NeSyPr: Neurosymbolic Proceduralization For Efficient Embodied Reasoning",
+            "venue_year": "arXiv (Cornell University) 2025",
+            "bottleneck_targeted": "Compile symbolic plans into efficient procedural representations"
+          },
+          {
+            "paper_id": "openalex:W7082245280",
+            "title": "CAMI: A Counselor Agent Supporting Motivational Interviewing through State Inference and Topic Exploration",
+            "venue_year": "Underline Science Inc. 2025",
+            "bottleneck_targeted": "State-aware counseling intervention"
+          }
+        ]
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition",
+        "pattern_name": "Decompose for Differentiated Treatment",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:256d0ee85480fbece495fa5b67501b7c9eb3ef57",
+            "title": "MoE-DP: An MoE-Enhanced Diffusion Policy for Robust Long-Horizon Robotic Manipulation with Skill Decomposition and Failure Recovery",
+            "venue_year": "arXiv 2025-11",
+            "bottleneck_targeted": "Specialized experts for task phases and disturbance recovery"
+          },
+          {
+            "paper_id": "semanticscholar:1bd3567a7f06d553d70e5343bbe6e5237f6a6c8c",
+            "title": "Toward Robust Task Execution through Telerobotic Failure Recovery in Space Operations",
+            "venue_year": "IEEE Aerospace Conference 2025",
+            "bottleneck_targeted": "Scalable autonomy and human intervention under communication delay"
+          },
+          {
+            "paper_id": "openalex:W4415199941",
+            "title": "Efficient Adaptation of Reinforcement Learning Agents to Sudden Environmental Change",
+            "venue_year": "arXiv (Cornell University) 2025",
+            "bottleneck_targeted": "Fast online adaptation without catastrophic forgetting"
+          }
+        ]
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "pattern_name": "Reframe as a Solvable Object",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:4c590291dbbefa850d56864639a8fa4d2ada7b8b",
+            "title": "RecoveryChaining: Learning Local Recovery Policies for Robust Manipulation",
+            "venue_year": "IEEE/RJS International Conference on Intelligent RObots and Systems 2024",
+            "bottleneck_targeted": "Sparse-reward recovery and handoff to nominal controllers"
+          },
+          {
+            "paper_id": "openalex:W7101420021",
+            "title": "Adaptive Intervention Planning for Autism Care: A Reinforcement Learning Framework for Real-Time Escalation Prevention",
+            "venue_year": "Zenodo (CERN European Organization for Nuclear Research) 2025",
+            "bottleneck_targeted": "Adaptive intervention outside robotics"
+          }
+        ]
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering",
+        "pattern_name": "Manufacture the Supervisory Signal",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:8a340822717cb795e448631529d2fefbc588809c",
+            "title": "RACER: Rich Language-Guided Failure Recovery Policies for Imitation Learning",
+            "venue_year": "IEEE International Conference on Robotics and Automation 2024",
+            "bottleneck_targeted": "Scalable recovery data and corrective supervision for visuomotor policies"
+          },
+          {
+            "paper_id": "semanticscholar:59c25145f4bb33176f7a1f4c37918fd12cdc85cd",
+            "title": "A GP-based Robust Motion Planning Framework for Agile Autonomous Robot Navigation and Recovery in Unknown Environments",
+            "venue_year": "IEEE International Conference on Robotics and Automation 2024",
+            "bottleneck_targeted": "Proactive prediction of planning failure and GP-based recovery"
+          },
+          {
+            "paper_id": "openalex:W4413759016",
+            "title": "Adaptive Positioning of Temporal Intervals for Key Interventions and Burnout Tracking",
+            "venue_year": "arXiv 2025-08",
+            "bottleneck_targeted": "Timing of interventions in online learning behavior"
+          }
+        ]
+      },
+      {
+        "pattern_id": "structural_prior_encoding",
+        "pattern_name": "Encode Structure by Construction",
+        "papers": [
+          {
+            "paper_id": "semanticscholar:a84ad57caea4d15879bafc4e17dbe20f0ed38354",
+            "title": "Robust and Resilient Soft Robotic Object Insertion with Compliance-Enabled Contact Formation and Failure Recovery",
+            "venue_year": "arXiv 2025-09",
+            "bottleneck_targeted": "Contact-rich insertion robustness through passive compliance and contact-state sequencing"
+          }
+        ]
+      },
+      {
+        "pattern_id": "targeted_self_supervised_objective",
+        "pattern_name": "Design a Property-Targeting Pretext Objective",
+        "papers": [
+          {
+            "paper_id": "openalex:W7124117795",
+            "title": "PALM: Progress-Aware Policy Learning via Affordance Reasoning for Long-Horizon Robotic Manipulation",
+            "venue_year": "arXiv (Cornell University) 2026",
+            "bottleneck_targeted": "Interaction-centric affordances and continuous subtask progress"
+          }
+        ]
+      },
+      {
+        "pattern_id": "unify_into_shared_representation",
+        "pattern_name": "Unify Heterogeneous Inputs into One Space",
+        "papers": [
+          {
+            "paper_id": "openalex:W7166870768",
+            "title": "MIRTH: Mutual-Information Reasoning with Temporal Hubs for Vision-Language-Action Agents",
+            "venue_year": "arXiv 2026-01",
+            "bottleneck_targeted": "Temporal memory, latent planning and efficient action decoding"
+          }
+        ]
+      }
+    ],
+    "phase0_outside_taxonomy": [
+      {
+        "paper_id": "openalex:W4414198610",
+        "title": "Vision-Language-Action Models for Robotics: A Review Towards Real-World Applications",
+        "venue_year": "IEEE Access 2025",
+        "bottleneck_targeted": "Survey of VLA architecture and deployment"
+      },
+      {
+        "paper_id": "openalex:W4413638658",
+        "title": "Recipe for Vision-Language-Action Models in Robotic Manipulation: A Survey",
+        "venue_year": "arXiv 2025-08",
+        "bottleneck_targeted": "Survey of VLA training and architecture"
+      },
+      {
+        "paper_id": "openalex:W7123345798",
+        "title": "Towards Computationally Efficient Large Vision Language Models for Scalable Multimodal Intelligence",
+        "venue_year": "arXiv 2026-01",
+        "bottleneck_targeted": "Survey of multimodal model efficiency"
+      },
+      {
+        "paper_id": "openalex:W7151313267",
+        "title": "面向具身智能的视觉—语言—动作模型研究进展",
+        "venue_year": "Journal of Image and Graphics 2026",
+        "bottleneck_targeted": "Survey of VLA methods and deployment challenges"
+      },
+      {
+        "paper_id": "openalex:W7171272805",
+        "title": "Gli esiti del G7 di Evian 2026",
+        "venue_year": "Archivio istituzionale della ricerca (Alma Mater Studiorum Università di Bologna) 2026",
+        "bottleneck_targeted": "Not relevant to robotics"
+      },
+      {
+        "paper_id": "openalex:W4412800354",
+        "title": "Recensioni / Reviews",
+        "venue_year": "Studi irlandesi A Journal of Irish Studies 2025",
+        "bottleneck_targeted": "Not relevant to robotics"
+      },
+      {
+        "paper_id": "openalex:W7115614448",
+        "title": "Review of Joseph Bristow, Oscar Wilde on Trial",
+        "venue_year": "CINECA IRIS Institutial research information system (University of Pisa) 2025",
+        "bottleneck_targeted": "Not relevant to robotics"
+      },
+      {
+        "paper_id": "openalex:W4406775497",
+        "title": "Towards Architectural Support for Cognitive-Behavioral Therapy for ADHD",
+        "venue_year": "HAL (Le Centre pour la Communication Scientifique Directe) 2024",
+        "bottleneck_targeted": "Not relevant to robotics"
+      }
+    ],
+    "phase3_collision": [
+      {
+        "paper_id": "openalex:W7162044932",
+        "title": "Explainable Wastewater Digital Twins: Adaptive Context-Conditioned Structured Simulators with Self-Falsifying Decision Support",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W7117777672",
+        "title": "Economic impacts of war on Ukraine’s agricultural sector: a policy framework for recovery and resilience",
+        "venue_year": "Agricultural and Resource Economics International Scientific E-Journal 2025"
+      },
+      {
+        "paper_id": "openalex:W7167967603",
+        "title": "The Great Expansion: Proto-Mark and the Gentile Enlargement of Canonical Mark",
+        "venue_year": "Qeios 2026"
+      },
+      {
+        "paper_id": "openalex:W7162606448",
+        "title": "UWM-JEPA: Predictive World Models That Imagine in Belief Space",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W7165876664",
+        "title": "Quantum–AI Earth Observation Intelligence: Satellite Data Analytics for Climate, Security and Sustainable Development",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "openalex:W4416307771",
+        "title": "From Privacy Chains to ChainShield: Structured Privacy Risks and Defense in Vision-Language Models",
+        "venue_year": "2025"
+      },
+      {
+        "paper_id": "openalex:W7118218925",
+        "title": "Green Extraction at Scale: Hydrodynamic Cavitation for Bioactive Recovery and Protein Functionalization—A Narrative Review",
+        "venue_year": "Molecules 2026"
+      },
+      {
+        "paper_id": "openalex:W4415082298",
+        "title": "Ultrasound Applications in Bioactive Peel Compounds: Enhancing Gut, Food, and Plant Health",
+        "venue_year": "Journal of Global Innovations in Agricultural Sciences 2025"
+      },
+      {
+        "paper_id": "openalex:W7165064036",
+        "title": "Towards Next-Generation Healthcare: A Survey of Medical Embodied AI for Perception, Decision-Making, and Action",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W7167290105",
+        "title": "Testing Frontier Large Language Models' Physics Literacy in Parallel Physical Worlds",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W4416054719",
+        "title": "Intuitionistic $j$-Do-Calculus in Topos Causal Models",
+        "venue_year": "arXiv (Cornell University) 2025"
+      },
+      {
+        "paper_id": "openalex:W7167710081",
+        "title": "Quantum Information Science for Photonic Networks, Secure Satellites and Future Internet Architectures",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "openalex:W4415639458",
+        "title": "CMMF and STAM-FNet: Multimodal Fusion Architectures for Complex Scene Understanding in Dynamic Environments",
+        "venue_year": "Informatica 2025"
+      },
+      {
+        "paper_id": "openalex:W7114889968",
+        "title": "A Systematic Literature Review of Retrieval-Augmented Generation: Techniques, Metrics, and Challenges",
+        "venue_year": "Big Data and Cognitive Computing 2025"
+      },
+      {
+        "paper_id": "openalex:W7133498144",
+        "title": "TGR-T: Truncated-Gaussian-Weighted Reliability for Adaptive Dynamic Thresholding in Weakly Supervised Indoor 3D Point Cloud Segmentation",
+        "venue_year": "ISPRS International Journal of Geo-Information 2026"
+      },
+      {
+        "paper_id": "openalex:W4405627071",
+        "title": "Adversarial Hubness in Multi-Modal Retrieval",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "openalex:W4415118234",
+        "title": "AI Judging Architecture for Well-Being: Large Language Models Simulate Human Empathy and Predict Public Preference",
+        "venue_year": "Designs 2025"
+      },
+      {
+        "paper_id": "openalex:W7134197476",
+        "title": "&lt;b&gt;A Robust Two-Stage Retrieval-Augmented Vision-Language Framework for Knowledge-Intensive Multimodal Reasoning and Alignment&lt;/b&gt;",
+        "venue_year": "Computational Discovery and Intelligent Systems (CDIS) 2026"
+      },
+      {
+        "paper_id": "openalex:W7131874848",
+        "title": "Application of Machine Learning for Effective Screening of Enhanced Oil Recovery Methods",
+        "venue_year": "Reservoir Science 2026"
+      },
+      {
+        "paper_id": "openalex:W4414934172",
+        "title": "Rapid amyloid-β clearance and cognitive recovery through multivalent modulation of blood–brain barrier transport",
+        "venue_year": "Signal Transduction and Targeted Therapy 2025"
+      },
+      {
+        "paper_id": "openalex:W7125781557",
+        "title": "From microbiome collapse to recovery: a roadmap for microbiome-informed grassland restoration under global change",
+        "venue_year": "Frontiers in Microbiology 2026"
+      },
+      {
+        "paper_id": "openalex:W7126401931",
+        "title": "Cascade Valorisation of Lemon-Processing Residues (Part I): Current Trends in Green Extraction Technologies and High-Value Bioactive Recovery",
+        "venue_year": "Foods 2026"
+      },
+      {
+        "paper_id": "openalex:W4414860558",
+        "title": "TGF-β1-triggered maladaptive bone marrow endothelium impedes hematopoietic recovery",
+        "venue_year": "Signal Transduction and Targeted Therapy 2025"
+      },
+      {
+        "paper_id": "openalex:W4417312466",
+        "title": "Hydraulic–physiological coordination predicts drought recovery: evidence from ten dry–hot valley species",
+        "venue_year": "Frontiers in Plant Science 2025"
+      },
+      {
+        "paper_id": "openalex:W7122613413",
+        "title": "Integrated Microalgal–Aquaponic Systems for Enhanced Water Treatment and Food Security: A Critical Review of Recent Advances in Process Integration and Resource Recovery",
+        "venue_year": "Phycology 2026"
+      },
+      {
+        "paper_id": "openalex:W4416133452",
+        "title": "Hypersonic turbulent quantities in support of Morkovin’s hypothesis",
+        "venue_year": "Nature Communications 2025"
+      },
+      {
+        "paper_id": "openalex:W4417073702",
+        "title": "Circular valorization of Argemone ochroleuca seed meal: biomass fractionation, bioethanol production, and hydrothermal carbonization",
+        "venue_year": "Bioresources and Bioprocessing 2025"
+      },
+      {
+        "paper_id": "openalex:W7136035657",
+        "title": "Seed Universality for Reflexive Polytopes in Dimension Four: Generation of the Kreuzer—Skarke Calabi—Yau Landscape via Toric Seed Orbits",
+        "venue_year": "Preprints.org 2026"
+      },
+      {
+        "paper_id": "openalex:W7117250533",
+        "title": "Ultrasound-assisted recovery of lycopene from tomato waste: a systematic review supported by generative artificial intelligence",
+        "venue_year": "Trends in Food Science & Technology 2025"
+      },
+      {
+        "paper_id": "openalex:W4415665518",
+        "title": "Advancements in zinc oxide nanofibers for enhanced rehabilitation and injury recovery: mechanisms, applications, and future directions",
+        "venue_year": "Journal of Biological Engineering 2025"
+      },
+      {
+        "paper_id": "openalex:W4416723645",
+        "title": "Green Extraction of Bioactive Compounds from Plant-Based Agri-Food Residues: Advances Toward Sustainable Valorization",
+        "venue_year": "Plants 2025"
+      },
+      {
+        "paper_id": "openalex:W7139146466",
+        "title": "Cohomological Obstructions to Global Counterfactuals: A Sheaf-Theoretic Foundation for Generative Causal Models",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W4415938232",
+        "title": "Physical AI: Bridging the Sim-to-Real Divide Toward Embodied, Ethical, and Autonomous Intelligence",
+        "venue_year": "2025"
+      },
+      {
+        "paper_id": "openalex:W7127171599",
+        "title": "Competition, Procurement and Learning-By-Doing in the Space Launch Industry",
+        "venue_year": "National Bureau of Economic Research 2026"
+      },
+      {
+        "paper_id": "openalex:W7154245483",
+        "title": "Bayesian Optimization of Catalysis with In-Context Learning",
+        "venue_year": "ACS Central Science 2026"
+      },
+      {
+        "paper_id": "openalex:W7160178427",
+        "title": "Illusions of Understanding in the Sciences",
+        "venue_year": "Computational Brain & Behavior 2026"
+      },
+      {
+        "paper_id": "openalex:W7128166313",
+        "title": "Immersive Fairness in E-Commerce: How Can a Bias-Aware WebXR Pipeline Transform Regional Delivery Analytics?",
+        "venue_year": "International Journal of Engineering and Information Management 2026"
+      },
+      {
+        "paper_id": "openalex:W7140084544",
+        "title": "Towards an Explainable Reinforcement Learning Agent for Resource-Constrained Robots",
+        "venue_year": "2025"
+      },
+      {
+        "paper_id": "openalex:W7164234206",
+        "title": "WeaveBench: A Long-Horizon, Real-World Benchmark for Computer-Use Agents with Hybrid Interfaces",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W7156380995",
+        "title": "Simulation and Agent-Based Simulation at WOA: 25 of Years of Simulation-Related Contributions, and an Outlook of What Awaits Us",
+        "venue_year": "Lecture notes in computer science 2026"
+      },
+      {
+        "paper_id": "openalex:W7106326052",
+        "title": "Post-Processing Strategies for Detecting and Mitigating Adversarial Perturbations in Segmentation Networks",
+        "venue_year": "2025"
+      },
+      {
+        "paper_id": "openalex:W7131348260",
+        "title": "TopoFarm: A Topology-Annotated Panoptic Dataset for Unauthorized Farmland Excavation Scene Representation",
+        "venue_year": "ISPRS International Journal of Geo-Information 2026"
+      },
+      {
+        "paper_id": "openalex:W4416946227",
+        "title": "Diffusion-Enhanced Underwater Debris Detection via Improved YOLOv12n Framework",
+        "venue_year": "Remote Sensing 2025"
+      },
+      {
+        "paper_id": "openalex:W7162032681",
+        "title": "Learning semantic similarity from sentence pairs using hybrid features centric approach and explainable siamese neural networks",
+        "venue_year": "PLoS ONE 2026"
+      },
+      {
+        "paper_id": "openalex:W4414490788",
+        "title": "HeteroRAG: A Heterogeneous Retrieval-Augmented Generation Framework for Medical Vision Language Tasks",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "openalex:W4414967429",
+        "title": "A Survey on Proactive Deepfake Defense: Disruption and Watermarking",
+        "venue_year": "ACM Computing Surveys 2025"
+      },
+      {
+        "paper_id": "openalex:W7110983869",
+        "title": "A Comprehensive Review of Neuro-symbolic AI for Robustness, Uncertainty Quantification, and Intervenability",
+        "venue_year": "Arabian Journal for Science and Engineering 2025"
+      },
+      {
+        "paper_id": "openalex:W7127579692",
+        "title": "LGH-YOLOv12n: Latent Diffusion Inpainting Data Augmentation and Improved YOLOv12n Model for Rice Leaf Disease Detection",
+        "venue_year": "Agriculture 2026"
+      },
+      {
+        "paper_id": "openalex:W4362515116",
+        "title": "A Survey of Large Language Models",
+        "venue_year": "Frontiers of Computer Science 2026"
+      },
+      {
+        "paper_id": "openalex:W7131622784",
+        "title": "Macrophytes-based solutions as tools to halt the collapse of freshwater biodiversity, functions and benefits",
+        "venue_year": "Discover Ecology 2026"
+      },
+      {
+        "paper_id": "openalex:W7118987319",
+        "title": "Post-fire recovery in fire-sensitive tropical forests: the role of habitat loss and resilience thresholds",
+        "venue_year": "Oecologia 2026"
+      },
+      {
+        "paper_id": "openalex:W7143416270",
+        "title": "Vegetation recovery following retrogressive thaw slumps across northern tundra regions",
+        "venue_year": "Nature Climate Change 2026"
+      },
+      {
+        "paper_id": "openalex:W4415284080",
+        "title": "Mitigating Wetting and Scaling in Air Gap Membrane Distillation Crystallization via SiO2 Seeding",
+        "venue_year": "Membranes 2025"
+      },
+      {
+        "paper_id": "openalex:W7128918477",
+        "title": "Animal‐mediated seed dispersal: A review of study methods",
+        "venue_year": "Applications in Plant Sciences 2026"
+      },
+      {
+        "paper_id": "openalex:W1518234669",
+        "title": "American Economic History",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "openalex:W7130380939",
+        "title": "Eelgrass ecosystem collapse and social-ecological regime shift driven by hydropower development and climate change",
+        "venue_year": "Nature Communications 2026"
+      }
+    ]
+  }
+}

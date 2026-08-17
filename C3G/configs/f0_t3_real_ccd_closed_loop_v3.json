@@ -1,0 +1,40 @@
+{
+  "allow_legacy_cache": false,
+  "candidate_count": 4,
+  "candidate_repeats": 3,
+  "closed_loop_max_steps": 400,
+  "closed_loop_parent_index": 0,
+  "closed_loop_policy_seed": 0,
+  "closed_loop_repeats": 3,
+  "device": "cpu",
+  "execution_prefix": 20,
+  "forbidden_lineage_ids": [
+    "62d5c9df7d459feac2b33e0b904bf7b2299ec7a1cb84d245beb4223b0839d3c2"
+  ],
+  "fresh_lineage_dir": "outputs/real_fresh_lineage_smoke_v3",
+  "observation_size": 64,
+  "output_dir": "outputs/f0_t3_real_ccd_closed_loop_v3",
+  "parent_count": 2,
+  "parents": [
+    {
+      "environment_seed": 20260713,
+      "episode_index": 0,
+      "parent_state_id": "real-libero_spatial-t0-e0-s20260713"
+    },
+    {
+      "environment_seed": 20260714,
+      "episode_index": 1,
+      "parent_state_id": "real-libero_spatial-t0-e1-s20260714"
+    }
+  ],
+  "renderer_offsamples": 0,
+  "required_fresh_report_sha256": "ab40a2a74c43118dfcdd381745c6685b16a9367099c77d81dcdb7f6231864f9d",
+  "required_fresh_schema_version": "c3g_real_fresh_lineage_v3",
+  "required_lineage_id": "590ede6f7d7cb059238cdc437638d0d225aadf59533e45f2b88a8c377868d508",
+  "required_policy_protocol_version": "c3g_frozen_policy_v3",
+  "required_service_identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+  "service_config": "configs/external_policy_identity.json",
+  "settle_steps": 10,
+  "suite": "libero_spatial",
+  "task_id": 0
+}

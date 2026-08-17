@@ -1,0 +1,86 @@
+{
+  "gap_closure_reject_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier leaf demonstrates recovery when a frozen policy's nominally distinct continuations occupy one physically ineffective transition class, so observed diversity cannot be converted into a task-enabling state change — stakes: practitioners can spend large inference budgets ranking interchangeable failures, while benchmark conclusions about recovery do not transfer from token-level diversity to physical robustness.",
+        "main_pattern": "generative_process_redesign",
+        "sub_pattern": "C24 (Liberate a Fixed Generative Component)",
+        "tactical_failure_mode_quoted": "Papers attempting this tactic fail most often by attaching a different conditioning encoder, latent space, or control channel to an existing refinement backbone and presenting the swap itself as the contribution, without isolating it. The recurring structural shortcut is the missing ablation that holds backbone, data, and compute fixed while toggling only the new interface — so reviewers cannot tell whether the gain comes from the redesigned conditioning pathway or from a stronger borrowed encoder, more data, or more compute.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "Eliminating two inherited bottlenecks at once is only compelling if the combined system clearly beats systems that removed each in isolation; marginal gains plus a regression in primary quality read as recombination, not a new method.",
+            "candidate_match": "no",
+            "reasoning": "The core_mechanism changes one conditioning interface and precommits Base, original-C3G, tangent-orbit, axis-permutation, and q-only comparisons rather than claiming two bundled bottleneck removals or accepting a primary-quality regression."
+          },
+          {
+            "lesson_quoted": "Swapping the conditioning encoder for a more powerful one is not a new model class if the output quality still trails incumbents and the encoder's advantage is never ablated against the prior encoder under matched conditions.",
+            "candidate_match": "no",
+            "reasoning": "No conditioning encoder is swapped or trained; the same frozen pi0.5 is queried with symmetric simulator-rendered object perturbations."
+          },
+          {
+            "lesson_quoted": "A controllable pipeline assembled from frozen pretrained modules needs an ablation proving that the new control surface — not the off-the-shelf components — drives the gain, or it collapses into prior synthetic-data and adapter work.",
+            "candidate_match": "no",
+            "reasoning": "The falsification_prediction isolates the control surface through an axis-to-action-block permutation that preserves query count, response norms, and clipping, while Base and original seed-sampled C3G expose performance without the task-aligned tangent."
+          },
+          {
+            "lesson_quoted": "Claiming a unified or foundation-model reframe obligates you to actually demonstrate the unification (multi-domain pretraining plus transfer); per-setting retraining under a single architecture does not substantiate the claim.",
+            "candidate_match": "no",
+            "reasoning": "The hook and mechanism make a bounded LIBERO-Pro frozen-policy support-lifting claim and do not claim a unified or foundation model."
+          },
+          {
+            "lesson_quoted": "Importing a representation from a semantically adjacent domain as the conditioning signal fails when that space is orthogonal to the geometry or dynamics that actually determine the output being synthesized.",
+            "candidate_match": "no",
+            "reasoning": "The conditioning interventions use the task's own BDDL object, MuJoCo pose coordinates, camera renders, and pi0.5 action coordinates rather than a representation imported from an adjacent domain."
+          }
+        ],
+        "verdict": "clear"
+      }
+    ],
+    "verdict": "clear",
+    "reasoning": "The sole gap-closure entry, the frozen-policy ineffective-transition-class gap under generative_process_redesign, avoids every C24 Reject lesson. Most importantly, the lesson \"A controllable pipeline assembled from frozen pretrained modules needs an ablation proving that the new control surface — not the off-the-shelf components — drives the gain, or it collapses into prior synthetic-data and adapter work.\" is answered by the matched axis-permutation negative control plus Base and original-C3G comparisons."
+  },
+  "recipe_application_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier leaf demonstrates recovery when a frozen policy's nominally distinct continuations occupy one physically ineffective transition class, so observed diversity cannot be converted into a task-enabling state change — stakes: practitioners can spend large inference budgets ranking interchangeable failures, while benchmark conclusions about recovery do not transfer from token-level diversity to physical robustness.",
+        "sub_pattern": "C24 (Liberate a Fixed Generative Component)",
+        "tactical_pattern_quoted": "The shared move is to hold an iterative-refinement generative backbone (diffusion, flow-matching, masked-token, or coarse-to-fine autoregressive prediction) fixed and treat its conditioning interface or operating representation space as the free variable. Concretely, papers do one of three things: change what the procedure conditions on (replace categorical labels with masked surrounding context, a differentiable measured-response objective, a self-supervised feature vector, or pinned start/end states); change how the condition enters (swap one-way frozen injection for bidirectional co-evolving dual streams, route conditioning across spatial regions and refinement stages, restrict the signal to an interval of steps, or partition it by functional subcomponent); or move refinement out of raw output space into a redesigned latent space (disentangled, contrastive, periodic-parameter, or SSL-feature).",
+        "instantiation_in_core_mechanism": "The mechanism keeps pi0.5 weights, instruction, decoder seed, data, and generator fixed, then in core_mechanism_steps 4–6 changes what the generator conditions on through paired +epsilon_j/-epsilon_j object-pose renders and turns their centered action response into B and q; steps 7–8 use that redesigned interface to synthesize and execute a 12-chunk tangent orbit.",
+        "verdict": "applied"
+      }
+    ],
+    "verdict": "applied",
+    "reasoning": "The sole entry performs C24's distinctive operation: it holds the iterative action generator fixed and promotes the scene-conditioning interface to the free variable through symmetric physical counterfactual renders and their action-response tangent."
+  },
+  "anti_pattern_check": {
+    "composition_set": [
+      "generative_process_redesign",
+      "structural_prior_encoding"
+    ],
+    "matched_pattern_id": null,
+    "required_mitigation_quoted": null,
+    "mitigation_substantively_delivered": "n/a",
+    "reasoning": "The composition contains no heterogeneous_decomposition component and therefore matches none of the three documented reject-favored pairs."
+  },
+  "paper_pointed_threat": {
+    "threat_paper_id": "no_threat_found",
+    "threat_source": "n/a",
+    "threat_channel": null,
+    "subsumption_argument": null,
+    "addressable_via": null,
+    "parametric_family_concern": "The mechanism resembles local policy linearization / Jacobian-based control using zeroth-order finite differences; a dedicated scoop-check should query \"finite-difference policy Jacobian\" and \"local behavioral controllability\" in robot manipulation and test-time adaptation."
+  },
+  "falsification_structure_check": {
+    "minimal_experiment_named": "yes",
+    "outcome_metric_named": "yes",
+    "load_bearing_variable": "task-aligned tangent energy ||q||_2",
+    "negative_control_target": "outcome_metric",
+    "verdict": "sound",
+    "reasoning": "The paragraph compares Base, original seed-sampled C3G, and the 12-member tangent orbit from identical restored LIBERO-Pro states, predicts strictly positive Base-relative oracle-any rescue, and names ||q||_2 as load-bearing. Its axis/action-block permutation predicts downstream oracle-any task-success rescue returns to the original C3G/Base level rather than merely forcing q itself to a defined value."
+  },
+  "blocking_findings_disposition": [],
+  "verdict": "advance",
+  "verdict_layer": "soft_judgment",
+  "verdict_rationale": "gap_closure_reject_check.entries[0].reject_lessons_evaluated[2].lesson_quoted is cleared by a query-count-, response-norm-, and clipping-preserving axis-permutation control, and recipe_application_check.entries[0].verdict is applied because paired object-pose renders redesign the fixed generator's conditioning interface into B and q. anti_pattern_check.mitigation_substantively_delivered is n/a, paper_pointed_threat.subsumption_argument is null because neither the literature table nor either collision channel contains the same mechanism, and the falsification structure is sound.",
+  "revision_targets": []
+}

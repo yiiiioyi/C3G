@@ -1,0 +1,73 @@
+{
+  "intake": {
+    "domain": "frozen-policy robotic manipulation recovery",
+    "venue": "robot learning / robotics, target at least Q2 and aspirational Q1",
+    "time": "one paper cycle after the currently preregistered B3 confirmation",
+    "data": ["existing C3G frozen K8 evidence", "fresh outcome-blind cross-task parents", "pre-execution simulator state and task specification"],
+    "compute": "current single-server CPU/simulator and frozen-policy service budget; no large visual-model training",
+    "expertise": "robot manipulation simulation, exact state reconstruction, frozen VLA evaluation, rigorous preregistration",
+    "preference": "both",
+    "baseline": "Base, strongest fixed candidate, K2 [1,5], prior phase heuristic, Oracle@8",
+    "limitation": "outcome-trained and static parent-only selectors did not generalize; candidate actions are state-dependent and failures are rare",
+    "contribution_type": "method",
+    "_inferred_fields": ["venue", "time", "expertise", "preference", "contribution_type"]
+  },
+  "bottleneck_statement": "For any recovery system that must choose among immutable short interventions before handing control back to a frozen learned policy, the decision state supplies task geometry and candidate contracts but not the post-intervention state on which success depends. Existing approaches either learn risk/recovery from rollouts and intervention labels (user_ref:arxiv_id:2305.02807; user_ref:arxiv_id:2410.13979; user_ref:arxiv_id:2310.17552) or certify a different quantity such as generic safety rather than positive task utility (user_ref:arxiv_id:2208.00724; user_ref:arxiv_id:2501.04823). Under sparse, parent-grouped data this makes a parent-specific learned ranking unidentifiable and a purely safe action potentially useless: the missing quantity is an execution-time, pre-outcome basis for distinguishing an intervention that preserves the recoverable task state from one that merely remains kinematically admissible.",
+  "closest_adjacent": [
+    {
+      "paper_id": "user_ref:arxiv_id:2305.02807",
+      "is_anchor": true,
+      "summary_and_residue": "The method separates task behavior from learned failure-prevention skills and selects prevention using risk estimators. Its selector depends on learned risk labels and trained prevention policies, leaving unresolved whether immutable interventions can be conditionally admitted from the current task/contact state without outcome-supervised ranking."
+    },
+    {
+      "paper_id": "user_ref:arxiv_id:2410.13979",
+      "is_anchor": false,
+      "summary_and_residue": "RecoveryChaining learns local recovery policies and a switching relation to a nominal controller. It requires recovery rollouts and reward-trained policies, so it does not establish a zero-step decision rule over an already frozen finite intervention library."
+    },
+    {
+      "paper_id": "user_ref:arxiv_id:2310.17552",
+      "is_anchor": false,
+      "summary_and_residue": "Model-based runtime monitoring predicts counterfactual failures in a learned latent dynamics model trained with human intervention data. It does not isolate which parts of a short manipulation intervention can be verified from an exact state snapshot without learning a rollout model. [residue is abstract-level: anchor fulltext unfetchable]"
+    }
+  ],
+  "what_phase_0_did_not_address": [
+    "No retrieved frontier method establishes whether a frozen candidate's short state transition preserves the task-relevant contact relation while making monotone progress toward the language-specified goal before any outcome is observed — stakes: without this evidence, rare-parent ranking overfits and deployed interventions can trade silent harm for apparent diversity.",
+    "No retrieved frontier method separates the claim 'this intervention is physically admissible' from the stronger claim 'this intervention has positive recoverable value relative to doing nothing' for a frozen downstream policy — stakes: conflating these claims can invalidate selector conclusions and spend thousands of simulator branches on candidates that are safe but scientifically useless.",
+    "The retrieved recovery and monitoring leaves inherit the assumption that candidate utility must be estimated from labeled rollouts or a learned dynamics/risk model; none tests whether that supervision is necessary for a restricted finite intervention contract — stakes: if unnecessary, current conclusions overstate data requirements; if necessary, the C3G selector line should be closed rather than repeatedly mined."
+  ],
+  "method_lineage": {
+    "line": "runtime selection and assurance for learned manipulation recovery",
+    "nodes": [
+      {"node_id":"n0","method":"hand-designed safety interlocks","move":"reject actions that violate explicit state constraints","parent":null,"provenance":"parametric","age_band":">16y","confidence":"high","residual_problem":"constraint satisfaction does not imply task progress","is_frontier_leaf":false,"is_collateral":false},
+      {"node_id":"n1","method":"model predictive safety filtering","move":"predict short-horizon dynamics and optimize under constraints","parent":"n0","provenance":"parametric","age_band":"8-16y","confidence":"high","residual_problem":"requires a sufficiently accurate transition model and objective","is_frontier_leaf":false,"is_collateral":false},
+      {"node_id":"n2","method":"learned risk and intervention gating","move":"learn failure likelihood or request intervention from deployment data","parent":"n1","provenance":"parametric","age_band":"4-8y","confidence":"high","residual_problem":"rare failure labels and distribution shift weaken per-state ranking","is_frontier_leaf":false,"is_collateral":false},
+      {"node_id":"n3","method":"Failure Prevention Skills","move":"factor task policy, risk estimators, and prevention skills","parent":"n2","provenance":"retrieved:user_ref:arxiv_id:2305.02807","age_band":"2-4y","confidence":"high","residual_problem":"requires labeled risk and trained prevention policies rather than immutable interventions","is_frontier_leaf":true,"is_collateral":false},
+      {"node_id":"n4","method":"RecoveryChaining","move":"learn local recovery policies and their handoff to nominal control","parent":"n2","provenance":"retrieved:user_ref:arxiv_id:2410.13979","age_band":"0-2y","confidence":"high","residual_problem":"requires reward-bearing recovery rollouts and does not certify a fixed action contract before execution","is_frontier_leaf":true,"is_collateral":false},
+      {"node_id":"n5","method":"model-based runtime monitoring","move":"predict latent counterfactual failures and use intervention feedback","parent":"n2","provenance":"retrieved:user_ref:arxiv_id:2310.17552","age_band":"2-4y","confidence":"high","residual_problem":"learned counterfactual dynamics still needs intervention labels and validation under shift","is_frontier_leaf":true,"is_collateral":false},
+      {"node_id":"n6","method":"safe policy improvement","move":"bootstrap improvement guarantees from a baseline with high-probability bounds","parent":null,"provenance":"retrieved:user_ref:arxiv_id:2208.00724","age_band":"2-4y","confidence":"high","residual_problem":"sample demands can be prohibitive and guarantees are not per-state physical utility certificates","is_frontier_leaf":true,"is_collateral":true},
+      {"node_id":"n7","method":"active system identification","move":"choose informative actions to reduce physical-model uncertainty","parent":null,"provenance":"retrieved:user_ref:arxiv_id:2404.12308","age_band":"2-4y","confidence":"high","residual_problem":"information requires executing probes and does not itself rank immutable recovery interventions","is_frontier_leaf":true,"is_collateral":true},
+      {"node_id":"n8","method":"conformal safety warning","move":"turn sparse safety feedback into a marginal miss-rate bound","parent":null,"provenance":"retrieved:user_ref:arxiv_id:2501.04823","age_band":"0-2y","confidence":"high","residual_problem":"safety coverage is not positive task utility or contact-preserving recoverability","is_frontier_leaf":true,"is_collateral":true}
+    ],
+    "notes": "Retrieved nodes are citable evidence; parametric nodes are awareness-only. The lineage distinguishes safety filtering, learned recovery routing, active identification and statistical assurance so the new framing cannot claim that a classical safety filter alone solves utility selection."
+  },
+  "domain_pattern_distribution": {
+    "n_total": 7,
+    "n_on_topic": 7,
+    "patterns": [
+      {"pattern_id":"heterogeneous_decomposition","count":3,"share":0.43,"saturation_band":"mid_frequency"},
+      {"pattern_id":"adapt_via_conditioning","count":1,"share":0.14,"saturation_band":"untested"},
+      {"pattern_id":"decompose_and_delegate","count":1,"share":0.14,"saturation_band":"untested"},
+      {"pattern_id":"assumption_audit_and_pivot","count":2,"share":0.29,"saturation_band":"mid_frequency"},
+      {"pattern_id":"characterize_limit_then_surpass","count":2,"share":0.29,"saturation_band":"mid_frequency"},
+      {"pattern_id":"self_supervised_signal_engineering","count":3,"share":0.43,"saturation_band":"mid_frequency"},
+      {"pattern_id":"reframe_as_solvable_object","count":1,"share":0.14,"saturation_band":"untested"},
+      {"pattern_id":"controlled_diagnostic_design","count":1,"share":0.14,"saturation_band":"untested"}
+    ],
+    "saturation_threshold_saturated": 0.5,
+    "saturation_threshold_untested_count": 1,
+    "notes": "Heterogeneous decomposition and self-supervised signal engineering are the most common moves; both generally retain learned rollouts or labels and do not resolve pre-outcome utility identifiability."
+  },
+  "state": "proceed",
+  "ood_reasons": [],
+  "remedial_steps": []
+}

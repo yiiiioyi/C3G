@@ -1,0 +1,295 @@
+{
+  "intake": {
+    "domain": "robust long-horizon robot manipulation recovery with frozen vision-language-action policies",
+    "venue": "top-tier robot learning or robotics venue",
+    "time": "5 months",
+    "data": [
+      "LIBERO-Pro",
+      "C3G recovery-candidate evaluation traces"
+    ],
+    "compute": "80GB-class GPUs (A100/H100), up to 8 concurrent (one node), ≈150 GPU-days over 5 months, plus ~$10k inference/API budget for the full falsification campaign",
+    "expertise": "robot learning, VLA inference, simulation evaluation, and causal ablation",
+    "preference": "empirical",
+    "baseline": "C3G candidate generation around the frozen pi0.5 runtime, compared against Base and Rewind-IL TIDE",
+    "limitation": "Generated candidates yield zero Base-relative rescue; nominal exact-hash diversity collapses under physical tolerance; task rankings invert; and policy-internal selector signals collide with Rewind-IL TIDE, so another selector cannot repair the observed failure.",
+    "contribution_type": "method",
+    "_inferred_fields": [
+      "venue",
+      "time",
+      "compute",
+      "expertise",
+      "preference",
+      "contribution_type"
+    ]
+  },
+  "bottleneck_statement": "The structural bottleneck is support failure rather than ranking error: when a frozen manipulation policy is queried after a task deviation, its nominally different decoded continuations can contract to the same physically ineffective transition class, so no ordering of those continuations can produce Base-relative rescue because the needed state-changing behavior is absent from the evaluated set. RecoveryChaining escapes failures by learning primitive recovery actions that reach a nominal controller's precondition (semanticscholar:4c590291dbbefa850d56864639a8fa4d2ada7b8b), while RACER creates perturbation-induced correction trajectories and trains an actor to execute them (semanticscholar:8a340822717cb795e448631529d2fefbc588809c); MoE-DP likewise obtains disturbance robustness by restructuring and retraining the policy (semanticscholar:256d0ee85480fbece495fa5b67501b7c9eb3ef57). None establishes that an unchanged VLA runtime can produce physically distinct, task-enabling recovery transitions once its decoded candidate set has collapsed under action tolerance, which is the primary instance exposed by C3G on frozen pi0.5.",
+  "closest_adjacent": [
+    {
+      "paper_id": "semanticscholar:4c590291dbbefa850d56864639a8fa4d2ada7b8b",
+      "is_anchor": true,
+      "summary_and_residue": "RecoveryChaining learns a local policy over primitive actions and nominal options, rewarding entry into a state from which a nominal controller can reliably finish. Its recovery transitions are acquired through simulation resets, privileged failure states, reinforcement learning, and nominal-option verification, so it does not close the frozen-runtime case in which all decoded candidates remain outside a productive handoff basin."
+    },
+    {
+      "paper_id": "semanticscholar:8a340822717cb795e448631529d2fefbc588809c",
+      "is_anchor": false,
+      "summary_and_residue": "RACER perturbs expert trajectories, reuses expert actions as corrections, labels them with rich language, and trains a supervisor-actor recovery system. Its gains depend on adding recovery demonstrations and training the actor, leaving unresolved whether a frozen policy whose continuations are physically equivalent can yield any productive recovery transition."
+    },
+    {
+      "paper_id": "semanticscholar:256d0ee85480fbece495fa5b67501b7c9eb3ef57",
+      "is_anchor": false,
+      "summary_and_residue": "MoE-DP inserts routed experts between the visual encoder and diffusion model so retraining induces phase-specialized behavior and disturbance robustness. Because the recovery capacity is learned inside a modified policy, it does not address post-hoc physical action-support collapse in a frozen VLA runtime."
+    },
+    {
+      "paper_id": "openalex:W7124117795",
+      "is_anchor": false,
+      "summary_and_residue": "PALM jointly learns structured affordances, actions, and continuous subtask progress to stabilize long-horizon execution. It requires a newly trained progress-aware policy and does not determine whether an already frozen policy can leave a failure state when its decoded actions are diverse only at exact-hash resolution."
+    }
+  ],
+  "what_phase_0_did_not_address": [
+    "No retrieved frontier leaf demonstrates recovery when a frozen policy's nominally distinct continuations occupy one physically ineffective transition class, so observed diversity cannot be converted into a task-enabling state change — stakes: practitioners can spend large inference budgets ranking interchangeable failures, while benchmark conclusions about recovery do not transfer from token-level diversity to physical robustness.",
+    "No retrieved frontier leaf tests whether productive post-failure behavior is contained in the frozen policy's reachable action support before attributing failure to diagnosis, conditioning, progress estimation, or routing — stakes: a field-wide untested support assumption can invalidate selector and replanning conclusions and block principled decisions about when frozen-policy recovery is possible.",
+    "No retrieved frontier leaf supplies a tolerance-stable account of behavioral distinctness that remains predictive across tasks whose recovery rankings invert — stakes: practitioners can select methods that improve an aggregate score yet harm particular tasks, and researchers lack a transferable criterion connecting candidate variation to causal recovery.",
+    "No retrieved frontier leaf establishes that reaching a visually or semantically plausible intermediate state also restores downstream task feasibility under the unchanged base policy — stakes: robots may execute convincing corrective motions that still cannot complete the task, while evaluations over-credit local correction and obscure the actual recovery boundary."
+  ],
+  "method_lineage": {
+    "line": "post-failure manipulation control that returns execution to a task-completing policy basin",
+    "nodes": [
+      {
+        "node_id": "n0",
+        "method": "behavioral cloning from successful manipulation demonstrations",
+        "move": "Learn direct observation-to-action control from expert successes instead of specifying every controller by hand.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "Execution errors induce states absent from success-only training, where the policy need not contain corrective behavior.",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n1",
+        "method": "interactive imitation learning and corrective demonstration aggregation",
+        "move": "Add expert corrections at learner-visited states to reduce compounding distribution shift.",
+        "parent": "n0",
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "Recovery still requires corrective supervision, data aggregation, and policy updating rather than unchanged inference.",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n2",
+        "method": "RACER rich-language recovery augmentation",
+        "move": "Generate perturbation-induced recovery trajectories with rich language and train a VLM-supervised actor on them.",
+        "parent": "n1",
+        "provenance": "retrieved:semanticscholar:8a340822717cb795e448631529d2fefbc588809c",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "A frozen actor with physically collapsed continuations receives neither new recovery support nor evidence that its outputs restore feasibility.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n3",
+        "method": "options and hierarchical reinforcement learning for temporally extended control",
+        "move": "Represent control as primitive actions plus reusable temporally extended skills with explicit handoffs.",
+        "parent": "n0",
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "The option set and its initiation regions must already span a productive path out of each failure state.",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n4",
+        "method": "RecoveryChaining local recovery policies",
+        "move": "Learn sparse-reward primitive recoveries and select nominal options using verified controller completion as reward.",
+        "parent": "n3",
+        "provenance": "retrieved:semanticscholar:4c590291dbbefa850d56864639a8fa4d2ada7b8b",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "Its learned recovery policy, simulator resets, and verification oracle do not apply when the base VLA runtime is frozen and its candidate transitions lack productive physical support.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n5",
+        "method": "MoE-DP phase-specialized diffusion policy",
+        "move": "Retrain a diffusion policy with routed latent experts so task phases induce specialized behaviors under disturbance.",
+        "parent": "n0",
+        "provenance": "retrieved:semanticscholar:256d0ee85480fbece495fa5b67501b7c9eb3ef57",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "Recovery capacity is learned into a modified backbone; post-hoc physical support failure in an unchanged policy remains untested.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n6",
+        "method": "PALM affordance- and progress-aware policy learning",
+        "move": "Jointly train structured interaction affordances, action generation, and continuous subtask progress.",
+        "parent": "n0",
+        "provenance": "retrieved:openalex:W7124117795",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "Progress and affordance estimates cannot establish rescue when all actions available from the frozen runtime induce the same ineffective physical transition.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n7",
+        "method": "MIRTH temporal-memory VLA augmentation",
+        "move": "Retrain a VLA with temporal hubs, latent reasoning tokens, and parallel action decoding to reduce temporal myopia.",
+        "parent": "n0",
+        "provenance": "retrieved:openalex:W7166870768",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "Better state memory does not show that the unchanged policy's physically reachable action support contains a task-enabling recovery transition.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "c0",
+        "method": "model-predictive control with online trajectory replanning",
+        "move": "Optimize a new action sequence from the current estimated state under an explicit dynamics and constraint model.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "Recovery depends on adequate models, objectives, and state estimation in contact-rich manipulation.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c1",
+        "method": "task-and-motion planning with symbolic preconditions and geometric feasibility",
+        "move": "Search over symbolic task alternatives while checking continuous motion feasibility and controller preconditions.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "Correct recovery requires modeled predicates, accurate geometry, and tractable contact-aware planning.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c2",
+        "method": "sampling-based kinodynamic motion planning",
+        "move": "Expand candidate state transitions through explicit control-space search rather than a learned policy distribution.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "High-dimensional contact dynamics and task semantics make feasible recovery search expensive and model-sensitive.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      }
+    ],
+    "notes": "Retrieved nodes ground the recent frontier; parametric nodes are awareness-only reconstructions used to prevent regression and are not hard novelty claims. The historical mechanism families checked for the shared residual were corrective imitation, hierarchical/options recovery, model-predictive replanning, task-and-motion planning, and sampling-based kinodynamic search. The true ancestry branches share the inherited assumption that useful post-failure control can be obtained from the policy or option support made available to execution; collateral planning families attack the same residual through explicit search or modeling and are not gap sites."
+  },
+  "domain_pattern_distribution": {
+    "n_total": 29,
+    "n_on_topic": 15,
+    "patterns": [
+      {
+        "pattern_id": "assumption_audit_and_pivot",
+        "count": 2,
+        "share": 0.13,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "architectural_operator_substitution",
+        "count": 4,
+        "share": 0.27,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "generative_process_redesign",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "unify_into_shared_representation",
+        "count": 1,
+        "share": 0.07,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "count": 4,
+        "share": 0.27,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering",
+        "count": 5,
+        "share": 0.33,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "structural_prior_encoding",
+        "count": 4,
+        "share": 0.27,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "algebraic_equivalence_unification",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition",
+        "count": 5,
+        "share": 0.33,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "decompose_and_delegate",
+        "count": 8,
+        "share": 0.53,
+        "saturation_band": "saturated"
+      },
+      {
+        "pattern_id": "relax_discrete_search_to_continuous",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "adapt_via_conditioning",
+        "count": 8,
+        "share": 0.53,
+        "saturation_band": "saturated"
+      },
+      {
+        "pattern_id": "characterize_limit_then_surpass",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "targeted_self_supervised_objective",
+        "count": 3,
+        "share": 0.2,
+        "saturation_band": "mid_frequency"
+      }
+    ],
+    "saturation_threshold_saturated": 0.5,
+    "saturation_threshold_untested_count": 1,
+    "notes": "Decompose-and-delegate and adapt-via-conditioning are tied as the most-used patterns, and their closest adjacent papers generally assume that adding supervision, modules, or conditioning yields a physically productive recovery action rather than testing whether frozen action support already excludes one."
+  },
+  "fulltext_degraded": false,
+  "state": "proceed",
+  "ood_reasons": [],
+  "remedial_steps": []
+}

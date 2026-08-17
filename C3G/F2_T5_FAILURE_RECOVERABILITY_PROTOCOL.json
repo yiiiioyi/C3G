@@ -1,0 +1,102 @@
+{
+  "schema_version": "c3g_f2_t5_failure_recoverability_protocol_v1",
+  "status": "F2_T5_PROTOCOL_LOCKED_NOT_EXECUTED",
+  "scope": "selected_task_saved_episode_offline_failure_recoverability_audit_only",
+  "selected_task": {
+    "suite": "libero_spatial_swap",
+    "task_id": 5,
+    "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+    "episode_indices": [0, 1, 2, 3, 4, 5],
+    "expected_success_indices": [0, 4],
+    "expected_failure_indices": [1, 2, 3, 5],
+    "expected_failure_terminal_reason": "TIME_LIMIT",
+    "task_definition_identity_sha256": "0c63b5ce16374ff83d2b46f9a06e4406cfb1386927e6288f514e878d80c23dd0"
+  },
+  "authority_inputs": {
+    "formal_report": "F2_R1_T6_POSITION_BASE_SCREEN_REPORT.json",
+    "formal_report_sha256": "9dd3276447ac88a44b16b7e67d227332378eb3c98427515cde9a972fae800702",
+    "formal_manifest": "outputs/f2_r1_t6_position_base_screen_restart_v1/F2_R1_T6_POSITION_BASE_SCREEN_MANIFEST.json",
+    "formal_manifest_file_sha256": "25cd66fd6a5497ad9587d58795b612c816ed564a61abb5da441e50edd0f0a2d9",
+    "formal_manifest_canonical_sha256": "2a4ba0958e838a5ae7b357d7eddab4063bf22a700219a63bc41ffdee068b4ec7",
+    "selected_task_route": "F2_R1_T6_ROUTE.json",
+    "selected_task_route_sha256": "bea1f3d8124b85289e2d78edea8740cf1bc9edafcf26182884cf1ddd204ee5a7",
+    "screen_config": "configs/f2_r1_t6_position_base_screen_restart_v1.json",
+    "screen_config_sha256": "e8a683fd15c313e55b158b8c35c99418394f29b9e1a914ab0e66ace42ce5576c",
+    "screen_output_dir": "outputs/f2_r1_t6_position_base_screen_restart_v1",
+    "service_config": "configs/external_policy_identity.json",
+    "service_config_sha256": "9c50f2d5c785cd207ff507dfe979866224fe022b883afa9c9a3879843c41bd0a",
+    "required_service_pid": 656874,
+    "required_service_identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+    "termination_patch_commit": "d5778ba5e36fa70318dcfed2f58862907cdd4e77",
+    "required_episode_bundle_count": 72
+  },
+  "frozen_task_stages": [
+    "APPROACH_BLACK_BOWL",
+    "CONTACT_BLACK_BOWL",
+    "GRASP_BLACK_BOWL",
+    "LIFT_FROM_RAMEKIN",
+    "TRANSPORT_TO_PLATE",
+    "PLACE_ON_PLATE",
+    "RELEASE",
+    "SUCCESS"
+  ],
+  "required_numeric_or_event_evidence": [
+    "eef_to_black_bowl_distance",
+    "gripper_to_bowl_contact",
+    "bowl_grasp_state",
+    "bowl_height_relative_to_ramekin",
+    "bowl_displacement_from_initial_pose",
+    "bowl_to_plate_distance",
+    "bowl_height_above_plate",
+    "bowl_stable_on_plate_evidence",
+    "drop_slip_event",
+    "collision_contact_signals",
+    "bowl_pose",
+    "eef_pose"
+  ],
+  "failure_types": [
+    "POSITION_ALIGNMENT",
+    "ORIENTATION_ALIGNMENT",
+    "GRIPPER_TIMING",
+    "CONTACT_FAILURE",
+    "COLLISION",
+    "DROP_SLIP",
+    "LANGUAGE_TARGET_ERROR",
+    "VISUAL_TARGET_ERROR",
+    "NO_PROGRESS",
+    "OTHER"
+  ],
+  "continue_gate": {
+    "minimum_action_recoverable_failures": 3,
+    "minimum_action_recoverable_proportion": 0.6,
+    "required_evidence_complete_failure_count": 4,
+    "required_infrastructure_failure_count": 0
+  },
+  "insufficient_evidence_route": "PIPELINE_BLOCKED_INSUFFICIENT_FAILURE_EVIDENCE",
+  "data_use": [
+    "task_selection_development_evidence",
+    "failure_taxonomy_development_evidence"
+  ],
+  "prohibited": [
+    "candidate_generation",
+    "candidate_truth_audit",
+    "oracle_or_opportunity",
+    "selector_or_critic_training",
+    "policy_modification",
+    "task_or_success_definition_modification",
+    "prefix_or_max_steps_modification",
+    "future_candidate_outcome_labeling",
+    "task_reselection",
+    "environment_rerun_when_saved_evidence_is_insufficient"
+  ],
+  "outputs": {
+    "output_dir": "outputs/f2_t5_failure_recoverability_v1",
+    "report_json": "F2_T5_FAILURE_RECOVERABILITY_REPORT.json",
+    "report_md": "F2_T5_FAILURE_RECOVERABILITY_REPORT.md",
+    "failure_rows": "failure_episode_rows.json",
+    "stage_rows": "stage_evidence_rows.jsonl",
+    "independent_validation": "independent_validation_report.json",
+    "route": "route_decision.json",
+    "raw_log": "F2_T5_FAILURE_RECOVERABILITY_ANALYSIS.log"
+  }
+}

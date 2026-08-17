@@ -1,0 +1,127 @@
+{
+  "gap_closure_reject_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier leaf tests whether descriptor or trajectory diversity must be treated as evidence of downstream utility complementarity at all — stakes: a field-wide inference used to justify repertoire quality may be invalid even when its coverage metrics are internally correct, blocking principled comparison of frozen recovery libraries.",
+        "main_pattern": "controlled_diagnostic_design",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_failure_mode_quoted": "Papers attempting this tactic fail most often when the constructed instrument isolates the confound only inside an artificial regime and never demonstrates that the isolated signal transfers to real deployment conditions — the synthetic-to-real gap is asserted rather than shown. A second recurring shape is circularity: the diagnostic is validated against the same definition, assumption, or system population it was built to interrogate (using the evaluated models as their own oracle, or hardcoding a contested definition of the target property), so it cannot independently confirm what it claims.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "A diagnostic that only re-confirms a shortcut already known in advance, surfacing no previously unmeasurable failure, is read as confirmatory rather than as a contribution.",
+            "candidate_match": "no",
+            "reasoning": "The candidate measures a previously unavailable signed residual-direction success effect rather than merely reproducing the known observation that trajectory diversity can be redundant."
+          },
+          {
+            "lesson_quoted": "Validating a synthetic-ground-truth instrument only on synthetic data, without demonstrating that the controlled finding transfers to real-world instances, leaves ecological validity unestablished and undermines the central claim.",
+            "candidate_match": "no",
+            "reasoning": "The planned arms run in the existing task simulator on newly generated recovery parents, and the ecological E arm explicitly checks transfer from bounded P execution to ordinary candidate execution."
+          },
+          {
+            "lesson_quoted": "Building the instrument around one contested definition of the target property means it cannot independently confirm that the definition is correct, and reviewers flag the resulting circularity.",
+            "candidate_match": "no",
+            "reasoning": "The target is binary task success from the existing evaluator, which is independent of the candidate decomposition and is applied identically to all arms."
+          },
+          {
+            "lesson_quoted": "Resting an unsupervised evaluation on the unverified premise that the systems under test can reliably judge one another stakes the entire method on an assumption that collapses under scrutiny.",
+            "candidate_match": "no",
+            "reasoning": "The eight candidates supply action proposals but never judge one another; the external existing success evaluator supplies the outcome."
+          },
+          {
+            "lesson_quoted": "Pairing a single-task or small-sample instrument with broad capability claims triggers a scope-mismatch rejection, and assembling retrieval or engineering blocks without an isolating scientific insight reads as application rather than research.",
+            "candidate_match": "no",
+            "reasoning": "The claim is explicitly restricted to the declared three-task C3G generator and frozen library, and its isolating hypothesis is the sign-specific causal contribution of candidate residual action direction."
+          }
+        ],
+        "verdict": "clear"
+      }
+    ],
+    "verdict": "clear",
+    "reasoning": "The sole gap-closure entry, controlled_diagnostic_design on the diversity-to-utility gap, does not match a C02 Reject lesson on its written scientific framing: it uses an independent outcome evaluator, an ecological arm, and a library-scoped claim. Its fatal problems instead arise from the executed interface and feasibility evidence dispositioned below."
+  },
+  "recipe_application_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier leaf tests whether descriptor or trajectory diversity must be treated as evidence of downstream utility complementarity at all — stakes: a field-wide inference used to justify repertoire quality may be invalid even when its coverage metrics are internally correct, blocking principled comparison of frozen recovery libraries.",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_pattern_quoted": "The shared move is to construct a controlled set of evaluation instances in which exactly one named confound is either structurally blocked or independently varied, then report the divergence between apparent and de-confounded performance as the primary result rather than an aggregate leaderboard score.",
+        "instantiation_in_core_mechanism": "The E/P/Z/N same-parent arms in core_mechanism are intended to vary the candidate-specific online action residual while fixing parent, candidate, task, seed, horizon, contact contract, and evaluator, and G is the headline divergence scored by an evaluator independent of the candidates. This performs C02's abstract controlled-intervention move, even though the supplied executed evidence shows that the required interventions cannot be produced by the actual C3G interfaces as written.",
+        "verdict": "applied"
+      }
+    ],
+    "verdict": "applied",
+    "reasoning": "The sole entry instantiates C02 through matched residual-sign interventions and an independent task-success oracle; the problem is executable validity, not bypass of the cited tactical recipe."
+  },
+  "anti_pattern_check": {
+    "composition_set": [
+      "controlled_diagnostic_design",
+      "assumption_audit_and_pivot"
+    ],
+    "matched_pattern_id": null,
+    "required_mitigation_quoted": null,
+    "mitigation_substantively_delivered": "n/a",
+    "reasoning": "The composition contains neither heterogeneous_decomposition nor any of the three reject-favored pairs."
+  },
+  "paper_pointed_threat": {
+    "threat_paper_id": "no_threat_found",
+    "threat_source": "n/a",
+    "threat_channel": null,
+    "subsumption_argument": null,
+    "addressable_via": null,
+    "parametric_family_concern": "causal policy ablation and ensemble action-intervention diagnostics; scoop-check vocabulary: 'policy ensemble action ablation' and 'closed-loop control intervention residual'"
+  },
+  "falsification_structure_check": {
+    "minimal_experiment_named": "yes",
+    "outcome_metric_named": "yes",
+    "load_bearing_variable": "the signed normalized residual direction u_c,t=d_c,t/||d_c,t||_2 when d_c,t is nonzero",
+    "negative_control_target": "outcome_metric",
+    "verdict": "sound",
+    "reasoning": "The paragraph names the E/P/Z/N campaign, binary task-success effect G with a positive direction, and u_c,t as the single load-bearing variable. Reversing its sign is required to reduce downstream task success, so the control targets the outcome metric rather than merely restating the intervention."
+  },
+  "blocking_findings_disposition": [
+    {
+      "finding_ref": "BLOCKER C3G-IFACE: the actual K=8 B2 arms are not eight interchangeable frozen candidates and cannot all",
+      "status": "upheld",
+      "basis": "The executed interface probe directly contradicts Step 3's required uniform no-env.step proposal producer, so the central eight-policy residual field is undefined and requires mechanism redesign."
+    },
+    {
+      "finding_ref": "BLOCKER C3G-GRIPPER: componentwise median and shared-scalar residual reversal leave the registered discrete environment-gripper action image.",
+      "status": "upheld",
+      "basis": "The shown legal input produces gripper values +0.1875 and -0.1875 outside the registered {-1,0,+1} image; box feasibility therefore does not make the declared symmetric intervention executable."
+    },
+    {
+      "finding_ref": "BLOCKER RHO-ZERO: the largest symmetric feasible scalar can be rho=0 on legal proposals, making P=Z=N",
+      "status": "upheld",
+      "basis": "The boundary example satisfies the stated proposal bounds and its arithmetic correctly forces rho=0, erasing the load-bearing directional contrast on an admitted case."
+    },
+    {
+      "finding_ref": "BLOCKER RECONSTRUCTION: existing trajectory.npz is not sufficient to reconstruct the executed proposal formula by re-query at each",
+      "status": "upheld",
+      "basis": "The logged state is post-action and the file omits pre-action observations and policy state required by Step 7, so the claimed reconstruction has no existing-data producer."
+    },
+    {
+      "finding_ref": "BLOCKER CLOSED-LOOP-ESTIMAND: because P/Z/N query their own diverged states, they do not reverse one common candidate residual",
+      "status": "upheld",
+      "basis": "Under the defensible rule-level reading the arms implement different closed-loop policies, while the guarded prediction names a common normalized residual direction at equal feasible magnitude; this is a real estimand-wording mismatch, not an arithmetic or modeling error in the evidence."
+    },
+    {
+      "finding_ref": "BLOCKER BUDGET: 6,912 is correct only as the terminal-rollout count. It omits the Base provider queries required",
+      "status": "upheld",
+      "basis": "The rollout arithmetic is correct, and the additional per-step Base queries scale as 10,368H across online execution and reconstruction before other work; the locked 30-GPU-day budget gives no throughput basis for that dominant workload."
+    },
+    {
+      "finding_ref": "BLOCKER PRODUCER: the claimed existing parent generator cannot currently materialize 24 fresh parents for each of three tasks.",
+      "status": "upheld",
+      "basis": "The actual producer hard-gates six parents and the formal runner hard-gates the corresponding 144-coordinate workload, so Step 2's 72-parent campaign is not available from the claimed existing generator."
+    },
+    {
+      "finding_ref": "BLOCKER POWER: 24 parents per task was not prospectively power-reviewed for the parent-cluster lower-bound-above-zero kill switch",
+      "status": "upheld",
+      "basis": "No MDE, parent-level variance assumption, or power target supports 24 clusters per task, and within-parent candidate/rollout repetitions cannot repair this missing justification for the locked lower-bound kill switch."
+    }
+  ],
+  "verdict": "abandon",
+  "verdict_layer": "hard_floor",
+  "verdict_rationale": "Although recipe_application_check.entries[0].verdict is applied and the C02 Reject lessons are clear, every supplied executed blocking finding is upheld. In particular, C3G-IFACE shows that the required eight-policy proposal field has no producer, C3G-GRIPPER and RHO-ZERO invalidate the signed intervention geometry, and RECONSTRUCTION plus PRODUCER contradict claimed existing artifacts; these require redesigning what the mechanism is, so the blocking-obstacle rule mandates abandon rather than revision.",
+  "revision_targets": []
+}

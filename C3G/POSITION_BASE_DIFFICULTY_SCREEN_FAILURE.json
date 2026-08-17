@@ -1,0 +1,12 @@
+{
+  "candidate_generation_used": false,
+  "config_sha256": "0531f16b6416f25a46920180275af816ecd46bab88106f52d9e6be963b99acf4",
+  "created_at_utc": "2026-07-15T10:18:44.720749+00:00",
+  "local_policy_loaded": false,
+  "protocol_sha256": "9039a21502772548809eeab0546b2c5c7806ae09d55a997058ec08b938a367b2",
+  "reason": "ValueError: executing action in terminated episode",
+  "schema_version": "c3g_f2_t4_position_base_screen_failure_v1",
+  "selector_or_critic_trained": false,
+  "service_started_or_restarted_by_collector": false,
+  "status": "PIPELINE_BLOCKED"
+}

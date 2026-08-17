@@ -1,0 +1,20 @@
+{
+  "schema_version": "c3g_f2_r1_termination_acceptance_v1",
+  "status": "F2_R1_T4_ACCEPTANCE_PASS",
+  "patch_git_commit": "d5778ba5e36fa70318dcfed2f58862907cdd4e77",
+  "patch_source_sha256": {
+    "c3g/sim/base.py": "4af15ee0365d8a3de77f5ee2390ef57eb60c921c63cb668137e844ee63c36de6",
+    "c3g/sim/libero.py": "a4cc99f20cc875f5aee709206bbf8e86907141bed41f74e2d0624a6175aa3066",
+    "c3g/sim/libero_pro_task_transplant.py": "d30762b14dda061cfe2237f335203e8735c847096f284ba62353e6c3ff06ee8d",
+    "c3g/experiments/position_base_screen.py": "a24f6835e07b04ab2782b01170346880a0798c14c7dabff530bf35c74f26dfea"
+  },
+  "acceptance_test": "tests/test_f2_r1_termination_semantics.py",
+  "acceptance_test_sha256": "33948ea727b3159607209307e010b06b0939c776c5fd0c58ec1702fef6b1d13c",
+  "required_cases": 12,
+  "passed_cases": 12,
+  "failed_cases": 0,
+  "scientific_thresholds_modified": false,
+  "candidate_generation": false,
+  "selector": false,
+  "critic": false
+}

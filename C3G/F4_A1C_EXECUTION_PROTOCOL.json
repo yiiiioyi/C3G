@@ -1,0 +1,40 @@
+{
+  "schema_version": "c3g_f4_a1c_sparse_skill_bank_execution_protocol_v1",
+  "task_id": "F4-A1c sparse object-centric skill-bank build",
+  "status": "F4_A1C_SPARSE_SKILL_BANK_AUTHORIZED_NOT_RUN",
+  "authorization_recorded_at": "2026-07-18T17:48:40+08:00",
+  "authorization_text": "授权执行 F4-A1c sparse object-centric skill-bank build：仅从 row0、row4 的锁定 landmarks 构建两个稀疏 source skill graphs；几何节点只保留 pregrasp、alignment、contact、stable grasp、initial lift、handoff，夹爪节点只保留 close onset、closing、hold、release；禁止复制 dense actions、禁止运行 Generator 或 Critic，并完成独立验证。",
+  "authority_commit_before_t0": "d2a51b7597e4720c8ae687940d7c591bca506652",
+  "locked_input_sha256": {
+    "F4_A1B_COMPLETION.json": "ec0c95314f68dd141ce5bc1b0654b938d37600ee2b5b96c32298e6fb65f61acc",
+    "outputs/f4_a1a_raw_success_collection/F4_A1A_MANIFEST.json": "9e074663e2aa7a9ad31353c96a7fa1930984e7a8aa703b2466facdcbe1dacbc0",
+    "outputs/f4_a1a_raw_success_collection/F4_A1A_REPEAT_COMPARISON.json": "53aae0a527edb91d286c8bd00b5fd9ec0478d1546ada9cb078fc424c1010206a",
+    "outputs/f4_a1b_threshold_calibration_attempt_4/F4_A1B_ATTEMPT_4_MANIFEST.json": "1ec7dfc937949bcbfbb7c187506a3381e74001b9773af824b3c90c33ad80615a",
+    "outputs/f4_a1b_threshold_calibration_attempt_4/source_event_landmarks.json": "760facf9b9e474784e39f6cd82506d772675f0781fa337106d7f91f5deb48b73",
+    "outputs/f4_a1b_threshold_calibration_attempt_4/geometry_stage_boundaries.json": "061fcdf9246949065b0fa1eb15bafe249929afcc38eef47b91170728e7303109",
+    "outputs/f4_a1b_threshold_calibration_attempt_4/gripper_phase_boundaries.json": "770e955b09e2c787e49aed948072b872db3f72a27a6d77f4835473509ddc203e",
+    "outputs/f4_a1b_threshold_calibration_attempt_4/resolved_thresholds.json": "d20d8678660f5a60938c32c7469e9dc4b091d4aed240825a7bacb6b62d05b64b",
+    "protocols/F4_A1C_SKILL_BANK_BUILD_PROTOCOL.json": "138cc985e9f01d26de1ae154ebce9be28b003262328e4a9957d1dec9523dfc5d",
+    "protocols/F4_A1C_SPARSE_SKILL_BANK_PROTOCOL.json": "6a8b3424703290bc205e770368328182ac15465398253063d36ee0556415f004"
+  },
+  "locked_source_sha256": {
+    "c3g/experiments/f4_a1c_sparse_skill_bank.py": "a22cb560e96386bb79c9daf4bd57c95c41bec0f2ba09d11a2d7bf0cdb65cb67d",
+    "scripts/run_f4_a1c_sparse_skill_bank_independent_validation.py": "2c01fbc4f95b0f686072638df5a7058567620131bd0a39024081ed08f0666975",
+    "tests/test_f4_a1c_sparse_skill_bank.py": "9b28183d4e851a0e7444bcf2f43b1fa42c9d9fc3f17cab04c5011f3d4d1be824"
+  },
+  "numeric_decode_allowlist": [
+    "outputs/f4_a1a_raw_success_collection/rollouts/row-00/repeat-0/step_object_rows.jsonl",
+    "outputs/f4_a1a_raw_success_collection/rollouts/row-04/repeat-0/step_object_rows.jsonl"
+  ],
+  "formal_commands": [
+    "/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f4_a1c_sparse_skill_bank.py",
+    "/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m c3g.experiments.f4_a1c_sparse_skill_bank",
+    "/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f4_a1c_sparse_skill_bank_independent_validation.py"
+  ],
+  "formal_builds_authorized": 1,
+  "automatic_retry": false,
+  "dense_actions_forbidden": true,
+  "generator_runs_authorized": 0,
+  "critic_runs_authorized": 0,
+  "automatic_downstream_execution": false
+}

@@ -1,0 +1,433 @@
+{
+  "trace_report": {
+    "formalized_procedure": [
+      {
+        "step": "S1",
+        "consumes": [
+          "frozen protocol constants",
+          "48 generator seeds"
+        ],
+        "produces": [
+          "protocol hash",
+          "48 fresh parent handles"
+        ],
+        "note": "The feasibility gate is fixed before outcomes."
+      },
+      {
+        "step": "S2",
+        "consumes": [
+          "parent handle",
+          "registered c3g_libero_replay_snapshot_v1 field inventory"
+        ],
+        "produces": [
+          "serialized registered-field bytes",
+          "SHA256"
+        ],
+        "note": "Byte equality proves equality only of serialized registered fields; it does not itself prove that the inventory contains every transition-relevant state variable."
+      },
+      {
+        "step": "S3",
+        "consumes": [
+          "end-effector ray origin",
+          "26 directions",
+          "registered target geom IDs",
+          "MuJoCo geometry"
+        ],
+        "produces": [
+          "first target-first point ray or acquisition failure"
+        ],
+        "note": "mj_ray returns the nearest point-ray intersection under its geom-group/body-exclusion arguments. It does not certify swept-volume clearance for the finite-size robot approach. The written procedure does not define geomgroup, bodyexclude, direction normalization, or a numerical travel bound."
+      },
+      {
+        "step": "S4",
+        "consumes": [
+          "target-first point ray",
+          "contact-pair stream",
+          "force limit",
+          "travel bound"
+        ],
+        "produces": [
+          "approach trajectory",
+          "verified contact identity or abort"
+        ],
+        "note": "A target-first point ray does not establish that the robot-link swept volume reaches the target without an earlier non-target collision."
+      },
+      {
+        "step": "S5",
+        "consumes": [
+          "verified contact",
+          "two-tone command",
+          "MuJoCo contacts",
+          "mj_contactForce outputs",
+          "qpos/qvel",
+          "body state"
+        ],
+        "produces": [
+          "40-sample synchronized command/state/contact trace"
+        ],
+        "note": "At 20 Hz for 2 s the natural sample count is 40. For multiple robot-target contacts, the written procedure does not specify contact-frame-to-target-normal transformation or aggregation of the per-contact six-vectors returned by mj_contactForce."
+      },
+      {
+        "step": "S6",
+        "consumes": [
+          "40-sample target-normal force trace",
+          "Hann window"
+        ],
+        "produces": [
+          "five frequency evaluations",
+          "R",
+          "injected-band baseline",
+          "linear-band reconstruction control"
+        ],
+        "note": "The 0.5 Hz DFT spacing does not contain 1.25 or 3.75 Hz. Evaluating a Hann-windowed finite-record transform at those frequencies still leaks deterministic linear energy into the reserved evaluations."
+      },
+      {
+        "step": "S7",
+        "consumes": [
+          "saved registered-field bytes",
+          "post-probe simulator"
+        ],
+        "produces": [
+          "restored registered fields",
+          "fieldwise/hash equality flag"
+        ],
+        "note": "The check is exact for the registered serialization, conditional on completeness of that serialization."
+      },
+      {
+        "step": "S8",
+        "consumes": [
+          "parent passing restoration check",
+          "C1",
+          "C6"
+        ],
+        "produces": [
+          "Y(C1)",
+          "Y(C6)",
+          "Delta in {-1,0,+1}"
+        ],
+        "note": "No step produces a causal dependency from a geometric parent variable governing recovery to the target-local probe response."
+      },
+      {
+        "step": "S9",
+        "consumes": [
+          "48 per-parent acquisition/restoration records"
+        ],
+        "produces": [
+          "sealed valid R/Delta pairs",
+          "feasibility counts",
+          "physical branch count"
+        ],
+        "note": "Exactly 144 executed physical branches occurs only when all parents complete all three branches; the fail-closed rules otherwise execute fewer."
+      },
+      {
+        "step": "S10",
+        "consumes": [
+          "sealed valid R/Delta pairs with Delta != 0",
+          "tie rule"
+        ],
+        "produces": [
+          "rank AUC",
+          "conditional exact one-sided permutation p-value"
+        ],
+        "note": "Literal enumeration is finite but infeasible at the allowed maximum: C(48,24)=32,247,603,683,100 assignments. Exact dynamic programming over rank sums is required for a runnable implementation."
+      },
+      {
+        "step": "S11",
+        "consumes": [
+          "acquisition rate",
+          "restore rate",
+          "event counts",
+          "AUC",
+          "exact p-value"
+        ],
+        "produces": [
+          "feasible",
+          "unsupported",
+          "inconclusive"
+        ],
+        "note": "With 3 rescues and 3 harms, only AUC=1 reaches the stated one-sided p<=0.05 boundary; the event gate halts and is mathematically defined, but has low power."
+      }
+    ],
+    "dry_run": {
+      "instance": "One 2 s trace sampled at 20 Hz (N=40), u[n]=sin(2*pi*1.25*n/20)+sin(2*pi*3.75*n/20), symmetric Hann window, plus two parents with identical target-local nonlinear traces but goal-support translations 0.0 and 0.1 and Delta values +1 and -1. Exact-event probes use 3/3 and 3/7 rescue/harm counts.",
+      "execution": {
+        "mode": "executed",
+        "script": "See phase2_coherence/dry_run.py. Core excerpt: n=40; times=[i/20 for i in range(n)]; command=[sin(2*pi*1.25*t)+sin(2*pi*3.75*t) for t in times]; R=sum(E[f] for f in (2.5,5,7.5))/(1e-8+E[1.25]+E[3.75]); the same nonlinear trace is assigned to parents A/B while goal_support_translation and Delta differ; exact nulls enumerate combinations for the small event cases.",
+        "output": "N=40; bin spacing=0.5 Hz; 1.25/3.75 are not bins. Symmetric-Hann linear energies: E1.25=95.0306199642, E2.5=0.00890321160, E3.75=95.2176147346, E5=0.06667496309, E7.5=0.00005488317; reserved=0.07563305785, injected=190.2482346988, R=0.000397549327946. Parent A/B: identical R=0.00443226906699 and peak force=1.51421356237, but Delta=+1/-1. Branches: all success=144; four acquisition failures with outcomes still run=140; one restore failure that skips outcomes=142. Registered bytes/hash equal in the restore counterexample while hidden transition state 0 versus 1 produces next transition 0 versus 1. Exact gate: 3/3 has 20 assignments and requires U=9, AUC=1, one-sided p=0.05; 3/7 has 120 assignments and first passes at U=19, AUC=0.9047619, p=0.0333333; C(48,24)=32247603683100. Monte Carlo at population AUC 0.90: power=0.55395 for 3/3 and 0.65874 for 3/7 (100000 replications)."
+      },
+      "computed_quantities": [
+        {
+          "quantity": "sample count and bin spacing",
+          "value": "N=40, Delta_f=0.5 Hz",
+          "arithmetic": "20 samples/s * 2 s=40; 20/40=0.5 Hz"
+        },
+        {
+          "quantity": "linear symmetric-Hann R",
+          "value": "0.00039754932794576237",
+          "arithmetic": "(0.0089032115996+0.0666749630860+0.0000548831657)/(1e-8+95.0306199642+95.2176147346)"
+        },
+        {
+          "quantity": "parent-local dependence counterexample",
+          "value": "R_A-R_B=0 while Delta_A-Delta_B=2",
+          "arithmetic": "identical 40-sample local force traces imply identical deterministic R; assigned support translation changes the downstream branch outcome sign"
+        },
+        {
+          "quantity": "maximum exact-permutation assignment count",
+          "value": "32247603683100",
+          "arithmetic": "binomial(48,24)"
+        }
+      ],
+      "anomalies": [
+        "The asserted zero-energy LTI null is false on the literal 40-sample Hann procedure: linear R=0.00039754932794576237, not zero.",
+        "The producer can be invariant to a goal-support translation that changes Delta: R_A-R_B=0 while Delta flips +1 to -1.",
+        "The unconditional statement of exactly 144 physical branches conflicts with fail-closed acquisition/restoration paths, which execute 140 or 142 branches in the concrete probes.",
+        "Literal exact enumeration reaches 32,247,603,683,100 assignments at 24/24 and is not a runnable analysis step."
+      ]
+    },
+    "degenerate_probes": [
+      {
+        "probe": "no target-first ray",
+        "behavior": "Step 3 records acquisition failure, so there is no executed probe trace or R. If C1/C6 still execute, physical branches total 140 for four failures; if they do not, the outcome population changes and the total is smaller still.",
+        "finding": "Step 9's exact 144-branch claim and Step 11's acquisition-failure allowance cannot both describe executed physical branches."
+      },
+      {
+        "probe": "force reaches 5 N before the two-tone trace",
+        "behavior": "Step 4 aborts, but the procedure does not state whether this is acquisition failure, whether a partial trace is discarded, or whether C1/C6 still run.",
+        "finding": "The event and branch accounting are undefined for a force abort."
+      },
+      {
+        "probe": "multiple simultaneous robot-target contacts",
+        "behavior": "mj_contactForce produces one six-vector per contact in that contact's frame; no aggregation/projection rule produces the single target-normal F[k].",
+        "finding": "F[k] has no unique producer on this allowed input."
+      },
+      {
+        "probe": "registered snapshot omits one transition-relevant hidden field",
+        "behavior": "Serialized bytes and SHA256 match while the next transition differs (0 versus 1 in the executed counterexample).",
+        "finding": "Exact restore of registered bytes is not an exact dynamical-state certificate without an independently established completeness invariant."
+      },
+      {
+        "probe": "all Delta values are zero or fewer than three events in either class",
+        "behavior": "The procedure halts as pilot-inconclusive and does not divide by zero or report AUC.",
+        "finding": null
+      },
+      {
+        "probe": "three rescues and three harms with all R tied",
+        "behavior": "AUC=0.5 under half-credit ties and the event gate fails; exact permutation is defined if the permutation statistic recomputes the tie-aware rank score.",
+        "finding": null
+      },
+      {
+        "probe": "maximum balanced event set, 24 rescues and 24 harms",
+        "behavior": "Literal enumeration requests 32,247,603,683,100 assignments.",
+        "finding": "The exact-test step is computationally non-executable as written at the protocol maximum."
+      },
+      {
+        "probe": "single valid event in either class",
+        "behavior": "The minimum-three gate marks the pilot inconclusive before AUC testing.",
+        "finding": null
+      }
+    ],
+    "claim_step_map": [
+      {
+        "claim": "the producer is collision-checked rather than a nearest-point ray",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "the actual contact-force input is produced by mj_contactForce for the registered robot-target contact pair",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "a unique matching contact or a specified aggregation across contacts",
+          "a specified transform from each MuJoCo contact frame to the declared target normal",
+          "constraint forces are available at the sampled simulation stage"
+        ],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "under synchronized unsaturated LTI response, reserved bins receive no deterministic input energy",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "executed linear R=0.00039754932794576237"
+      },
+      {
+        "claim": "nonzero R is a pilot witness of nonlinear contact mixing",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "the purely linear trace produces nonzero R=0.00039754932794576237"
+      },
+      {
+        "claim": "the complete simulator/controller/robot/task/RNG snapshot is restored",
+        "established_by": "S7",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "the registered inventory is proven complete for every transition-relevant simulator, wrapper, controller, renderer, and external state variable",
+          "serialization and restoration are injective and exact for those variables"
+        ],
+        "arbitration": "proof-obligations",
+        "measured": null
+      },
+      {
+        "claim": "the method confronts the failure of a linear parameter summary to preserve recovery-relevant contact-mode interaction",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "two parents have identical full target-local trace, R, and peak force while Delta flips sign"
+      },
+      {
+        "claim": "the conditional exact permutation test is runnable across the 48-parent pilot",
+        "established_by": "S10",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "an exact dynamic-programming or generating-function implementation replaces literal assignment enumeration",
+          "the tie-aware statistic is recomputed under each label assignment"
+        ],
+        "arbitration": "argument",
+        "measured": "literal balanced enumeration has 32247603683100 assignments"
+      },
+      {
+        "claim": "AUC>=0.90 with p<=0.05 is a meaningful minimum-event feasibility gate",
+        "established_by": "S11",
+        "strength_grade": "empirical",
+        "assumptions_missing": [],
+        "arbitration": "executed-mc",
+        "measured": "at population AUC=0.90, one-sided exact-test power is 0.55395 for 3/3 and 0.65874 for 3/7 over 100000 replications"
+      }
+    ],
+    "naive_comparison": {
+      "declared_branch": "(i) false-premise",
+      "naive_version": "Apply the same bounded target contact poke and use peak target-normal force as the scalar score.",
+      "instance_behavior": {
+        "naive": "Both parents produce peak force 1.5142135623730961, so the naive score difference is 0 while Delta flips.",
+        "mechanism": "Both parents produce R=0.004432269066990322, so the mechanism score difference is also 0 while Delta flips.",
+        "divergence": "none"
+      },
+      "verdict": "equivalent_to_naive",
+      "reasoning": "On the same parent perturbation that changes recovery utility without changing target-local contact dynamics, neither raw peak force nor the complete intermodulation statistic changes. The added spectral machinery therefore does not confront the candidate's declared obstacle."
+    }
+  },
+  "verdict": "patched",
+  "unrepaired": [
+    {
+      "finding": "The analytic zero-energy LTI null is false for the written 2 s, 20 Hz Hann-window procedure: N=40 gives 0.5 Hz DFT spacing, the injected 1.25/3.75 Hz tones are not bins, and deterministic window leakage yields nonzero reserved energy and R=0.00039754932794576237 even for a purely linear trace. Because the candidate defines nonzero R as its nonlinear-mixing witness, repairing this requires redesigning the excitation/estimator or replacing the null, not a wording edit.",
+      "severity": "blocking",
+      "why_not_repaired": "This is the load-bearing measurement object and analytic null; changing frequencies, duration, windowing, or residualization changes what the mechanism is.",
+      "verbatim_step_quote": "6. Compute the Hann DFT and R exactly at 1.25, 2.5, 3.75, 5.0, and 7.5 Hz; also compute the pre-registered injected-band energy baseline and the linear-band reconstruction control.",
+      "executed_evidence": "dry_run.py set FS=20, N=40 and used the exact linear command u[n]=sin(2*pi*1.25*n/20)+sin(2*pi*3.75*n/20) with the symmetric Hann window. It measured E(1.25)=95.0306199642, E(2.5)=0.00890321160, E(3.75)=95.2176147346, E(5)=0.06667496309, E(7.5)=0.00005488317. Thus reserved energy=0.07563305785, injected energy=190.2482346988, and R=0.07563305785/(1e-8+190.2482346988)=0.000397549327946, not zero. The arithmetic is reading-robust: 20*2=40 samples, so bin spacing is 20/40=0.5 Hz and neither 1.25 nor 3.75 Hz is a bin.",
+      "reading_dependence": "reading_robust"
+    },
+    {
+      "finding": "No produced causal dependency connects geometric parent variation governing downstream recovery to the target-local contact dynamics consumed by R. A goal-support translation can leave the complete probed target-local force trace identical while flipping Delta; on that valid instance the full mechanism is equivalent to the independently constructed naive peak-force poke and does not confront its declared obstacle.",
+      "severity": "blocking",
+      "why_not_repaired": "Adding a probe path or observable coupled to goal-support/recovery geometry would redesign the producer and directly addresses the obstacle the mechanism claims to solve; avoidance, abstention, or clamping is forbidden.",
+      "verbatim_step_quote": "5. From verified contact, execute the 2 s two-tone 1 mm displacement while recording command timestamps, qpos/qvel, body pose/velocity, contact pairs, and mj_contactForce at every 20 Hz step; output one synchronized trace.",
+      "executed_evidence": "dry_run.py constructed parents A and B with the identical 40-sample target-local nonlinear trace command[n]+0.1*sin(2*pi*2.5*n/20), hence identical R=0.004432269066990322 and identical peak force=1.5142135623730961. Only goal_support_translation changed from 0.0 to 0.1; downstream Delta was +1 for A and -1 for B. Measured R_A-R_B=0 and peak_A-peak_B=0. The written S3-S6 producer reads only the target-first ray/contact trace and contains no operation that forces the translated support to affect that trace, so this counterexample is admitted under every reading of the steps.",
+      "reading_dependence": "reading_robust"
+    },
+    {
+      "finding": "The protocol simultaneously requires exactly 48*3=144 executed physical branches and permits acquisition or restoration failures that prevent one or more branches, so branch accounting is internally inconsistent and the locked falsification/compute budget cannot be executed exactly on allowed control-flow paths.",
+      "severity": "blocking",
+      "why_not_repaired": "The exact 144-branch statement also appears in locked falsification_prediction and compute_budget fields, which Phase 2.3 is forbidden to edit; resolving whether failed parents are replaced or outcomes still run changes sampling and budget semantics.",
+      "verbatim_step_quote": "9. Repeat Steps 2-8 for 48 parents: one probe branch plus one C1 and one C6 branch per parent gives exactly 48×3=144 physical branches, with no extra wiggle or hidden validation branch.",
+      "executed_evidence": "The branch counter in dry_run.py gives 144 only under all-success. If four parents have the explicitly allowed no-valid-ray acquisition failure but their two outcomes still run, executed branches are 44*3+4*2=140. If one post-probe restore failure invalidates the parent and skips both outcomes as Step 7 requires, executed branches are 47*3+1=142. Both are legal paths under the written steps and neither equals 144.",
+      "reading_dependence": "reading_robust"
+    },
+    {
+      "finding": "Fieldwise byte equality and SHA256 equality of the registered snapshot do not establish exact restoration of the full dynamical parent unless completeness of the registered inventory is independently proven; an omitted transition-relevant state can change both outcome branches while every checked byte still matches.",
+      "severity": "blocking",
+      "why_not_repaired": "The candidate's claimed exact parent identity and causal comparison depend on a completeness theorem/test not produced by any step. Adding all hidden state or validating transition equivalence is mechanism-level work, not a narrative patch.",
+      "verbatim_step_quote": "7. Restore the full canonical parent snapshot, reserialize it, and require fieldwise byte equality and SHA256 equality; any mismatch invalidates that parent before candidate outcomes and contributes only to restoration-feasibility reporting.",
+      "executed_evidence": "dry_run.py serialized identical registered dictionaries before/after and obtained registered_bytes_equal=true and registered_sha256_equal=true. It held an omitted transition state at 0 before and 1 after; the next transition computed as qpos+hidden_state was therefore 0 versus 1, with next_transitions_equal=false. Hashing detects byte changes but cannot detect an omitted state variable, so the certificate is conditional on inventory completeness.",
+      "reading_dependence": "reading_robust"
+    },
+    {
+      "finding": "The target-first mj_ray test does not produce the claimed collision-checked robot approach: a nearest point-ray intersection does not certify clearance of the finite robot/link swept volume, and the written call omits the geom-group/body-exclusion and finite-path semantics needed even for the point ray.",
+      "severity": "blocking",
+      "why_not_repaired": "Replacing the point-ray screen with swept-volume collision checking or motion planning changes the acquisition mechanism; this is the declared target-first feasibility obstacle and cannot be patched by skipping obstructed cases.",
+      "verbatim_step_quote": "3. Query MuJoCo mj_ray along all 26 frozen directions from the end effector; reject rays whose first hit is not a registered target geom and output the first valid target-first path or a probe-acquisition-failure record.",
+      "executed_evidence": "API/dataflow trace: mj_ray consumes a point origin and direction and returns the nearest intersected geom/distance under geomgroup and bodyexclude. Its output contains no finite-radius link geometry and no swept trajectory. S4 consumes that scalar ray/path as if it certifies the robot approach. Therefore a thin obstacle offset from the ray centerline can be missed by S3 yet struck by the finite link in S4; this counterexample requires no numerical convention and holds for every choice of the 26 directions.",
+      "reading_dependence": "reading_robust"
+    }
+  ],
+  "applied_revisions": [
+    {
+      "scope": "coherence",
+      "op": "replace",
+      "field": "core_mechanism_steps",
+      "value": "1. Before outcomes, freeze the 48-parent S2 generator, task-object geom-ID resolver, 26 approach directions, frequencies, amplitude, abort limit, R formula, exact permutation test, tie rule, and feasibility gate in a hashed protocol.\n2. For each fresh parent, serialize the complete c3g_libero_replay_snapshot_v1 inventory, including simulator, model, controller, robot, wrapper, observable, task, RNG, and renderer fields; output the canonical snapshot bytes and SHA256.\n3. Query MuJoCo mj_ray along all 26 frozen directions from the end effector; reject rays whose first hit is not a registered target geom and output the first valid target-first path or a probe-acquisition-failure record.\n4. In the single probe branch, execute the force-limited approach along that verified path until the contact-pair stream names the robot link and target geom; abort at 5 N or the frozen travel bound, outputting the executed path and contact identity.\n5. From verified contact, execute the 2 s two-tone 1 mm displacement while recording command timestamps, qpos/qvel, body pose/velocity, contact pairs, and, after constraint-force computation at each 20 Hz step, mj_contactForce for every registered robot-target contact. Transform each contact-frame force to world coordinates, project it onto the pre-registered target-normal unit vector, and sum those signed projections to produce the scalar F[k]; output one synchronized 40-sample trace.\n6. Compute the Hann DFT and R exactly at 1.25, 2.5, 3.75, 5.0, and 7.5 Hz; also compute the pre-registered injected-band energy baseline and the linear-band reconstruction control.\n7. Restore the full canonical parent snapshot, reserialize it, and require fieldwise byte equality and SHA256 equality; any mismatch invalidates that parent before candidate outcomes and contributes only to restoration-feasibility reporting.\n8. From the byte-identical parent, execute C1 once to terminal, restore the same snapshot again, recheck it, and execute C6 once to terminal; output Y(C1), Y(C6), and Delta without giving either continuation to the probe producer.\n9. Repeat Steps 2-8 for 48 parents: one probe branch plus one C1 and one C6 branch per parent gives exactly 48x3=144 physical branches, with no extra wiggle or hidden validation branch.\n10. Reveal outcomes only after all R values and validity flags are sealed; on Delta!=0 parents compute rescue-harm rank AUC and its exact conditional label-permutation p-value, with half-credit ties, using an exact dynamic program over attainable tie-aware rank sums conditioned on the observed rescue/harm counts rather than iterating through every label assignment.\n11. Declare simulator-pilot feasibility only if contact acquisition and exact restore each pass on at least 90% of parents, at least three rescues and three harms occur, AUC>=0.90, and exact p<=0.05; otherwise declare the probe unsupported or the pilot inconclusive, never fit or deploy a selector.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the undefined multi-contact mj_contactForce-to-F[k] producer and the intractable literal permutation enumeration; it deliberately leaves the five mechanism-level blockers unchanged."
+    },
+    {
+      "scope": "coherence",
+      "op": "replace",
+      "field": "core_mechanism",
+      "value": "For each fresh parent, the method first captures the existing c3g_libero_replay_snapshot_v1 state inventory and identifies the task-object geom IDs from the registered object tracker. It enumerates 26 fixed approach directions and calls MuJoCo mj_ray on each; the chosen ray must hit a registered target geom before every non-target geom, so the producer is collision-checked rather than a nearest-point ray, and no valid ray is recorded as probe-acquisition failure. Along the first valid ray, a force-limited approach stops at the first target-geom contact, verified from MuJoCo contact pairs, and then applies a 2 s, 1 mm normal displacement u(t)=a[sin(2pi f1 t)+sin(2pi f2 t)] with f1=1.25 Hz and f2=3.75 Hz at the existing 20 Hz controller rate and a 5 N abort limit. After constraint-force computation at each simulation step, mj_contactForce is read for every registered robot-target contact, each contact-frame force is transformed to world coordinates and projected onto the pre-registered target-normal unit vector, and the signed projections are summed to produce F[k]; joint state comes from qpos/qvel and object pose/velocity from the MuJoCo body state. Let Fhat[f] be the Hann-windowed finite-record Fourier evaluation of F[k] over the pulse and let M={2.5,5.0,7.5} Hz. The fixed dimensionless intermodulation ratio is R=(sum_{f in M}|Fhat[f]|^2)/(epsilon+|Fhat[1.25]|^2+|Fhat[3.75]|^2), with epsilon=10^-8 N^2. Under an unsaturated linear time-invariant contact response and synchronized sampling, those reserved evaluations are claimed to receive no deterministic input energy; nonzero R is therefore intended as a pilot witness of nonlinear contact mixing, not a compliance, stiffness, Fisher-information, or persistent-excitation estimate. After the probe, the complete registered simulator/controller/robot/task/RNG snapshot is restored and every serialized field plus the canonical SHA256 must match before either outcome branch is legal. From that identical parent, C1 and C6 each run once to terminal in separately restored branches, defining Delta=Y(C6)-Y(C1) independently of R. Across 48 fresh parents, the only headline is the conditional exact permutation rank AUC separating Delta=+1 rescues from Delta=-1 harms; the p-value is computed exactly by dynamic programming over attainable tie-aware rank sums at the observed class counts, no selector is fitted, no threshold is deployed, and a positive result establishes feasibility only for this simulator pilot.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the missing contact-frame aggregation rule and makes the exact event test computationally executable without altering its statistic or gate; the false spectral null remains explicitly blocking."
+    }
+  ],
+  "final_candidate": {
+    "title": "Intermodulation Microprobes for Pilot-Only Frozen Recovery Discrimination",
+    "hook": "A two-tone contact probe may reveal C6-rescue versus C6-harm parents only in output frequencies that the probe never injects. On a fresh simulator pilot, the claim lives or dies by the exact rescue-harm rank AUC of that reserved-frequency energy.",
+    "hook_shape_rationale": "Shape (a), surprising empirical reveal: the named metric is exact rescue-harm rank AUC, predicted to increase above 0.5 when it uses intermodulation-only energy rather than injected-frequency energy. Shape (c) was considered because the method fits no classifier, but rejected because zero learned parameters alone does not establish that the reserved-frequency statistic is informative.",
+    "gap_closure": [
+      {
+        "gap": "No retrieved frontier leaf demonstrates harm-sensitive prospective discrimination when the positive comparative event is rarer than the adverse event (3 rescues versus 7 harms) and static plus zero-step internal signals have already failed; existing leaves target parameter error, exploration safety, reconstruction, or adapted-policy robustness rather than this rare paired-outcome ordering — stakes: conventional average predictive accuracy can reward always choosing C1 or hide concentrated harmful switches, blocking a defensible decision rule and a transferable theory of small-sample recovery selection.",
+        "main_pattern": "controlled_diagnostic_design",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "companion_pattern": null,
+        "how_closed": "Closed by a pre-registered fresh-parent diagnostic that conditions on observed rescue/harm counts, enumerates the exact label-permutation null, and permits only a pilot-feasibility claim; corpus support is thin for contact-rich recovery, so C02 is applied through its abstract controlled-instance and independent-oracle recipe."
+      },
+      {
+        "gap": "No retrieved frontier leaf establishes whether any bounded pre-decision physical response can carry enough parent-local information to predict the sign of the downstream difference between two frozen recovery candidates after the parent is restored, without observing either candidate's continuation; this is the shared residual of parameter-oriented active identification in user_ref:arxiv_id:2404.12308 and online planning-and-learning in user_ref:arxiv_id:2210.12806 — stakes: always choosing C1 discards all 3 observed rescues, while an uncalibrated switch rule can realize the 7 observed harms, and the field lacks an identifiability account connecting local physical evidence to comparative recovery utility.",
+        "main_pattern": "reframe_as_solvable_object",
+        "sub_pattern": "C00 (Reframe as a Solvable Object)",
+        "companion_pattern": null,
+        "how_closed": "Closed by reframing parent-local evidence as a fixed higher-order spectral measurement: normalized energy at output-only intermodulation bins, with an analytic linear-response null and a frequency-ablation fidelity test; corpus support is thin in robotics, so C00 is used for its measurement-object recipe rather than its model-attribution exemplars."
+      }
+    ],
+    "core_mechanism": "For each fresh parent, the method first captures the existing c3g_libero_replay_snapshot_v1 state inventory and identifies the task-object geom IDs from the registered object tracker. It enumerates 26 fixed approach directions and calls MuJoCo mj_ray on each; the chosen ray must hit a registered target geom before every non-target geom, so the producer is collision-checked rather than a nearest-point ray, and no valid ray is recorded as probe-acquisition failure. Along the first valid ray, a force-limited approach stops at the first target-geom contact, verified from MuJoCo contact pairs, and then applies a 2 s, 1 mm normal displacement u(t)=a[sin(2pi f1 t)+sin(2pi f2 t)] with f1=1.25 Hz and f2=3.75 Hz at the existing 20 Hz controller rate and a 5 N abort limit. After constraint-force computation at each simulation step, mj_contactForce is read for every registered robot-target contact, each contact-frame force is transformed to world coordinates and projected onto the pre-registered target-normal unit vector, and the signed projections are summed to produce F[k]; joint state comes from qpos/qvel and object pose/velocity from the MuJoCo body state. Let Fhat[f] be the Hann-windowed finite-record Fourier evaluation of F[k] over the pulse and let M={2.5,5.0,7.5} Hz. The fixed dimensionless intermodulation ratio is R=(sum_{f in M}|Fhat[f]|^2)/(epsilon+|Fhat[1.25]|^2+|Fhat[3.75]|^2), with epsilon=10^-8 N^2. Under an unsaturated linear time-invariant contact response and synchronized sampling, those reserved evaluations are claimed to receive no deterministic input energy; nonzero R is therefore intended as a pilot witness of nonlinear contact mixing, not a compliance, stiffness, Fisher-information, or persistent-excitation estimate. After the probe, the complete registered simulator/controller/robot/task/RNG snapshot is restored and every serialized field plus the canonical SHA256 must match before either outcome branch is legal. From that identical parent, C1 and C6 each run once to terminal in separately restored branches, defining Delta=Y(C6)-Y(C1) independently of R. Across 48 fresh parents, the only headline is the conditional exact permutation rank AUC separating Delta=+1 rescues from Delta=-1 harms; the p-value is computed exactly by dynamic programming over attainable tie-aware rank sums at the observed class counts, no selector is fitted, no threshold is deployed, and a positive result establishes feasibility only for this simulator pilot.",
+    "core_mechanism_reasoning": "BLOCK 1 — PREMISES ledger:\nP1: A target-first ray exists for enough registered LIBERO-PRO pilot parents to measure contact; untested — falsification target, because clutter may make acquisition coverage too low.\nP2: The 20 Hz MuJoCo trace is synchronized with the commanded two-tone displacement and mj_contactForce; believed because both are emitted inside the same simulator step, but timestamp equality is checked in the pilot.\nP3: Within the 2 s, 1 mm, 5 N envelope, appreciable energy at 2.5/5.0/7.5 Hz reflects nonlinear contact mixing rather than command leakage or saturation; untested — falsification target and tested by the linear-band reconstruction control.\nP4: Exact restoration is defined only by byte equality of every registered c3g_libero_replay_snapshot_v1 field and canonical hash; this deliberately avoids treating a partial observable vector as a Markov-state certificate.\nObservation-model: fresh parents are sampled by the pre-registered S2 parent generator before any C1/C6 outcome, and all eligible parents are retained; this is unbiased only for that generator-defined simulator population, not real robots or broader tasks.\nESTIMAND: conditional on the realized fresh pilot and on having at least three rescues and three harms, the estimand is the probability that a uniformly drawn rescue parent has larger pre-outcome R than a uniformly drawn harm parent, with half credit for ties.\nBLOCK 2 — NAIVE-BASELINE AUDIT: the naive version executes any bounded contact poke and regresses Δ on raw peak force or local stiffness. Branch (i): it falsely assumes a linear parameter summary preserves the contact-mode interaction relevant to comparative recovery; the proposed mechanism confronts this by reserving unforced Fourier bins whose energy is zero for the synchronized unsaturated LTI null. Standard-tool follow-up: higher-order spectral analysis is textbook, so the domain-specific unsolved structure is the conjunction of target-first contact acquisition, exact full-state restoration, a candidate-independent pre-choice branch, and a 144-branch conditional rare-event oracle; accordingly the claim is method feasibility in this simulator setting, not a new general spectral theorem.\nBLOCK 3 — design rationale: the two selected gaps form one sequential pipeline because the fixed R producer is useless without an outcome-independent rare-event test, while the test is empty without a new physical statistic. Alternatives rejected were a round-trip hysteresis score, a partial return certificate, zero-step controller geometry, causal contact sketches, tangent-orbit paired queries, and event-gated risk routing; each either repeats a failed/deduplicated mechanism family or requires claims the pilot cannot support.",
+    "core_mechanism_steps": "1. Before outcomes, freeze the 48-parent S2 generator, task-object geom-ID resolver, 26 approach directions, frequencies, amplitude, abort limit, R formula, exact permutation test, tie rule, and feasibility gate in a hashed protocol.\n2. For each fresh parent, serialize the complete c3g_libero_replay_snapshot_v1 inventory, including simulator, model, controller, robot, wrapper, observable, task, RNG, and renderer fields; output the canonical snapshot bytes and SHA256.\n3. Query MuJoCo mj_ray along all 26 frozen directions from the end effector; reject rays whose first hit is not a registered target geom and output the first valid target-first path or a probe-acquisition-failure record.\n4. In the single probe branch, execute the force-limited approach along that verified path until the contact-pair stream names the robot link and target geom; abort at 5 N or the frozen travel bound, outputting the executed path and contact identity.\n5. From verified contact, execute the 2 s two-tone 1 mm displacement while recording command timestamps, qpos/qvel, body pose/velocity, contact pairs, and, after constraint-force computation at each 20 Hz step, mj_contactForce for every registered robot-target contact. Transform each contact-frame force to world coordinates, project it onto the pre-registered target-normal unit vector, and sum those signed projections to produce the scalar F[k]; output one synchronized 40-sample trace.\n6. Compute the Hann DFT and R exactly at 1.25, 2.5, 3.75, 5.0, and 7.5 Hz; also compute the pre-registered injected-band energy baseline and the linear-band reconstruction control.\n7. Restore the full canonical parent snapshot, reserialize it, and require fieldwise byte equality and SHA256 equality; any mismatch invalidates that parent before candidate outcomes and contributes only to restoration-feasibility reporting.\n8. From the byte-identical parent, execute C1 once to terminal, restore the same snapshot again, recheck it, and execute C6 once to terminal; output Y(C1), Y(C6), and Delta without giving either continuation to the probe producer.\n9. Repeat Steps 2-8 for 48 parents: one probe branch plus one C1 and one C6 branch per parent gives exactly 48x3=144 physical branches, with no extra wiggle or hidden validation branch.\n10. Reveal outcomes only after all R values and validity flags are sealed; on Delta!=0 parents compute rescue-harm rank AUC and its exact conditional label-permutation p-value, with half-credit ties, using an exact dynamic program over attainable tie-aware rank sums conditioned on the observed rescue/harm counts rather than iterating through every label assignment.\n11. Declare simulator-pilot feasibility only if contact acquisition and exact restore each pass on at least 90% of parents, at least three rescues and three harms occur, AUC>=0.90, and exact p<=0.05; otherwise declare the probe unsupported or the pilot inconclusive, never fit or deploy a selector.",
+    "falsification_prediction": "Run exactly 48 fresh S2 parents in LIBERO-PRO, with one intermodulation probe, one restored C1 terminal branch, and one restored C6 terminal branch per parent (144 physical branches), and measure target-first acquisition, full-snapshot restore, and rescue-versus-harm rank AUC. If the mechanism is feasible on this pilot, acquisition and exact restore each pass on at least 90%, at least three rescues and three harms are observed, and the fixed intermodulation ratio R yields AUC≥0.90 with a conditional exact permutation p≤0.05; this supports no deployment or real-robot claim. The one load-bearing variable is R. As the negative control, replace each trace by its reconstruction retaining only the injected 1.25/3.75 Hz bands before applying the identical downstream ranking procedure; rescue-harm AUC should return toward 0.5 and fail the same exact gate, otherwise nonlinear intermodulation is not the source of the pilot separation.",
+    "compute_budget": "Exactly 144 simulator physical branches (48 probe + 48 C1 + 48 C6), approximately 1.5 GPU-day for trace collection and analysis on one 80GB-class GPU, plus $0 API inference.",
+    "differentiation_from_lit": [
+      {
+        "paper_id": "user_ref:arxiv_id:2404.12308",
+        "delta": "At abstract-only confidence, ASID estimates task-level physical parameters from informative manipulation, whereas this pilot constructs a target-first two-tone trace and tests an output-only intermodulation ratio directly against restored paired C1/C6 outcomes without claiming parameter recovery."
+      },
+      {
+        "paper_id": "user_ref:arxiv_id:2210.12806",
+        "delta": "At abstract-only confidence, the prior method couples information gain to ongoing MPC and dynamics learning, whereas this method freezes a candidate-independent probe, restores the complete parent state, and makes one conditional exact feasibility test before any selector is trained."
+      },
+      {
+        "paper_id": "user_ref:arxiv_id:2310.08745",
+        "delta": "At abstract-only confidence, AcTExplore accumulates tactile coverage for reconstruction, whereas this method measures reserved-frequency nonlinear mixing from simulator-native contact forces for a single comparative recovery pilot."
+      }
+    ],
+    "almost_prior_paper_id": "user_ref:arxiv_id:2404.12308",
+    "what_step_was_missed": "At abstract-only confidence, it did not construct an input-frequency null whose output-only intermodulation energy is sealed before and evaluated against separately restored paired outcomes of two frozen recovery controllers.",
+    "signature_terms": [
+      "intermodulation contact microprobe",
+      "reserved-frequency recovery discrimination",
+      "target-first restored probe",
+      "pilot-only frozen controller comparison"
+    ],
+    "alias_terms": [
+      "nonlinear frequency response analysis",
+      "higher-order spectral system test",
+      "multisine distortion detection"
+    ],
+    "composition_note": ""
+  },
+  "falsification_rewritten": false
+}

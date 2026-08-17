@@ -1,0 +1,11 @@
+{
+  "final_log_sha256": "d825e5d182961dc16d50cbf462b5718f6753c85762d09a690e8344c0c74437a5",
+  "final_log_size_bytes": 12230,
+  "graceful_signal": "tmux send-keys C-c",
+  "old_pid": 3302281,
+  "old_pid_exited": true,
+  "port_8765_listener_after_stop": false,
+  "shutdown_status": "V2_GRACEFUL_STOP_PASS",
+  "tmux_session": "c3g_pi05_service_8765",
+  "tmux_session_removed_after_process_exit": true
+}

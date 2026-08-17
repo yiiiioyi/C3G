@@ -1,0 +1,128 @@
+{
+  "user_ref:title:Learning Failure Prevention Skills for Safe Robot Manipulation": {
+    "file": "fulltext/user_ref_title_Learning_Failure_Prevention_Skills_for_Safe_Robot_Manipulation.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:arxiv_id:2410.13979": {
+    "file": "fulltext/user_ref_arxiv_id_2410.13979.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "html_arxiv",
+    "intro_chars": 4255,
+    "method_chars": 16260,
+    "warning": null
+  },
+  "user_ref:title:ASID: Active Exploration for System Identification in Robotic Manipulation": {
+    "file": "fulltext/user_ref_title_ASID__Active_Exploration_for_System_Identification_in_Robotic_Manipulation.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:title:ActSafe: Active Exploration with Safety Constraints for Reinforcement Learning": {
+    "file": "fulltext/user_ref_title_ActSafe__Active_Exploration_with_Safety_Constraints_for_Reinforcement_Learning.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:title:RecoveryChaining: Learning Local Recovery Policies for Robust Manipulation": {
+    "file": "fulltext/user_ref_title_RecoveryChaining__Learning_Local_Recovery_Policies_for_Robust_Manipulation.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:title:Safe Policy Improvement Approaches and their Limitations": {
+    "file": "fulltext/user_ref_title_Safe_Policy_Improvement_Approaches_and_their_Limitations.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:arxiv_id:2208.00724": {
+    "file": "fulltext/user_ref_arxiv_id_2208.00724.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "pdf_arxiv_pymupdf",
+    "intro_chars": 1190,
+    "method_chars": 3167,
+    "warning": null
+  },
+  "user_ref:arxiv_id:2305.02807": {
+    "file": "fulltext/user_ref_arxiv_id_2305.02807.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "pdf_arxiv_pymupdf",
+    "intro_chars": 339,
+    "method_chars": 20000,
+    "warning": null
+  },
+  "user_ref:title:Model-Based Runtime Monitoring with Interactive Imitation Learning": {
+    "file": "fulltext/user_ref_title_Model-Based_Runtime_Monitoring_with_Interactive_Imitation_Learning.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:title:Learning Robot Safety from Sparse Human Feedback using Conformal Prediction": {
+    "file": "fulltext/user_ref_title_Learning_Robot_Safety_from_Sparse_Human_Feedback_using_Conformal_Prediction.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:arxiv_id:2310.17552": {
+    "file": "fulltext/user_ref_arxiv_id_2310.17552.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:arxiv_id:2404.12308": {
+    "file": "fulltext/user_ref_arxiv_id_2404.12308.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:arxiv_id:2410.09486": {
+    "file": "fulltext/user_ref_arxiv_id_2410.09486.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:arxiv_id:2501.04823": {
+    "file": "fulltext/user_ref_arxiv_id_2501.04823.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  }
+}

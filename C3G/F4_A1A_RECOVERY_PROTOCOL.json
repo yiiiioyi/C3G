@@ -1,0 +1,54 @@
+{
+  "schema_version": "c3g_f4_a1a_recovery_protocol_v1",
+  "task_id": "F4-A1a",
+  "attempt_index": 2,
+  "status": "F4_A1A_RECOVERY_ATTEMPT_2_PIPELINE_BLOCKED",
+  "recovery_authorized": false,
+  "authorization_text": "授权执行 F4-A1a recovery attempt-2。",
+  "authorization_recorded_at": "2026-07-18T14:03:00+08:00",
+  "automatic_retry": false,
+  "purpose": "preserve attempt-1 pipeline-blocked evidence, atomically release the canonical output path, and execute the repaired launcher only after separate authorization",
+  "required_explicit_authorization": "授权执行 F4-A1a recovery attempt-2。",
+  "attempt_1_authority": {
+    "failure_record": "F4_A1A_ATTEMPT_1_FAILURE.json",
+    "failure_record_sha256": "624e29ed5d58c8b22004448645593e3aa81ef4ac68cad824c1f5566b19789d22",
+    "manifest": "outputs/f4_a1a_raw_success_collection/F4_A1A_MANIFEST.json",
+    "manifest_sha256": "4ed6b52809c083920fa4a88a1a1eb3e5d01633d1e38dc3484b8d4ff5f4c11913",
+    "report": "outputs/f4_a1a_raw_success_collection/F4_A1A_REPORT.json",
+    "report_sha256": "a63963e1580fcfbc3fe480b74e84c129e1dfca4539efc0733b7f145d144d9c07",
+    "completed_rollouts": 0,
+    "provider_inference_requests": 0,
+    "retry_performed": false
+  },
+  "archive_operation": {
+    "source": "outputs/f4_a1a_raw_success_collection",
+    "destination": "outputs/f4_a1a_raw_success_collection_attempt_1_pipeline_blocked",
+    "operation": "same-filesystem atomic rename",
+    "overwrite": false,
+    "deletion": false
+  },
+  "attempt_2_output": "outputs/f4_a1a_raw_success_collection",
+  "formal_commands_after_authorization": [
+    "/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f4_a1a_raw_success_collection_attempt_2.py",
+    "/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/validate_f4_a1a_raw_success_collection.py"
+  ],
+  "recovery_source_sha256": {
+    "c3g/experiments/f4_a1a_recovery.py": "3230c1250abd480ea208e6f81d9d054c962282cefb5c6c1c9de7882a8d7d5a9d",
+    "scripts/run_f4_a1a_raw_success_collection_attempt_2.py": "c8894daa88908e4ac2b10fb3d3bcd6146586dac5c91632635b66b20596d88e3d"
+  },
+  "execution_order": [[0, 0], [0, 1], [0, 2], [4, 0], [4, 1], [4, 2]],
+  "attempt_1_rollouts_reused": 0,
+  "automatic_retry_after_attempt_2_failure": false,
+  "candidate_branches": 0,
+  "f4_a2_branches": 0,
+  "critic_training_runs": 0,
+  "attempt_2_result": {
+    "status": "F4_A1A_PIPELINE_BLOCKED",
+    "failure_type": "NON_CANONICAL_PYTHON_MISSING_LIBERO",
+    "simulator_resets": 0,
+    "provider_inference_requests": 0,
+    "completed_rollouts": 0,
+    "retry_performed": false,
+    "next_status": "F4_A1A_RECOVERY_ATTEMPT_3_AUTHORIZATION_REQUIRED"
+  }
+}

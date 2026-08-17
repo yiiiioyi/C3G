@@ -1,0 +1,41 @@
+{
+  "selected_gaps": [
+    {
+      "gap": "No retrieved frontier leaf demonstrates recovery when a frozen policy's nominally distinct continuations occupy one physically ineffective transition class, so observed diversity cannot be converted into a task-enabling state change — stakes: practitioners can spend large inference budgets ranking interchangeable failures, while benchmark conclusions about recovery do not transfer from token-level diversity to physical robustness.",
+      "chosen_pattern_id": "generative_process_redesign",
+      "anchor_alternates": [],
+      "companion_pattern": "structural_prior_encoding",
+      "companion_rationale": "generative_process_redesign's move makes the conventionally fixed observation/action coordinate frame into a query-time design variable and yields a symmetry-indexed orbit of inverse-mapped frozen-policy actions; structural_prior_encoding operates on that orbit by enforcing embodiment and scene SE(3) consistency, producing executable, physically distinct transitions rather than arbitrary observation perturbations.",
+      "selection_rationale": "This is the load-bearing method gap because zero rescue follows directly when the evaluated set contains no task-enabling physical transition, irrespective of selector quality. Liberating the coordinate frame of the frozen policy's staged observation-to-action generation creates out-of-nominal query views without parameter updates, while the structural companion prevents regression to generic sampling-based control search or model-predictive replanning by restricting expansion to known embodiment symmetries."
+    }
+  ],
+  "coherence_thread_type": "n_a",
+  "deliverable_coverage": "method — anchor gap → generative_process_redesign produces a query-time symmetry-orbit expansion of frozen-policy actions, and companion structural_prior_encoding makes the inverse-mapped actions executable under known embodiment geometry",
+  "composition_note": "",
+  "pattern_saturation": {
+    "generative_process_redesign": {
+      "share": 0.0,
+      "saturation_band": "untested",
+      "selection_note": "untested lane — differentiation_from_lit must substantively defend the choice"
+    },
+    "structural_prior_encoding": {
+      "share": 0.27,
+      "saturation_band": "mid_frequency",
+      "selection_note": ""
+    }
+  },
+  "deferred_gaps": [
+    {
+      "gap": "No retrieved frontier leaf tests whether productive post-failure behavior is contained in the frozen policy's reachable action support before attributing failure to diagnosis, conditioning, progress estimation, or routing — stakes: a field-wide untested support assumption can invalidate selector and replanning conclusions and block principled decisions about when frozen-policy recovery is possible.",
+      "reason": "fails removal test — anchor stands without it; a support audit would characterize the failure but is not required to build or falsify the coordinate-orbit expansion"
+    },
+    {
+      "gap": "No retrieved frontier leaf supplies a tolerance-stable account of behavioral distinctness that remains predictive across tasks whose recovery rankings invert — stakes: practitioners can select methods that improve an aggregate score yet harm particular tasks, and researchers lack a transferable criterion connecting candidate variation to causal recovery.",
+      "reason": "fails removal test — anchor stands without it; cross-task transfer of a distinctness criterion is a separate analysis rather than necessary machinery for the method"
+    },
+    {
+      "gap": "No retrieved frontier leaf establishes that reaching a visually or semantically plausible intermediate state also restores downstream task feasibility under the unchanged base policy — stakes: robots may execute convincing corrective motions that still cannot complete the task, while evaluations over-credit local correction and obscure the actual recovery boundary.",
+      "reason": "fails removal test — anchor stands without it; certifying downstream handoff would require separate feasibility machinery and would duplicate the excluded gate-first recovery-routing family"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": "c3g_f6_b_multitask_selection_protocol_v1",
+  "status": "F6_B_SELECTION_PROTOCOL_LOCKED_NOT_RUN",
+  "authorization": "select two new tasks using existing Base-only screening evidence only; stop with F6_MULTITASK_SELECTION_BLOCKED if fewer than two qualify",
+  "task5_reference": {
+    "suite": "libero_spatial_swap",
+    "task_id": 5,
+    "task_definition_identity_sha256": "0c63b5ce16374ff83d2b46f9a06e4406cfb1386927e6288f514e878d80c23dd0",
+    "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+    "excluded_from_new_task_selection": true
+  },
+  "compatible_environment_contract": {
+    "screen_source": "outputs/f2_r1_t6_position_base_screen_restart_v1",
+    "suite_names": [
+      "libero_spatial_swap",
+      "libero_goal_swap"
+    ],
+    "canonical_runtime": "pi0lerobot LIBERO runtime with transplanted Position task semantics",
+    "policy_protocol": "c3g_frozen_policy_v3",
+    "service_identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+    "max_environment_steps": 400,
+    "execution_prefix": 10,
+    "policy_seed": 0
+  },
+  "qualification_gates": {
+    "minimum_base_success_rate": 0.2,
+    "maximum_base_success_rate": 0.7,
+    "preferred_minimum_base_success_rate": 0.3,
+    "preferred_maximum_base_success_rate": 0.6,
+    "minimum_successful_init_rows": 2,
+    "minimum_failure_init_rows": 4,
+    "allowed_failure_stage_classes": [
+      "approach",
+      "contact",
+      "grasp"
+    ],
+    "intermediate_restore_required": true,
+    "same_policy_checkpoint_and_environment_contract_required": true,
+    "minimum_selected_new_tasks": 2
+  },
+  "base_row_stability_interpretation": "F6-B uses the registered deterministic Base-screen outcome for each distinct init row as the screening-row outcome; repeat-exact teacher stability is not inferred and is separately mandatory in F6-C",
+  "sequential_qualification": "success-rate and 2-success/4-failure count gates are evaluated first; stage and intermediate-recovery gates may be marked NOT_ASSESSED_AFTER_NUMERIC_GATE when a task already fails a necessary numeric gate",
+  "selection_rules": {
+    "candidate_outcomes_used": false,
+    "generator_outcomes_used": false,
+    "prefer_success_rate_range": [0.3, 0.6],
+    "diversity_preferences": [
+      "different target object or container",
+      "different object position or layout",
+      "at least one task not isomorphic to bowl-on-ramekin"
+    ],
+    "do_not_select_only_closest_task5_analogues": true,
+    "outcome_guided_task_replacement": false
+  },
+  "historical_base_screen_policy": {
+    "source": "outputs/f0_t4_base_only_task_screen_v3",
+    "suite": "libero_spatial",
+    "inventory_only": true,
+    "eligible_for_selection": false,
+    "rejection_reason": "ENVIRONMENT_CONTRACT_MISMATCH_WITH_TASK5_POSITION_RUNTIME"
+  },
+  "hard_stop": {
+    "pass_status": "F6_MULTITASK_SELECTION_PASS",
+    "blocked_status": "F6_MULTITASK_SELECTION_BLOCKED",
+    "blocked_action": "stop before F6-C and F6-D; no teacher collection, parent preparation, Generator rollout, Critic or Selector"
+  },
+  "automatic_retry": false,
+  "candidate_generation_runs": 0,
+  "critic_training_runs": 0,
+  "selector_training_runs": 0,
+  "visual_student_training_runs": 0,
+  "world_model_training_runs": 0,
+  "generator_outcome_guided_tuning": 0,
+  "new_family_after_result_inspection": 0,
+  "locked_evidence_sha256": {
+    "C3G_OCBS_METHOD_LOCK.json": "462ff5f21e07312abf12f241ba13b620dcfe9cca6d67698ea89ae075298fbd65",
+    "F6_A_INDEPENDENT_VALIDATION.json": "d9b075c3ef781e5c700b7a6de7c22e21377f8de5c0d07a3285a5d958532c5069",
+    "F2_R1_T6_POSITION_BASE_SCREEN_PROTOCOL.json": "f61779a67e3ade5cbf40951c8e9720e711ca856bc6e15ed40f4b22e484c50544",
+    "F2_R1_T6_POSITION_BASE_SCREEN_REPORT.json": "9dd3276447ac88a44b16b7e67d227332378eb3c98427515cde9a972fae800702",
+    "outputs/f2_r1_t6_position_base_screen_restart_v1/F2_R1_T6_POSITION_BASE_SCREEN_MANIFEST.json": "25cd66fd6a5497ad9587d58795b612c816ed564a61abb5da441e50edd0f0a2d9",
+    "outputs/f2_r1_t6_position_base_screen_restart_v1/F2_R1_T6_PER_EPISODE_ROWS.jsonl": "05a52f685b4546fddd7b869ae4e459923ccc4b03ca16dad915c0d0eed9f206d9",
+    "outputs/f2_r1_t6_position_base_screen_restart_v1/config.snapshot.json": "bdfdad086d06ccd3bf5a00f46fa15b7081ce74bc5b500a200078f2461c8f648f",
+    "outputs/f2_r1_t6_position_base_screen_restart_v1/protocol.snapshot.json": "3c340e321ae4eefaa67d749606c4438aa2207fb897ec2a67c8cb9709f6b251a5",
+    "outputs/f0_t4_base_only_task_screen_v3/F0_T4_REPORT.json": "f401cf08563ecc1c57ea0018b358e6a01ad10fc4243b76104920815cbf9aa315",
+    "outputs/f0_t4_base_only_task_screen_v3/F0_T4_MANIFEST.json": "02573cb81ee2d928bd177172066f57e60442dff76d6f4e77a63de863c27e2466",
+    "outputs/f0_t4_base_only_task_screen_v3/base_rollouts.jsonl": "07d3c5f2e6f1cd2174e90f15b1fe4957643646ccad6341f489982ee928eed555",
+    "outputs/f0_t4_base_only_task_screen_v3/config.snapshot.json": "ab6a993d46bcdd859b9bd6d8cd64c88dab910a201052380ee057b930dd58a32d"
+  },
+  "output_dir": "outputs/f6_multitask_selection"
+}

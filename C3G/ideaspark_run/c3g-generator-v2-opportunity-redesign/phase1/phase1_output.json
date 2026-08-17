@@ -1,0 +1,276 @@
+{
+  "intake": {
+    "domain": "Outcome-blind recovery-candidate generation for frozen robot manipulation policies",
+    "venue": "ICLR/CoRL-class robot-learning venue",
+    "time": "A fresh falsification pilot capped at 144 executed recovery branches",
+    "data": [
+      "LIBERO benchmark tasks and simulator states",
+      "Rollouts from a frozen LIBERO policy",
+      "Generator-produced recovery programs and their realized execution traces"
+    ],
+    "compute": "The fresh pilot is capped at 144 executed recovery branches; otherwise use the default funded-single-researcher envelope: 80GB-class GPUs (A100/H100), up to 8 concurrent (one node), approximately 150 GPU-days over 5 months, plus about $10k inference/API budget for the full falsification campaign",
+    "expertise": "Robot learning, manipulation-policy evaluation, simulator instrumentation, and behavior-space analysis",
+    "preference": "both",
+    "baseline": "A frozen LIBERO policy supplied with nominally different recovery interventions",
+    "limitation": "Candidate generation must not inspect candidate outcomes, yet must yield executable recoveries that remain behaviorally distinct after the frozen policy realizes them; realized duplicates must not inflate portfolio size, and the surviving candidates must be complementary enough to support safe downstream selection",
+    "contribution_type": "method",
+    "_inferred_fields": [
+      "venue",
+      "compute",
+      "expertise",
+      "preference",
+      "contribution_type"
+    ]
+  },
+  "bottleneck_statement": "For any recovery generator whose candidates are interpreted by an immutable downstream controller, diversity specified before execution is not the quantity ultimately available to selection: nominally different task, contact, grasp, or descriptor choices can be rejected by the runtime or collapse to the same controller-realized behavior. The closest retrieved lines deliberately broaden task/skill production (user_ref:arxiv_id:2410.04855), archive diversity (user_ref:arxiv_id:2407.17515), or represent diverse grasp/contact conditions (user_ref:arxiv_id:2410.01702; user_ref:arxiv_id:2408.00776), but their reported moves do not establish, without observing candidate outcomes during generation, how many executable behavioral equivalence classes survive under a frozen LIBERO policy or whether those classes cover complementary failure modes. Consequently a nominal candidate count can overstate the effective recovery portfolio, while a pilot capped at 144 fresh branches has too little evidence to repair that mismatch by outcome-driven search after the fact.",
+  "closest_adjacent": [
+    {
+      "paper_id": "user_ref:arxiv_id:2407.17515",
+      "is_anchor": true,
+      "summary_and_residue": "The paper diagnoses how robot quality-diversity archives can contain superficially diverse position-indexed policies and argues for more reusable relational or cognitive-map structure. It does not establish whether outcome-blind recovery candidates remain executable and distinct after a frozen policy realizes them, nor whether the surviving classes are complementary for safe selection. [residue is abstract-level: anchor fulltext unfetchable]"
+    },
+    {
+      "paper_id": "user_ref:arxiv_id:2410.04855",
+      "is_anchor": false,
+      "summary_and_residue": "The paper automatically generates manipulation tasks to discover composable object-interaction skills rather than relying on manually designed tasks and rewards. Its generator learns new policies from task outcomes; it does not characterize a small immutable portfolio generated without candidate outcomes and consumed by an already frozen policy. [residue is abstract-level: fulltext unfetchable]"
+    },
+    {
+      "paper_id": "user_ref:arxiv_id:2410.01702",
+      "is_anchor": false,
+      "summary_and_residue": "The paper unifies robot and object interaction in a cross-embodiment representation that supports diverse stable-grasp hypotheses. Representation-level grasp diversity does not establish distinct executable recovery behavior after a frozen controller consumes each hypothesis, especially when several hypotheses induce the same action/contact trace. [residue is abstract-level: fulltext unfetchable]"
+    },
+    {
+      "paper_id": "user_ref:arxiv_id:2509.22149",
+      "is_anchor": false,
+      "summary_and_residue": "The paper edits wrist poses and hand joints around one successful demonstration and optimizes those edits as a single-step MDP to obtain grasp alternatives. Because its alternatives are outcome-optimized, it does not isolate whether behaviorally complementary recovery alternatives can be produced when candidate outcomes are unavailable to the generator. [residue is abstract-level: fulltext unfetchable]"
+    },
+    {
+      "paper_id": "user_ref:arxiv_id:2408.00776",
+      "is_anchor": false,
+      "summary_and_residue": "The paper conditions a generalist locomotion policy on contact timing and location so one learned controller can realize multiple hybrid contact sequences. It does not test whether nominal contact-mode alternatives supplied to an already frozen manipulation controller remain executable, behaviorally distinct, and jointly useful as recoveries. [residue is abstract-level: fulltext unfetchable]"
+    }
+  ],
+  "what_phase_0_did_not_address": [
+    "Across the retrieved frontier, a nominally large recovery set can have a much smaller effective size because multiple task, pose, contact, or descriptor specifications become infeasible or collapse to the same behavior when interpreted by the frozen controller; no retrieved leaf establishes the number of distinct executable behaviors available before outcomes may be used — stakes: practitioners can spend most of a 144-branch pilot repeatedly executing one behavior under different names, while scientific comparisons can mistake syntactic variety for recovery coverage.",
+    "When candidate outcomes are hidden from the generator, pairwise difference in the generator's representation does not establish portfolio-level complementarity over the downstream policy's unknown failure modes; no retrieved leaf shows that the surviving candidates create nonredundant opportunities for a safety-aware selector rather than interchangeable risks — stakes: a selector may appear conservative while having no genuinely different fallback, and conclusions about safe recovery can fail to transfer whenever the frozen policy maps candidate descriptions differently.",
+    "No retrieved leaf tests whether nominal task, descriptor, grasp, or contact identity is a valid proxy for behavioral identity after an immutable controller and runtime consume the candidate — stakes: the field's diversity and coverage claims can rest on an unexamined proxy, invalidating comparisons across generators and blocking principled definitions of effective recovery-set size.",
+    "The retrieved leaves do not jointly account for interface executability, behavioral non-equivalence, and limited-sample complementarity as properties of the same candidate portfolio, so satisfying one can silently destroy another under a fixed branch budget — stakes: researchers can report diverse but unusable portfolios or executable but redundant ones, wasting scarce fresh rollouts and obscuring which failure prevents deployment."
+  ],
+  "method_lineage": {
+    "line": "From policy/trajectory proposal generation to executable behaviorally diverse recovery portfolios consumed by a frozen controller",
+    "nodes": [
+      {
+        "node_id": "n0",
+        "method": "Expected-return robot policy and trajectory optimization",
+        "move": "Root formulation: choose policy or trajectory parameters to maximize task outcome under environment interaction.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "A single outcome optimum does not preserve multiple usable behavioral alternatives; later descendants addressed this through skills, repertoires, conditioning, and proposal sets.",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n1",
+        "method": "Unsupervised option and latent-skill discovery",
+        "move": "Replace one task-optimal behavior with a reusable collection of behaviors induced by latent skill variables or intrinsic objectives.",
+        "parent": "n0",
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "Discovered skill identity need not imply task-useful, executable, or behaviorally nonredundant recovery under a different frozen policy; recent automatic-task descendants address usefulness but retain outcome-coupled learning.",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n2",
+        "method": "Quality-diversity behavior archives",
+        "move": "Maintain many high-performing solutions in cells defined by a behavior descriptor rather than collapse search to one optimum.",
+        "parent": "n0",
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "Descriptor separation can preserve superficial or task-specific variants and does not by itself guarantee executable non-equivalence under an immutable consumer; the recent QD critique makes this frontier explicit.",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n3",
+        "method": "Goal-, task-, and contact-conditioned generalist policies",
+        "move": "Use a conditioning variable so one learned controller can express multiple tasks or hybrid interaction modes.",
+        "parent": "n0",
+        "provenance": "parametric",
+        "age_band": "4-8y",
+        "confidence": "high",
+        "residual_problem": "Distinct conditions do not guarantee distinct realized behavior, and training the conditioned policy does not solve candidate generation for an already frozen consumer; recent contact-conditioned work extends the expressivity frontier.",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n4",
+        "method": "Multi-hypothesis grasp and trajectory proposal optimization",
+        "move": "Generate multiple pose or trajectory hypotheses and rank or optimize them by predicted or realized task success.",
+        "parent": "n0",
+        "provenance": "parametric",
+        "age_band": "4-8y",
+        "confidence": "medium",
+        "residual_problem": "Proposal multiplicity can depend on outcome signals and nominal geometry, leaving uncertain the executable behavioral classes available when outcomes are forbidden and the downstream policy is fixed.",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n5",
+        "method": "Quality Diversity for Robot Learning: Limitations and Future Directions",
+        "move": "Expose superficial position-indexed diversity in robot QD and motivate relational or reusable structure.",
+        "parent": "n2",
+        "provenance": "retrieved:user_ref:arxiv_id:2407.17515",
+        "age_band": "2-4y",
+        "confidence": "high",
+        "residual_problem": "It leaves unestablished whether an outcome-blind recovery archive consists of executable, behaviorally non-equivalent classes under a frozen controller and whether those classes are complementary for selection.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n6",
+        "method": "Unsupervised Skill Discovery through Automatic Task Generation",
+        "move": "Generate interaction tasks automatically and use them to learn composable manipulation skills.",
+        "parent": "n1",
+        "provenance": "retrieved:user_ref:arxiv_id:2410.04855",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "Outcome-coupled policy learning leaves unresolved how a generator without candidate outcomes produces a fixed, executable, behaviorally nonredundant recovery portfolio for another policy.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n7",
+        "method": "Contact-conditioned learning of locomotion policies",
+        "move": "Condition one generalist policy on contact timing and location to realize many hybrid contact sequences.",
+        "parent": "n3",
+        "provenance": "retrieved:user_ref:arxiv_id:2408.00776",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "Learned contact expressivity does not establish that proposed recovery conditions remain distinct or executable when consumed by an already frozen manipulation policy.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n8",
+        "method": "D(R, O) Grasp unified robot-object representation",
+        "move": "Represent robot and object interaction jointly to support cross-embodiment grasp transfer and stable-grasp diversity.",
+        "parent": "n4",
+        "provenance": "retrieved:user_ref:arxiv_id:2410.01702",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "Diverse grasp hypotheses are not yet shown to induce distinct executable recovery traces, compatible handoffs, or complementary options under a frozen policy.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n9",
+        "method": "DemoGrasp trajectory editing as a single-step MDP",
+        "move": "Edit wrist pose and hand joints around one demonstration and optimize the edits as a compact decision problem.",
+        "parent": "n4",
+        "provenance": "retrieved:user_ref:arxiv_id:2509.22149",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "Outcome-optimized editing leaves unidentified which complementary executable alternatives can exist when generator-side outcome access is removed.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "c0",
+        "method": "Dynamic Movement Primitives",
+        "move": "Encode parameterized, executable motion templates that can be adapted to new goals without representing each trajectory independently.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "Template executability does not guarantee portfolio complementarity or distinct realization after a different frozen policy consumes the intervention.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c1",
+        "method": "Behavior trees and manually authored recovery branches",
+        "move": "Represent explicit executable fallback branches with guarded handoffs between robot behaviors.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "Manual branch identity does not establish behavioral non-equivalence or outcome-blind complementarity at generated-portfolio scale.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c2",
+        "method": "Novelty search in behavior space",
+        "move": "Reward behavioral novelty rather than only objective performance to explore distinct outcomes.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "Its novelty signal generally depends on observed behaviors during search, which is unavailable to an outcome-blind candidate generator and does not alone guarantee safe-selection complementarity.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      }
+    ],
+    "notes": "Retrieved nodes are the grounded recent frontier, although all method/residue readings are abstract-level because every full-text fetch failed. Parametric nodes reconstruct established ancestry only for regression awareness and are not citations or hard novelty claims. The lineage is intentionally shallow in the 2-4y band because no concrete missing ancestor can be named confidently; collateral nodes show that executable templates, explicit recovery branching, and observed-behavior novelty are older mechanism families but do not close the outcome-blind frozen-policy portfolio failure."
+  },
+  "domain_pattern_distribution": {
+    "n_total": 5,
+    "n_on_topic": 5,
+    "patterns": [
+      {
+        "pattern_id": "structural_prior_encoding",
+        "count": 3,
+        "share": 0.6,
+        "saturation_band": "saturated"
+      },
+      {
+        "pattern_id": "generative_process_redesign",
+        "count": 2,
+        "share": 0.4,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot",
+        "count": 1,
+        "share": 0.2,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering",
+        "count": 1,
+        "share": 0.2,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "unify_into_shared_representation",
+        "count": 1,
+        "share": 0.2,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "count": 1,
+        "share": 0.2,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "adapt_via_conditioning",
+        "count": 1,
+        "share": 0.2,
+        "saturation_band": "untested"
+      }
+    ],
+    "saturation_threshold_saturated": 0.5,
+    "saturation_threshold_untested_count": 1,
+    "notes": "structural_prior_encoding is the most-used pattern; its closest adjacent papers still stop at nominal descriptors or representations rather than demonstrating distinct executable behaviors and complementary recovery coverage under a frozen consumer."
+  },
+  "fulltext_degraded": true,
+  "state": "proceed",
+  "ood_reasons": [],
+  "remedial_steps": []
+}

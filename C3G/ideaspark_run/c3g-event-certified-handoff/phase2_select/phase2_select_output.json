@@ -1,0 +1,28 @@
+{
+  "selected_gaps": [
+    {
+      "gap": "No reviewed method jointly provides: (1) a semantic contract proving that every declared recovery option is executable and behaviorally distinct, (2) an observable physical-event termination rule for handoff to a frozen policy, (3) safe abstention when the certificate is unsupported, and (4) a falsifiable harm/coverage guarantee without tuning on the evaluated candidate outcomes.",
+      "chosen_pattern_id": "assumption_audit_and_pivot",
+      "anchor_alternates": [],
+      "companion_pattern": "controlled_diagnostic_design",
+      "companion_rationale": "assumption_audit_and_pivot supplies the load-bearing inversion: outcome-blind handoff is not a fixed elapsed fraction but a preregistered stopping rule that must be part of the intervention whose effect is estimated; controlled_diagnostic_design supplies randomized matched blocks under that exact composite intervention, which is the empirical deliverable needed to fit and test a runnable harm-vetoed router.",
+      "selection_rationale": "This sole Phase 1 gap is load-bearing because the internal S4 pattern—Candidate 2 solving 43 of 54 cases, phase-only selection reaching 44, the Candidate-{1,2,5} opportunity reaching 52, and an oracle reaching 54—points to candidate-specific information that phase alone does not capture. C11 pivots the hidden assumption that candidate choice and stopping time may be estimated separately, requiring the event predicate to be frozen first and then re-deriving the routing certificate from paired outcomes of the same deployed candidate-gate-policy composite; the companion diagnostic makes that estimand observable without graph wiring or finite-replay claims of behavioral identity."
+    }
+  ],
+  "coherence_thread_type": "n_a",
+  "deliverable_coverage": "method — anchor gap → assumption_audit_and_pivot defines the gate-first certified routing rule, while companion controlled_diagnostic_design supplies paired same-intervention evidence for fitting and prospectively validating the runnable router.",
+  "composition_note": "",
+  "pattern_saturation": {
+    "assumption_audit_and_pivot": {
+      "share": 0.0,
+      "saturation_band": "untested",
+      "selection_note": "untested lane — differentiation_from_lit must substantively defend the choice"
+    },
+    "controlled_diagnostic_design": {
+      "share": 0.2667,
+      "saturation_band": "mid_frequency",
+      "selection_note": ""
+    }
+  },
+  "deferred_gaps": []
+}

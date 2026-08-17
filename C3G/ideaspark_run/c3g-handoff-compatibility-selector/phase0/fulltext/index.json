@@ -1,0 +1,92 @@
+{
+  "user_ref:title:RecoveryChaining: Learning Local Recovery Policies for Robust Manipulation": {
+    "file": "fulltext/user_ref_title_RecoveryChaining__Learning_Local_Recovery_Policies_for_Robust_Manipulation.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:title:Safe Policy Improvement Approaches and their Limitations": {
+    "file": "fulltext/user_ref_title_Safe_Policy_Improvement_Approaches_and_their_Limitations.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:title:Successor Options: An Option Discovery Framework for Reinforcement Learning": {
+    "file": "fulltext/user_ref_title_Successor_Options__An_Option_Discovery_Framework_for_Reinforcement_Learning.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:title:Learning Failure Prevention Skills for Safe Robot Manipulation": {
+    "file": "fulltext/user_ref_title_Learning_Failure_Prevention_Skills_for_Safe_Robot_Manipulation.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:title:Rewind-IL: Learning to Recover from Failures by Rewinding": {
+    "file": "fulltext/user_ref_title_Rewind-IL__Learning_to_Recover_from_Failures_by_Rewinding.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "failed",
+    "intro_chars": 0,
+    "method_chars": 0,
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:arxiv_id:2604.16683": {
+    "file": "fulltext/user_ref_arxiv_id_2604.16683.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "html_arxiv",
+    "intro_chars": 4148,
+    "method_chars": 14981,
+    "warning": null
+  },
+  "user_ref:arxiv_id:2410.13979": {
+    "file": "fulltext/user_ref_arxiv_id_2410.13979.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "html_arxiv",
+    "intro_chars": 4255,
+    "method_chars": 16260,
+    "warning": null
+  },
+  "user_ref:arxiv_id:1905.05731": {
+    "file": "fulltext/user_ref_arxiv_id_1905.05731.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "pdf_arxiv_pymupdf",
+    "intro_chars": 10000,
+    "method_chars": 1316,
+    "warning": null
+  },
+  "user_ref:arxiv_id:2208.00724": {
+    "file": "fulltext/user_ref_arxiv_id_2208.00724.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "pdf_arxiv_pymupdf",
+    "intro_chars": 1190,
+    "method_chars": 3167,
+    "warning": null
+  },
+  "user_ref:arxiv_id:2305.02807": {
+    "file": "fulltext/user_ref_arxiv_id_2305.02807.md",
+    "title": "",
+    "tier": "U",
+    "source_used": "pdf_arxiv_pymupdf",
+    "intro_chars": 339,
+    "method_chars": 20000,
+    "warning": null
+  }
+}

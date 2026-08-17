@@ -1,0 +1,51 @@
+{
+  "schema_version": "c3g_f2_t4_position_base_screen_protocol_v1",
+  "status": "F2_T4_PROTOCOL_LOCKED_NOT_EXECUTED",
+  "formal_run_count": 0,
+  "config_path": "configs/f2_t4_position_base_screen.json",
+  "config_sha256": "0531f16b6416f25a46920180275af816ecd46bab88106f52d9e6be963b99acf4",
+  "source_sha256": {
+    "POSITION_TASK_POLICY_CONTRACT_REPORT.json": "658bfb5c407c9c70a07c7a8bfc365bdea2e757719615cab8d50f00a8e5b7707a",
+    "POSITION_TASK_TRANSPLANT_AUDIT.json": "9456a2f0fda770bea3aed440ebc9e23e23e117ab1e1233b6571ab50fbcf1f5e9",
+    "c3g/experiments/position_base_screen.py": "dfb884304ba775aec1404bf7dce417d1faf9893f5a549667d5c33554a554d20f",
+    "c3g/experiments/position_policy_contract.py": "2cc4dd2e615ca66ebbab71ad4553cae218ef6e4b0fb52f8341ddf00fa3f7e51a",
+    "c3g/policy/service_preflight.py": "547e9ca855743d7ddc5dd7c569b5cbe9ab2f5048e2a83a6c13092edcae66324b",
+    "c3g/sim/libero_pro_task_transplant.py": "f4a5adad31e8271d209e37346b31ba0a529514c8b3b2dc7070648b6425e492a4",
+    "configs/external_policy_identity.json": "9c50f2d5c785cd207ff507dfe979866224fe022b883afa9c9a3879843c41bd0a",
+    "scripts/run_f2_t4_position_base_screen.py": "c19f4d1d8d68aa631051a26bc1c09dc5c782453709564dddd5568225b669a16f"
+  },
+  "registered_screen": {
+    "suite_order": [
+      "libero_spatial_swap",
+      "libero_goal_swap"
+    ],
+    "task_ids": [0, 1, 2, 3, 4, 5],
+    "episode_indices": [0, 1, 2, 3, 4, 5],
+    "episode_count": 72,
+    "execution_prefix": 10,
+    "policy_seed": 0,
+    "max_steps": 400
+  },
+  "eligibility": {
+    "success_rate_min": 0.20,
+    "success_rate_max": 0.70,
+    "preferred_min": 0.30,
+    "preferred_max": 0.60,
+    "minimum_base_failures": 4,
+    "infrastructure_failures": 0,
+    "policy_action_rejections": 0
+  },
+  "selection_tie_break": [
+    "absolute_distance_to_0.45",
+    "suite_order",
+    "task_id"
+  ],
+  "atomic_episode_write": true,
+  "formal_manifest_requires_72_complete_episodes": true,
+  "task_selection_uses_base_only": true,
+  "candidate_outcomes_available": false,
+  "candidate_generated": false,
+  "selector_or_critic_trained": false,
+  "legacy_cache_used": false,
+  "local_policy_loaded": false
+}

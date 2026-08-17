@@ -1,0 +1,42 @@
+{
+  "schema_version": "c3g_f4_a2_privileged_ocs_c3g_upper_bound_protocol_v1",
+  "status": "FROZEN_NOT_AUTHORIZED_NOT_RUN",
+  "method": "Object-Centric Closed-loop Skill C3G",
+  "generator_role": "DEVELOPMENT ORACLE GENERATOR",
+  "privileged_state_allowed_for": ["GENERATOR", "LABEL", "AUDIT", "OUTCOME_VERIFICATION"],
+  "privileged_state_for_deployable_generator_forbidden": true,
+  "parent_count": 4,
+  "candidate_budget": 8,
+  "repeats_per_candidate": 3,
+  "maximum_branches": 96,
+  "parent_rows_seed_pool": [1, 2, 3, 5],
+  "skill_aware_parent_reselection_required": true,
+  "parent_selection": {
+    "required_remaining_horizon_formula": "frozen_corrective_skill_budget + frozen_pi05_continuation_reserve",
+    "corrective_skill_budget_source": "F4-A1 accepted source success segments maximum actual length plus preregistered margin",
+    "pi05_continuation_reserve_actions": 100,
+    "candidate_outcomes_may_not_set_budget_or_parent": true,
+    "exact_restore_and_observation_identity_required": true
+  },
+  "k8_semantics": [
+    "Base continuation",
+    "source row0 nominal object-frame skill",
+    "source row4 nominal object-frame skill",
+    "row0 lower/deeper-contact variant",
+    "row4 lower/deeper-contact variant",
+    "nominal positive wrist-yaw variant",
+    "nominal negative wrist-yaw variant",
+    "robust close-hold-initial-lift variant"
+  ],
+  "closed_loop": {"error_recompute_every_actions": 5, "handoff_requires_stable_initial_lift": true},
+  "stable_rescue_definition": "3/3 terminal success with registered exact fields identical",
+  "decision_gate": {
+    "zero_of_four": "STOP_LOCAL_CORRECTION_FRAMEWORK_REPLAN_REQUIRED",
+    "at_least_one_of_four": "F4_B_VISUAL_KEYPOINT_GENERATOR_AUTHORIZED_NOT_RUN"
+  },
+  "zero_rescue_interpretation": "move to long-horizon replanning, full skill policy, or replace Base policy",
+  "positive_rescue_interpretation": "local recovery upper bound exists; replace privileged pose with RGB keypoints/point tracking",
+  "automatic_retry": false,
+  "critic_training_authorized": false,
+  "formal_held_out_authorized": false
+}

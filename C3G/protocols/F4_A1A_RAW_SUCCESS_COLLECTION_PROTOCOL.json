@@ -1,0 +1,178 @@
+{
+  "schema_version": "c3g_f4_a1a_raw_success_collection_protocol_v1",
+  "task_id": "F4-A1a",
+  "status": "FROZEN_PENDING_R0_INDEPENDENT_VALIDATION_NOT_RUN",
+  "purpose": "collect raw successful Base trajectories and object-level facts without task-specific segmentation or calibrated thresholds",
+  "workload": {
+    "task": "libero_spatial_swap/task5",
+    "suite": "libero_spatial_swap",
+    "task_id": 5,
+    "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+    "task_definition_identity_sha256": "0c63b5ce16374ff83d2b46f9a06e4406cfb1386927e6288f514e878d80c23dd0",
+    "source_success_rows": [0, 4],
+    "repeats_per_row": 3,
+    "repeat_indices": [0, 1, 2],
+    "execution_order": [[0, 0], [0, 1], [0, 2], [4, 0], [4, 1], [4, 2]],
+    "environment_seed_formula": "20260715 + task_id*100 + init_row",
+    "resolved_environment_seeds": {"row_0": 20261215, "row_4": 20261219},
+    "policy_seed": 0,
+    "execution_prefix": 10,
+    "maximum_environment_timestep": 400,
+    "control_frequency_expected_hz": 20,
+    "automatic_retry": false
+  },
+  "accepted_base_screen_authority": {
+    "manifest": {
+      "path": "outputs/f2_r1_t6_position_base_screen_restart_v1/F2_R1_T6_POSITION_BASE_SCREEN_MANIFEST.json",
+      "sha256": "25cd66fd6a5497ad9587d58795b612c816ed564a61abb5da441e50edd0f0a2d9"
+    },
+    "report": {
+      "path": "outputs/f2_r1_t6_position_base_screen_restart_v1/F2_R1_T6_POSITION_BASE_SCREEN_REPORT.json",
+      "sha256": "9dd3276447ac88a44b16b7e67d227332378eb3c98427515cde9a972fae800702"
+    },
+    "per_episode_rows": {
+      "path": "outputs/f2_r1_t6_position_base_screen_restart_v1/F2_R1_T6_PER_EPISODE_ROWS.jsonl",
+      "sha256": "05a52f685b4546fddd7b869ae4e459923ccc4b03ca16dad915c0d0eed9f206d9"
+    },
+    "service_identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+    "source_rows": {
+      "row_0": {
+        "terminal_success": true,
+        "environment_seed": 20261215,
+        "position_init_state_identity_sha256": "d9b6961b3114b6ad4c139164a27bac25e25dc61104579a7c709e089c18ce1584",
+        "initial_state_closure_hash": "c064bf59cf388ad5c51fcdf93e9c7167e84926038e25c3b47ac012e4ed6796b3",
+        "initial_observation_hash": "fd0e69af1a59183e87ce291cbfdc2c192cfeaf3ab5f9d348340f091429cf1a97"
+      },
+      "row_4": {
+        "terminal_success": true,
+        "environment_seed": 20261219,
+        "position_init_state_identity_sha256": "1cae7d1701451152a3dc0925584501b96501960905550cb3b4bf528a98f95a54",
+        "initial_state_closure_hash": "905e1a9951fc250382b260823216d2bc4d1576c47ed52f65cdf2c97a39858ebb",
+        "initial_observation_hash": "9abd46a9704ad365e8a5282bd19c5397b1da62cb2509d45732dcbce4fca501c5"
+      }
+    },
+    "selection_uses_only_preexisting_base_screen": true,
+    "future_A1a_outcomes_may_not_change_source_rows": true
+  },
+  "required_step_fields": [
+    "environment_timestep",
+    "decision_index",
+    "prefix_offset",
+    "eef_position_xyz_m",
+    "eef_quaternion_raw_xyzw",
+    "T_world_eef",
+    "black_bowl_position_xyz_m",
+    "black_bowl_quaternion_raw_wxyz",
+    "T_world_bowl",
+    "T_bowl_eef",
+    "ramekin_position_xyz_m",
+    "ramekin_quaternion_raw_wxyz",
+    "T_world_ramekin",
+    "plate_position_xyz_m",
+    "plate_quaternion_raw_wxyz",
+    "T_world_plate",
+    "gripper_state",
+    "executed_environment_action",
+    "raw_policy_action_identity",
+    "postprocessed_action_identity",
+    "environment_action_identity",
+    "eef_bowl_contact",
+    "left_finger_bowl_contact",
+    "right_finger_bowl_contact",
+    "bowl_grasp_raw_bilateral_contact",
+    "bowl_ramekin_contact",
+    "bowl_height_m",
+    "bowl_vertical_displacement_m",
+    "bowl_displacement_m",
+    "drop_slip_raw_signals",
+    "terminal_signals"
+  ],
+  "required_decision_fields": [
+    "closure_snapshot_203_fields",
+    "closure_hash",
+    "observation_tree",
+    "observation_tree_hash",
+    "observation_bytes",
+    "observation_bytes_hash",
+    "provider_request_context",
+    "raw_policy_action_hash",
+    "postprocessed_action_hash",
+    "environment_action_hash",
+    "remaining_horizon",
+    "provider_identity"
+  ],
+  "repeat_exact_fields": [
+    "terminal_success",
+    "termination_reason",
+    "environment_steps",
+    "decision_count",
+    "provider_request_count",
+    "initial_closure_hash",
+    "initial_observation_tree_hash",
+    "initial_observation_bytes_hash",
+    "executed_action_sequence_hash",
+    "final_closure_hash",
+    "final_observation_tree_hash",
+    "final_observation_bytes_hash",
+    "per_step_eef_pose_array_hash",
+    "per_step_bowl_pose_array_hash",
+    "per_step_ramekin_pose_array_hash",
+    "per_step_plate_pose_array_hash",
+    "per_step_gripper_state_array_hash",
+    "per_step_object_contact_array_hash",
+    "per_step_grasp_evidence_array_hash",
+    "per_step_bowl_ramekin_contact_array_hash",
+    "per_step_bowl_height_array_hash",
+    "per_step_drop_slip_raw_signal_array_hash",
+    "provider_identity_sequence_hash"
+  ],
+  "repeat_exactness_policy": {
+    "comparison": "byte-exact SHA256 for every registered field",
+    "numeric_tolerance": null,
+    "on_mismatch": "F4_A1A_REPEAT_NONDETERMINISM",
+    "automatic_relaxation_forbidden": true
+  },
+  "se3_raw_acceptance": {
+    "canonical_protocol": "protocols/F4_A1B_THRESHOLD_CALIBRATION_PROTOCOL.json#se3_convention",
+    "all_transforms_shape": [4, 4],
+    "all_transforms_finite": true,
+    "matrix_authority": true,
+    "segmentation_thresholds_required": false
+  },
+  "privileged_isolation": {
+    "labels": [
+      "DEVELOPMENT_TEACHER_ONLY",
+      "NOT_DEPLOYABLE_FEATURE",
+      "NOT_ALLOWED_IN_FINAL_GENERATOR",
+      "NOT_ALLOWED_IN_CRITIC"
+    ],
+    "provider_request_intersection": [],
+    "future_critic_intersection": []
+  },
+  "explicitly_forbidden": [
+    "skill_segmentation",
+    "pregrasp_threshold_calculation",
+    "alignment_threshold_calculation",
+    "grasp_tolerance_calculation",
+    "retargeted_skill_build",
+    "failure_parent",
+    "candidate_outcome",
+    "Critic",
+    "F4-A2"
+  ],
+  "pass_gate": {
+    "formal_rollouts": "6/6",
+    "terminal_success": "6/6",
+    "row_0_repeats_exact": true,
+    "row_4_repeats_exact": true,
+    "object_level_fields_complete": true,
+    "raw_se3_transforms_valid": true,
+    "infrastructure_failures": 0,
+    "post_terminal_env_steps": 0,
+    "provider_calls_after_terminal": 0,
+    "service_identity_drift": false,
+    "privileged_provider_intersection": []
+  },
+  "success_status": "F4_A1A_RAW_SUCCESS_COLLECTION_PASS",
+  "next_stage_requires_independent_validation": true
+}

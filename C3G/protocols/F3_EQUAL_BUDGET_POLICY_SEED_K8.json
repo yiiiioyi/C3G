@@ -1,0 +1,29 @@
+{
+  "budget": {
+    "candidate_count": 8,
+    "index_0": "frozen policy seed 0 Base",
+    "indices_1_to_7": "frozen policy seeds 1..7",
+    "provider_requests_in_f3_c": 0
+  },
+  "execution_status": "REQUEST_IDENTITY_BUDGET_FROZEN_NOT_REQUESTED",
+  "identity_rule": "same canonical parent observation bytes and instruction; deterministic_seed equals slot seed; unique request_id",
+  "purpose": "equal-budget policy-seed baseline for future G2_PRE",
+  "request_template": {
+    "candidate_id_template": "f3-policy-seed-row{parent_row}-k{index}-seed{seed}",
+    "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+    "request_id_template": "f3d:policy-seed:row-{parent_row}:decision-{parent_decision}:seed-{seed}",
+    "service_identity": "frozen_pi0_5_v3"
+  },
+  "schema_version": "c3g_f3_equal_budget_policy_seed_k8_v1",
+  "slots": [
+    {"family": "base", "index": 0, "policy_seed": 0},
+    {"family": "policy_seed", "index": 1, "policy_seed": 1},
+    {"family": "policy_seed", "index": 2, "policy_seed": 2},
+    {"family": "policy_seed", "index": 3, "policy_seed": 3},
+    {"family": "policy_seed", "index": 4, "policy_seed": 4},
+    {"family": "policy_seed", "index": 5, "policy_seed": 5},
+    {"family": "policy_seed", "index": 6, "policy_seed": 6},
+    {"family": "policy_seed", "index": 7, "policy_seed": 7}
+  ],
+  "status": "F3_EQUAL_BUDGET_POLICY_SEED_K8_PROTOCOL_FROZEN_NOT_RUN"
+}

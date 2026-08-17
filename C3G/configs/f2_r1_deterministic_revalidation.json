@@ -1,0 +1,43 @@
+{
+  "schema_version": "c3g_f2_r1_deterministic_revalidation_v1",
+  "device": "cpu",
+  "base_screen_config": "configs/f2_t4_position_base_screen.json",
+  "task_transplant_report": "POSITION_TASK_TRANSPLANT_REPORT.json",
+  "service_config": "configs/external_policy_identity.json",
+  "required_service_identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+  "patch_commit": "d5778ba5e36fa70318dcfed2f58862907cdd4e77",
+  "acceptance_commit": "aae22501fda9aca1fbd26a8abf7088c94de94e33",
+  "repeats": 3,
+  "execution_prefix": 10,
+  "max_steps": 400,
+  "policy_seed": 0,
+  "cases": [
+    {
+      "case_id": "known_success",
+      "suite": "libero_spatial_swap",
+      "suite_index": 0,
+      "task_id": 0,
+      "episode_index": 0,
+      "environment_seed": 20260715,
+      "expected_terminal_success": true,
+      "expected_terminal_reason": "SUCCESS"
+    },
+    {
+      "case_id": "recovered_time_limit",
+      "suite": "libero_spatial_swap",
+      "suite_index": 0,
+      "task_id": 1,
+      "episode_index": 0,
+      "environment_seed": 20260815,
+      "expected_terminal_success": false,
+      "expected_terminal_reason": "TIME_LIMIT"
+    }
+  ],
+  "output_dir": "outputs/f2_r1_episode_termination/deterministic_revalidation",
+  "root_report_json": "F2_R1_DETERMINISTIC_REVALIDATION_REPORT.json",
+  "root_report_md": "F2_R1_DETERMINISTIC_REVALIDATION_REPORT.md",
+  "candidate_generation": false,
+  "selector": false,
+  "critic": false,
+  "local_policy": false
+}

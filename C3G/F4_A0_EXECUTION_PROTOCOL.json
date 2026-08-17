@@ -1,0 +1,58 @@
+{
+  "schema_version": "c3g_f4_a0_execution_protocol_v1",
+  "task_id": "F4-A0",
+  "status": "AUTHORIZED_OFFLINE_NOT_RUN",
+  "source_lock_commit": "dd81ff0e01a970573cd285a488cd622130a59262",
+  "source_sha256": {
+    "c3g/experiments/f4_a0_zero_opportunity.py": "a66d623540a6c5651e4174884d114f84b043abbea80f56b4655c1c33cb516d76",
+    "c3g/experiments/f4_a0_validation.py": "a032646f9d336018d043822f2e0aaa40a733a8a0ae08ddd5e8091083a57a7aa3",
+    "scripts/run_f4_a0_zero_opportunity.py": "4c38a0d1322abb01fa05836057bc6d637a5f80e6fb44226d2b87b8318e7b6b69",
+    "scripts/validate_f4_a0_zero_opportunity.py": "3bd57fb998676c03050c8b166f6062cefec477efaddee98f797dd88a7fb24c96",
+    "tests/test_f4_a0_zero_opportunity.py": "3f80faf2817e611843338c6c9dfe21cdc5593bc1234cdb68455a0676b36e5c8a",
+    "protocols/F4_OCS_C3G_METHOD_PROTOCOL.json": "12bb6b7b5a7f680812f9128b94b943e5850b9899dedd4d44cbc0c95c6ccef16c",
+    "protocols/F4_A1_SUCCESS_SKILL_COLLECTION_PROTOCOL.json": "8c8af4558a508bd7b1da2c567c40855034b4c29e40e22cfef08830a511db8edd",
+    "protocols/F4_A2_PRIVILEGED_OCS_C3G_UPPER_BOUND_PROTOCOL.json": "7a5654eafafdceebb8bf68c50173dbdcce94d79034e71ee35ff4a5725817b2cf",
+    "protocols/F4_B_VISUAL_KEYPOINT_GENERATOR_PROTOCOL_DRAFT.json": "8c6fb28db96394baf2eb82deca8e69639edd2ac8dd52edea853b246df7787403"
+  },
+  "input_file_sha256": {
+    "outputs/f3_d_candidate_truth_complete/F3_D_MANIFEST.json": "5edfed67f41a6868adbedd8f587836a19e7b05ce50dc5137e603391577fb2aca",
+    "outputs/f3_d_candidate_truth_complete/F3_D_INDEPENDENT_VALIDATION.json": "c2b43dedb2b1efe5b0c7101c6293fbc72acdf777f18ed984f8122a27ac838d20",
+    "outputs/f3_d_candidate_truth_complete/F3_D_BRANCH_ROWS.jsonl": "d0cd85c8589c7342967db898382eb99502b3ff8e7d0d10c4a2b95c2f930ad687",
+    "outputs/f3_d_candidate_truth_complete/F3_D_PAIR_STABILITY_ROWS.jsonl": "1b9b2f6b395c8b6d1d6895403bed7bc2fb68aec88dc0b3fc78b57f26a79fc593",
+    "outputs/f3_b_multi_parent_recoverability/F3_B_MANIFEST.json": "4878ece1edebcff8435e356e048340e51a0f3152f95e8cd0b293d1c317bc66fe",
+    "outputs/f3_c_stage_conditioned_k8/F3_C_MANIFEST.json": "a7a49f40851768eb2f115951562428bfa19aba927e090fe3f4812a0bb787c854",
+    "F3_D_R1_ATTEMPT_4_COMPLETION.json": "a0a965c99c1ba6545baf5cda34cc4aeba90803d2db7a3b8afcb648f359789342",
+    "F2_R2_OBSERVABILITY_CANDIDATE_TRUTH_PROTOCOL.json": "5f40abb5c99f1f84962ec7f81a81124d2cc2ceb9bdc6780b9ceb72671a8939fe"
+  },
+  "classification_thresholds": {
+    "eef_behavior_effect_m": 0.002,
+    "object_behavior_effect_m": 0.001,
+    "distance_improvement_m": 0.002,
+    "wrong_direction_margin_m": 0.005,
+    "object_reconvergence_m": 0.001,
+    "eef_reconvergence_m": 0.002,
+    "prefix_steps": 10
+  },
+  "execution_counts": {
+    "new_simulator_branches": 0,
+    "new_provider_requests": 0,
+    "candidate_outcomes_generated": 0,
+    "critic_training_runs": 0
+  },
+  "commands": {
+    "collector": "python scripts/run_f4_a0_zero_opportunity.py",
+    "independent_validator": "python scripts/validate_f4_a0_zero_opportunity.py"
+  },
+  "output_directory": "outputs/f4_a0_zero_opportunity_audit",
+  "automatic_retry": false,
+  "forbidden_during_execution": [
+    "simulator_reset",
+    "environment_step",
+    "provider_inference",
+    "new_branch_execution",
+    "new_candidate_outcomes",
+    "critic_training",
+    "F3-E",
+    "formal_heldout_evaluation"
+  ]
+}

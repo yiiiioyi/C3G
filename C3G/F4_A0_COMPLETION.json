@@ -1,0 +1,49 @@
+{
+  "schema_version": "c3g_f4_a0_completion_v1",
+  "task_id": "F4-A0",
+  "completed_at": "2026-07-17T23:26:00+08:00",
+  "status": "F4_A0_MECHANISM_AUDIT_PASS",
+  "independent_validation_status": "F4_A0_INDEPENDENT_VALIDATION_PASS",
+  "next_status": "F4_A1_SUCCESS_SKILL_COLLECTION_AUTHORIZED_NOT_RUN",
+  "source_lock_commit": "dd81ff0e01a970573cd285a488cd622130a59262",
+  "execution_protocol_commit": "d6e6569a89fc1d90f72823a758ad08c0fdaaf8b8",
+  "formal_commands": [
+    "python scripts/run_f4_a0_zero_opportunity.py",
+    "python scripts/validate_f4_a0_zero_opportunity.py"
+  ],
+  "formal_command_exit_codes": [0, 0],
+  "automatic_retry": false,
+  "counts": {
+    "input_branches_recomputed": 96,
+    "candidate_vs_base_rows": 96,
+    "new_simulator_branches": 0,
+    "new_provider_requests": 0,
+    "candidate_outcomes_generated": 0,
+    "critic_training_runs": 0
+  },
+  "primary_mechanisms": {
+    "parent_row_1": "LOCAL_RESIDUAL_SKILL_CLASS_INVALID",
+    "parent_row_2": "TEMPORARY_IMPROVEMENT_THEN_POLICY_REVERSION",
+    "parent_row_3": "LOCAL_RESIDUAL_SKILL_CLASS_INVALID",
+    "parent_row_5": "LOCAL_RESIDUAL_SKILL_CLASS_INVALID"
+  },
+  "artifact_file_sha256": {
+    "outputs/f4_a0_zero_opportunity_audit/F4_A0_REPORT.json": "e26bd5657c1699efd0ae947ea9d007dcaed279cff59845d9f4a2093253e1bd70",
+    "outputs/f4_a0_zero_opportunity_audit/F4_A0_INDEPENDENT_VALIDATION.json": "8aecfd5e50c7b1f94767cb0d007ffa56121e3e06721410a9eb625f5efedc6b59",
+    "outputs/f4_a0_zero_opportunity_audit/F4_A0_MANIFEST.json": "1563d004ab2ac891ceb3e40d6d136d8702e4092ecd998b9209023392eac217c1",
+    "outputs/f4_a0_zero_opportunity_audit/parent_failure_mechanisms.json": "7af234928587342625f7eba2a9a3cb9818ea37f55568ba06214d206bbdfd08ee"
+  },
+  "forbidden_work_confirmed_not_run": [
+    "simulator_reset",
+    "environment_step",
+    "provider_inference",
+    "new_branch_execution",
+    "new_candidate_outcomes",
+    "critic_training",
+    "F3-E",
+    "formal_heldout_evaluation",
+    "F4-A1_collection",
+    "F4-A2_upper_bound",
+    "F4-B_training"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+ "signature_terms": [
+  "baseline-relative manipulation recovery",
+  "event-censored frozen policy handoff",
+  "outcome-blind candidate selection",
+  "paired rescue regression routing"
+ ],
+ "alias_terms": [
+  "individual treatment effect triage",
+  "safe policy improvement baseline",
+  "selective treatment policy",
+  "uplift modeling with reject option"
+ ]
+}

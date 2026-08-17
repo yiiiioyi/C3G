@@ -1,0 +1,33 @@
+{
+  "checks": {
+    "all_checks_pass": true,
+    "automatic_retry_false": true,
+    "coordinates_exact": true,
+    "families_exact": true,
+    "forbidden_counts_zero": true,
+    "formal_output_fresh": true,
+    "frozen_history_exact": true,
+    "locked_inputs_exact": true,
+    "locked_sources_exact": true,
+    "mapping_exact": true,
+    "outcome_blind_mapping": true,
+    "protocol_exact": true,
+    "reuse_inventory_exact": true,
+    "service_health_exact": true,
+    "service_identity_exact": true,
+    "source_lock_ancestor": true,
+    "unified_gripper_rule_exact": true,
+    "work_fresh": true,
+    "workload_exact": true,
+    "worktree_clean": true
+  },
+  "service_health": {
+    "pid": 656874,
+    "policy_loaded": true,
+    "policy_protocol_version": "c3g_frozen_policy_v3",
+    "service_started_by_c3g": false,
+    "status": "healthy"
+  },
+  "service_identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+  "status": "PASS"
+}

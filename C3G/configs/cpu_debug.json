@@ -1,0 +1,8 @@
+{
+  "device": "cpu",
+  "experiment_id": null,
+  "experiment_name": "E000_cpu_debug",
+  "output_root": "outputs",
+  "seed": 0,
+  "threads": 4
+}

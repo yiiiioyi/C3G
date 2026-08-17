@@ -1,0 +1,101 @@
+{
+  "action_contract_version": "c3g_three_stage_action_contract_v3",
+  "action_dimension": 7,
+  "action_space": "eef_delta",
+  "checkpoint_artifacts": {
+    "config.json": "ed85256aba86b2fb7d7bf5b790364e9d250f09a91403fc79a9118990ff61a917",
+    "model.safetensors": "279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c",
+    "train_config.json": "57c3b961f305f791e093b6d507ba5e9691a2274668ce349d741083b34ef8e784"
+  },
+  "checkpoint_hash_recomputed_for_v3": true,
+  "checkpoint_id": "/home/yixiuhong/outputs_old_backup/pi05_libero_finetune/checkpoints/050000/pretrained_model",
+  "checkpoint_immutable_hash": "279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c",
+  "checkpoint_revision": "model.safetensors@sha256:279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c",
+  "chunk_size": 50,
+  "contract_identity": {
+    "action_space": "eef_delta",
+    "chunk_size": 50,
+    "environment_action_transform_hash": "0a10b74702f67f8c88664493df820bd78786c763cfe4964a1e624b3350efa883",
+    "environment_action_transform_id": "libero_osc_pose_clip_panda_gripper_sign_v2",
+    "normalization_id": "lerobot-quantiles-sha256:e2007a17900c64a3992f8a3af45169815466131f6fcace8281e15db30cc22b37",
+    "policy_checkpoint_hash": "279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c",
+    "policy_checkpoint_revision": "model.safetensors@sha256:279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c",
+    "policy_protocol_version": "c3g_frozen_policy_v3",
+    "postprocessor_hash": "7a52cdcfbc09b2cd62f44988216c04da56b85ffccaea5534ac34c778c6c75a43",
+    "preprocessor_hash": "f686c160c2004c981c09ef38e85cd2eb84fe9d1f7270d7931b7c85576595dd6f",
+    "response_schema_version": "c3g_frozen_policy_response_v3",
+    "server_code_commit": "88cd89391e001f01e907714f196de9764b0fd28a",
+    "server_config_hash": "7f1cda2d4ee163798e5404d63c3d693a78bb058b9d911326e7ef9fe74302b7a3"
+  },
+  "environment_action_stage": "explicit_libero_environment_action_after_versioned_controller_canonicalization",
+  "environment_action_transform_id": "libero_osc_pose_clip_panda_gripper_sign_v2",
+  "environment_action_transform_sha256": "0a10b74702f67f8c88664493df820bd78786c763cfe4964a1e624b3350efa883",
+  "environment_action_valid_range": {
+    "gripper": [-1.0, 1.0],
+    "pose": [-1.0, 1.0]
+  },
+  "evidence_classification": {
+    "action_contract_version": "PROVEN",
+    "action_dimension": "PROVEN",
+    "action_space": "PROVEN",
+    "action_chunk_size": "PROVEN",
+    "checkpoint_id": "PROVEN",
+    "checkpoint_revision_or_sha256": "PROVEN_RECOMPUTED",
+    "environment_action_stage": "PROVEN",
+    "environment_action_transform_id": "PROVEN",
+    "environment_action_transform_sha256": "PROVEN",
+    "environment_action_valid_range": "PROVEN",
+    "gripper_semantics": "PROVEN",
+    "normalization_identity_and_sha256": "PROVEN_UNCHANGED",
+    "observation_schema_version": "PROVEN_UNCHANGED",
+    "postprocessed_action_stage": "PROVEN_UNCHANGED",
+    "postprocessor_identity_and_sha256": "PROVEN_UNCHANGED",
+    "preprocessor_identity_and_sha256": "PROVEN_UNCHANGED",
+    "raw_action_stage": "PROVEN_UNCHANGED",
+    "response_schema_version": "PROVEN",
+    "service_code_commit": "PROVEN",
+    "service_config_hash": "PROVEN"
+  },
+  "gripper_close_semantics": "positive postprocessed gripper maps to environment +1 closed direction",
+  "gripper_open_semantics": "negative postprocessed gripper maps to environment -1 open direction",
+  "gripper_semantics": "continuous postprocessed scalar mapped by numpy.sign to {-1,0,+1}; zero means hold direction",
+  "normalization_artifacts": {
+    "bundle_sha256": "e2007a17900c64a3992f8a3af45169815466131f6fcace8281e15db30cc22b37",
+    "mapping": {
+      "ACTION": "QUANTILES",
+      "STATE": "QUANTILES",
+      "VISUAL": "IDENTITY"
+    },
+    "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9",
+    "policy_preprocessor_step_2_normalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9"
+  },
+  "normalization_id": "lerobot-quantiles-sha256:e2007a17900c64a3992f8a3af45169815466131f6fcace8281e15db30cc22b37",
+  "observation_schema_version": "c3g_stable_raw_libero_observation_v1",
+  "policy_protocol_version": "c3g_frozen_policy_v3",
+  "postprocessed_action_stage": "exact_frozen_policy_postprocessor_output_without_environment_canonicalization",
+  "postprocessor_artifacts": {
+    "bundle_sha256": "7a52cdcfbc09b2cd62f44988216c04da56b85ffccaea5534ac34c778c6c75a43",
+    "policy_postprocessor.json": "1d709301e3d4143383f7b26a1e424ac0d15b6ccd3446ccc02ca9ab8ad786e2a5",
+    "policy_postprocessor_step_0_unnormalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9"
+  },
+  "preprocessor_artifacts": {
+    "bundle_sha256": "f686c160c2004c981c09ef38e85cd2eb84fe9d1f7270d7931b7c85576595dd6f",
+    "policy_preprocessor.json": "13c7798d5288073eb5aa71998f887ffd2cada7cdc21eee4997ac206b83b5454c",
+    "policy_preprocessor_step_2_normalizer_processor.safetensors": "b0cdde6e8a6f49a8e19eefb376728e47c09d3b3cc20ce3a97c45619fe7a732d9"
+  },
+  "raw_action_stage": "exact_pi05_predict_action_chunk_output_before_policy_postprocessor",
+  "recomputed_at": "2026-07-14T21:41:54+08:00",
+  "request_schema_version": "c3g_frozen_policy_request_v3",
+  "response_schema_version": "c3g_frozen_policy_response_v3",
+  "service_code_artifacts": {
+    "c3g_policy_service.py": "8bbf99e5f8820be01f4861008f01ba6d69e6fc555b1fb02479ec3c4626f4c971",
+    "server.py": "621ccd5cd3fd8e93db9abfc4febb35e726bfa8f58268e46c24d2153c15105d1d"
+  },
+  "service_code_commit": "88cd89391e001f01e907714f196de9764b0fd28a",
+  "service_config_file": "deployment/runtime_service_config_v3.json",
+  "service_config_hash": "7f1cda2d4ee163798e5404d63c3d693a78bb058b9d911326e7ef9fe74302b7a3",
+  "status": "SERVICE_PATCH_READY_RESTART_REQUIRED",
+  "supersedes_protocol": "c3g_frozen_policy_v2",
+  "v1_archive_preserved": true,
+  "v2_live_service_untouched": true
+}

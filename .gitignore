@@ -1,0 +1,18 @@
+# Python and test runtime files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local environments and credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Do not accidentally replace the source-traceable bulk artifact placeholders.
+C3G/outputs/**
+!C3G/outputs/README.md
+!C3G/outputs/SOURCE_MANIFEST.txt
+c3g_benchmarks/LIBERO-PRO/libero/libero/assets/**
+!c3g_benchmarks/LIBERO-PRO/libero/libero/assets/README.md
+!c3g_benchmarks/LIBERO-PRO/libero/libero/assets/SOURCE_MANIFEST.txt

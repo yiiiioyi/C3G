@@ -1,0 +1,37 @@
+{
+  "selected_gaps": [
+    {
+      "gap": "No retrieved frontier leaf tests whether descriptor or trajectory diversity must be treated as evidence of downstream utility complementarity at all — stakes: a field-wide inference used to justify repertoire quality may be invalid even when its coverage metrics are internally correct, blocking principled comparison of frozen recovery libraries.",
+      "chosen_pattern_id": "assumption_audit_and_pivot",
+      "anchor_alternates": [],
+      "companion_pattern": "controlled_diagnostic_design",
+      "companion_rationale": "assumption_audit_and_pivot relocates evidence from passive trajectory separation to candidate-by-affordance intervention response; controlled_diagnostic_design owns the missing method deliverable by constructing matched simulator-state twins that independently vary one recovery affordance and expose a causal success interaction.",
+      "selection_rationale": "This gap is the most load-bearing because it challenges the inference that gives contract and trajectory coverage scientific value, and it directly demands an empirical method rather than another repertoire constructor. The locus-pivot move replaces passive diversity evidence with intervention-response evidence, while the paired diagnostic must manipulate affordance availability, use an evaluator independent of the frozen candidates, include matched sham twins, and be powered on a newly generated workload rather than on the B2/B4-O1 pilot outcomes."
+    }
+  ],
+  "coherence_thread_type": "n_a",
+  "deliverable_coverage": "method — anchor gap → assumption_audit_and_pivot supplies the evidence-locus shift and companion controlled_diagnostic_design ships the runnable confound-isolating intervention workload.",
+  "composition_note": "",
+  "pattern_saturation": {
+    "assumption_audit_and_pivot": {
+      "share": 0.17,
+      "saturation_band": "untested",
+      "selection_note": "untested lane — differentiation_from_lit must substantively defend the choice"
+    },
+    "controlled_diagnostic_design": {
+      "share": 0.0,
+      "saturation_band": "untested",
+      "selection_note": "untested lane — differentiation_from_lit must substantively defend the choice"
+    }
+  },
+  "deferred_gaps": [
+    {
+      "gap": "No retrieved frontier leaf yields an outcome-level diagnosis that separately identifies attrition at semantic executability, realized behavioral separation, and marginal recovery complementarity when the first two appear high and the last is near zero — stakes: practitioners can deploy large but useless recovery libraries, while researchers can mistake distinct trajectories for evidence that repertoire diversity transfers to recovery value.",
+      "reason": "future work — a multi-stage attrition taxonomy is unnecessary for the anchor's causal test and would make stage definitions, rather than the manipulated affordance, load-bearing"
+    },
+    {
+      "gap": "No retrieved frontier leaf determines whether a near-zero oracle gap under only two parents per task is a structural absence of complementary wins or an unresolved finite-sample quantity — stakes: practitioners may discard useful candidates or retain dead weight, while the pilot cannot support a transferable conclusion about the diversity-opportunity relationship.",
+      "reason": "fails removal test — the anchor is tested on a newly generated, prospectively sized paired workload, so interpreting the two-parent pilot is not needed for the causal claim"
+    }
+  ]
+}

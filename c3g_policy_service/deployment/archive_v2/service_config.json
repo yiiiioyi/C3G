@@ -1,0 +1,13 @@
+{
+  "bind_address": "127.0.0.1",
+  "device": "cuda",
+  "ghost_gripper_repo": "/home/yixiuhong/ghost_gripper_experiments",
+  "lerobot_src": "/home/yixiuhong/lerobot_src/src",
+  "max_observation_bytes": 16777216,
+  "max_request_bytes": 33554432,
+  "observation_size": 64,
+  "policy_path": "/home/yixiuhong/outputs_old_backup/pi05_libero_finetune/checkpoints/050000/pretrained_model",
+  "port": 8765,
+  "suite": "libero_spatial",
+  "torch_threads": 4
+}

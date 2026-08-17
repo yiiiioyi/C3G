@@ -1,0 +1,290 @@
+{
+  "intake": {
+    "domain": "safe one-shot selection between frozen recovery controllers for contact-rich robot manipulation",
+    "venue": "CoRL",
+    "time": "one conference cycle (approximately 5 months)",
+    "data": [
+      "54 labeled parent situations with paired terminal outcomes for fixed candidates C1 and C6",
+      "C1 succeeds on 51/54 parents",
+      "relative to C1, selecting C6 produces 3 rescues and 7 harms",
+      "pre-decision simulator-native proprioceptive, pose, and contact-response observations, with parent-state restore permitted between bounded candidate-independent probes",
+      "at most 144 fresh pilot episodes under S2"
+    ],
+    "compute": "80GB-class GPUs (A100/H100), up to 8 concurrent (one node), ≈150 GPU-days over 5 months, plus ~$10k inference/API budget for the full falsification campaign; fresh pilot collection is separately capped at 144 episodes",
+    "expertise": "robot learning, contact-rich manipulation, simulator instrumentation, system identification, and small-sample evaluation",
+    "preference": "both",
+    "baseline": "always choose fixed C1 (51/54), compared with fixed C6; any selector must be evaluated against the observed 3 C6-over-C1 rescues and 7 C6-over-C1 harms",
+    "limitation": "Static pre-decision features and zero-step internal signals have failed to separate the rare C6-over-C1 rescues from the more numerous harms. S2 permits only bounded candidate-independent probing with exact restoration to the parent between probes and no execution of either C1/C6 continuation or any terminal rollout.",
+    "contribution_type": "method",
+    "_inferred_fields": [
+      "venue",
+      "time",
+      "compute",
+      "expertise",
+      "preference",
+      "contribution_type"
+    ]
+  },
+  "bottleneck_statement": "For the class of recovery decisions where a controller library is frozen and every diagnostic interaction must finish before a restored, single candidate choice, the missing quantity is not generic dynamics uncertainty but a parent-local, pre-terminal statistic whose variation is informative about the sign of the downstream C6-minus-C1 safety/success difference. Existing active-identification methods choose informative task actions to learn physical parameters (user_ref:arxiv_id:2404.12308) or combine information gain with task reward during ongoing MPC and dynamics learning (user_ref:arxiv_id:2210.12806), while tactile exploration seeks object reconstruction coverage (user_ref:arxiv_id:2310.08745) and implicit adaptation conditions a learned policy on parameter distributions (user_ref:arxiv_id:2412.11829). None of those abstract-level descriptions establishes that transient local contact response remains identifiable after parent restoration, is independent of either frozen candidate's continuation, and predicts rare candidate-relative advantage rather than merely global model error; with C1 already at 51/54 and C6 yielding 3 rescues versus 7 harms, current machinery therefore cannot justify a switch without either forbidden outcome evidence or a signal whose relationship to harmful switching is unvalidated.",
+  "closest_adjacent": [
+    {
+      "paper_id": "user_ref:arxiv_id:2404.12308",
+      "is_anchor": true,
+      "summary_and_residue": "ASID actively selects manipulation actions to identify task-level physical parameters such as articulation and mass with limited real data. At abstract-level confidence, it does not establish whether a restored, candidate-independent local interaction identifies the sign of a one-shot choice between already-frozen recovery controllers rather than improving a dynamics estimate for subsequent control. [residue is abstract-level: anchor fulltext unfetchable]"
+    },
+    {
+      "paper_id": "user_ref:arxiv_id:2210.12806",
+      "is_anchor": false,
+      "summary_and_residue": "Active Exploration for Robotic Manipulation combines information gain and task reward in MPC while learning continuous-contact dynamics online. At abstract-level confidence because fulltext is unavailable, its informative actions are embedded in ongoing planning and model update, leaving unresolved whether a bounded observation obtained before and independently of both frozen continuations can support one comparative recovery decision."
+    },
+    {
+      "paper_id": "user_ref:arxiv_id:2310.08745",
+      "is_anchor": false,
+      "summary_and_residue": "AcTExplore actively acquires tactile observations to improve coverage for unknown-object reconstruction under sparse sensing. At abstract-level confidence because fulltext is unavailable, its target is accumulated shape information from dedicated tactile exploration, not whether a short restored contact response is sufficient for harm-sensitive ranking of two fixed recovery candidates."
+    },
+    {
+      "paper_id": "user_ref:arxiv_id:2412.11829",
+      "is_anchor": false,
+      "summary_and_residue": "Robust Contact-rich Manipulation through Implicit Motor Adaptation avoids precise identification by conditioning a factorized learned policy on rough parameter distributions. At abstract-level confidence because fulltext is unavailable, it changes or conditions the acting policy and therefore does not close selection among immutable controllers when no candidate continuation may be sampled."
+    }
+  ],
+  "what_phase_0_did_not_address": [
+    "No retrieved frontier leaf establishes whether any bounded pre-decision physical response can carry enough parent-local information to predict the sign of the downstream difference between two frozen recovery candidates after the parent is restored, without observing either candidate's continuation; this is the shared residual of parameter-oriented active identification in user_ref:arxiv_id:2404.12308 and online planning-and-learning in user_ref:arxiv_id:2210.12806 — stakes: always choosing C1 discards all 3 observed rescues, while an uncalibrated switch rule can realize the 7 observed harms, and the field lacks an identifiability account connecting local physical evidence to comparative recovery utility.",
+    "No retrieved frontier leaf tests whether informative interaction for contact-rich recovery must be chosen with respect to a task controller, a reconstruction target, or an evolving dynamics model at all; that dependence is inherited by user_ref:arxiv_id:2210.12806, user_ref:arxiv_id:2310.08745, and user_ref:arxiv_id:2404.12308 — stakes: frozen-policy systems cannot use methods that require controller modification or task-directed continuation, and conclusions about the value of active sensing may conflate information about the environment with information about which recovery is safer.",
+    "No retrieved frontier leaf establishes that a pre-decision contact-derived statistic remains stable under exact parent restoration yet varies with the latent interaction property that changes comparative recovery outcome, rather than with nuisance differences introduced by the diagnostic interaction itself; the retrieved safe-exploration methods constrain trajectories (user_ref:arxiv_id:2410.09486; user_ref:arxiv_id:2008.11700) but do not supply this one-decision invariance — stakes: a probe-corrupted or nuisance-driven score can appear predictive in at most 144 pilot episodes while changing the state it purports to diagnose, producing unsafe switches and invalidating claims that the selector is outcome-blind.",
+    "No retrieved frontier leaf demonstrates harm-sensitive prospective discrimination when the positive comparative event is rarer than the adverse event (3 rescues versus 7 harms) and static plus zero-step internal signals have already failed; existing leaves target parameter error, exploration safety, reconstruction, or adapted-policy robustness rather than this rare paired-outcome ordering — stakes: conventional average predictive accuracy can reward always choosing C1 or hide concentrated harmful switches, blocking a defensible decision rule and a transferable theory of small-sample recovery selection."
+  ],
+  "method_lineage": {
+    "line": "active physical system identification and tactile exploration for decision-relevant contact-rich robot control",
+    "nodes": [
+      {
+        "node_id": "n0",
+        "method": "classical input design and system identification",
+        "move": "Chose excitation inputs so observed responses identify unknown model parameters before control design.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "Parameter identifiability does not by itself establish which downstream action or controller has greater task utility.",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n1",
+        "method": "dual control and Bayesian active learning of dynamics",
+        "move": "Coupled action choice to both immediate control and reduction of uncertainty about latent dynamics.",
+        "parent": "n0",
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "The diagnostic action normally changes the trajectory and is valued through a future control policy, so its evidence is not automatically separable from intervention effects.",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n2",
+        "method": "information-gain model-predictive exploration",
+        "move": "Made short-horizon planning trade task reward against expected information gain while updating a learned dynamics model online.",
+        "parent": "n1",
+        "provenance": "retrieved:user_ref:arxiv_id:2210.12806",
+        "age_band": "2-4y",
+        "confidence": "high",
+        "residual_problem": "At abstract-level confidence, evidence acquisition remains tied to ongoing MPC and model learning rather than a restored one-shot choice between immutable controllers.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n3",
+        "method": "safe active dynamics learning with shrinking uncertainty sets",
+        "move": "Constrained exploration while updating uncertain dynamics, then exploited the learned model under safety conditions.",
+        "parent": "n1",
+        "provenance": "retrieved:user_ref:arxiv_id:2008.11700",
+        "age_band": "4-8y",
+        "confidence": "high",
+        "residual_problem": "At abstract-level confidence, safety and information are certified over a learning-and-control sequence, not for a restored diagnostic interaction followed by a single frozen-candidate decision.",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n4",
+        "method": "ActSafe optimistic exploration with pessimistic safety",
+        "move": "Separated optimistic uncertain-dynamics learning from pessimistic enforcement of trajectory safety.",
+        "parent": "n3",
+        "provenance": "retrieved:user_ref:arxiv_id:2410.09486",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "At abstract-level confidence, safe exploration still optimizes learning over trajectories and does not identify candidate-relative recovery value from a bounded restored observation.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n5",
+        "method": "task-level active system identification for manipulation (ASID)",
+        "move": "Selected informative manipulation interactions for sample-efficient estimation of task-relevant physical parameters.",
+        "parent": "n1",
+        "provenance": "retrieved:user_ref:arxiv_id:2404.12308",
+        "age_band": "2-4y",
+        "confidence": "high",
+        "residual_problem": "At abstract-level confidence, task-relevant parameter recovery does not establish that a restored local response predicts the sign of comparative success for two already-frozen recovery controllers.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n6",
+        "method": "active tactile exploration for object reconstruction (AcTExplore)",
+        "move": "Selected successive touches to increase tactile coverage of an unknown object's shape.",
+        "parent": "n1",
+        "provenance": "retrieved:user_ref:arxiv_id:2310.08745",
+        "age_band": "2-4y",
+        "confidence": "high",
+        "residual_problem": "At abstract-level confidence, accumulated reconstruction information does not establish a short restored statistic for harm-sensitive recovery comparison.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n7",
+        "method": "predictive visual-to-tactile representation learning (Imagine2touch)",
+        "move": "Learned to predict tactile signals from visual patches and used the shared prediction for object recognition.",
+        "parent": "n1",
+        "provenance": "retrieved:user_ref:arxiv_id:2405.01192",
+        "age_band": "2-4y",
+        "confidence": "high",
+        "residual_problem": "At abstract-level confidence, the learned cross-modal representation requires tactile supervision and targets recognition, leaving comparative recovery utility and restoration invariance unresolved.",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "c1",
+        "method": "recursive least squares and online local parameter estimation",
+        "move": "Updated compact local dynamics parameters incrementally from input-output response pairs.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "A low-variance parameter estimate can still be insufficient if comparative controller advantage is not a stable function of that parameter.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c2",
+        "method": "impedance and admittance identification from small perturbations",
+        "move": "Estimated local stiffness, damping, or compliance from force-displacement response under controlled excitation.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "Local compliance identification alone does not prove that the identified quantity determines which frozen recovery succeeds or avoids harm.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c3",
+        "method": "Bayesian experimental design and Fisher-information input selection",
+        "move": "Selected bounded measurements to maximize expected posterior contraction or parameter information.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "Maximizing generic parameter information may spend samples on dimensions irrelevant to the downstream candidate comparison.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c4",
+        "method": "persistent excitation and finite-time identifiability tests",
+        "move": "Characterized when an input sequence provides sufficient rank or excitation to recover local dynamics.",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "Excitation sufficiency for a dynamics model does not imply decision sufficiency for rare, asymmetric paired outcomes.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c5",
+        "method": "implicit motor adaptation for contact-rich manipulation",
+        "move": "Conditioned a factorized policy on rough physical-parameter distributions instead of requiring precise online identification.",
+        "parent": null,
+        "provenance": "retrieved:user_ref:arxiv_id:2412.11829",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "At abstract-level confidence, adaptation modifies the policy realization rather than selecting among immutable recoveries without executing them.",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      }
+    ],
+    "notes": "The ancestry walk reaches classical system identification and dual control, then branches into recent safe/model-based exploration and tactile acquisition. Four older mechanism families were checked against the same residual by recognition: recursive local estimation, small-perturbation impedance identification, Bayesian/Fisher-information design, and persistent-excitation analysis; implicit motor adaptation is included as a retrieved collateral family. These nodes make clear that estimating compliance or maximizing information is established ground, while the legal frontier residual is whether outcome-blind pre-decision evidence is sufficient for candidate-relative utility after restoration. All retrieved-paper method and residue descriptions remain abstract-level because the fulltext cache is 14/14 failed; the mandatory anchor top-up was attempted but could not resolve the anchor because lit_results.json is empty. Parametric nodes are awareness-only and are not asserted as citable prior art."
+  },
+  "domain_pattern_distribution": {
+    "n_total": 7,
+    "n_on_topic": 7,
+    "patterns": [
+      {
+        "pattern_id": "self_supervised_signal_engineering",
+        "count": 3,
+        "share": 0.43,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "count": 1,
+        "share": 0.14,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "decompose_and_delegate",
+        "count": 1,
+        "share": 0.14,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot",
+        "count": 2,
+        "share": 0.29,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition",
+        "count": 1,
+        "share": 0.14,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "adapt_via_conditioning",
+        "count": 2,
+        "share": 0.29,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "architectural_operator_substitution",
+        "count": 1,
+        "share": 0.14,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "structural_prior_encoding",
+        "count": 1,
+        "share": 0.14,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "unify_into_shared_representation",
+        "count": 1,
+        "share": 0.14,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "targeted_self_supervised_objective",
+        "count": 1,
+        "share": 0.14,
+        "saturation_band": "untested"
+      }
+    ],
+    "saturation_threshold_saturated": 0.5,
+    "saturation_threshold_untested_count": 1,
+    "notes": "self_supervised_signal_engineering is most used at 3/7 papers; the closest adjacent methods use active observations to estimate parameters or reconstruct objects, but their abstract-level stopping point is the absence of evidence that the resulting quantity ranks frozen recovery candidates after restoration."
+  },
+  "fulltext_degraded": true,
+  "state": "proceed"
+}

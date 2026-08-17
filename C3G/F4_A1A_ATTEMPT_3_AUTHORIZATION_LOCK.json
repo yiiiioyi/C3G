@@ -1,0 +1,17 @@
+{
+  "schema_version": "c3g_f4_a1a_attempt_3_authorization_lock_v1",
+  "task_id": "F4-A1a",
+  "attempt_index": 3,
+  "status": "F4_A1A_ATTEMPT_3_AUTHORIZATION_LOCKED_NOT_RUN",
+  "authorization_attachment": "/home/yixiuhong/.codex/attachments/f9cb57ec-1193-474c-9ce5-3356498343ff/pasted-text.txt",
+  "authorization_attachment_sha256": "6cab6d79917e41fba9fe2e053c5f801be1ed2c1819375f14a1cd7f353feade23",
+  "recovery_protocol": "F4_A1A_RECOVERY_ATTEMPT_3_PROTOCOL.json",
+  "recovery_protocol_sha256": "f3d6ecf063df7043c65d1130691ea9b84f2a97cc2b3565e8d46cd6794ecb9fee",
+  "automatic_retry": false,
+  "formal_command_count": 2,
+  "prior_failure_evidence_read_only": true,
+  "a1b_authorized": false,
+  "candidate_authorized": false,
+  "f4_a2_authorized": false,
+  "critic_authorized": false
+}

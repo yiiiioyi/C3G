@@ -1,0 +1,221 @@
+{
+  "schema_version": "c3g_f4_a1b_threshold_calibration_protocol_v1",
+  "task_id": "F4-A1b",
+  "status": "FROZEN_ALGORITHM_NOT_RUN",
+  "purpose": "deterministically calibrate numerical event, geometry, workspace, and continuity thresholds from independently validated A1a successes",
+  "input_gate": {
+    "required_status": "F4_A1A_RAW_SUCCESS_COLLECTION_PASS",
+    "required_independent_validation": "F4_A1A_INDEPENDENT_VALIDATION_PASS",
+    "allowed_rows": [0, 4],
+    "allowed_repeats": [0, 1, 2],
+    "failure_parent_inputs": false,
+    "candidate_or_rescue_outcome_inputs": false
+  },
+  "runtime_boundaries": {
+    "simulator": false,
+    "provider_inference": false,
+    "failure_parents": false,
+    "candidate_outcomes": false,
+    "rescue_outcomes": false,
+    "critic": false
+  },
+  "privileged_role": {
+    "label": "DEVELOPMENT_TEACHER_CALIBRATION",
+    "deployable_feature": false,
+    "critic_feature": false
+  },
+  "authority_files": {
+    "pose_extraction": {
+      "path": "c3g/experiments/f2_r2_observability.py",
+      "sha256": "3f52ef01a8e9f3e1d52ac052fd4fde5eb1c38df97a8e8c2077bc61ff2c55c4ba"
+    },
+    "robosuite_transform_utility": {
+      "path": "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/utils/transform_utils.py",
+      "sha256": "1c2317895733449883b56af0decefb3529649b3a7779dc2ef3ed00816bb25bb0"
+    },
+    "robosuite_eef_observable": {
+      "path": "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/robots/single_arm.py",
+      "sha256": "d233b1b785e8f88ffb5df1357666b02a397ae930ce98181b079e0496ab35fc57"
+    },
+    "robosuite_controller_scaling": {
+      "path": "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/base_controller.py",
+      "sha256": "61f99a2daeb4eb6e39bfb996d94c5a5689ef3bc771d030d070193ea56d6a8332"
+    },
+    "osc_pose_config": {
+      "path": "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/controllers/config/osc_pose.json",
+      "sha256": "07f3a8b41d3eecc8a36700a85bd8207ee3fbc36eb73f6a2248340c96770d1e45"
+    },
+    "panda_gripper_contract": {
+      "path": "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/models/grippers/panda_gripper.py",
+      "sha256": "a3760a8fc4599fa6f79914304b82466f3c1bda1a945943ca693bb57f00dc59eb"
+    },
+    "libero_runtime_control": {
+      "path": "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/libero/libero/envs/env_wrapper.py",
+      "sha256": "a782fb76c9792268d28979474fe72849e1e98ada49c8e997a65359a8d6b6acd0"
+    },
+    "libero_object_observables": {
+      "path": "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/libero/libero/envs/bddl_base_domain.py",
+      "sha256": "4f4da47dd241ac6590d66c7559d76e44b68669924207f53143ca3a4962921f24"
+    },
+    "task_bddl": {
+      "path": "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate.bddl",
+      "sha256": "10239815a9d18ad53e09365d453a362ee54d29ca276e04eef411cf1db8d72940"
+    },
+    "panda_robot_xml": {
+      "path": "/home/yixiuhong/.conda/envs/pi0lerobot/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/robot.xml",
+      "sha256": "51e3a4a6d54bcaf77e9d36a27372b871728590eedf53d4fd0e195525950eb988"
+    },
+    "c3g_action_contract": {
+      "path": "c3g/action/adapter.py",
+      "sha256": "dcb66b7983040e6fb168b04a953719391fc54078e35f34803b4058db25b7f845"
+    }
+  },
+  "se3_convention": {
+    "matrix_is_identity_authority": true,
+    "notation": "T_A_B maps points expressed in frame B into frame A",
+    "point_equation": "p_A = T_A_B @ p_B",
+    "T_bowl_eef_equation": "inverse(T_world_bowl) @ T_world_eef",
+    "T_eef_bowl_equation": "inverse(T_world_eef) @ T_world_bowl",
+    "coordinate_system": "right-handed",
+    "translation_unit": "meter",
+    "rotation_unit": "radian",
+    "matrix_shape": [4, 4],
+    "matrix_storage": "row-major JSON/NumPy C-order",
+    "homogeneous_last_row": [0.0, 0.0, 0.0, 1.0],
+    "canonical_quaternion": {
+      "element_order": "xyzw",
+      "meaning": "active rotation mapping a vector from child/local frame B into parent frame A",
+      "composition_order": "q_A_C = Hamilton(q_A_B, q_B_C)",
+      "normalization": "divide by L2 norm; reject norm below 1e-12",
+      "sign_continuity": "first sample uses w>=0, tie broken by first nonzero xyz>=0; each later sample is negated iff dot(previous,current)<0",
+      "identity_authority": false
+    },
+    "raw_sources": {
+      "robot0_eef_quat": "robosuite converts MuJoCo body_xquat wxyz to xyzw",
+      "object_body_xquat": "MuJoCo body_xquat wxyz",
+      "raw_values_preserved": true
+    },
+    "validation_tolerances": {
+      "finite_required": true,
+      "quaternion_norm_min": 1e-12,
+      "quaternion_unit_atol": 1e-8,
+      "homogeneous_last_row_atol": 1e-12,
+      "rotation_orthogonality_atol": 1e-8,
+      "rotation_determinant_atol": 1e-8,
+      "round_trip_matrix_atol": 1e-7,
+      "inverse_composition_atol": 1e-10,
+      "frame_round_trip_atol": 1e-10
+    },
+    "quaternion_hash_only_identity_forbidden": true
+  },
+  "control_frequency": {
+    "authority_hz": 20,
+    "must_match_A1a_runtime": true,
+    "seconds_to_steps": "ceil(seconds * observed_control_frequency_hz)"
+  },
+  "fixed_preregistered_constants": {
+    "stable_grasp_window_seconds": 0.25,
+    "initial_lift_persistence_seconds": 0.2,
+    "bilateral_contact_loss_window_seconds": 0.15,
+    "pregrasp_lookback_seconds": 0.5,
+    "pregrasp_monotonic_window_seconds": 0.25,
+    "pregrasp_distance_increase_epsilon_m": 0.0001,
+    "lift_safety_margin_m": 0.002,
+    "jitter_quantile": 0.99,
+    "translation_jitter_safety_margin_m": 0.001,
+    "rotation_jitter_safety_margin_rad": 0.017453292519943295,
+    "vertical_drop_safety_margin_m": 0.002,
+    "alignment_quantile": 1.0,
+    "alignment_lateral_margin_m": 0.002,
+    "alignment_rotation_margin_rad": 0.03490658503988659,
+    "source_workspace_envelope_margin_m": 0.02,
+    "source_translation_increment_margin_m": 0.001,
+    "source_rotation_increment_margin_rad": 0.017453292519943295,
+    "maximum_gripper_event_transitions_per_segment": 1,
+    "numpy_quantile_method": "linear"
+  },
+  "calibration_algorithms": {
+    "contact": {
+      "distance_threshold": null,
+      "rule": "read object-attributed MuJoCo contact pairs",
+      "separate_channels": [
+        "eef_bowl_contact",
+        "left_finger_bowl_contact",
+        "right_finger_bowl_contact",
+        "bowl_ramekin_contact"
+      ]
+    },
+    "first_close_onset": {
+      "source": "executed environment action gripper component only",
+      "frozen_v3_polarity": {"open": -1, "close": 1},
+      "onset_rule": "first executed step with command > 0 whose previous executed command <= 0",
+      "unexecuted_policy_chunk_tail_forbidden": true
+    },
+    "stable_grasp": {
+      "two_pass_rule": [
+        "provisional intervals require close direction, bilateral finger-bowl contact, and no raw drop/slip signal",
+        "compute successful relative-transform jitter tolerances only from provisional intervals",
+        "re-evaluate intervals with the calibrated relative-transform tolerances",
+        "declare stable after ceil(0.25 * control_frequency) consecutive accepted steps"
+      ],
+      "relative_transform": "T_eef_bowl",
+      "ramekin_contact_transition_true_to_false_allowed": true
+    },
+    "initial_lift_onset": {
+      "rule": "stable grasp active AND bowl-ramekin contact becomes false AND bowl vertical displacement > 0",
+      "persistence_steps": "ceil(initial_lift_persistence_seconds * control_frequency)"
+    },
+    "stable_initial_lift_completion": {
+      "candidate_lift_value_per_source": "minimum bowl vertical displacement in that source's stable lifted interval",
+      "lift_threshold": "minimum(candidate_lift_values across row0 and row4 canonical repeats) - lift_safety_margin_m",
+      "required": "lift_threshold > 0",
+      "failure_status": "F4_A1B_BLOCKED_UNSTABLE_LIFT_CALIBRATION"
+    },
+    "drop_slip": {
+      "precondition": "stable grasp previously achieved",
+      "triggers_any": [
+        "bilateral finger contact lost for ceil(0.15 * control_frequency) consecutive steps",
+        "relative T_eef_bowl translation or geodesic rotation exceeds calibrated tolerance",
+        "bowl vertical displacement decrease exceeds calibrated tolerance"
+      ],
+      "translation_tolerance": "quantile(successful provisional stable-interval relative translation jitter, 0.99, method=linear) + 0.001 m",
+      "rotation_tolerance": "quantile(successful provisional stable-interval relative geodesic rotation jitter, 0.99, method=linear) + pi/180 rad",
+      "vertical_drop_tolerance": "quantile(nonnegative successful stable-interval one-step vertical decreases, 0.99, method=linear) + 0.002 m"
+    },
+    "pregrasp": {
+      "rule": "for each source find first object-attributed contact; look back ceil(0.5 * control_frequency) steps; choose the latest open-command pose before contact with no prior contact and EEF-bowl distance nonincreasing within the preceding ceil(0.25 * control_frequency) window up to 0.0001 m per-step increase",
+      "output": "T_bowl_eef_pregrasp",
+      "no_valid_pose_status": "F4_A1B_BLOCKED_PREGRASP_CALIBRATION"
+    },
+    "alignment": {
+      "interval": "pregrasp through the step immediately before first contact",
+      "lateral_error": "Euclidean norm of bowl-frame x-y translation relative to the contact-target x-y translation",
+      "orientation_error": "SO(3) geodesic angle acos(clip((trace(R_delta)-1)/2,-1,1)) relative to contact-target orientation",
+      "lateral_threshold": "maximum pooled source lateral error + 0.002 m",
+      "orientation_threshold": "maximum pooled source orientation geodesic error + 2*pi/180 rad"
+    }
+  },
+  "workspace_and_continuity_derivation": {
+    "authority_priority": [
+      "frozen robosuite OSC_POSE controller input/output bounds",
+      "C3G canonical environment action contract",
+      "Panda robot XML joint/reachability authority and task BDDL/table regions",
+      "independently validated successful source trajectory envelope"
+    ],
+    "workspace": "intersection(controller and robot reachability predicate, task-safe BDDL/table workspace, axis-aligned successful EEF source envelope expanded by 0.02 m)",
+    "controller_cartesian_position_limits_null_policy": "null is not treated as unbounded authority; retain robot joint/reachability predicate and task/source intersections",
+    "maximum_translation_increment_per_env_step": "minimum(0.05 m controller authority, quantile(source successful per-step translation increments,0.99,linear)+0.001 m)",
+    "maximum_rotation_increment_per_env_step": "minimum(0.5 rad controller authority, quantile(source successful per-step geodesic increments,0.99,linear)+pi/180 rad)",
+    "maximum_gripper_event_transitions_per_segment": 1,
+    "resolved_values_output": "F4_A1B_RESOLVED_THRESHOLDS.json",
+    "resolved_values_must_freeze_before_A1c": true
+  },
+  "skill_budget_algorithm": {
+    "corrective_skill_budget": "maximum actual S0-through-S5 action duration across accepted source templates + 20 actions",
+    "per_segment_timeout": "maximum actual duration for that segment across accepted source templates + 5 actions",
+    "pi05_continuation_reserve_actions": 100,
+    "required_remaining_horizon": "corrective_skill_budget + 100"
+  },
+  "success_status": "F4_A1B_THRESHOLD_CALIBRATION_PASS",
+  "outcome_adaptive_changes_forbidden": true
+}

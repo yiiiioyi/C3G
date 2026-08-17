@@ -1,0 +1,10 @@
+{
+  "schema_version": "c3g_f5_task5_family_work_failure_v1",
+  "status": "F5_TASK5_FAMILY_PIPELINE_BLOCKED",
+  "completed_new_branches": 50,
+  "error_type": "EXTERNAL_EXEC_SESSION_TERMINATION",
+  "error": "Formal runner PID 2258403 disappeared when unified exec session 38042 was aborted during a conversation/session transition; exit code unavailable.",
+  "automatic_retry": false,
+  "retry_count": 0,
+  "recovery_authorized": false
+}

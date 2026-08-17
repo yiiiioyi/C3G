@@ -1,0 +1,44 @@
+{
+  "schema_version": "c3g_f4_a1a_recovery_protocol_v1",
+  "task_id": "F4-A1a",
+  "attempt_index": 3,
+  "status": "F4_A1A_RECOVERY_ATTEMPT_3_AUTHORIZED_NOT_RUN",
+  "recovery_authorized": true,
+  "authorization_attachment_sha256": "6cab6d79917e41fba9fe2e053c5f801be1ed2c1819375f14a1cd7f353feade23",
+  "authorization_recorded_at": "2026-07-18T14:24:00+08:00",
+  "automatic_retry": false,
+  "required_explicit_authorization": "授权执行 F4-A1a recovery attempt-3。",
+  "authority": {
+    "attempt_1_archive_manifest": "outputs/f4_a1a_raw_success_collection_attempt_1_pipeline_blocked/F4_A1A_MANIFEST.json",
+    "attempt_1_archive_manifest_sha256": "4ed6b52809c083920fa4a88a1a1eb3e5d01633d1e38dc3484b8d4ff5f4c11913",
+    "attempt_2_failure_record": "F4_A1A_ATTEMPT_2_FAILURE.json",
+    "attempt_2_failure_record_sha256": "286d5bd583176abf4e0e215ecd47682456f774f173bcc1988972a8f682340f5a",
+    "attempt_2_manifest": "outputs/f4_a1a_raw_success_collection/F4_A1A_MANIFEST.json",
+    "attempt_2_manifest_sha256": "758aaa07c5bcda069bad9439e9187a3259d594115183ee939835c812e94aa4c4",
+    "attempt_2_report": "outputs/f4_a1a_raw_success_collection/F4_A1A_REPORT.json",
+    "attempt_2_report_sha256": "d06924faaea48c2f88e5ec698a1ea175ae5ebd4de86e96910f282d7d075bc07e"
+  },
+  "archive_operation": {
+    "source": "outputs/f4_a1a_raw_success_collection",
+    "destination": "outputs/f4_a1a_raw_success_collection_attempt_2_pipeline_blocked",
+    "operation": "same-filesystem atomic rename",
+    "overwrite": false,
+    "deletion": false
+  },
+  "attempt_3_output": "outputs/f4_a1a_raw_success_collection",
+  "formal_commands_after_authorization": [
+    "CUDA_VISIBLE_DEVICES= C3G_DEVICE=cpu OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MUJOCO_GL=glx PYOPENGL_PLATFORM=glx LIBGL_ALWAYS_SOFTWARE=1 MESA_LOADER_DRIVER_OVERRIDE=llvmpipe xvfb-run -a /home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f4_a1a_raw_success_collection_attempt_3.py",
+    "CUDA_VISIBLE_DEVICES= C3G_DEVICE=cpu OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MUJOCO_GL=glx PYOPENGL_PLATFORM=glx LIBGL_ALWAYS_SOFTWARE=1 MESA_LOADER_DRIVER_OVERRIDE=llvmpipe xvfb-run -a /home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/validate_f4_a1a_raw_success_collection.py"
+  ],
+  "exact_formal_collection_command": "CUDA_VISIBLE_DEVICES= C3G_DEVICE=cpu OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MUJOCO_GL=glx PYOPENGL_PLATFORM=glx LIBGL_ALWAYS_SOFTWARE=1 MESA_LOADER_DRIVER_OVERRIDE=llvmpipe xvfb-run -a /home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f4_a1a_raw_success_collection_attempt_3.py",
+  "exact_formal_validation_command": "CUDA_VISIBLE_DEVICES= C3G_DEVICE=cpu OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MUJOCO_GL=glx PYOPENGL_PLATFORM=glx LIBGL_ALWAYS_SOFTWARE=1 MESA_LOADER_DRIVER_OVERRIDE=llvmpipe xvfb-run -a /home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/validate_f4_a1a_raw_success_collection.py",
+  "source_sha256": {
+    "c3g/experiments/f4_a1a_recovery_attempt_3.py": "0214da414a927272522ac55393fca27900f33cf6aa4bea5054cfa0ce62970271",
+    "scripts/run_f4_a1a_raw_success_collection_attempt_3.py": "8400c271c003d9f8fdfda932eed07b59e9adb2a08796e4756167127d98f86ee8"
+  },
+  "execution_order": [[0, 0], [0, 1], [0, 2], [4, 0], [4, 1], [4, 2]],
+  "prior_rollouts_reused": 0,
+  "candidate_branches": 0,
+  "f4_a2_branches": 0,
+  "critic_training_runs": 0
+}

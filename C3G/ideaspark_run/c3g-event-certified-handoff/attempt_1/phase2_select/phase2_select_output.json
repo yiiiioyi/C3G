@@ -1,0 +1,28 @@
+{
+  "selected_gaps": [
+    {
+      "gap": "No reviewed method jointly provides: (1) a semantic contract proving that every declared recovery option is executable and behaviorally distinct, (2) an observable physical-event termination rule for handoff to a frozen policy, (3) safe abstention when the certificate is unsupported, and (4) a falsifiable harm/coverage guarantee without tuning on the evaluated candidate outcomes.",
+      "chosen_pattern_id": "structural_prior_encoding",
+      "anchor_alternates": [],
+      "companion_pattern": "architectural_operator_substitution",
+      "companion_rationale": "structural_prior_encoding yields the named intermediate object O: an executable event-contract graph whose nodes bind candidate semantics to controller code paths and whose edges carry observable completion predicates; architectural_operator_substitution replaces the fixed 0.50 prefix operator with a certificate-and-abstention handoff operator over O, yielding the runnable method demanded by the anchor.",
+      "selection_rationale": "This is the sole Phase 1 gap and is load-bearing because it directly joins the observed semantic-execution mismatch to the unprincipled fixed handoff while preserving the frozen downstream policy. Encoding candidate identity and event transitions as graph invariants closes the semantic-contract portion by construction, and the chained handoff substitution consumes that contract to produce an auditable event-triggered recovery interface rather than regressing to a learned supervisor, reward-trained switch, or generic running-average trigger."
+    }
+  ],
+  "coherence_thread_type": "n_a",
+  "deliverable_coverage": "method — anchor gap → structural_prior_encoding constructs the executable event-contract graph, and companion architectural_operator_substitution turns it into a runnable event-certified handoff with abstention.",
+  "composition_note": "",
+  "pattern_saturation": {
+    "structural_prior_encoding": {
+      "share": 0.4,
+      "saturation_band": "mid_frequency",
+      "selection_note": ""
+    },
+    "architectural_operator_substitution": {
+      "share": 0.0667,
+      "saturation_band": "untested",
+      "selection_note": "untested lane — differentiation_from_lit must substantively defend the choice"
+    }
+  },
+  "deferred_gaps": []
+}

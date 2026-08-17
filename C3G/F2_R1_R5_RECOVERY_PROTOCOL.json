@@ -1,0 +1,66 @@
+{
+  "schema_version": "c3g_f2_r1_r5_recovery_protocol_v1",
+  "status": "F2_R1_T5_PROTOCOL_LOCKED_NOT_EXECUTED",
+  "created_at_utc": "2026-07-15T11:45:00+00:00",
+  "device": "cpu",
+  "initial_git_head": "f9ee7dd1ee688e525c65eb92bc0b00c81d1c499a",
+  "config_path": "configs/f2_r1_t5_deterministic_revalidation_recovery_v1.json",
+  "config_sha256": "5ffd0fefb5fd6ee0a30007812495cea68a84e49af186c333a32ef41266d9562b",
+  "source_sha256": {
+    "c3g/experiments/position_base_screen.py": "a24f6835e07b04ab2782b01170346880a0798c14c7dabff530bf35c74f26dfea",
+    "c3g/experiments/r5_locked_input_recovery.py": "264c4f4a3d6c0149a528bc9fe12a0c519380947b023e0ded06bd9e45aac50b8a",
+    "c3g/experiments/termination_revalidation.py": "152fda8067f455fcde01455120adc9fe9ac194ecdde214257782fbf72f9ea0b9",
+    "c3g/sim/libero.py": "a4cc99f20cc875f5aee709206bbf8e86907141bed41f74e2d0624a6175aa3066",
+    "scripts/run_f2_r1_r5_deterministic_revalidation.py": "70effec9ab6d89c5c5ea78b83f1d64830fec908bac9254e2e739c1715898de26",
+    "scripts/validate_f2_r1_r5_recovery_output.py": "c9855656cb8c74f7917f4af1c335bbc7e8d18767f3eb3248a77ef02d767a0229"
+  },
+  "locked_inputs": {
+    "authority_path": "POSITION_TASK_TRANSPLANT_AUDIT.json",
+    "authority_sha256": "9456a2f0fda770bea3aed440ebc9e23e23e117ab1e1233b6571ab50fbcf1f5e9",
+    "authority_status": "POSITION_TASK_TRANSPLANT_COMPATIBLE",
+    "audited_tasks": 20,
+    "canonical_restore_sha256": "2ecf8e5c485ec9974ac7c66f337cf8a5d0b2a8f0f6019057e1be8eebc9a9594c",
+    "policy_contract_sha256": "658bfb5c407c9c70a07c7a8bfc365bdea2e757719615cab8d50f00a8e5b7707a",
+    "termination_root_cause_sha256": "451e5417bd3f946d05ecabf28613b2ed6f0bddcd34b7bb25fd4d06457ef0560b",
+    "service_config_sha256": "9c50f2d5c785cd207ff507dfe979866224fe022b883afa9c9a3879843c41bd0a",
+    "service_pid": 656874,
+    "service_identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+    "patch_commit": "d5778ba5e36fa70318dcfed2f58862907cdd4e77",
+    "acceptance_commit": "aae22501fda9aca1fbd26a8abf7088c94de94e33"
+  },
+  "preserved_failure": {
+    "failure_commit": "790426b3df69f9e58d6b66fb92ace7004bdee943",
+    "failure_report_sha256": "deb0a0719cdbd1350f00210ba98c22f26380af3a61a3d894ff25f313450c437b",
+    "failure_log_sha256": "091c17b7d734049e618f488806e12980fef553988b877104a9326c4f10cf0563",
+    "evidence_report_sha256": "bc5da302c85e588c553e1d07891a58550b7de725c16ae64cb0920080adf0837e",
+    "archive_marker_sha256": "dc82227f28c44c906316f9ba58c30e721aafc00009adb1a66644a2c6dc95fb3b",
+    "archive_status": "FAILED_PRE_EXECUTION_ARCHIVE"
+  },
+  "scientific_parameters": {
+    "cases": [
+      "libero_spatial_swap/task0/episode0",
+      "libero_spatial_swap/task1/episode0"
+    ],
+    "repeats_per_case": 3,
+    "repeat_bundles": 6,
+    "execution_prefix": 10,
+    "max_steps": 400,
+    "policy_seed": 0,
+    "candidate": false,
+    "selector": false,
+    "critic": false
+  },
+  "recovery": {
+    "reason": "PRE_EXECUTION_LOCKED_INPUT_PATH_MISMATCH",
+    "old_forbidden_path": "POSITION_TASK_TRANSPLANT_REPORT.json",
+    "new_exact_path": "POSITION_TASK_TRANSPLANT_AUDIT.json",
+    "output_dir": "outputs/f2_r1_episode_termination/deterministic_revalidation_recovery_v1",
+    "resume_failed_work": false,
+    "scientific_protocol_changed": false,
+    "termination_semantics_changed": false,
+    "only_authority_path_corrected": true
+  },
+  "execution_authorized": true,
+  "r1_t6_authorized": false,
+  "r1_t6_started": false
+}

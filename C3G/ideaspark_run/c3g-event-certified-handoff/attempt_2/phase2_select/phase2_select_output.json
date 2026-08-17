@@ -1,0 +1,28 @@
+{
+  "selected_gaps": [
+    {
+      "gap": "No reviewed method jointly provides: (1) a semantic contract proving that every declared recovery option is executable and behaviorally distinct, (2) an observable physical-event termination rule for handoff to a frozen policy, (3) safe abstention when the certificate is unsupported, and (4) a falsifiable harm/coverage guarantee without tuning on the evaluated candidate outcomes.",
+      "chosen_pattern_id": "reframe_as_solvable_object",
+      "anchor_alternates": [],
+      "companion_pattern": "controlled_diagnostic_design",
+      "companion_rationale": "reframe_as_solvable_object turns candidate choice into the named intermediate object O: paired candidate-specific rescue and regression potential-outcome scores relative to fixed Candidate 2; controlled_diagnostic_design supplies matched perturbation replays and a prospective split that identify and test O without using outcomes from the evaluated episodes, yielding the empirical method artifact the anchor demands.",
+      "selection_rationale": "This sole Phase 1 gap remains the anchor because the S4 result localizes the bottleneck: fixed Candidate 2 succeeds on 43/54 episodes, a phase-only selector reaches 44/54 with one rescue, yet the Candidate-{1,2,5} opportunity reaches 52/54 and the oracle 54/54, so candidate-specific rescue information—not graph wiring or a larger formal suite—is load-bearing. Reframing selection as asymmetric estimation of rescue and regression relative to Candidate 2 directly confronts phase insufficiency, while the matched-pair companion makes the estimand identifiable on held-out interventions and explicitly treats K_eff=7 as measured evidence rather than a structural guarantee."
+    }
+  ],
+  "coherence_thread_type": "n_a",
+  "deliverable_coverage": "method — anchor gap → reframe_as_solvable_object yields the runnable rescue-veto selector, while companion controlled_diagnostic_design supplies its matched-pair identification and outcome-blind prospective validation.",
+  "composition_note": "",
+  "pattern_saturation": {
+    "reframe_as_solvable_object": {
+      "share": 0.1333,
+      "saturation_band": "mid_frequency",
+      "selection_note": ""
+    },
+    "controlled_diagnostic_design": {
+      "share": 0.2667,
+      "saturation_band": "mid_frequency",
+      "selection_note": ""
+    }
+  },
+  "deferred_gaps": []
+}

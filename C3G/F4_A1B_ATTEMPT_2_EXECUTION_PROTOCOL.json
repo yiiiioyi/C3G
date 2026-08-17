@@ -1,0 +1,61 @@
+{
+  "schema_version": "c3g_f4_a1b_attempt_2_execution_protocol_v1",
+  "task_id": "F4-A1b Calibration Attempt-2",
+  "authorization_attachment_sha256": "1b10fd733706d66ed161223f019627d9b0647a04bf5677f756189d740a7acfe1",
+  "authority_commit_before_attempt": "c8871e39e9b10fda999b8a64abff5bdd6c6824db",
+  "required_ancestry": [
+    "26895d2",
+    "c8871e39e9b10fda999b8a64abff5bdd6c6824db"
+  ],
+  "locked_input_sha256": {
+    "F4_A1A_COMPLETION.json": "307dbedfd282ea8ff5e39bdde3ea941dff99134ca77f4b2397342f1583c9f1ee",
+    "outputs/f4_a1a_raw_success_collection/F4_A1A_REPORT.json": "60b2937c7f6c781a5341b806dc5bfd0e120d41ba67b6948b52d92d5e46f13473",
+    "outputs/f4_a1a_raw_success_collection/F4_A1A_INDEPENDENT_VALIDATION.json": "9871d70c78642e9afd648de0ad4b6467e97c9c38bfbb132e7d41c485de4212ef",
+    "outputs/f4_a1a_raw_success_collection/F4_A1A_MANIFEST.json": "9e074663e2aa7a9ad31353c96a7fa1930984e7a8aa703b2466facdcbe1dacbc0",
+    "outputs/f4_a1b_r0_protocol_completion/F4_A1B_R0_REPORT.json": "b09e1f2d346f33c9dfba9f4ccf545bc9d2adc63173fb04b76a00844256c7ce4d",
+    "outputs/f4_a1b_r0_protocol_completion/F4_A1B_R0_INDEPENDENT_VALIDATION.json": "3eb5e2c8f08601cc3e480d7148ff6d6d222862f7724dbcf5a10067382edfa562",
+    "outputs/f4_a1b_r0_protocol_completion/F4_A1B_R0_MANIFEST.json": "0c291de3cfc55661cacaea7746ef6b00ba6c5d8b7280eaf4dee56cb0742bd033"
+  },
+  "locked_source_sha256": {
+    "c3g/experiments/f4_a1b_attempt_2.py": "5e424c985219b213e3ee422be92acdb56812d65360a224f273bc92d297d301b3",
+    "scripts/run_f4_a1b_attempt_2_independent_validation.py": "fbbcccf2a3722c1f750addb48be550eaba0a384a617cda1a172869541e01527c",
+    "tests/test_f4_a1b_attempt_2.py": "f50728fa1faae3337723177ae5361589993cdf34b0d893cd1c6c6afb6a918ed9"
+  },
+  "formal_commands": [
+    "/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m pytest -q tests/test_f4_a1b_attempt_2.py",
+    "/home/yixiuhong/.conda/envs/pi0lerobot/bin/python -m c3g.experiments.f4_a1b_attempt_2",
+    "/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f4_a1b_attempt_2_independent_validation.py"
+  ],
+  "numeric_decode_allowlist": [
+    "outputs/f4_a1a_raw_success_collection/rollouts/row-00/repeat-0/step_object_rows.jsonl",
+    "outputs/f4_a1a_raw_success_collection/rollouts/row-04/repeat-0/step_object_rows.jsonl"
+  ],
+  "identity_only_repeats": [
+    "row0/repeat1",
+    "row0/repeat2",
+    "row4/repeat1",
+    "row4/repeat2"
+  ],
+  "preflight_observation_not_a_result": {
+    "row0_frozen_pregrasp_candidate_count": 10,
+    "row0_selected_timestep": 36,
+    "row4_frozen_pregrasp_candidate_count": 0,
+    "row4_nearest_excluded_open_timestep": 35,
+    "formal_required_route_if_reproduced": "F4_A1B_BLOCKED_SOURCE_SKILL_EVENT_UNRESOLVED"
+  },
+  "runtime_zero_contract": {
+    "simulator_resets": 0,
+    "env_step": 0,
+    "provider_requests": 0,
+    "policy_inference": 0,
+    "failure_parent_numerical_rows_read": 0,
+    "candidate_branches": 0,
+    "a1c_templates_built": 0,
+    "f4_a2_branches": 0,
+    "selector_runs": 0,
+    "critic_runs": 0,
+    "formal_heldout_access": 0
+  },
+  "automatic_retry": false,
+  "stop_after_any_final_route": true
+}

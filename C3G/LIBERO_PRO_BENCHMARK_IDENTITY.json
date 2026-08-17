@@ -1,0 +1,25 @@
+{
+  "authorized_primary_suites": [
+    "libero_spatial_swap",
+    "libero_goal_swap"
+  ],
+  "benchmark": "LIBERO-PRO",
+  "code_root": "/home/yixiuhong/c3g_benchmarks/LIBERO-PRO",
+  "critic_training_authorized": false,
+  "data_root": "/home/yixiuhong/c3g_benchmarks/LIBERO-PRO-DATA",
+  "identity_sha256": "0559fc9294068ba34cb0f7635b15ca021e9a34c790e4bbf3dbf40ff06f103727",
+  "isolation_mode": "isolated_benchmark_subprocess_explicit_source_root",
+  "local_policy_loaded": false,
+  "official_code_commit": "eafdb809426b13153aa1e4c42d6601844217dfec",
+  "official_code_repository": "https://github.com/Zxy-MLlab/LIBERO-PRO",
+  "official_code_tree": "afa43e29238aab2e4bca08af028602291012494f",
+  "official_dataset_id": "zhouxueyang/LIBERO-Pro",
+  "official_dataset_revision": "3a33dc4cfbea7ff5eac6764e9c557500972b6259",
+  "perturbation": "Position",
+  "runtime_config_path": "/home/yixiuhong/c3g_benchmarks/LIBERO-PRO-RUNTIME/config.yaml",
+  "runtime_config_sha256": "65ec35eb5f9b996c452fe65012407b5223b28fc09a593933ce1c06a7dcd85932",
+  "schema_version": "c3g_libero_pro_benchmark_identity_v1",
+  "selector_training_authorized": false,
+  "simulation_run": false,
+  "status": "LIBERO_PRO_BENCHMARK_IDENTITY_LOCKED"
+}

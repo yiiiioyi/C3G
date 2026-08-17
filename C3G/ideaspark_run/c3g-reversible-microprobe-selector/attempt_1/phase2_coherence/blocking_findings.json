@@ -1,0 +1,59 @@
+[
+  {
+    "finding": "The neutral approach ray is not executable as a task-object contact producer: it is computed only from the target's nearest point and is neither collision-checked against the scene nor required to encounter the named object first. T5 therefore remains equivalent to the naive free-space mechanism with respect to task-object information on an admissible occluded/cluttered parent.",
+    "severity": "blocking",
+    "why_not_repaired": "Adding collision-aware approach selection or a new contact-acquisition planner changes the producer the idea is built around; abstaining whenever the direct ray is blocked would sidestep the declared out-of-contact obstacle.",
+    "verbatim_step_quote": "2. From the parent tool pose and existing task-object collision geometry, compute d toward the nearest visible/collision surface point; input is parent geometry only, never C1/C6 actions, and output is one neutral approach ray.",
+    "executed_evidence": "Model: tool x=0, target surface x=2, wall x=1, maximum travel 3. Script: `first=min(2.0,1.0); print(first, first==2.0)`. Output: `first_collision_x=1.0`, `first_collision_identity=wall`, `task_object_contact=False`. The naive dither and full mechanism both have no task-object interaction; the latter only adds a nuisance wall trace.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "The procedure consumes synchronized wrench samples without naming or producing an actual wrench channel; no sensor, simulator field, contact-impulse conversion, sampling rate, or synchronization interface is specified. Thus z and H have no executable input even after their arithmetic is typed.",
+    "severity": "blocking",
+    "why_not_repaired": "Choosing or inventing a sensing/estimation interface cannot be inferred from the two allowed inputs and would materially determine the signal and estimand.",
+    "verbatim_step_quote": "3. Execute the bounded force-limited approach along d while streaming synchronized wrench, joint, gripper, object-pose, contact, and displacement samples; output is either first contact at s_on or a no-contact/safety abort that immediately routes to C1.",
+    "executed_evidence": "The dry-run can compute `H=3 N*0.001 m-1 N*0.001 m=0.002 J` only by injecting projected forces 3 N and 1 N that no candidate step produces. Removing those injected values leaves S5 without q(t); this is a producer/consumer failure, not a numeric uncertainty.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "V is not a return certificate: it checks a partial observed vector and omits at least object velocity and latent contact/material state, so V=1 does not establish that the deployment parent is unchanged or that subsequent C1/C6 outcomes are those of the original parent.",
+    "severity": "blocking",
+    "why_not_repaired": "A genuine certificate requires a sufficient Markov-state observation or exact restoration, while the candidate explicitly disallows deployment restore; renaming V would honestly weaken the claim but would not close the selected return-validity gap.",
+    "verbatim_step_quote": "5. Compute z=(s_on,H,K,R) from the trace and V from terminal parent-state residuals; output is either a valid diagnostic record or an abstention that routes to C1.",
+    "executed_evidence": "Set every listed residual within tolerance: joint-position=0.0005<=0.001, joint-velocity=0, object-pose=0.0005<=0.001, gripper error=0, contact set matches. The script outputs `V=1`. Set omitted object velocity to 0.2 m/s; it then outputs `full_parent_return=False`. Hence the same measured certificate accepts a non-returned physical state.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "The 48-parent confirmatory experiment is underpowered for its declared rare advantage event: using the only supplied rate, 3/54, it expects 2.667 rescues, has 6.43% probability of zero positives (making advantage AUPRC undefined) and 49.71% probability of at most two positives, before model fitting or threshold selection.",
+    "severity": "blocking",
+    "why_not_repaired": "Repair requires more fresh parents, a different estimand/design, or a justified event-rate/power calculation; the 48-parent and 144-branch budget is locked in compute_budget and cannot be edited by this gate.",
+    "verbatim_step_quote": "6. For development only, use exact simulator restore to create three independent branches for each of 48 fresh parents: probe-only, C1-to-terminal, and C6-to-terminal; outputs are z,V and the paired outcome oracle, totaling 144 branches.",
+    "executed_evidence": "Exact Binomial model under the candidate's motivating rescue rate p=3/54 with n=48: `E[R]=48*3/54=2.666667`; `P(R=0)=(51/54)^48=0.064338`; `P(R<=1)=0.245998`; `P(R<=2)=0.497117`. With R=0 the positive-class AUPRC is undefined; with R<=2 its variance cannot support the advertised ranking/calibration claims.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "Outcome-blind registration is not executable: the text says the three scores are preregistered but never defines the static, free-space, or z score functions, whether/how they are fitted, the registration timestamp/hash, fixed coverage, threshold selection, or tie handling before fresh outcomes are revealed.",
+    "severity": "blocking",
+    "why_not_repaired": "Selecting the learner, feature map, nested split, coverage, and threshold policy is substantive statistical design; supplying it after seeing this artifact would invent an unchosen method and still would not solve the rare-event limit.",
+    "verbatim_step_quote": "7. Without using the existing 54 outcomes, compare preregistered static-only, free-space-wiggle, and return-certified z scores on the fresh parents using advantage AUPRC, harmful-switch count at fixed coverage, and abstention coverage; output is the prospective identifiability verdict.",
+    "executed_evidence": "In the formalized dataflow S7 consumes `preregistered scoring and threshold rules`, but S1-S6 produce none. Under all-identical z, every score ties; because neither a fixed coverage value nor tie rule exists, harmful-switch count is not uniquely computable. No numeric dry-run can produce S7's decision without injecting outcome-aware choices.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "The exact 144-branch accounting omits the deliberately pre-contact free-space-wiggle control required by Step 7 and the locked falsification prediction. Three branches per parent exhaust the budget on probe-only, C1, and C6, and no step executes or derives a wiggle record.",
+    "severity": "blocking",
+    "why_not_repaired": "An independent wiggle needs 48 additional branches (192 total); embedding it into the probe branch changes the probe and its return assumptions. The compute budget and falsification experiment are forbidden revision targets.",
+    "verbatim_step_quote": "6. For development only, use exact simulator restore to create three independent branches for each of 48 fresh parents: probe-only, C1-to-terminal, and C6-to-terminal; outputs are z,V and the paired outcome oracle, totaling 144 branches.",
+    "executed_evidence": "Script arithmetic: declared branches=`48*3=144`. A separately restored physical free-space-wiggle control requires `48*(probe+C1+C6+wiggle)=48*4=192`; output `branch_shortfall=48`. Interpreting the straight pre-contact approach samples as a wiggle does not help: a monotone approach is not the candidate's stated in-place wiggle, and no such action appears in Steps 1-6.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "The same 48 parents are used first to decide whether the prospective gate passes and then to fit the score that Step 8 immediately deploys. This cohort can establish, at best, outcome-blind feasibility with out-of-fold predictions; it supplies no independent post-fit evidence for deployment.",
+    "severity": "blocking",
+    "why_not_repaired": "A post-fit locked model requires a new untouched deployment-validation cohort and power allocation, which changes the experiment and exceeds the locked branch budget.",
+    "verbatim_step_quote": "8. If and only if the prospective gate passes, fit a simple leave-one-parent-out calibrated score on fresh pilot records and deploy it behind V and a harm-risk threshold; otherwise publish the diagnostic failure and always choose C1.",
+    "executed_evidence": "Let gate parents and fit parents both be `{0,...,47}` as Step 8 states. The script outputs `gate_fit_overlap=48` and `independent_postfit_parents=0`. LOPO gives out-of-fold feasibility estimates on those 48; fitting the final score on all 48 leaves zero untouched cases to justify deployment.",
+    "reading_dependence": "reading_robust"
+  }
+]
+

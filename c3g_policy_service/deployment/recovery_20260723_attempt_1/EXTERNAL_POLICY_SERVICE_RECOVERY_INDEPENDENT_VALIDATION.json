@@ -1,0 +1,86 @@
+{
+  "action_hashes": {
+    "environment_action_bytes_sha256": "cd47897ebc08310b8600559509cce7d14eb45b2ea6aa6d66ac0ad79d3e3217dd",
+    "environment_action_hash": "0010da3cf3bf211956eecaafc8addc8e0390ea335fed2a8981ec2effc2ed1dee",
+    "postprocessed_action_bytes_sha256": "df9325b9fb45ca50b3a40f66d48388b80b45c1989eee943820f5ac06476e55c9",
+    "postprocessed_action_hash": "f4b3f6b4280f1bd2bb8864411e4482805f8815f02466f3723137b304d154dae9",
+    "raw_action_bytes_sha256": "f432c9ee3a66352feca9d58eeabf01dfbbaf49c387bd635ba2c132f0f6230332",
+    "raw_action_hash": "1957db519941949af28b4a55bca92c22b8b73d536a888ea0a55a0cf50eefc03e",
+    "response_identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64"
+  },
+  "action_request_count": 3,
+  "checks": {
+    "all_dtype_float64": true,
+    "all_finite": true,
+    "all_hashes_exact_across_repeats": true,
+    "all_http_200": true,
+    "all_shape_50x7": true,
+    "authority_documents_exact": true,
+    "authority_hashes_exact": true,
+    "c3g_prefix_state_preserved": true,
+    "environment_range_and_transform_exact": true,
+    "exactly_three_repeats_in_artifact": true,
+    "exactly_three_requests_in_versioned_log": true,
+    "health_contract_exact": true,
+    "live_identity_exact": true,
+    "live_identity_mismatches_empty": true,
+    "live_identity_missing_fields_empty": true,
+    "one_exact_listener": true,
+    "one_exact_service_process": true,
+    "process_command_exact": true,
+    "registered_contract_exact": true,
+    "registered_endpoint_exact": true,
+    "repository_head_exact": true,
+    "root_cause_classified_process_absent": true,
+    "tracked_worktree_clean": true,
+    "zero_prohibited_operations": true
+  },
+  "expected_hashes": {
+    "authority": "d9940a95a40020d59d95653b4076eba6cb639f42a1894057d738eee674816dc1",
+    "c3g_policy_service.py": "8bbf99e5f8820be01f4861008f01ba6d69e6fc555b1fb02479ec3c4626f4c971",
+    "checkpoint_config": "ed85256aba86b2fb7d7bf5b790364e9d250f09a91403fc79a9118990ff61a917",
+    "checkpoint_model": "279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c",
+    "checkpoint_train_config": "57c3b961f305f791e093b6d507ba5e9691a2274668ce349d741083b34ef8e784",
+    "deployment_authority": "d9940a95a40020d59d95653b4076eba6cb639f42a1894057d738eee674816dc1",
+    "identity_raw": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+    "runtime_config": "7f1cda2d4ee163798e5404d63c3d693a78bb058b9d911326e7ef9fe74302b7a3",
+    "server.py": "621ccd5cd3fd8e93db9abfc4febb35e726bfa8f58268e46c24d2153c15105d1d"
+  },
+  "health_schema_note": "Frozen server.py represents healthy=true semantically as status='healthy'; the immutable protocol was not modified.",
+  "listener_lines": [
+    "LISTEN 0      5          127.0.0.1:8765      0.0.0.0:*    users:((\"python\",pid=3428507,fd=68))"
+  ],
+  "matching_service_processes": [
+    3428507
+  ],
+  "pass": true,
+  "prohibited_counts": {
+    "automatic_retry": 0,
+    "calibration": 0,
+    "candidate": 0,
+    "critic": 0,
+    "locked": 0,
+    "m4_branches": 0,
+    "selector": 0,
+    "simulator_or_env_step": 0
+  },
+  "recomputed_hashes": {
+    "action_validation": "0ccd7cecdb086029b870b8feeff424e6ed0fe4910083a0fc166c330820953523",
+    "authority": "d9940a95a40020d59d95653b4076eba6cb639f42a1894057d738eee674816dc1",
+    "c3g_policy_service.py": "8bbf99e5f8820be01f4861008f01ba6d69e6fc555b1fb02479ec3c4626f4c971",
+    "checkpoint_config": "ed85256aba86b2fb7d7bf5b790364e9d250f09a91403fc79a9118990ff61a917",
+    "checkpoint_model": "279e884fbdae0f3b5d26d42b50fd26531d3d2b3b5c4140444d680b9b135d087c",
+    "checkpoint_train_config": "57c3b961f305f791e093b6d507ba5e9691a2274668ce349d741083b34ef8e784",
+    "deployment_authority": "d9940a95a40020d59d95653b4076eba6cb639f42a1894057d738eee674816dc1",
+    "health_raw": "dc1418cc84268335465b98230c76be145d0ebd8d7fbf7aa089911188dcaa8b2b",
+    "identity_raw": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+    "runtime_config": "7f1cda2d4ee163798e5404d63c3d693a78bb058b9d911326e7ef9fe74302b7a3",
+    "server.py": "621ccd5cd3fd8e93db9abfc4febb35e726bfa8f58268e46c24d2153c15105d1d"
+  },
+  "root_cause": "SERVICE_PROCESS_ABSENT",
+  "route": "EXTERNAL_POLICY_SERVICE_RECOVERY_PASS",
+  "schema_version": "c3g_external_policy_service_recovery_validation_v1",
+  "service_pid": 3428507,
+  "validated_at": "2026-07-23T14:47:45+08:00",
+  "validator": "versioned_read_only_independent_validator"
+}

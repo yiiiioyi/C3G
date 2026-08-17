@@ -1,0 +1,43 @@
+{
+  "schema_version": "c3g_f4_a1a_validation_recovery_protocol_v1",
+  "task_id": "F4-A1a independent validation",
+  "attempt_index": 4,
+  "status": "F4_A1A_INDEPENDENT_VALIDATION_RECOVERY_ATTEMPT_4_PASS",
+  "recovery_authorized": false,
+  "authorization_text": "授权执行 F4-A1a independent validation recovery attempt-4。",
+  "authorization_recorded_at": "2026-07-18T14:46:00+08:00",
+  "automatic_retry": false,
+  "required_explicit_authorization": "授权执行 F4-A1a independent validation recovery attempt-4。",
+  "scope": "validator-only; reuse the six complete immutable attempt-3 rollout bundles; no simulator or provider",
+  "authority": {
+    "collector_report_sha256": "60b2937c7f6c781a5341b806dc5bfd0e120d41ba67b6948b52d92d5e46f13473",
+    "validation_failure_sha256": "af6b93094943a4c2406e158a880f5744851300a7f707dcaa2d19e0821d52fd2e",
+    "manifest_sha256": "10a0dda6aef916ecaf793eaf22b51de8d51b3a716eb6c39a3bcd7c3d001642e9",
+    "tracked_failure_sha256": "b79ae27496e1cc665d31941bf89dbf16cb8b40313667f8c57c5c10599868a577"
+  },
+  "failure_archive": "outputs/f4_a1a_raw_success_collection/validation_failures/attempt-3",
+  "source_sha256": {
+    "c3g/experiments/f4_a1a_validation.py": "d3089c8d1d28b2403931b2fd62417255919b743eecd1b886be0185095262396d",
+    "c3g/experiments/f4_a1a_validation_recovery.py": "067787ff77f808c15f725d65fc19e70c00da3b4cf2ab093c5a7cbbeb108d600c",
+    "scripts/run_f4_a1a_independent_validation_recovery_attempt_4.py": "b14f1d6ddf9ade2c30f356a8992697fded94eda4d4a544251937644007a656ab"
+  },
+  "exact_command_after_authorization": "/home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f4_a1a_independent_validation_recovery_attempt_4.py",
+  "simulator_resets": 0,
+  "provider_inference_requests": 0,
+  "candidate_branches": 0,
+  "f4_a2_branches": 0,
+  "critic_training_runs": 0,
+  "attempt_4_result": {
+    "status": "F4_A1A_INDEPENDENT_VALIDATION_PASS",
+    "checks_passed": 101,
+    "checks_total": 101,
+    "step_rows_recomputed": 1194,
+    "decision_rows_recomputed": 123,
+    "collector_aggregation_imported": false,
+    "simulator_resets": 0,
+    "provider_inference_requests": 0,
+    "automatic_retry_performed": false,
+    "final_route": "F4_A1A_RAW_SUCCESS_COLLECTION_PASS",
+    "next_status": "F4_A1B_THRESHOLD_CALIBRATION_AUTHORIZED_NOT_RUN"
+  }
+}

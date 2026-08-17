@@ -1,0 +1,98 @@
+{
+  "candidate_generation_used": false,
+  "case_count": 2,
+  "case_reports": [
+    {
+      "case": {
+        "case_id": "known_success",
+        "environment_seed": 20260715,
+        "episode_index": 0,
+        "expected_terminal_reason": "SUCCESS",
+        "expected_terminal_success": true,
+        "suite": "libero_spatial_swap",
+        "suite_index": 0,
+        "task_id": 0
+      },
+      "comparison": {
+        "all_exact": true,
+        "field_exact": {
+          "action_sequence_hash": true,
+          "decision_count": true,
+          "final_observation_hash": true,
+          "final_state_closure_hash": true,
+          "post_terminal_step_attempts_zero": true,
+          "provider_calls_after_terminal_zero": true,
+          "provider_request_count": true,
+          "step_count": true,
+          "terminal_success": true,
+          "termination_reason": true
+        },
+        "reference": {
+          "action_sequence_hash": "6d7f73651f6ec3e29e3bbf4893e2b0db82579575f0669150c78d1623583e1d82",
+          "decision_count": 9,
+          "final_observation_hash": "94eadee67c3119ef6a9ceac1adb9c0cad5146e23d7b8f718ad8408465bd65828",
+          "final_state_closure_hash": "561e76160b7b391a2dad66a72db0d42a8e0b9ca08da83649725da642a290a7c5",
+          "provider_request_count": 9,
+          "step_count": 89,
+          "terminal_success": true,
+          "termination_reason": "SUCCESS"
+        }
+      },
+      "expected_outcome_exact": true,
+      "repeat_count": 3
+    },
+    {
+      "case": {
+        "case_id": "recovered_time_limit",
+        "environment_seed": 20260815,
+        "episode_index": 0,
+        "expected_terminal_reason": "TIME_LIMIT",
+        "expected_terminal_success": false,
+        "suite": "libero_spatial_swap",
+        "suite_index": 0,
+        "task_id": 1
+      },
+      "comparison": {
+        "all_exact": true,
+        "field_exact": {
+          "action_sequence_hash": true,
+          "decision_count": true,
+          "final_observation_hash": true,
+          "final_state_closure_hash": true,
+          "post_terminal_step_attempts_zero": true,
+          "provider_calls_after_terminal_zero": true,
+          "provider_request_count": true,
+          "step_count": true,
+          "terminal_success": true,
+          "termination_reason": true
+        },
+        "reference": {
+          "action_sequence_hash": "4bc0ee6748e5cb72ff7e6197ad3fe3670e380a6662466f35cc3527818bd78087",
+          "decision_count": 39,
+          "final_observation_hash": "dbb8e687996125f46a4b391dc005771931271a71e396dac87aa73fcdc5eba6a7",
+          "final_state_closure_hash": "6d7af601897c60db0198e1ed9993337f6658383cfcb13e415717f1b78c76ce8f",
+          "provider_request_count": 39,
+          "step_count": 390,
+          "terminal_success": false,
+          "termination_reason": "TIME_LIMIT"
+        }
+      },
+      "expected_outcome_exact": true,
+      "repeat_count": 3
+    }
+  ],
+  "collector_git_commit": "dc610a0415422442c3f0924c11c9d91235920e11",
+  "created_at_utc": "2026-07-15T11:53:25.564648+00:00",
+  "infrastructure_failure_count": 0,
+  "local_policy_loaded": false,
+  "post_terminal_step_attempts": 0,
+  "provider_calls_after_terminal": 0,
+  "repeat_count": 6,
+  "schema_version": "c3g_f2_r1_deterministic_revalidation_v1",
+  "selector_or_critic_trained": false,
+  "service_identity_drift": false,
+  "service_identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+  "service_started_or_restarted_by_collector": false,
+  "status": "F2_R1_DETERMINISTIC_EPISODE_REVALIDATION_PASS",
+  "task_selection_authorized": false
+}

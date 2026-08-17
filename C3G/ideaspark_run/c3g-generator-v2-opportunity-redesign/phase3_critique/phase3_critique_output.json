@@ -1,0 +1,102 @@
+{
+  "gap_closure_reject_check": {
+    "entries": [
+      {
+        "gap": "The retrieved leaves do not jointly account for interface executability, behavioral non-equivalence, and limited-sample complementarity as properties of the same candidate portfolio, so satisfying one can silently destroy another under a fixed branch budget — stakes: researchers can report diverse but unusable portfolios or executable but redundant ones, wasting scarce fresh rollouts and obscuring which failure prevents deployment.",
+        "main_pattern": "assumption_audit_and_pivot",
+        "sub_pattern": "C01 (Audit and Pivot an Assumption)",
+        "tactical_failure_mode_quoted": "The recurring failure is a successful relocation that is demonstrated but not adversarially closed: the paper shows its new-locus attack or defense beats a fixed, non-adaptive baseline, yet never stress-tests against an informed adversary who also operates at the new locus, so stealthiness, evasion, or robustness claims are asserted rather than proven. A fourth is offering only a demonstration with no mechanistic account of why the locus carries the signal, which reads as a stacked pipeline of off-the-shelf parts.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "Claiming a relocated signal is 'stealthier' or 'harder to remove' without defeating an adaptive defender who searches the same new locus leaves the central claim unverified.",
+            "candidate_match": "no",
+            "reasoning": "The candidate makes no stealthiness, removal-resistance, attacker, or adaptive-defender claim."
+          },
+          {
+            "lesson_quoted": "Relocating to a locus already exploited by published work — normalization statistics, activation-similarity losses, semantic concept triggers — collapses the novelty boundary unless the difference is made explicit and measured.",
+            "candidate_match": "no",
+            "reasoning": "Neither lit_table nor collision_hits contains a prior using the same matched phase-permutation and tolerance-quantized consumer-trace construction."
+          },
+          {
+            "lesson_quoted": "A defense whose relocation silently depends on a clean reference model or a known anomaly distribution reintroduces precisely the strong assumption the move was supposed to eliminate.",
+            "candidate_match": "no",
+            "reasoning": "The candidate is not a defense and invokes neither a clean reference model nor a known anomaly distribution."
+          },
+          {
+            "lesson_quoted": "Demonstrating the new locus only on fixed, non-adaptive or outdated baselines while omitting any account of why it works reads as a stacked pipeline of existing components rather than a principled shift.",
+            "candidate_match": "yes",
+            "reasoning": "The mechanism relocates identity from arm labels to consumer traces but offers no structural account for why same-multiset phase assignment should control recovery opportunity; the only proposed evidence is the fixed a-versus-d pilot, which cannot execute under its own gates."
+          },
+          {
+            "lesson_quoted": "Wiring off-the-shelf generators or tools into a new attack setting without a structural reason for the locus change gets judged as engineering integration, not insight.",
+            "candidate_match": "borderline",
+            "reasoning": "This is not an attack setting, but the candidate chiefly assembles existing EQCRG operators, compilation, static gates, and trace quantization without deriving why the relocated locus is uniquely faithful."
+          }
+        ],
+        "verdict": "triggered"
+      }
+    ],
+    "verdict": "triggered",
+    "reasoning": "The sole assumption_audit_and_pivot entry triggers the lesson 'Demonstrating the new locus only on fixed, non-adaptive or outdated baselines while omitting any account of why it works reads as a stacked pipeline of existing components rather than a principled shift.' Its claimed locus shift lacks a mechanistic account, and the fixed comparison is additionally non-executable under the candidate's own gates."
+  },
+  "recipe_application_check": {
+    "entries": [
+      {
+        "gap": "The retrieved leaves do not jointly account for interface executability, behavioral non-equivalence, and limited-sample complementarity as properties of the same candidate portfolio, so satisfying one can silently destroy another under a fixed branch budget — stakes: researchers can report diverse but unusable portfolios or executable but redundant ones, wasting scarce fresh rollouts and obscuring which failure prevents deployment.",
+        "sub_pattern": "C01 (Audit and Pivot an Assumption)",
+        "tactical_pattern_quoted": "Across this cluster the audited assumption is always about the representational locus at which a security, detection, provenance, or safety property is presumed to be enforced — and the tactical move is to relocate the attack or defense to a different locus the field treated as irrelevant or invariant. The unifying verbs are 'relocate the signal,' 're-anchor enforcement,' and 'demonstrate exploitability/robustness at the new locus.'",
+        "instantiation_in_core_mechanism": "The mechanism does relocate diversity identity from nominal arm labels to Q(trace), but it does not build an attack or defense at that locus or supply the card's required mechanistic robustness/exploitability account; instead it generates fixed operator permutations and evaluates them post hoc, so it instantiates the parent audit idea while bypassing C01's distinctive security/safety locus intervention.",
+        "verdict": "bypassed"
+      }
+    ],
+    "verdict": "bypassed",
+    "reasoning": "The C01 entry performs a post-hoc identity relocation but not the cluster's signature attack/defense relocation with a mechanistic robustness or exploitability argument."
+  },
+  "anti_pattern_check": {
+    "composition_set": [
+      "assumption_audit_and_pivot",
+      "generative_process_redesign"
+    ],
+    "matched_pattern_id": null,
+    "required_mitigation_quoted": null,
+    "mitigation_substantively_delivered": "n/a",
+    "reasoning": "The composition contains no heterogeneous_decomposition component and matches none of the three documented reject-favored pairs."
+  },
+  "paper_pointed_threat": {
+    "threat_paper_id": "no_threat_found",
+    "threat_source": "n/a",
+    "threat_channel": null,
+    "subsumption_argument": null,
+    "addressable_via": null,
+    "parametric_family_concern": "Hybrid systems mode-schedule optimization and switched-system trajectory planning; scoop-check vocabulary: 'mode sequence optimization' and 'switched trajectory planning'."
+  },
+  "falsification_structure_check": {
+    "minimal_experiment_named": "yes",
+    "outcome_metric_named": "yes",
+    "load_bearing_variable": "the phase-assignment permutation pi with the operator multiset held fixed",
+    "negative_control_target": "outcome_metric",
+    "verdict": "sound",
+    "reasoning": "The paragraph names the six-parent, eight-arm, three-seed experiment, predicts positive Delta_U and non-lower K_eff/8, and uses the cyclically permuted d_j arms as a control whose target is downstream recovery-success union. Its executability failures are dispositioned separately and do not create a missing falsification-structure field."
+  },
+  "blocking_findings_disposition": [
+    {
+      "finding_ref": "The registered continuity gate deterministically rejects every one of the eight fixed permutation arms",
+      "status": "upheld",
+      "basis": "The quoted comparator is the maximum adjacent rotation change of unspliced compilations; those compilations repeat one fixed rotation and therefore yield a zero envelope, while each mixed word contains a measured five-degree transition, so 0/8 admission follows without an arithmetic or modeling mismatch."
+    },
+    {
+      "finding_ref": "The six claimed fresh B2-disjoint parents are not an executable registry or snapshot plan",
+      "status": "upheld",
+      "basis": "The candidate names LIBERO_GOAL tuples and restore hashes but the specified repository identity authorizes different suite identifiers and contains none of those parent artifacts; an empty intersection against unmaterialized parents does not establish B2 disjointness."
+    },
+    {
+      "finding_ref": "The purported zero-rollout 48-cell feasibility gate has no legal producer in the current interface",
+      "status": "upheld",
+      "basis": "The candidate requires IK, swept-link collision, and unclipped full-prefix bounds, while the inspected interface exposes no IK or swept-collision callable and computes later commands from closed-loop poses with internal clipping; producing these certificates requires new machinery that defines a different admission mechanism."
+    }
+  ],
+  "verdict": "abandon",
+  "verdict_layer": "hard_floor",
+  "verdict_rationale": "The hard floor fires because gap_closure_reject_check.entries[0].reject_lessons_evaluated[3] matches 'Demonstrating the new locus only on fixed, non-adaptive or outdated baselines while omitting any account of why it works reads as a stacked pipeline of existing components rather than a principled shift,' and recipe_application_check.entries[0].verdict is bypassed. Independently, all three executed blockers are upheld: the declared gates admit 0/8 words, the fresh parent population is unmaterialized, and the zero-rollout feasibility certificate lacks interface producers; each requires redesigning what the generator is, so advance or field-level revision is forbidden.",
+  "revision_targets": []
+}

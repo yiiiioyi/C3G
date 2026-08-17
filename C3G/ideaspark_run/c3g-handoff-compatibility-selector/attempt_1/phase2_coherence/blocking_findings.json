@@ -1,0 +1,18 @@
+[
+  {
+    "finding": "OBSTACLE HOLE: on the canonical deployment domain the antisymmetric selector is operationally equivalent to the independently constructed fixed-order naive selector, so the extra swap machinery does not confront the claimed missing-orbit obstacle.",
+    "severity": "blocking",
+    "why_not_repaired": "The declared branch (i) says missing swapped-orbit coverage is the reason the mechanism exists. Making the extra machinery change canonical decisions for a defensible reason would require a new restriction, data intervention, or objective and would redesign the idea.",
+    "verbatim_step_quote": "The naive runnable baseline concatenates the parent embedding, C1 output, and C6 output in their canonical slots and trains an otherwise matched MLP to predict d_j. Branch (i): it silently assumes the ten discordant development parents cover enough slot-specific configurations to learn how the contrast must transform under candidate exchange, which is false because only one canonical ordering is logged; our exact q-q_swapped operator confronts that missing orbit coverage rather than adding a post-hoc feature.",
+    "executed_evidence": "Use 54 rows with 3 rescues h=+1, 7 harms h=-1, 44 ties h=0, and both candidate tensors [0]. With lambda=1, minimizing 10 softplus(-alpha)+alpha^2 gives alpha=1.177505264. The full permitted submodel q(h,c,d)=alpha*h*s(c)/2 yields m(C6,C1)=alpha*h. The independently constructed canonical fixed-order MLP f(h,a1,a6)=alpha*h yields exactly the same margin and decision on all 54 rows: R=3,H=0,R-H=3, margin divergence 0, decision divergence 0. The reverse pass merely yields -alpha*h and is never needed for canonical deployment.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "OBSTACLE HOLE: candidate identifiers permit context-plus-identity or identity-only shortcuts that satisfy exact antisymmetry, and the blind permutation diagnostic can strongly accept while both candidate output records are unused; therefore it does not directly test the claimed parent-and-both-candidates mechanism.",
+    "severity": "blocking",
+    "why_not_repaired": "Preventing or diagnosing this shortcut requires changing the model restrictions or adding candidate-record interventions/ablations. That changes the load-bearing mechanism or falsification design and cannot be supplied as a wording repair; falsification_prediction is also a forbidden patch target.",
+    "verbatim_step_quote": "8. Permute the already computed margin m_theta across blind parents 10,000 times without refitting, re-run the same downstream decisions, and output the null distribution of R-H; this breaks parent-margin compatibility while preserving the observed margin distribution and tests whether the margin, rather than its mere scale, carries the selection effect.",
+    "executed_evidence": "Set both candidate output vectors to [0]. Let q_alpha(h,c,d)=alpha*h*s(c)/2 with s(C6)=+1,s(C1)=-1, a width-16-network subfunction enabled by the candidate ID. Then m_61=alpha*h and m_16=-alpha*h exactly although outputs are unused. On 120 blind rows with 60 rescues h=+1 and 60 harms h=-1, observed R-H=60. In 10,000 seeded margin permutations, mean=-0.0028, sd=5.510571, 95th percentile=10, and empirical P(null>=60)=0, so the proposed diagnostic accepts. Separately, an identity-only m=b fit to 3 rescues,7 harms,44 ties has b=-0.021621644 and swap sum exactly 0, confirming antisymmetry itself does not remove the shortcut.",
+    "reading_dependence": "reading_robust"
+  }
+]

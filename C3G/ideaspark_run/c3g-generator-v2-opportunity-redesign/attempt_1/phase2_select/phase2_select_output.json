@@ -1,0 +1,41 @@
+{
+  "selected_gaps": [
+    {
+      "gap": "The retrieved leaves do not jointly account for interface executability, behavioral non-equivalence, and limited-sample complementarity as properties of the same candidate portfolio, so satisfying one can silently destroy another under a fixed branch budget — stakes: researchers can report diverse but unusable portfolios or executable but redundant ones, wasting scarce fresh rollouts and obscuring which failure prevents deployment.",
+      "chosen_pattern_id": "generative_process_redesign",
+      "anchor_alternates": [],
+      "companion_pattern": "structural_prior_encoding",
+      "companion_rationale": "Liberating the generator's inherited scalar-offset alphabet yields an event-and-contact contract graph O; structural_prior_encoding then compiles O against the task contract, registered scene geometry, and runtime interface into statically witnessable recovery programs and a canonical pre-execution quotient.",
+      "selection_rationale": "This is the most load-bearing method gap because it requires one generator to coordinate executability, non-equivalence, and bounded opportunity breadth rather than adding a selector over nominal/depth/yaw/lateral EQCRG arms. The generative-process move replaces scalar pose variants with event/contact-topology variants, and its structural companion admits and quotients candidates using contract, geometry, and runtime evidence only; no prior or fresh candidate outcome is available before the generated portfolio is frozen."
+    }
+  ],
+  "coherence_thread_type": "n_a",
+  "deliverable_coverage": "method — generative_process_redesign supplies the runnable event-graph recovery generator, and companion structural_prior_encoding compiles and canonically quotients its outputs using contract, geometry, and runtime-interface witnesses.",
+  "composition_note": "",
+  "pattern_saturation": {
+    "generative_process_redesign": {
+      "share": 0.4,
+      "saturation_band": "mid_frequency",
+      "selection_note": ""
+    },
+    "structural_prior_encoding": {
+      "share": 0.6,
+      "saturation_band": "saturated",
+      "selection_note": "saturated lane — differentiation_from_lit must substantively defend the choice"
+    }
+  },
+  "deferred_gaps": [
+    {
+      "gap": "Across the retrieved frontier, a nominally large recovery set can have a much smaller effective size because multiple task, pose, contact, or descriptor specifications become infeasible or collapse to the same behavior when interpreted by the frozen controller; no retrieved leaf establishes the number of distinct executable behaviors available before outcomes may be used — stakes: practitioners can spend most of a 144-branch pilot repeatedly executing one behavior under different names, while scientific comparisons can mistake syntactic variety for recovery coverage.",
+      "reason": "fails removal test — the anchor's canonical contract-graph quotient and post-freeze realized-trace accounting already make nominal-versus-effective size verifiable"
+    },
+    {
+      "gap": "When candidate outcomes are hidden from the generator, pairwise difference in the generator's representation does not establish portfolio-level complementarity over the downstream policy's unknown failure modes; no retrieved leaf shows that the surviving candidates create nonredundant opportunities for a safety-aware selector rather than interchangeable risks — stakes: a selector may appear conservative while having no genuinely different fallback, and conclusions about safe recovery can fail to transfer whenever the frozen policy maps candidate descriptions differently.",
+      "reason": "future work — the capped pilot can falsify structural opportunity diversity but cannot establish safety-aware utility over unknown failure modes"
+    },
+    {
+      "gap": "No retrieved leaf tests whether nominal task, descriptor, grasp, or contact identity is a valid proxy for behavioral identity after an immutable controller and runtime consume the candidate — stakes: the field's diversity and coverage claims can rest on an unexamined proxy, invalidating comparisons across generators and blocking principled definitions of effective recovery-set size.",
+      "reason": "fails removal test — the anchor directly contrasts its pre-execution contract quotient with the post-freeze realized-trace quotient, so a separate diagnostic leg is unnecessary"
+    }
+  ]
+}

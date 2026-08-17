@@ -1,0 +1,24 @@
+{
+  "schema_version": "c3g_f2_r1_r5_failure_evidence_lock_v1",
+  "device": "cpu",
+  "failure_report": "F2_R1_T5_DETERMINISTIC_REVALIDATION_FAILURE.json",
+  "failure_report_sha256": "deb0a0719cdbd1350f00210ba98c22f26380af3a61a3d894ff25f313450c437b",
+  "failure_log": "F2_R1_T5_DETERMINISTIC_REVALIDATION.log",
+  "failure_log_sha256": "091c17b7d734049e618f488806e12980fef553988b877104a9326c4f10cf0563",
+  "failed_work_dir": "outputs/f2_r1_episode_termination/.deterministic_revalidation.work",
+  "failed_work_tree_sha256": "2ac1bc67e3b029eff19390ee1a97e4cf5b6509045b2a73003ddd1bb80f6413f1",
+  "failure_commit": "790426b3df69f9e58d6b66fb92ace7004bdee943",
+  "termination_patch_commit": "d5778ba5e36fa70318dcfed2f58862907cdd4e77",
+  "required_initial_head": "790426b3df69f9e58d6b66fb92ace7004bdee943",
+  "service_config": "configs/external_policy_identity.json",
+  "required_service_pid": 656874,
+  "required_service_identity_sha256": "ad2269205a3ee48f361b9581ea08f56eeef9c502bd30b85241dab22da9b3ee64",
+  "archive_labels": [
+    "FAILED_PRE_EXECUTION_ARCHIVE",
+    "NOT_FOR_TASK_SELECTION",
+    "NOT_FOR_PAPER_RESULT"
+  ],
+  "archive_marker_name": "F2_R1_R5_ARCHIVE_STATUS.json",
+  "output_dir": "outputs/f2_r1_r5_path_recovery/evidence_lock",
+  "root_report": "F2_R1_R5_FAILURE_EVIDENCE_LOCK.json"
+}

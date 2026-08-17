@@ -1,0 +1,144 @@
+{
+  "method_name": "Tangent-Orbit Lifting (TOL)",
+  "abstract_draft": "Frozen vision-language-action policies can fail deterministically: changing decoder seeds produces nominally different action chunks but no candidate that leaves the same physical transition class. Existing recovery systems instead learn recovery options from rollouts (semanticscholar:4c590291dbbefa850d56864639a8fa4d2ada7b8b), convert perturbations into supervised correction data (semanticscholar:8a340822717cb795e448631529d2fefbc588809c), or retrain specialized experts (semanticscholar:256d0ee85480fbece495fa5b67501b7c9eb3ef57). We propose Tangent-Orbit Lifting (TOL), an inference-only construction that queries frozen pi0.5 with same-seed, symmetric, physically structured scene perturbations, aligns the resulting finite-difference action responses back to the clean action frame, and extrapolates their aggregate tangent into a clipped 12-member action orbit. On existing LIBERO-Pro C3G failure seeds, the proposal is falsified unless this orbit achieves strictly positive Base-relative oracle-any task-success rescue, unlike the observed zero for ordinary seed-sampled C3G, and unless rescue increases with task-aligned tangent energy. Permuting the correspondence between perturbation axes and inverse action-coordinate blocks must erase downstream rescue while preserving query count, response norms, clipping, and potentially nominal diversity. A positive result would establish that a frozen policy's conditioning response can contain productive recovery support even when its decoder-seed support does not, enabling recovery without demonstrations, labels, auxiliary supervisors, or weight updates.",
+  "motivation.problem_framing": "The structural problem is not merely insufficient stochastic diversity. On the difficult restored states where C3G fails, repeated decoding can remain inside one tolerance-stable physical transition class, so multiplying seeds does not enlarge the set of task-relevant outcomes. The frozen policy may nevertheless encode a useful local response to counterfactual scene changes through its visual conditioning interface; ordinary sampling never measures or extrapolates that response.\n\nClosest recovery work changes a different part of the system. RecoveryChaining (semanticscholar:4c590291dbbefa850d56864639a8fa4d2ada7b8b) learns local recovery policies, RACER (semanticscholar:8a340822717cb795e448631529d2fefbc588809c) turns perturbation corrections into supervision, MoE-DP (semanticscholar:256d0ee85480fbece495fa5b67501b7c9eb3ef57) retrains phase-specialized experts, and PALM (openalex:W7124117795) learns affordance and progress representations. The unresolved instance is stricter: pi0.5, its weights, and its decoder remain fixed, and the only permissible lever is a small set of physically meaningful counterfactual queries at the same restored state. The question is whether those queries expose a task-aligned action tangent that can lift the executable support beyond the seed-sampled C3G set.",
+  "motivation.why_now": "The gap is timely because recent systems have made the missing ingredients explicit but continue to learn them: MoE-DP (semanticscholar:256d0ee85480fbece495fa5b67501b7c9eb3ef57, 2025-11) specializes generation by phase, PALM (openalex:W7124117795, 2026) learns interaction affordances and progress, TCoT (semanticscholar:3e70433fec5209000598761c3d246acf4d82dc15, 2026) introduces intermediate recovery reasoning, and MIRTH (openalex:W7166870768, 2026-01) develops temporal latent planning. In parallel, frozen pi0.5 and deterministic state restoration in MuJoCo/LIBERO make matched counterfactual policy queries and exact replay available without a new training corpus. That combination permits a controlled test of whether recovery structure already exists in the frozen conditioning response and only needs to be exposed geometrically.",
+  "motivation.why_prior_stopped[0].what_they_did": "RecoveryChaining learned primitive local recovery actions from simulator rollouts and chained them to a terminal nominal controller.",
+  "motivation.why_prior_stopped[0].what_they_did_not_do": "It did not extract and directly execute an H-step recovery direction from paired queries to an unchanged vision-language-action policy.",
+  "motivation.why_prior_stopped[0].structural_reason_they_stopped": "Its formulation treated sparse-reward recovery as a policy-learning and option-handoff problem rather than as hidden executable support in a frozen policy's conditioning response.",
+  "motivation.why_prior_stopped[1].what_they_did": "RACER generated perturbation-induced corrections with rich language and used them as supervised data for a learned failure-recovery policy.",
+  "motivation.why_prior_stopped[1].what_they_did_not_do": "It did not preserve the actor unchanged and convert same-seed symmetric perturbation responses into action chunks executed at inference time.",
+  "motivation.why_prior_stopped[1].structural_reason_they_stopped": "Its perturbations were designed to manufacture training supervision, so it lacked an inference-time finite-difference basis and a measurement of productive frozen-policy support.",
+  "motivation.why_prior_stopped[2].what_they_did": "MoE-DP decomposed long-horizon manipulation into phase-specialized diffusion-policy experts with a learned router for disturbances and recovery.",
+  "motivation.why_prior_stopped[2].what_they_did_not_do": "It did not test whether a single frozen generator could acquire new recovery candidates by extrapolating its response to structured visual counterfactuals.",
+  "motivation.why_prior_stopped[2].structural_reason_they_stopped": "Its mechanism placed specialization inside retrained model parameters and routing rather than in a test-time transformation of the fixed generator's output support.",
+  "motivation.why_prior_stopped[3].what_they_did": "PALM learned interaction-centric affordance and continuous progress representations to improve long-horizon policy generation.",
+  "motivation.why_prior_stopped[3].what_they_did_not_do": "It did not recover a local action-response basis from paired object-pose counterfactuals while leaving policy generation entirely frozen.",
+  "motivation.why_prior_stopped[3].structural_reason_they_stopped": "Its solution required learned affordance and progress machinery, not a label-free local probe of the existing conditioning interface.",
+  "motivation.what_changes_when_gap_closes": "Closing the gap would make frozen-policy recovery a support-extraction problem: a deployment could synthesize executable recovery chunks from matched counterfactual queries instead of collecting recovery demonstrations or updating weights. It would also separate decoder diversity from behavioral controllability, clarifying when learned recovery policies such as RecoveryChaining and RACER are necessary and when latent recovery directions can already be lifted from the base policy.",
+  "core_claim": "Same-seed finite differences under paired physical scene perturbations can expose and extrapolate a task-aligned recovery direction from frozen pi0.5 even when decoder-seed sampling yields no useful behavioral diversity.",
+  "sub_claims": [
+    {
+      "id": "c1",
+      "statement": "Symmetric same-seed queries cancel seed variation and isolate the frozen policy's local action response to each physical perturbation axis.",
+      "supports_which_aspect": "Identifies a structured signal that ordinary C3G seed sampling does not measure."
+    },
+    {
+      "id": "c2",
+      "statement": "Inverse coordinate alignment makes responses from distinct perturbation axes composable into one clean-frame tangent q.",
+      "supports_which_aspect": "Turns heterogeneous counterfactual responses into an executable recovery direction rather than nominal action diversity."
+    },
+    {
+      "id": "c3",
+      "statement": "A bounded orbit around the base action can test multiple tangent magnitudes and signs without changing pi0.5 or training an auxiliary module.",
+      "supports_which_aspect": "Expands frozen-policy executable support under the deployment constraints."
+    },
+    {
+      "id": "c4",
+      "statement": "Axis-to-action permutation distinguishes task-aligned tangent structure from gains caused solely by candidate multiplication or large action norms.",
+      "supports_which_aspect": "Makes the proposed recovery mechanism falsifiable at the downstream task-success level."
+    }
+  ],
+  "key_equations": [
+    {
+      "id": "e1",
+      "linked_step_id": "S2",
+      "latex": "d_j = \\frac{\\pi_{\\theta}(o_j^{+};\\xi)-\\pi_{\\theta}(o_j^{-};\\xi)}{2\\delta_j}",
+      "description": "Same-seed central difference of the frozen policy's H-step action response along physical axis j.",
+      "description_zh": "沿物理轴 j、固定解码种子得到的冻结策略 H 步动作响应中心差分。"
+    },
+    {
+      "id": "e2",
+      "linked_step_id": "S3",
+      "latex": "\\tilde d_j = B_j^{-1}d_j",
+      "description": "Map each response through its declared inverse action-coordinate block into the clean action frame.",
+      "description_zh": "通过预先声明的逆动作坐标块，将每个响应映射回干净动作坐标系。"
+    },
+    {
+      "id": "e3",
+      "linked_step_id": "S3",
+      "latex": "q = \\sum_{j=1}^{4} w_j\\tilde d_j,\\qquad w_j = \\frac{\\|\\tilde d_j\\|_2}{\\sum_{k=1}^{4}\\|\\tilde d_k\\|_2+\\varepsilon}",
+      "description": "Aggregate four aligned responses into a norm-weighted task-aligned tangent q.",
+      "description_zh": "将四个对齐响应按范数加权，聚合为任务对齐切向量 q。"
+    },
+    {
+      "id": "e4",
+      "linked_step_id": "S4",
+      "latex": "a^{(m)} = \\operatorname{clip}_{\\mathcal A}\\!\\left(a^{(0)}+\\alpha_m\\frac{q}{\\|q\\|_2+\\varepsilon}\\right),\\quad m=1,\\ldots,12",
+      "description": "Construct a 12-member bounded orbit by extrapolating the normalized tangent at fixed, predeclared signed scales.",
+      "description_zh": "使用预先声明的带符号尺度外推归一化切向量，构造 12 个有界动作候选。"
+    },
+    {
+      "id": "e5",
+      "linked_step_id": "S5",
+      "latex": "E_{\\mathrm{tan}}=\\|q\\|_2,\\qquad R_{\\mathrm{any}}=\\max_m \\mathbf{1}[\\operatorname{success}(a^{(m)})]-\\mathbf{1}[\\operatorname{success}(a^{(0)})]",
+      "description": "The load-bearing tangent energy and Base-relative oracle-any rescue used to connect mechanism strength to downstream success.",
+      "description_zh": "以切向能量和相对 Base 的 oracle-any 挽救指标，将机制强度连接到下游任务成功。"
+    }
+  ],
+  "method_flow.high_level_pipeline": "Restore a known pi0.5 failure state and obtain a clean H-step base action under a fixed decoder seed. Render symmetric positive and negative counterfactuals along four predefined physical scene axes, query the unchanged policy with the same seed, and central-difference each paired response. Map the four responses back through their corresponding inverse action-coordinate blocks and aggregate them into a clean-frame tangent q. Extrapolate q at 12 bounded signed scales around the base chunk, execute each candidate from the identical restored state, and evaluate whether the resulting physical transitions and task outcomes expand beyond Base and ordinary C3G.",
+  "method_flow.steps": [
+    {
+      "step_id": "S1",
+      "title": "Anchor the matched query",
+      "what_changes": "Restore one recorded LIBERO-Pro failure state, render its clean observation o, fix decoder seed ξ, and query frozen pi0.5 once for the base H-step action chunk a^(0).",
+      "why_this_step": "A common state and seed remove rollout and decoding variation before measuring conditioning response.",
+      "linked_component": "engineering",
+      "linked_falsification": "metric_specification",
+      "input": "Recorded C3G failure seed, simulator state, task instruction, and frozen pi0.5",
+      "output": "Clean observation o, fixed seed ξ, and base action chunk a^(0)"
+    },
+    {
+      "step_id": "S2",
+      "title": "Probe paired physical counterfactuals",
+      "what_changes": "For each of four declared physical scene axes j, render o_j+ and o_j− at matched magnitude δ_j without advancing dynamics; query both with seed ξ and compute the central-difference H-step response d_j.",
+      "why_this_step": "Symmetry cancels the even-order offset while the shared seed isolates sensitivity to the physical counterfactual rather than stochastic decoding.",
+      "linked_component": "both",
+      "linked_falsification": "mechanism_distinguisher",
+      "input": "Clean restored state, four perturbation operators, δ_j values, and fixed seed ξ",
+      "output": "Four paired action-response tensors d_j"
+    },
+    {
+      "step_id": "S3",
+      "title": "Align and aggregate the tangent",
+      "what_changes": "Apply the predefined inverse action-coordinate block B_j^-1 associated with each physical axis, normalize only after alignment, and combine the four responses with norm-derived weights into q; retain ||q||_2 before normalization.",
+      "why_this_step": "Coordinate alignment makes perturbation responses commensurate and exposes the load-bearing task-aligned tangent energy used by the prediction and permutation control.",
+      "linked_component": "theory",
+      "linked_falsification": "mechanism_distinguisher",
+      "input": "Responses d_j and the declared axis-to-action block correspondence",
+      "output": "Clean-frame tangent q and tangent energy ||q||_2"
+    },
+    {
+      "step_id": "S4",
+      "title": "Lift a bounded action orbit",
+      "what_changes": "Add the normalized q to a^(0) at 12 fixed signed scales α_m and clip every action coordinate to the same pi0.5/LIBERO limits, yielding 12 H-step chunks without a weight update or learned selector.",
+      "why_this_step": "Extrapolation deliberately leaves the seed-sampled support while clipping keeps every candidate executable under the original control interface.",
+      "linked_component": "engineering",
+      "linked_falsification": "metric_specification",
+      "input": "Base chunk a^(0), tangent q, 12 scale coefficients, and action limits",
+      "output": "Twelve tangent-orbit action chunks a^(1)…a^(12)"
+    },
+    {
+      "step_id": "S5",
+      "title": "Execute and classify rescue",
+      "what_changes": "Replay Base, ordinary C3G, and each tangent-orbit chunk from identical restored states; record task success and cluster outcomes using the existing tolerance-stable physical transition rule, then compute Base-relative oracle-any rescue and its association with ||q||_2.",
+      "why_this_step": "The downstream metric tests productive support rather than action-space spread, while transition classes reveal whether the orbit actually escapes the failed behavior class.",
+      "linked_component": "engineering",
+      "linked_falsification": "both",
+      "input": "Restored failure states and Base, C3G, and tangent-orbit action chunks",
+      "output": "Task-success rescue, physical transition classes, and tangent-energy association"
+    }
+  ],
+  "method_flow.design_reasoning_echo": "The design treats frozen-policy failure as a support-access problem rather than an immediate reason to retrain. Same-seed symmetric queries are chosen because they turn the existing visual conditioning interface into a zeroth-order local probe; physical perturbation axes give the probe semantics, inverse action-coordinate blocks make the responses composable, and extrapolation converts a measured sensitivity into executable candidates. The 12-member orbit is bounded and deliberately small so any rescue is attributable to the direction q rather than an unconstrained candidate search. Most importantly, the axis-to-block permutation control preserves query budget, response norms, and clipping while destroying the proposed semantic alignment, so nominal diversity alone cannot satisfy the mechanism claim.",
+  "feasibility_validation.data.verdict": "feasible",
+  "feasibility_validation.data.rationale": "LIBERO-Pro failure seeds, restored MuJoCo states, task-success signals, and local pi0.5 checkpoints provide all required inputs without private annotations or new demonstrations.",
+  "feasibility_validation.theoretical.verdict": "tight",
+  "feasibility_validation.theoretical.rationale": "The local-tangent interpretation is conditional on symmetric renders being small enough for stable finite differences and on the declared physical-to-action coordinate maps being valid, so the contribution should remain mechanistic rather than theorem-grade.",
+  "feasibility_validation.engineering.verdict": "feasible",
+  "feasibility_validation.engineering.rationale": "The binding work is implementing paired counterfactual renders, same-seed pi0.5 queries, coordinate-block inversion, and identical-state replay, all supported by the existing MuJoCo/LIBERO stack.",
+  "feasibility_validation.falsification.verdict": "feasible",
+  "feasibility_validation.falsification.rationale": "The comparison uses existing failure seeds and tooling, and the axis-to-block permutation is a direct implementable intervention that preserves the main nuisance quantities while testing downstream rescue.",
+  "feasibility_validation.overall": "tight",
+  "reviewer_concerns_and_responses[0].response": "A targeted scoop-check must determine whether prior finite-difference policy-Jacobian or local behavioral-controllability work already uses paired physically structured scene renders, same-seed H-step VLA responses, inverse action-coordinate alignment, and direct frozen-policy orbit execution for recovery. The candidate's novelty survives only if that conjunction, rather than generic zeroth-order policy linearization, remains absent; until then the novelty claim is explicitly unverified.",
+  "domain_landscape.position_note": "The candidate uses generative-process redesign, an untested pattern in this 15-paper on-topic landscape, while the dominant approaches rely on saturated conditioning or solver-decomposition patterns and mid-frequency learned supervision or structure."
+}

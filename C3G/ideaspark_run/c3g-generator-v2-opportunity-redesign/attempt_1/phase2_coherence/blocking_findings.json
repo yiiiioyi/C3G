@@ -1,0 +1,42 @@
+[
+  {
+    "finding": "The actual EQCRG consumer accepts a Cartesian scripted prefix followed by the frozen policy; it exposes neither symbolic recovery-program calls nor a policy subgoal/constraint input. Under the literal reading, all five EQCG event calls are rejected; under the offline-compiler reading, no event-to-Cartesian compiler or guard-lowering producer exists. This is the candidate's own interface-executability obstacle and requires redesign.",
+    "severity": "blocking",
+    "why_not_repaired": "Adding a symbolic policy interface or designing an event-to-Cartesian motion compiler changes what the mechanism is; abstaining or falling back to nominal arms would sidestep the declared obstacle.",
+    "verbatim_step_quote": "5. Compile each witnessed graph into the same frozen-policy recovery-program interface used by EQCRG; input is G and w, and output is an executable guarded program whose events update the policy's subgoal/constraint input and thereby change its downstream action sequence when the branch is later run.",
+    "executed_evidence": "dry_run.py sets actual_runtime_calls={'cartesian_scripted_prefix'}, constructs five policy_subgoal:<event> calls, and checks their types; stdout: INTERFACE accepted_types=['cartesian_scripted_prefix']; LITERAL_SYMBOLIC accepted=0/5 results=[False, False, False, False, False]. It then checks for candidate field event_to_cartesian_compiler; stdout: OFFLINE_PREFIX compiler_defined=False compiled_prefix=None. Thus both defensible readings produce zero executable EQCG prefixes, while NAIVE accepted=4/4.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "The event tokens unload, release, free-space transit, reacquire, and reassert-contract have no produced preconditions, effects, checkpoint-validity rule, or accepted runtime representation. At an initial perturbation checkpoint all five may be invalid, leaving only null padding; enumerating token strings is not an executable recovery grammar.",
+    "severity": "blocking",
+    "why_not_repaired": "Defining event semantics and a checkpoint-conditioned event producer is a new planning model, not a wording correction, and skipping invalid event regimes would evade the mechanism's generative redesign.",
+    "verbatim_step_quote": "3. Enumerate acyclic event graphs of one to five nodes from {unload, release, free-space transit, reacquire, reassert-contract}; input is C and a fixed grammar, and output is an outcome-unscored stream ordered by graph length and canonical token order.",
+    "executed_evidence": "dry_run.py instantiates exactly the five specified tokens at T0/reset0/cp0. Stdout: EVENT_PRECONDITIONS defined=0/5; LITERAL_SYMBOLIC accepted=0/5; OFFLINE_PREFIX compiler_defined=False compiled_prefix=None. The maximum-size graph consequently has zero defined event preconditions and zero accepted/lowered calls.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "Step 1 assumes protected predicates can be parsed from an existing LIBERO BDDL task, but no automatic producer or deterministic selection rule is specified. Goal predicates alone do not identify which initial relations must remain invariant, so the protected-edge admission test is undefined.",
+    "severity": "blocking",
+    "why_not_repaired": "Choosing protected invariants from BDDL initial facts requires a new task-semantics rule, annotations, or a conservative invariant-analysis design; none is a patch-only clarification.",
+    "verbatim_step_quote": "1. Parse each preregistered LIBERO BDDL task into goal predicates and protected predicates; input is the existing BDDL file and output is contract C.",
+    "executed_evidence": "dry_run.py creates a minimal BDDL-like object with initial=['On(mug,table)','Open(drawer)'] and goal=['In(mug,drawer)'], then evaluates minimal_bddl.get('protected'). Stdout: BDDL goals=['In(mug,drawer)'] protected=None. Therefore the protected-predicate count is zero/undefined and edge preservation cannot be evaluated.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "The 3D corridor homotopy word and the labeled-transition/bisimulation semantics are underdefined. Collision-free sampled corridors do not produce homotopy labels, and without those labels plus event effects the canonical quotient tau(G) cannot be computed.",
+    "severity": "blocking",
+    "why_not_repaired": "A sound 3D path-equivalence construction (obstacle decomposition/cuts or another explicit topological invariant), event transition semantics, and label equivalence are load-bearing new algorithmic components.",
+    "verbatim_step_quote": "6. Compute tau(G) by labeling contact changes, BDDL predicate deltas, corridor homotopy words, and runtime-call types, then bisimulation-minimizing and canonically serializing the graph; input is the compiled program and witnesses, and output is a quotient key.",
+    "executed_evidence": "dry_run.py samples 101 points per segment for two detours around a 3D box. Stdout: CORRIDORS collision_free={'above': True, 'below': True} homotopy_words={'above': None, 'below': None}. It assembles the four required node-label fields, all None; stdout: TAU node_label={'contact_set_change': None, 'bddl_predicate_delta': None,'corridor_homotopy_word': None,'runtime_call_type': None} tau_defined=False.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "The negative control requires recompiled collapsed-topology EQCG candidates but the 18*(4 EQCG+4 EQCRG)=144 main branches already exhaust the declared allocation. Running four controls per checkpoint requires 216 branches; substituting them for the four EQCG branches leaves zero main EQCG observations, so the claimed comparison and control cannot coexist within 144.",
+    "severity": "blocking",
+    "why_not_repaired": "The falsification_prediction and compute_budget are locked fields. Repair requires changing the experimental allocation or control design, which this coherence gate is forbidden to patch.",
+    "verbatim_step_quote": "Preregister 18 LIBERO task/reset/checkpoint triples, freeze four EQCG programs and the four nominal/depth/yaw/lateral EQCRG arms at each checkpoint, then execute four fresh branches per generator across matched replicas for exactly 18×8=144 recovery branches; no old rollout or pilot outcome is available to either generator. The single load-bearing variable is tau(G), the canonical event/contact/homotopy signature: as a negative control, collapse every EQCG candidate to the same nominal event topology while preserving its terminal geometric target and recompile it within the same branch allocation.",
+    "executed_evidence": "dry_run.py computes declared_main_branches=18*(4+4)=144 and with_additional_control=18*(4+4+4)=216; stdout: BRANCHES main=144 additional_control=216 replacement_main_eqcg=0. The extra condition costs 72 branches (+50%); replacement yields zero main EQCG branches.",
+    "reading_dependence": "reading_robust"
+  }
+]

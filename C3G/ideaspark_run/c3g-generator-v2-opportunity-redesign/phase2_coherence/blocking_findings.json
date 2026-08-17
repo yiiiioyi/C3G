@@ -1,0 +1,26 @@
+[
+  {
+    "finding": "The registered continuity gate deterministically rejects every one of the eight fixed permutation arms: the seven unspliced EQCRG compilations have zero adjacent-phase rotation change, while every proposed word contains a yaw operator adjacent to a non-yaw operator and therefore has a 5-degree jump; the mechanism's own admission rule yields 0/8 words and 0/48 arm-parent cells before any pilot branch.",
+    "severity": "blocking",
+    "why_not_repaired": "Relaxing the rotation envelope, changing the eight words, or changing the admission comparator alters the mechanism's declared solution to mixed-program executability and the locked experimental arms; abstaining is already the written behavior and cannot be used to hide that the generator has an empty admitted set.",
+    "verbatim_step_quote": "5. Compute the per-parent discontinuity envelope from adjacent targets of the seven validated unspliced compilations and reject the entire pilot if any spliced adjacent translation or rotation exceeds it; output a complete eight-by-six continuity table.",
+    "executed_evidence": "dry_run.py encodes the repository's eqcrg_v2 values: EQ_YAW_NEG/POS use +/-pi/36 and each unspliced compilation repeats one fixed rotation through all six phases, so unspliced_rotation_envelope=0. Output: ROTATION_ENVELOPE_RAD 0.0; all a1,d1,a2,d2,a3,d3,a4,d4 have at least one jumps_deg=5.0; CONTINUITY_PASS_WORDS 0/8 and PASS_CELLS 0/48.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "The six claimed fresh B2-disjoint parents are not an executable registry or snapshot plan in the actual repository: LIBERO_GOAL is not an authorized suite identifier, none of the six tuples or restore hashes is materialized, and 'post-prefix checkpoint 24' has no producer specifying the prefix actions, episode index, target perturbation, or snapshot serialization; the empty B2 intersection is therefore vacuous.",
+    "severity": "blocking",
+    "why_not_repaired": "Selecting valid suite/task/episode coordinates and defining how two distinct fresh parents per task are produced at checkpoint 24 changes the experimental population and requires new external parent artifacts; substituting the already-used B2 parents would violate the declared disjointness.",
+    "verbatim_step_quote": "1. Materialize parent_registry.json with P01-P06, repeat seeds {41001,41002,41003}, task/reset/checkpoint tuples, and serialized restore hashes; compare both tuples and hashes against the registered B2 parent manifest, and abort before compilation on any intersection.",
+    "executed_evidence": "dry_run.py loads LIBERO_PRO_BENCHMARK_IDENTITY.json and the actual six-row B2_FROZEN_PARENT_INVENTORY.jsonl. Output: PARENT_PLAN rows 6 authorized_suite_rows 0 materialized_files 0 restore_hashes 0 tuple_intersection_B2 0; B2_AUTHORIZED_SUITES ['libero_goal_swap','libero_spatial_swap']. Repository search finds seeds 31001..31202 and 41001..41003 only inside the candidate JSON, not in a parent producer or artifact.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "The purported zero-rollout 48-cell feasibility gate has no legal producer in the current interface: compile_recovery emits target transforms but no robot IK or swept-link collision query exists, and _controller_action clips commands internally, so an unclipped full-prefix bound cannot be certified from a static initial pose without executing or otherwise propagating the closed-loop robot state.",
+    "severity": "blocking",
+    "why_not_repaired": "A valid producer requires choosing and implementing an IK model, whole-robot collision geometry/path interpolation, controller-state propagation, and an unclipped command interface; those choices define what counts as an executable mixed program and can change the admitted arm set, so they redesign the declared obstacle solution rather than repair wording.",
+    "verbatim_step_quote": "6. Without stepping a recovery rollout, run MuJoCo/robosuite workspace and IK checks, 32-sample SE(3) swept collision queries, and unclipped OSC action-bound checks for all 48 arm-parent cells; any failure aborts the pilot with no substitution, while a full pass freezes the manifest.",
+    "executed_evidence": "dry_run.py inspects the actual eqcrg_v2.py, candidates/safety.py, and f4_task5_generator.py interfaces. Output: STATIC_GATE_PRODUCERS compile_recovery True controller_clips True ik_callable False swept_collision_callable False. The actual _controller_action computes the command from the current pose, then executes np.clip(action,-1,1); later closed-loop poses are simulator outputs, not derivable from the six target matrices alone.",
+    "reading_dependence": "reading_robust"
+  }
+]

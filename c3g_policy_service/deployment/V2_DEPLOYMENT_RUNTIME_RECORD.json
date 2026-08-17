@@ -1,0 +1,16 @@
+{
+  "disposition": "POLICY_SERVICE_READY_FOR_C3G_V2",
+  "endpoint": "http://127.0.0.1:8765",
+  "gpu_index": 2,
+  "gpu_uuid": "GPU-eb22e795-17aa-d14d-4ed6-dff343fbaaeb",
+  "identity_authority_sha256": "45ef75b50fa2a127b2c9942340f940075619572f722209fede9c3ad88f30a8b3",
+  "identity_response_sha256": "067ebcf7869a5a3a2af77a84fe182023bef61f090fe6072e117239f0f5ebc945",
+  "log_path": "/home/yixiuhong/c3g_policy_service/logs/policy_service_v2_8765.log",
+  "old_v1_pid": 963750,
+  "policy_protocol_version": "c3g_frozen_policy_v2",
+  "service_pid": 3302281,
+  "service_started_at": "2026-07-14T18:47:08+08:00",
+  "service_started_by_c3g": false,
+  "tmux_session": "c3g_pi05_service_8765",
+  "validation_artifact_sha256": "32b68db84e495030f29473aaee90df1a49382a1c6cbe17c89ed5b90d347e1176"
+}

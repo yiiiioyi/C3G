@@ -1,0 +1,28 @@
+[
+ {
+  "title": "Rewind-IL: Online Failure Detection and State Respawning for Imitation Learning",
+  "title_norm": "rewind il online failure detection and state respawning for imitation learning",
+  "abstract": "Imitation learning has enabled robots to acquire complex visuomotor manipulation skills from demonstrations, but deployment failures remain a major obstacle, especially for long-horizon action-chunked policies. Once execution drifts off the demonstration manifold, these policies often continue producing locally plausible actions without recovering from the failure. Existing runtime monitors either require failure data, over-trigger under benign feature drift, or stop at failure detection without providing a recovery mechanism. We present Rewind-IL, a training-free online safeguard framework for generative action-chunked imitation policies. Rewind-IL combines a zero-shot failure detector based on Temporal Inter-chunk Discrepancy Estimate (TIDE), calibrated with split conformal prediction, with a state-respawning mechanism that returns the robot to a semantically verified safe intermediate state. Offline, a vision-language model identifies recovery checkpoints in demonstrations, and the frozen policy encoder is used to construct a compact checkpoint feature database. Online, Rewind-IL monitors self-consistency in overlapping action chunks, tracks similarity to the checkpoint library, and, upon failure, rewinds execution to the latest verified safe state before restarting inference from a clean policy state. Experiments on real-world and simulated long-horizon manipulation tasks, including transfer to flow-matching action-chunked policies, demonstrate that policy-internal consistency coupled with semantically grounded respawning offers a practical route to improved reliability in imitation learning. Supplemental materials are available at https://sjay05.github.io/rewind-il",
+  "tldr": "Experiments on real-world and simulated long-horizon manipulation tasks, including transfer to flow-matching action-chunked policies, demonstrate that policy-internal consistency coupled with semantically grounded respawning offers a practical route to improved reliability in imitation learning.",
+  "year": 2026,
+  "venue": "arXiv.org",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Gehan Zheng",
+   "S.N. Seenivasan",
+   "Matthew Johnson-Roberson",
+   "Weiming Zhi"
+  ],
+  "citations": 3,
+  "source": "semanticscholar",
+  "source_id": "31aa1da03b31cf1e83af874c98d68d6888bd105f",
+  "paper_id": "dblp:journals/corr/abs-2604-16683",
+  "doi": "10.48550/arXiv.2604.16683",
+  "arxiv_id": "2604.16683",
+  "dblp_key": "journals/corr/abs-2604-16683",
+  "paper_url": "https://www.semanticscholar.org/paper/31aa1da03b31cf1e83af874c98d68d6888bd105f",
+  "published_iso": "2026-04-17"
+ }
+]

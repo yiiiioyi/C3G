@@ -1,0 +1,100 @@
+{
+  "schema_version": "c3g_f3_b_multi_parent_recoverability_protocol_v1",
+  "status": "F3_B_PROTOCOL_LOCKED_AUTHORIZED_NOT_EXECUTED",
+  "task_id": "F3-B",
+  "title": "Stage-aware Multi-parent Recoverability Re-audit and Canonical Parent Selection Gate",
+  "input_dir": "outputs/f3_a_stage_aware_multi_parent_replay_attempt_2",
+  "output_dir": "outputs/f3_b_multi_parent_recoverability",
+  "observability_schema": "F2_R2_OBSERVABILITY_SCHEMA.json",
+  "selected_task": {
+    "suite": "libero_spatial_swap",
+    "task_id": 5,
+    "failure_init_rows": [1, 2, 3, 5],
+    "repeats_per_failure": 2,
+    "parents_per_repeat": 39,
+    "total_validated_parents": 312
+  },
+  "input_authority_sha256": {
+    "F3_A_STAGE_AWARE_MULTI_PARENT_REPLAY_REPORT.json": "64ae1b8fd7a6b894267048b2282752d4365da5f2d2b5dfd61a7e2b1a20732130",
+    "F3_A_VALIDATION_TIMESERIES_ERRATUM.json": "557c3bd6abc0a590796b99e224c3cf779cc067dc2055fd44e9d6af2b4b947004",
+    "outputs/f3_a_stage_aware_multi_parent_replay_attempt_2/F3_A_COLLECTION_REPORT.json": "10a181e86b62a834bbb6cfcd3b117325b7e4a4241707c858dfb32f88d5363008",
+    "outputs/f3_a_stage_aware_multi_parent_replay_attempt_2/F3_A_COLLECTION_MANIFEST.json": "530e2cbd0b05626fc660034542a9598cc4c7cf8ce985f8f52f9933cd0d102901",
+    "outputs/f3_a_stage_aware_multi_parent_replay_attempt_2/independent_validation/F3_A_INDEPENDENT_VALIDATION.json": "6b134032e2dc4a66e588a723f4035bc55e74e59a9913dd1c6dc12af96e395900",
+    "outputs/f3_a_stage_aware_multi_parent_replay_attempt_2/independent_validation/F3_A_INDEPENDENT_VALIDATION_MANIFEST.json": "79b34dd9d2c50cc79e0a80f3eaf4aeb235444eea930704a74006899e7c558cd5",
+    "outputs/f3_a_stage_aware_multi_parent_replay_attempt_2/independent_validation/validated_parent_timeseries_rows.jsonl": "864cb20a940d425dae0c8a6cd1a2b643576d980f3eb6bea34507bf9a2ebaae07",
+    "F2_R2_OBSERVABILITY_SCHEMA.json": "2dac6cbdae8bd35695cb8d527c813cc27490145be25346ce37413b873fa2d91f"
+  },
+  "historical_f2_r2_t3": {
+    "classification": "HISTORICAL_SINGLE_PARENT_PROTOCOL_RESULT",
+    "status": "STOP_CANDIDATE_ROUTE_LOW_RECOVERABILITY",
+    "recoverable_count": 1,
+    "failure_count": 4,
+    "recoverable_proportion": 0.25,
+    "report": "outputs/f2_r2_observability_candidate_truth_v1/recoverability/F2_R2_RECOVERABILITY_REPORT.json",
+    "report_sha256": "f145f3b28efc2bee3c9ceba647728382bd737213146da4fcc6e5f556428474ea",
+    "validation": "outputs/f2_r2_observability_candidate_truth_v1/recoverability/F2_R2_RECOVERABILITY_INDEPENDENT_VALIDATION.json",
+    "validation_sha256": "4b95af6e1d263be94be06eace51577a8fad3d722175af4224d2bdd7761d13645",
+    "manifest": "outputs/f2_r2_observability_candidate_truth_v1/recoverability/F2_R2_RECOVERABILITY_MANIFEST.json",
+    "manifest_sha256": "c5f790a898f72a91d4e4df179fce5be67ecbc41f1c8c24a2d106ba7af3571a6c",
+    "must_remain_read_only_and_not_overwritten": true
+  },
+  "window_rules": {
+    "no_contact": {
+      "minimum_distance": "global minimum pre-action eef_to_black_bowl_distance across decisions 0..38",
+      "persistent_deviation": "first post-minimum decision starting three strictly increasing boundary distances",
+      "temporal_legality": "decision_index <= minimum_distance_decision"
+    },
+    "failed_grasp": {
+      "close_onset": "first positive gripper command in actually executed environment-action prefixes",
+      "contact": "first FIRST_BOWL_CONTACT event environment timestep",
+      "temporal_legality": "parent environment timestep strictly earlier than min(close onset, first contact)",
+      "positive_gripper_command_semantics": "close"
+    }
+  },
+  "parent_legality": {
+    "minimum_remaining_horizon": 100,
+    "snapshot_field_count": 203,
+    "requires_exact_restore": true,
+    "requires_pre_terminal": true,
+    "requires_repeat_payload_exact": true,
+    "requires_no_irrecoverable_geometry_drop_or_success": true,
+    "failed_grasp_max_pre_failure_displacement_m": 0.005,
+    "failed_grasp_requires_no_pre_parent_contact_grasp_or_collision": true
+  },
+  "canonical_selection": {
+    "primary_rule": "latest decision satisfying every legality condition",
+    "canonical_repeat_index": 0,
+    "deterministic_validation_repeat_index": 1,
+    "candidate_outcome_blind": true,
+    "privileged_scope": "development parent audit only, not final online trigger"
+  },
+  "gate": {
+    "minimum_evidence_complete_count": 3,
+    "minimum_assessed_count": 3,
+    "minimum_recoverable_proportion": 0.6,
+    "minimum_canonical_parent_count": 3,
+    "minimum_selected_confidence": 0.9
+  },
+  "execution_boundaries": {
+    "cpu_only": true,
+    "simulator_resets": 0,
+    "environment_steps": 0,
+    "base_rollouts": 0,
+    "policy_requests": 0,
+    "candidate_generation": false,
+    "candidate_truth": false,
+    "opportunity": false,
+    "selector": false,
+    "critic": false,
+    "f3_c_execution": false
+  },
+  "audit_source_sha256": {
+    "c3g/experiments/f3_b_recoverability.py": "4f5ceedd71752f46a41e5e273b340e3e980abdd1fe49dc251060f32a7622f42e",
+    "c3g/experiments/f3_b_validation.py": "36f5157fbd445da4d7d7db53416c30357ea47eba7a4fdf0b30d9540182fa2845",
+    "scripts/run_f3_b_recoverability_audit.py": "57d2e46a688e59097ac2964335b1869fab6da7d4f8fbbb4d72e6be8196eb1b2b",
+    "scripts/validate_f3_b_recoverability.py": "de5d542c2993399e63b55c5ff8c5c156623e6d9b75da42c0bc741ca0ca9dc732",
+    "tests/test_f3_b_recoverability.py": "0a77333b1b33de480bd30364a51406157a21e549debeb6dd61a83af7dc9c8c97"
+  },
+  "exact_audit_command": "C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 /home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f3_b_recoverability_audit.py",
+  "exact_validation_command": "C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 /home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/validate_f3_b_recoverability.py"
+}

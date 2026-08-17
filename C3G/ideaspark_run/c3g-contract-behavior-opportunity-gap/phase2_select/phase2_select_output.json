@@ -1,0 +1,37 @@
+{
+  "selected_gaps": [
+    {
+      "gap": "No retrieved frontier leaf tests whether descriptor or trajectory diversity must be treated as evidence of downstream utility complementarity at all — stakes: a field-wide inference used to justify repertoire quality may be invalid even when its coverage metrics are internally correct, blocking principled comparison of frozen recovery libraries.",
+      "chosen_pattern_id": "controlled_diagnostic_design",
+      "anchor_alternates": [],
+      "companion_pattern": "assumption_audit_and_pivot",
+      "companion_rationale": "controlled_diagnostic_design yields a same-parent intervention-response tensor O from candidate-direction, consensus-knockout, and equal-magnitude residual-reversal rollout arms; assumption_audit_and_pivot consumes O to decide whether trajectory separation can legitimately stand in for utility-bearing behavioral difference.",
+      "selection_rationale": "This is the most load-bearing method-shaped gap because it directly tests the inference that makes contract and trajectory diversity scientifically valuable, using the existing parent generator and runner rather than interpreting the two-parent B2 outcome pilot. The controlled diagnostic must manipulate only the candidate-specific online action residual on real generated parents, use the existing task-success evaluator, and remain reconstructible from frozen-policy queries plus trajectory.npz actions/states and manifests; it therefore cannot depend on synthetic twins, swept-volume producers, candidate-trace affinity, a trained selector, an oracle-gap confidence sequence, or a definitional stage ledger."
+    }
+  ],
+  "coherence_thread_type": "n_a",
+  "deliverable_coverage": "method — anchor gap → controlled_diagnostic_design ships the runnable same-parent action-residual intervention audit, while companion assumption_audit_and_pivot turns its independently scored contrast into a bounded test of the diversity-implies-complementarity assumption.",
+  "composition_note": "",
+  "pattern_saturation": {
+    "controlled_diagnostic_design": {
+      "share": 0.0,
+      "saturation_band": "untested",
+      "selection_note": "untested lane — differentiation_from_lit must substantively defend the choice"
+    },
+    "assumption_audit_and_pivot": {
+      "share": 0.17,
+      "saturation_band": "untested",
+      "selection_note": "untested lane — differentiation_from_lit must substantively defend the choice"
+    }
+  },
+  "deferred_gaps": [
+    {
+      "gap": "No retrieved frontier leaf yields an outcome-level diagnosis that separately identifies attrition at semantic executability, realized behavioral separation, and marginal recovery complementarity when the first two appear high and the last is near zero — stakes: practitioners can deploy large but useless recovery libraries, while researchers can mistake distinct trajectories for evidence that repertoire diversity transfers to recovery value.",
+      "reason": "fails removal test — the anchor's manipulated action-residual contrast is complete and falsifiable without assigning failures to definition-dependent implication stages"
+    },
+    {
+      "gap": "No retrieved frontier leaf determines whether a near-zero oracle gap under only two parents per task is a structural absence of complementary wins or an unresolved finite-sample quantity — stakes: practitioners may discard useful candidates or retain dead weight, while the pilot cannot support a transferable conclusion about the diversity-opportunity relationship.",
+      "reason": "fails removal test — the anchor uses a prospectively manifested workload and paired intervention arms, so estimating a confidence bound around the B2 two-parent oracle gap is neither required nor admissible"
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "gap_closure_reject_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier leaf establishes when a fixed candidate that is worse in aggregate is nevertheless better for a particular parent using only evidence available before either candidate terminates, while controlling the larger observed class of harmful switches; this is the shared residual of terminal-option verification in user_ref:arxiv_id:2410.13979 and risk-indexed arbitration in user_ref:arxiv_id:2305.02807 — stakes: a robot operator either forfeits all three observed rescue opportunities by always choosing C1 or exposes deployments to the seven observed harms, while the field lacks a principled account of identifiable local recovery advantage under terminal-free evidence.",
+        "main_pattern": "architectural_operator_substitution",
+        "sub_pattern": "C12 (Substitute the Operator or Representation)",
+        "tactical_failure_mode_quoted": "The recurring failure is a substitution that is mechanically valid but whose payoff is absent or unverified. Authors successfully swap the operator, wiring, or parameter-locus, then stall in one of three ways: they prove preservation with a borrowed or trivial argument that exposes no new structure; they claim the property the new slot was supposed to buy — parallelism, aggressive pruning, scalability — without actually delivering or measuring it; or they port an architecture from another domain and add a coupling mechanism without grounding it in the target problem, producing an uncoordinated assembly rather than an insight.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "Proving the substitute operator preserves universal approximation via a trivial adaptation of known proofs, while never connecting that result to the practical advantage (e.g. sparsification) that motivated the swap, makes the contribution read as incremental.",
+            "candidate_match": "no",
+            "reasoning": "The candidate does not claim universal approximation and directly links its algebraic restriction to record-essential switching, matched-MLP disagreement, and downstream R-3H interventions."
+          },
+          {
+            "lesson_quoted": "Claiming the rewired structure delivers a systems property — such as parallel forward/backward execution — that the underlying algorithm does not actually provide invites reviewers to falsify the headline claim head-on.",
+            "candidate_match": "no",
+            "reasoning": "No throughput, parallelism, or analogous systems property is claimed; the stated payoff is a restricted decision hypothesis class."
+          },
+          {
+            "lesson_quoted": "A training-time re-parameterization that yields only marginal accuracy gains at higher training cost, without strong matched-baseline comparisons, reads as added overhead rather than as an insight.",
+            "candidate_match": "no",
+            "reasoning": "The proposal changes the deployed scoring function, names a parameter-matched fixed-order MLP, and tests decision disagreement and harm-weighted outcomes rather than only marginal accuracy."
+          },
+          {
+            "lesson_quoted": "An elegant geometric reanalysis tool validated only on toy data, with no quantitative metric and an unclear delta over existing sensitivity measures, fails to show the substitution buys anything new.",
+            "candidate_match": "no",
+            "reasoning": "The planned evaluation uses the existing 54-parent record and a named 120-parent prospective collection with quantitative R, H, R-3H, disagreement, and transplant metrics."
+          },
+          {
+            "lesson_quoted": "Rewiring the dependency chain and reporting only throughput/speedup while omitting accuracy validation at scale leaves the essential preserved-property claim unverified.",
+            "candidate_match": "no",
+            "reasoning": "The candidate makes no throughput claim and schedules direct downstream decision and harm-weighted validation against matched baselines."
+          },
+          {
+            "lesson_quoted": "Porting a two-component architecture from a separate domain and bolting on a cross-pathway coupling, without a unifying contribution grounded in the target task, reads as an uncoordinated assembly rather than a substitution insight.",
+            "candidate_match": "no",
+            "reasoning": "The shared encoder, skew form, and regret objective are unified by the target-task requirement that both pre-terminal recovery records be essential to every nonzero switch."
+          }
+        ],
+        "verdict": "clear"
+      },
+      {
+        "gap": "No retrieved frontier leaf tests whether recovery identity must be supplied by an external semantic witness—an enumerated risk, an executed nominal suffix, or a demonstration checkpoint—rather than treating that requirement itself as an assumption; this assumption is inherited across user_ref:arxiv_id:2305.02807, user_ref:arxiv_id:2410.13979, and user_ref:arxiv_id:2604.16683 — stakes: systems cannot extend safely to fixed libraries whose useful interventions lack hand-authored meanings, and published conclusions about recovery selection may reflect the supplied witness rather than recoverability itself.",
+        "main_pattern": "assumption_audit_and_pivot",
+        "sub_pattern": "C01 (Audit and Pivot an Assumption)",
+        "tactical_failure_mode_quoted": "The recurring failure is a successful relocation that is demonstrated but not adversarially closed: the paper shows its new-locus attack or defense beats a fixed, non-adaptive baseline, yet never stress-tests against an informed adversary who also operates at the new locus, so stealthiness, evasion, or robustness claims are asserted rather than proven. A third is reintroducing the very assumption the relocation was meant to dissolve, by depending on a clean reference model, a known anomaly distribution, or other access the realistic threat model denies.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "Claiming a relocated signal is 'stealthier' or 'harder to remove' without defeating an adaptive defender who searches the same new locus leaves the central claim unverified.",
+            "candidate_match": "no",
+            "reasoning": "The candidate does not claim adversarial stealth or removal resistance; it claims record-essential dispatch and proposes erasure/transplant mechanism tests."
+          },
+          {
+            "lesson_quoted": "Relocating to a locus already exploited by published work — normalization statistics, activation-similarity losses, semantic concept triggers — collapses the novelty boundary unless the difference is made explicit and measured.",
+            "candidate_match": "no",
+            "reasoning": "Neither the literature table nor collision pool identifies prior use of paired anonymous pre-terminal candidate-record interaction for frozen robot recovery dispatch."
+          },
+          {
+            "lesson_quoted": "A defense whose relocation silently depends on a clean reference model or a known anomaly distribution reintroduces precisely the strong assumption the move was supposed to eliminate.",
+            "candidate_match": "borderline",
+            "reasoning": "Although it does not use a clean reference or anomaly distribution, the canonical slot-to-C1/C6 mapping reintroduces candidate identity access, the exact assumption the relocation claims to remove."
+          },
+          {
+            "lesson_quoted": "Demonstrating the new locus only on fixed, non-adaptive or outdated baselines while omitting any account of why it works reads as a stacked pipeline of existing components rather than a principled shift.",
+            "candidate_match": "no",
+            "reasoning": "The proposal includes a matched fixed-order MLP, record interventions, and algebraic record-essentiality as a mechanistic account rather than relying only on baseline performance."
+          },
+          {
+            "lesson_quoted": "Wiring off-the-shelf generators or tools into a new attack setting without a structural reason for the locus change gets judged as engineering integration, not insight.",
+            "candidate_match": "no",
+            "reasoning": "The proposed skew interaction is structurally motivated by eliminating parent-only and single-record terms, not by integrating an off-the-shelf attack tool."
+          }
+        ],
+        "verdict": "borderline"
+      }
+    ],
+    "verdict": "borderline",
+    "reasoning": "The C12 closure is clear against its six quoted Reject lessons because it specifies matched comparisons and direct downstream measurements. The identity-audit entry is borderline on the quoted assumption-reintroduction lesson: canonical record position still exposes the C1/C6 identity the mechanism says it removed."
+  },
+  "recipe_application_check": {
+    "entries": [
+      {
+        "gap": "No retrieved frontier leaf establishes when a fixed candidate that is worse in aggregate is nevertheless better for a particular parent using only evidence available before either candidate terminates, while controlling the larger observed class of harmful switches; this is the shared residual of terminal-option verification in user_ref:arxiv_id:2410.13979 and risk-indexed arbitration in user_ref:arxiv_id:2305.02807 — stakes: a robot operator either forfeits all three observed rescue opportunities by always choosing C1 or exposes deployments to the seven observed harms, while the field lacks a principled account of identifiable local recovery advantage under terminal-free evidence.",
+        "sub_pattern": "C12 (Substitute the Operator or Representation)",
+        "tactical_pattern_quoted": "Within a deep, multi-stage compositional architecture (layered network, stacked blocks, probabilistic circuit), this cluster relocates or swaps a structural slot rather than tuning weights: it moves where trainable parameters live, rewires the inter-stage routing topology, or substitutes the per-stage aggregation/representation primitive. The move is accompanied by a proof or a curvature/gradient-dynamics measurement showing the essential property survives while a cost/expressivity property changes.",
+        "instantiation_in_core_mechanism": "Step 4 replaces the fixed-order MLP's single comparison score with m=r_2^T K(p)r_1, but this is an inside-one-score decomposition rather than relocation of a structural slot in a staged compositional architecture. Even under the declared thin-corpus exception, the abstract C12 move is incomplete: no preservation argument shows that the restricted alternating class retains the selector capability needed for the local recovery task, so the mechanism enacts the parent's generic operator-substitution idea but not C12's distinctive staged-slot substitution recipe.",
+        "verdict": "bypassed"
+      },
+      {
+        "gap": "No retrieved frontier leaf tests whether recovery identity must be supplied by an external semantic witness—an enumerated risk, an executed nominal suffix, or a demonstration checkpoint—rather than treating that requirement itself as an assumption; this assumption is inherited across user_ref:arxiv_id:2305.02807, user_ref:arxiv_id:2410.13979, and user_ref:arxiv_id:2604.16683 — stakes: systems cannot extend safely to fixed libraries whose useful interventions lack hand-authored meanings, and published conclusions about recovery selection may reflect the supplied witness rather than recoverability itself.",
+        "sub_pattern": "C01 (Audit and Pivot an Assumption)",
+        "tactical_pattern_quoted": "Across this cluster the audited assumption is always about the representational locus at which a security, detection, provenance, or safety property is presumed to be enforced — and the tactical move is to relocate the attack or defense to a different locus the field treated as irrelevant or invariant. The unifying verbs are \"relocate the signal,\" \"re-anchor enforcement,\" and \"demonstrate exploitability/robustness at the new locus.\"",
+        "instantiation_in_core_mechanism": "Steps 2-4 delete explicit IDs and re-anchor the decision signal in the interaction between two output records, while Step 8 tests the locus through erasure and transplant. However, the named dispatch still interprets the sign using the canonical slot mapping slot 1=C1 and slot 2=C6, so identity remains load-bearing and the relocation is only partial.",
+        "verdict": "borderline"
+      }
+    ],
+    "verdict": "bypassed",
+    "reasoning": "The C12 entry drives the aggregate because the mechanism changes a single pairwise score rather than performing C12's staged structural-slot relocation and preservation move. C01's record-locus pivot is visible but remains borderline because canonical position preserves candidate identity."
+  },
+  "anti_pattern_check": {
+    "composition_set": [
+      "architectural_operator_substitution",
+      "assumption_audit_and_pivot"
+    ],
+    "matched_pattern_id": null,
+    "required_mitigation_quoted": null,
+    "mitigation_substantively_delivered": "n/a",
+    "reasoning": "The composition contains no heterogeneous_decomposition component, so none of the three reject-favored pairs matches."
+  },
+  "paper_pointed_threat": {
+    "threat_paper_id": "no_threat_found",
+    "threat_source": "n/a",
+    "threat_channel": null,
+    "subsumption_argument": null,
+    "addressable_via": null,
+    "parametric_family_concern": "Antisymmetric pairwise preference learning / choice modeling is an older mechanism family not surfaced by the retrieved pool; scoop-check with 'skew-symmetric pairwise ranking' and 'Siamese pairwise comparator'."
+  },
+  "falsification_structure_check": {
+    "minimal_experiment_named": "yes",
+    "outcome_metric_named": "yes",
+    "load_bearing_variable": "the alternating margin m=r_C6^T K(p)r_C1",
+    "negative_control_target": "outcome_metric",
+    "verdict": "sound",
+    "reasoning": "The prediction names the grouped 54-parent fit and frozen 120-parent prospective comparison, predicts positive R-3H and lower H at matched R, and isolates m as the load-bearing variable. Independent record transplants are non-tautological interventions predicted to drive the downstream R-3H toward or below zero."
+  },
+  "blocking_findings_disposition": [
+    {
+      "finding_ref": "The procedure has no demonstrated producer for the load-bearing same-schema C1/C6 tensors.",
+      "status": "upheld",
+      "basis": "Neither candidate nor selection spec defines tensor axes, dimensions, or a callable one-query producer, so the terminal-free evidence interface remains absent and requires external interface evidence or redesign."
+    },
+    {
+      "finding_ref": "'Optimizing worst-group 3H-R' is an objective over hard switch decisions, not a runnable fitting algorithm.",
+      "status": "upheld",
+      "basis": "The shown piecewise-constant hard-decision loss supplies no gradient, surrogate, discrete search, or optimizer that can produce the continuous encoder parameters, so Step 6 is not executable as written."
+    },
+    {
+      "finding_ref": "The mechanism deletes explicit ID fields but does not remove candidate identity: canonical input position.",
+      "status": "upheld",
+      "basis": "The executed sign flip under record exchange is exactly consistent with the quoted order-sensitive score and named C6 dispatch; canonical slot position therefore remains a perfect identity channel and removing it requires a different equivariant selector."
+    },
+    {
+      "finding_ref": "The claimed 54-parent/10-discordance optimization cannot be shown nondegenerate because neither input names the groups.",
+      "status": "upheld",
+      "basis": "The exhaustive masks show that identical aggregate counts yield either a nondegenerate selector or always-C1 depending on the missing group allocation, and no supplied premise invalidates the rescue-free-group instance."
+    }
+  ],
+  "verdict": "abandon",
+  "verdict_layer": "hard_floor",
+  "verdict_rationale": "All four blocking_findings_disposition entries are upheld, and the missing record producer, undefined hard-decision optimizer, canonical-slot identity leakage, and absent group allocation each hit a load-bearing mechanism property; the latter three require changing what the mechanism is or supplying unavailable data rather than a field-level repair. Independently, recipe_application_check.entries[0].verdict is bypassed because the single-score skew form does not perform C12's staged structural-slot substitution, while gap_closure_reject_check remains only borderline and no retrieved paper supplies an exact-mechanism collision.",
+  "revision_targets": []
+}

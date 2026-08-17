@@ -1,0 +1,44 @@
+{
+  "user_ref:title:https://proceedings.mlr.press/v330/chen26a.html": {
+    "tier": "U",
+    "intro": "",
+    "method": "",
+    "source_used": "failed",
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:title:https://proceedings.mlr.press/v235/grillotti24a.html": {
+    "tier": "U",
+    "intro": "",
+    "method": "",
+    "source_used": "failed",
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:openreview_id:b8RqTaDyb3": {
+    "tier": "U",
+    "intro": "",
+    "method": "",
+    "source_used": "failed",
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:arxiv_id:2109.08522": {
+    "tier": "U",
+    "intro": "",
+    "method": "",
+    "source_used": "failed",
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:arxiv_id:1905.11874": {
+    "tier": "U",
+    "intro": "",
+    "method": "",
+    "source_used": "failed",
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  },
+  "user_ref:arxiv_id:2407.17515": {
+    "tier": "U",
+    "intro": "",
+    "method": "",
+    "source_used": "failed",
+    "warning": "fetch failed across all paths; intro filled with abstract; method empty"
+  }
+}

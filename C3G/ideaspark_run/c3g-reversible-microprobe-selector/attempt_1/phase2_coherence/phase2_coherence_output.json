@@ -1,0 +1,443 @@
+{
+  "trace_report": {
+    "formalized_procedure": [
+      {
+        "step": "S1",
+        "consumes": [
+          "S2 parent record x",
+          "frozen controller identifiers C1 and C6",
+          "predeclared scalar limits and tolerances"
+        ],
+        "produces": [
+          "immutable probe specification P"
+        ],
+        "note": "Verbatim: \"1. Freeze C1 and C6 and preregister the diagnostic constants (object identity, maximum approach length, speed, epsilon, force/torque limits, timeout, and return tolerances); input is an S2 parent record and output is an immutable probe specification.\" P has an object id, travel/speed/epsilon scalars, force/torque bounds, timeout, and componentwise tolerances."
+      },
+      {
+        "step": "S2",
+        "consumes": [
+          "tool-center pose in x",
+          "task-object collision geometry in x",
+          "object id in P"
+        ],
+        "produces": [
+          "unit direction d in R^3",
+          "intended target point p on task-object surface"
+        ],
+        "note": "Verbatim: \"2. From the parent tool pose and existing task-object collision geometry, compute d toward the nearest visible/collision surface point; input is parent geometry only, never C1/C6 actions, and output is one neutral approach ray.\" The text does not raycast against non-target geometry, define visibility/occlusion, or establish that the ray's first collision is the task object. 'visible/collision' has two readings: nearest point on full collision geometry versus nearest visible target point; neither establishes a collision-free executable segment."
+      },
+      {
+        "step": "S3",
+        "consumes": [
+          "P",
+          "d",
+          "robot actuation interface",
+          "synchronized wrench/joint/gripper/object/contact/displacement streams"
+        ],
+        "produces": [
+          "time series T or abort",
+          "onset displacement s_on"
+        ],
+        "note": "Verbatim: \"3. Execute the bounded force-limited approach along d while streaming synchronized wrench, joint, gripper, object-pose, contact, and displacement samples; output is either first contact at s_on or a no-contact/safety abort that immediately routes to C1.\" No prior step or premise names an existing wrench sensor, simulator wrench field, contact-impulse conversion, sampling rate, or synchronization API. 'first contact' is not constrained to the named task object."
+      },
+      {
+        "step": "S4",
+        "consumes": [
+          "P",
+          "T",
+          "s_on",
+          "d"
+        ],
+        "produces": [
+          "palindromic command trace T_loop",
+          "terminal observed state"
+        ],
+        "note": "Verbatim: \"4. At contact, execute (+epsilon, -2epsilon, +epsilon), then reverse every approach command in reverse order; input is the fixed probe specification and output is a palindromic outbound/inbound trace ending before any recovery continuation.\" The command displacement sums to zero locally and the approach commands are reversed, but equality of commands does not establish equality of physical state under contact, impacts, friction, or hysteresis."
+      },
+      {
+        "step": "S5",
+        "consumes": [
+          "T_loop",
+          "initial and terminal measured coordinates",
+          "return tolerances"
+        ],
+        "produces": [
+          "z=(s_on,H,K,R)",
+          "binary V",
+          "valid record or abstention"
+        ],
+        "note": "Verbatim: \"5. Compute z=(s_on,H,K,R) from the trace and V from terminal parent-state residuals; output is either a valid diagnostic record or an abstention that routes to C1.\" Initial values are implicit in the parent record. The original text types q as a wrench but dots it with scalar ds and leaves K and R undefined; the applied wording revision supplies scalar projection and formulas. V still omits object velocity and any latent/contact-material state."
+      },
+      {
+        "step": "S6",
+        "consumes": [
+          "48 fresh parents",
+          "exact simulator restore",
+          "frozen C1 and C6",
+          "S1-S5 probe"
+        ],
+        "produces": [
+          "48 probe records",
+          "48 C1 terminal outcomes",
+          "48 C6 terminal outcomes",
+          "144 total branches"
+        ],
+        "note": "Verbatim: \"6. For development only, use exact simulator restore to create three independent branches for each of 48 fresh parents: probe-only, C1-to-terminal, and C6-to-terminal; outputs are z,V and the paired outcome oracle, totaling 144 branches.\" This accounts exactly for the three listed branches but produces no deliberately executed free-space-wiggle control required by S7 and the locked falsification protocol."
+      },
+      {
+        "step": "S7",
+        "consumes": [
+          "fresh probe records",
+          "paired outcomes",
+          "static parent features",
+          "free-space-wiggle records",
+          "preregistered scoring and threshold rules"
+        ],
+        "produces": [
+          "AUPRC comparison",
+          "harmful-switch count at fixed coverage",
+          "abstention coverage",
+          "feasibility gate"
+        ],
+        "note": "Verbatim: \"7. Without using the existing 54 outcomes, compare preregistered static-only, free-space-wiggle, and return-certified z scores on the fresh parents using advantage AUPRC, harmful-switch count at fixed coverage, and abstention coverage; output is the prospective identifiability verdict.\" No prior step produces free-space-wiggle records. The score functions, fitting rule, coverage value, threshold tie rule, and outcome-blind registration time/hash are undefined."
+      },
+      {
+        "step": "S8",
+        "consumes": [
+          "the same 48 labeled pilot records",
+          "gate result"
+        ],
+        "produces": [
+          "leave-one-parent-out calibrated score",
+          "claimed deployment decision"
+        ],
+        "note": "Verbatim: \"8. If and only if the prospective gate passes, fit a simple leave-one-parent-out calibrated score on fresh pilot records and deploy it behind V and a harm-risk threshold; otherwise publish the diagnostic failure and always choose C1.\" Fitting after inspecting the gate on all 48 gives no independent post-fit deployment evidence; LOPO predictions may assess feasibility but do not create a new independent cohort."
+      },
+      {
+        "step": "S9",
+        "consumes": [
+          "new parent",
+          "P",
+          "fitted score",
+          "V gate"
+        ],
+        "produces": [
+          "one final choice C1 or C6"
+        ],
+        "note": "Verbatim: \"9. At deployment, run only Steps 2-5 and the gated score; no exact restore, C1/C6 probe continuation, terminal rollout, online dynamics update, or MPC occurs before the one final candidate choice.\" This is executable only if the S2/S3/S5 blockers and independent validation gap are resolved."
+      }
+    ],
+    "dry_run": {
+      "instance": "A 2-D parent with tool center x=0, target-object nearest surface x=2, intervening wall x=1, maximum travel 3; epsilon=0.001 m; illustrative projected outbound/inbound forces 3 N and 1 N; return tolerances 0.001 with observed residuals 0.0005 but omitted object velocity 0.2 m/s; 48 parents with motivating rescue/harm rates 3/54 and 7/54.",
+      "execution": {
+        "mode": "executed",
+        "script": "#!/usr/bin/env python3\nfrom math import comb\ndef pmf(n,p,k): return comb(n,k)*p**k*(1-p)**(n-k)\ntarget,wall=2.0,1.0\nfirst=min(target,wall)\nprint('first_collision_identity=' + ('wall' if wall<target else 'task_object'))\nprint('task_object_contact=' + str(first==target))\neps=0.001; out_f=3.0; in_f=1.0\nprint(f'H_J={out_f*eps-in_f*eps:.6f}')\nV=int(0.0005<=0.001 and 0.0<=0.001 and 0.0005<=0.001 and True)\nobj_vel=0.2\nprint(f'V={V}; full_parent_return={V==1 and obj_vel==0.0}')\nn=48; pr=3/54; ph=7/54\nprint(f'declared={n*3}; with_wiggle={n*4}; shortfall={n}')\nprint(f'E_rescue={n*pr:.6f}; E_harm={n*ph:.6f}')\nprint(f'P0={pmf(n,pr,0):.6f}; Ple1={sum(pmf(n,pr,k) for k in range(2)):.6f}; Ple2={sum(pmf(n,pr,k) for k in range(3)):.6f}')\nprint(f'gate_fit_overlap={n}; independent_postfit=0')",
+        "output": "ray_target_x=2.0\nfirst_collision_x=1.0\nfirst_collision_identity=wall\ntask_object_contact=False\nout_work_J=0.003000\nin_work_J=0.001000\nH_J=0.002000\nV=1\nunmeasured_object_velocity_mps=0.200\nfull_parent_return=False\ndeclared_branches=144\nbranches_with_independent_free_space_wiggle=192\nbranch_shortfall=48\nexpected_rescues=2.666667\nexpected_harms=6.222222\nP_zero_rescues=0.064338\nP_at_most_one_rescue=0.245998\nP_at_most_two_rescues=0.497117\nAUPRC_defined_if_zero_rescues=False\ngate_fit_overlap=48\nindependent_postfit_parents=0"
+      },
+      "computed_quantities": [
+        {
+          "quantity": "first physical contact",
+          "value": "wall at x=1, not task object at x=2",
+          "arithmetic": "min(1,2)=1"
+        },
+        {
+          "quantity": "illustrative projected H",
+          "value": "0.002 J",
+          "arithmetic": "3 N*0.001 m - 1 N*0.001 m = 0.002 J"
+        },
+        {
+          "quantity": "V counterexample",
+          "value": "V=1 while full return=false",
+          "arithmetic": "all listed residuals <=0.001, but omitted object velocity=0.2 m/s"
+        },
+        {
+          "quantity": "branch requirement",
+          "value": "192 for four independent physical branches",
+          "arithmetic": "48*(probe+C1+C6+wiggle)=192; shortfall=48"
+        },
+        {
+          "quantity": "expected rare events",
+          "value": "2.666667 rescues and 6.222222 harms",
+          "arithmetic": "48*(3/54), 48*(7/54)"
+        },
+        {
+          "quantity": "rare-positive tail",
+          "value": "P(R=0)=0.064338; P(R<=1)=0.245998; P(R<=2)=0.497117",
+          "arithmetic": "exact Binomial(48,3/54) sums"
+        },
+        {
+          "quantity": "independent post-fit cases",
+          "value": "0",
+          "arithmetic": "same 48 parents used for gate and fit: |gate\\fit|=0"
+        }
+      ],
+      "anomalies": [
+        "The specified nearest-target direction first hits a wall at x=1; task-object contact is false, so the contact loop does not confront the declared free-space/object-information obstacle.",
+        "V=1 despite an omitted 0.2 m/s object velocity, so V is a tolerance test on a partial observed vector, not a return certificate.",
+        "The independent free-space-wiggle control raises the physical branch count from 144 to 192, a shortfall of 48.",
+        "At the only declared rescue-rate estimate, 48 parents yield 2.667 expected positives, 6.43% probability of zero positives (undefined AUPRC), and 49.71% probability of at most two positives.",
+        "All 48 gate parents overlap the fit cohort and zero independent post-fit parents remain."
+      ]
+    },
+    "degenerate_probes": [
+      {
+        "probe": "empty task-object geometry",
+        "behavior": "nearest surface point and d are undefined, so S2 cannot halt with a typed output",
+        "finding": "No empty-geometry route is specified."
+      },
+      {
+        "probe": "maximum approach length=0 or epsilon=0",
+        "behavior": "no contact or a zero-area loop; H,K,R are vacuous and the procedure routes to C1 or emits constants",
+        "finding": "The constants lack positive-domain constraints."
+      },
+      {
+        "probe": "all valid traces identical",
+        "behavior": "every z score ties; harmful-switch count depends on an unstated tie and threshold policy",
+        "finding": "Tie behavior is undefined."
+      },
+      {
+        "probe": "no V=1 records",
+        "behavior": "coverage is zero and advantage AUPRC on valid probes has an empty input",
+        "finding": "The procedure says abstentions count against coverage but does not define the AUPRC output for an empty valid set."
+      },
+      {
+        "probe": "single fresh parent",
+        "behavior": "LOPO training fold is empty and AUPRC is undefined or degenerate",
+        "finding": "No minimum event/count guard is declared."
+      },
+      {
+        "probe": "ties at every harm-risk threshold",
+        "behavior": "fixed coverage cannot be selected uniquely",
+        "finding": "No deterministic threshold tie rule is registered."
+      },
+      {
+        "probe": "maximum travel with an intervening obstacle",
+        "behavior": "force threshold fires on the obstacle before the target and S4 executes on the wrong contact",
+        "finding": "Contact identity is not checked before the palindrome."
+      }
+    ],
+    "claim_step_map": [
+      {
+        "claim": "candidate-independent probe that never queries C1/C6",
+        "established_by": "S1-S4",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "one neutral approach ray reaches task-object contact",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "counterexample: first contact wall x=1, target x=2"
+      },
+      {
+        "claim": "return-certified/non-perturbing loop",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "V=1 with unmeasured object velocity 0.2 m/s"
+      },
+      {
+        "claim": "H has units of joules",
+        "established_by": "S5 after applied wording revision",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "projected-force dry-run H=0.002 J"
+      },
+      {
+        "claim": "exactly 144 branches cover the confirmatory comparison",
+        "established_by": "S6 only for probe/C1/C6",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "192 branches if free-space wiggle is an independent physical control"
+      },
+      {
+        "claim": "outcome-blind prospective score comparison",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "score/training algorithm frozen before outcomes",
+          "registry timestamp/hash",
+          "fixed coverage and threshold tie rule",
+          "no outcome-conditioned feature or model choice"
+        ],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "the 48-parent pass licenses deployment",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "48/48 fit-gate overlap; 0 independent post-fit parents"
+      },
+      {
+        "claim": "z improves advantage ranking",
+        "established_by": "S7 as a planned test only",
+        "strength_grade": "empirical",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "not yet observed; at p=3/54, P(<=2 positives)=0.497117"
+      },
+      {
+        "claim": "no recovery rollout, MPC, or online update occurs before choice",
+        "established_by": "S1-S5 and S9",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      }
+    ],
+    "naive_comparison": {
+      "declared_branch": "(i) false-premise",
+      "naive_version": "Apply a small pre-contact Cartesian dither at the current out-of-contact pose, record the resulting wrench trace, and use its magnitude as the score.",
+      "instance_behavior": {
+        "naive": "No task-object contact; object-interaction signal is zero.",
+        "mechanism": "The ray first contacts the wall at x=1 rather than the task object at x=2; it may produce H=0.002 J from wall contact but still has no task-object interaction signal.",
+        "divergence": "task_object_contact is false for both; the full mechanism adds a nuisance wall signal rather than the declared target signal"
+      },
+      "verdict": "equivalent_to_naive",
+      "reasoning": "On this admissible scene the extra approach/palindrome does not fix the named obstacle—absence of task-object interaction—because executability and first-contact identity were never constructed. This is an obstacle hole, not an edge case that can be repaired by abstaining."
+    }
+  },
+  "verdict": "patched",
+  "unrepaired": [
+    {
+      "finding": "The neutral approach ray is not executable as a task-object contact producer: it is computed only from the target's nearest point and is neither collision-checked against the scene nor required to encounter the named object first. T5 therefore remains equivalent to the naive free-space mechanism with respect to task-object information on an admissible occluded/cluttered parent.",
+      "severity": "blocking",
+      "why_not_repaired": "Adding collision-aware approach selection or a new contact-acquisition planner changes the producer the idea is built around; abstaining whenever the direct ray is blocked would sidestep the declared out-of-contact obstacle.",
+      "verbatim_step_quote": "2. From the parent tool pose and existing task-object collision geometry, compute d toward the nearest visible/collision surface point; input is parent geometry only, never C1/C6 actions, and output is one neutral approach ray.",
+      "executed_evidence": "Model: tool x=0, target surface x=2, wall x=1, maximum travel 3. Script: `first=min(2.0,1.0); print(first, first==2.0)`. Output: `first_collision_x=1.0`, `first_collision_identity=wall`, `task_object_contact=False`. The naive dither and full mechanism both have no task-object interaction; the latter only adds a nuisance wall trace.",
+      "reading_dependence": "reading_robust"
+    },
+    {
+      "finding": "The procedure consumes synchronized wrench samples without naming or producing an actual wrench channel; no sensor, simulator field, contact-impulse conversion, sampling rate, or synchronization interface is specified. Thus z and H have no executable input even after their arithmetic is typed.",
+      "severity": "blocking",
+      "why_not_repaired": "Choosing or inventing a sensing/estimation interface cannot be inferred from the two allowed inputs and would materially determine the signal and estimand.",
+      "verbatim_step_quote": "3. Execute the bounded force-limited approach along d while streaming synchronized wrench, joint, gripper, object-pose, contact, and displacement samples; output is either first contact at s_on or a no-contact/safety abort that immediately routes to C1.",
+      "executed_evidence": "The dry-run can compute `H=3 N*0.001 m-1 N*0.001 m=0.002 J` only by injecting projected forces 3 N and 1 N that no candidate step produces. Removing those injected values leaves S5 without q(t); this is a producer/consumer failure, not a numeric uncertainty.",
+      "reading_dependence": "reading_robust"
+    },
+    {
+      "finding": "V is not a return certificate: it checks a partial observed vector and omits at least object velocity and latent contact/material state, so V=1 does not establish that the deployment parent is unchanged or that subsequent C1/C6 outcomes are those of the original parent.",
+      "severity": "blocking",
+      "why_not_repaired": "A genuine certificate requires a sufficient Markov-state observation or exact restoration, while the candidate explicitly disallows deployment restore; renaming V would honestly weaken the claim but would not close the selected return-validity gap.",
+      "verbatim_step_quote": "5. Compute z=(s_on,H,K,R) from the trace and V from terminal parent-state residuals; output is either a valid diagnostic record or an abstention that routes to C1.",
+      "executed_evidence": "Set every listed residual within tolerance: joint-position=0.0005<=0.001, joint-velocity=0, object-pose=0.0005<=0.001, gripper error=0, contact set matches. The script outputs `V=1`. Set omitted object velocity to 0.2 m/s; it then outputs `full_parent_return=False`. Hence the same measured certificate accepts a non-returned physical state.",
+      "reading_dependence": "reading_robust"
+    },
+    {
+      "finding": "The 48-parent confirmatory experiment is underpowered for its declared rare advantage event: using the only supplied rate, 3/54, it expects 2.667 rescues, has 6.43% probability of zero positives (making advantage AUPRC undefined) and 49.71% probability of at most two positives, before model fitting or threshold selection.",
+      "severity": "blocking",
+      "why_not_repaired": "Repair requires more fresh parents, a different estimand/design, or a justified event-rate/power calculation; the 48-parent and 144-branch budget is locked in compute_budget and cannot be edited by this gate.",
+      "verbatim_step_quote": "6. For development only, use exact simulator restore to create three independent branches for each of 48 fresh parents: probe-only, C1-to-terminal, and C6-to-terminal; outputs are z,V and the paired outcome oracle, totaling 144 branches.",
+      "executed_evidence": "Exact Binomial model under the candidate's motivating rescue rate p=3/54 with n=48: `E[R]=48*3/54=2.666667`; `P(R=0)=(51/54)^48=0.064338`; `P(R<=1)=0.245998`; `P(R<=2)=0.497117`. With R=0 the positive-class AUPRC is undefined; with R<=2 its variance cannot support the advertised ranking/calibration claims.",
+      "reading_dependence": "reading_robust"
+    },
+    {
+      "finding": "Outcome-blind registration is not executable: the text says the three scores are preregistered but never defines the static, free-space, or z score functions, whether/how they are fitted, the registration timestamp/hash, fixed coverage, threshold selection, or tie handling before fresh outcomes are revealed.",
+      "severity": "blocking",
+      "why_not_repaired": "Selecting the learner, feature map, nested split, coverage, and threshold policy is substantive statistical design; supplying it after seeing this artifact would invent an unchosen method and still would not solve the rare-event limit.",
+      "verbatim_step_quote": "7. Without using the existing 54 outcomes, compare preregistered static-only, free-space-wiggle, and return-certified z scores on the fresh parents using advantage AUPRC, harmful-switch count at fixed coverage, and abstention coverage; output is the prospective identifiability verdict.",
+      "executed_evidence": "In the formalized dataflow S7 consumes `preregistered scoring and threshold rules`, but S1-S6 produce none. Under all-identical z, every score ties; because neither a fixed coverage value nor tie rule exists, harmful-switch count is not uniquely computable. No numeric dry-run can produce S7's decision without injecting outcome-aware choices.",
+      "reading_dependence": "reading_robust"
+    },
+    {
+      "finding": "The exact 144-branch accounting omits the deliberately pre-contact free-space-wiggle control required by Step 7 and the locked falsification prediction. Three branches per parent exhaust the budget on probe-only, C1, and C6, and no step executes or derives a wiggle record.",
+      "severity": "blocking",
+      "why_not_repaired": "An independent wiggle needs 48 additional branches (192 total); embedding it into the probe branch changes the probe and its return assumptions. The compute budget and falsification experiment are forbidden revision targets.",
+      "verbatim_step_quote": "6. For development only, use exact simulator restore to create three independent branches for each of 48 fresh parents: probe-only, C1-to-terminal, and C6-to-terminal; outputs are z,V and the paired outcome oracle, totaling 144 branches.",
+      "executed_evidence": "Script arithmetic: declared branches=`48*3=144`. A separately restored physical free-space-wiggle control requires `48*(probe+C1+C6+wiggle)=48*4=192`; output `branch_shortfall=48`. Interpreting the straight pre-contact approach samples as a wiggle does not help: a monotone approach is not the candidate's stated in-place wiggle, and no such action appears in Steps 1-6.",
+      "reading_dependence": "reading_robust"
+    },
+    {
+      "finding": "The same 48 parents are used first to decide whether the prospective gate passes and then to fit the score that Step 8 immediately deploys. This cohort can establish, at best, outcome-blind feasibility with out-of-fold predictions; it supplies no independent post-fit evidence for deployment.",
+      "severity": "blocking",
+      "why_not_repaired": "A post-fit locked model requires a new untouched deployment-validation cohort and power allocation, which changes the experiment and exceeds the locked branch budget.",
+      "verbatim_step_quote": "8. If and only if the prospective gate passes, fit a simple leave-one-parent-out calibrated score on fresh pilot records and deploy it behind V and a harm-risk threshold; otherwise publish the diagnostic failure and always choose C1.",
+      "executed_evidence": "Let gate parents and fit parents both be `{0,...,47}` as Step 8 states. The script outputs `gate_fit_overlap=48` and `independent_postfit_parents=0`. LOPO gives out-of-fold feasibility estimates on those 48; fitting the final score on all 48 leaves zero untouched cases to justify deployment.",
+      "reading_dependence": "reading_robust"
+    }
+  ],
+  "applied_revisions": [
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "core_mechanism",
+      "value": "Operationally, q_parallel(t)=f(t) dot d is the scalar task-frame contact force in newtons used in all work integrals, K is the least-squares slope of q_parallel against displacement on the first post-onset +epsilon leg, and R is the difference in q_parallel between the last and first visits to s_on divided by their elapsed time; these preregistered formulas replace the otherwise undefined vector-q/scalar-ds expression and undefined K,R symbols.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the T1/T2 type failure in H and the undefined K,R symbols without changing the probe or its load-bearing H variable."
+    }
+  ],
+  "final_candidate": {
+    "title": "Return-Certified Contact-Onset Probes for Frozen Recovery Selection",
+    "hook": "We predict that, even when the end effector starts out of contact, a bounded approach-and-return contact-onset loop contains parent-local information about the sign of C6-minus-C1 outcome that a free-space wiggle cannot contain. The claim is prospective identifiability: if the return-certified loop statistic does not improve harm-sensitive discrimination on fresh parents, the selector is not deployable and must fall back to C1.",
+    "hook_shape_rationale": "Shape (a), a surprising empirical reveal, is admitted by the preregistered direction that return-certified contact-loop advantage AUPRC exceeds both static-only and free-space-wiggle AUPRC on fresh paired outcomes. Shape (c) was viable because no policy rollout is used before choice, but was rejected because fewer candidate queries alone would not establish that the physical signal is informative.",
+    "gap_closure": [
+      {
+        "gap": "No retrieved frontier leaf establishes whether any bounded pre-decision physical response can carry enough parent-local information to predict the sign of the downstream difference between two frozen recovery candidates after the parent is restored, without observing either candidate's continuation; this is the shared residual of parameter-oriented active identification in user_ref:arxiv_id:2404.12308 and online planning-and-learning in user_ref:arxiv_id:2210.12806 — stakes: always choosing C1 discards all 3 observed rescues, while an uncalibrated switch rule can realize the 7 observed harms, and the field lacks an identifiability account connecting local physical evidence to comparative recovery utility.",
+        "main_pattern": "controlled_diagnostic_design",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "companion_pattern": null,
+        "how_closed": "Closed by a prospectively controlled three-branch instrument: one candidate-independent contact-onset probe branch supplies the trace, while separately restored C1 and C6 branches supply an outcome oracle independent of the probe and selector."
+      },
+      {
+        "gap": "No retrieved frontier leaf establishes that a pre-decision contact-derived statistic remains stable under exact parent restoration yet varies with the latent interaction property that changes comparative recovery outcome, rather than with nuisance differences introduced by the diagnostic interaction itself; the retrieved safe-exploration methods constrain trajectories (user_ref:arxiv_id:2410.09486; user_ref:arxiv_id:2008.11700) but do not supply this one-decision invariance — stakes: a probe-corrupted or nuisance-driven score can appear predictive in at most 144 pilot episodes while changing the state it purports to diagnose, producing unsafe switches and invalidating claims that the selector is outcome-blind.",
+        "main_pattern": "assumption_audit_and_pivot",
+        "sub_pattern": "C01 (Audit and Pivot an Assumption)",
+        "companion_pattern": null,
+        "how_closed": "Closed by relocating probe validity from simulator-only exact restore to the measured round-trip locus: only traces whose terminal joint pose, velocity, gripper state, object pose, and contact state return within preregistered tolerances are eligible, and every other case passively selects C1."
+      }
+    ],
+    "core_mechanism": "The shared computable object is a return-certified contact-onset loop z(x), acquired before choosing C1 or C6. Because the S3 parent usually has no end-effector contact, the producer first computes a candidate-independent unit direction d from the current tool center to the nearest point on the task object's existing collision geometry, then executes a force-limited, maximum-length approach along d; an in-place wiggle before contact is explicitly classified as free-space and cannot produce z. On first force-threshold crossing at displacement s_on, it executes a fixed palindromic displacement sequence (+epsilon, -2epsilon, +epsilon) along d and then time-reverses the entire approach, with fixed speed, epsilon, maximum travel, force/torque limits, and timeout chosen before seeing either candidate. This is neither C1/C6 execution nor MPC: the trajectory is a fixed diagnostic producer, never queries either frozen controller, never optimizes task reward, and terminates before any candidate continuation or terminal rollout. From the outbound/inbound wrench q(t), displacement s(t), and timestamps, z contains onset displacement s_on, loading/unloading work difference H = integral_out q dot ds minus integral_in q dot ds, post-onset tangent response K, and relaxation R; H is the named load-bearing variable, with units of joules, while K and R are covariates rather than global parameter estimates. A return indicator V is one only when final joint-position error, joint velocity, gripper aperture, object-pose error, and contact-set mismatch all satisfy preregistered sensor-resolution tolerances; otherwise the observation is invalid and the passive action is C1. Exact simulator restore is used only in development to create independent probe, C1, and C6 branches from the same fresh parent and to test whether V predicts actual non-perturbation; deployment never claims exact restore and instead relies on V. On 48 fresh S2 parents, three branches per parent use the full 144-branch budget: probe-only return, restored C1 terminal outcome, and restored C6 terminal outcome; the latter two are offline oracle branches, not part of the probe or deployment decision. The existing 54 labeled outcomes motivate the asymmetric risk question only and are excluded from fitting, threshold choice, and confirmatory testing; until the fresh test passes, the artifact is a prospective identifiability diagnostic, not a validated selector. Operationally, q_parallel(t)=f(t) dot d is the scalar task-frame contact force in newtons used in all work integrals, K is the least-squares slope of q_parallel against displacement on the first post-onset +epsilon leg, and R is the difference in q_parallel between the last and first visits to s_on divided by their elapsed time; these preregistered formulas replace the otherwise undefined vector-q/scalar-ds expression and undefined K,R symbols.",
+    "core_mechanism_reasoning": "BLOCK 1 — PREMISES ledger:\nP1: An out-of-contact S3 parent yields only free-space response until a bounded approach reaches first contact; believed true from the stated S3 geometry and therefore encoded explicitly rather than ignored.\nP2: A precommitted tool-to-object surface direction can reach a neutral contact without using C1/C6; plausible because S2 exposes parent pose/collision geometry, but untested — falsification target.\nP3: Return-certified contact-loop hysteresis H varies with a parent-local interaction condition that sometimes changes comparative recovery outcome; untested — falsification target.\nP4: Physical round-trip verification V is a deployment-available proxy for non-perturbation, whereas exact simulator restore is development-only; plausible from proprioception, object pose, and contact sensing, but the residual mismatch must be measured.\nObservation-model: q(t), s(t), joint state, object pose, and contact state are sampled synchronously during one bounded probe; censoring occurs when contact is not reached, a safety limit fires, or V=0, and these cases are retained as abstentions rather than dropped.\nESTIMAND: among fresh S2 parent states drawn from the same recovery-trigger process, the target is the incremental ability of valid pre-choice z to rank the paired binary event Y=1[C6 succeeds and C1 fails] ahead of harmful switches Y_h=1[C6 fails and C1 succeeds], beyond static parent features, with coverage reported over all parents including abstentions.\nBLOCK 2 — NAIVE-BASELINE AUDIT: the naive mechanism is to wiggle the end effector at the S3 parent and regress the resulting wrench trace onto C6-over-C1 labels; branch (i) fails because the end effector is usually not in contact, so the trace is free-space and contains no object interaction, and the proposed bounded contact-onset producer confronts this by reaching first contact, executing a palindrome, verifying return, and abstaining on any invalid producer. The textbook resemblance is small-perturbation impedance identification, but the domain-specific structure is a one-shot frozen-controller decision with asymmetric harms, candidate-independent pre-choice interaction, restoration/return constraints, censored no-contact cases, and only 144 fresh branches; the contribution is prospective comparative-utility identifiability rather than estimating compliance.\nBLOCK 3 — The two gaps share exactly one object, z gated by V: the anchor asks whether z predicts paired advantage, and the sibling asks whether z is admissible after physical return, so separate modules would make the evidentiary chain circular. We rejected global-parameter active exploration, ensemble-MPC uncertainty, multi-touch shape reconstruction, and policy-conditioned or candidate-response probes because each changes the estimand or consumes forbidden continuation evidence; we also rejected the four sibling-run mechanisms based on action-hull audits, causal candidate-action sketches, frozen-policy tangent orbits, and event-gated composite-intervention risk because this method performs a physical, candidate-independent contact-onset loop and measures no candidate action or policy response.",
+    "core_mechanism_steps": "1. Freeze C1 and C6 and preregister the diagnostic constants (object identity, maximum approach length, speed, epsilon, force/torque limits, timeout, and return tolerances); input is an S2 parent record and output is an immutable probe specification.\n2. From the parent tool pose and existing task-object collision geometry, compute d toward the nearest visible/collision surface point; input is parent geometry only, never C1/C6 actions, and output is one neutral approach ray.\n3. Execute the bounded force-limited approach along d while streaming synchronized wrench, joint, gripper, object-pose, contact, and displacement samples; output is either first contact at s_on or a no-contact/safety abort that immediately routes to C1.\n4. At contact, execute (+epsilon, -2epsilon, +epsilon), then reverse every approach command in reverse order; input is the fixed probe specification and output is a palindromic outbound/inbound trace ending before any recovery continuation.\n5. Compute z=(s_on,H,K,R) from the trace and V from terminal parent-state residuals; output is either a valid diagnostic record or an abstention that routes to C1.\n6. For development only, use exact simulator restore to create three independent branches for each of 48 fresh parents: probe-only, C1-to-terminal, and C6-to-terminal; outputs are z,V and the paired outcome oracle, totaling 144 branches.\n7. Without using the existing 54 outcomes, compare preregistered static-only, free-space-wiggle, and return-certified z scores on the fresh parents using advantage AUPRC, harmful-switch count at fixed coverage, and abstention coverage; output is the prospective identifiability verdict.\n8. If and only if the prospective gate passes, fit a simple leave-one-parent-out calibrated score on fresh pilot records and deploy it behind V and a harm-risk threshold; otherwise publish the diagnostic failure and always choose C1.\n9. At deployment, run only Steps 2-5 and the gated score; no exact restore, C1/C6 probe continuation, terminal rollout, online dynamics update, or MPC occurs before the one final candidate choice.",
+    "falsification_prediction": "On 48 fresh C3G S2 parent states, collect exactly three simulator branches per parent (probe-only, restored C1 outcome, restored C6 outcome) and compare return-certified contact-onset features with static-only and deliberately pre-contact free-space-wiggle controls. The candidate works only if valid-probe advantage AUPRC increases over both controls while harmful C6 switches at a preregistered coverage do not increase; all V=0/no-contact cases count against coverage and choose C1. The load-bearing variable is loop hysteresis H: permuting H across parents while leaving other probe features fixed must erase most of the AUPRC gain and worsen the downstream harmful-switch/coverage frontier, whereas replacing H with its full-trace oracle estimate should preserve or improve it. If contact cannot be reached safely, V fails frequently, H adds no held-out discrimination, or its permutation leaves downstream metrics unchanged, the identifiability claim is falsified and the outcome is an honest prospective diagnostic with passive C1 fallback, not a deployable selector.",
+    "compute_budget": "2 GPU-days on one 80GB-class GPU for trace processing, calibration, and resampling analyses; no paid API cost; exactly 144 fresh simulator branches (48 parents x probe-only/C1/C6), plus modest engineering time to instrument the existing C3G simulator.",
+    "differentiation_from_lit": [
+      {
+        "paper_id": "user_ref:arxiv_id:2404.12308",
+        "delta": "ASID selects task interactions to identify global task-level physical parameters, whereas this work constructs one candidate-independent return-certified contact-onset trace and tests its prospective association with paired frozen-controller advantage without treating parameter recovery as the target (abstract-only inference)."
+      },
+      {
+        "paper_id": "user_ref:arxiv_id:2210.12806",
+        "delta": "The IROS/CoRL-era active-exploration work combines information gain with task reward inside ongoing MPC and dynamics learning, whereas this fixed palindromic producer has no reward optimization or model update and ends before either continuation (abstract-only inference)."
+      },
+      {
+        "paper_id": "user_ref:arxiv_id:2410.09486",
+        "delta": "ActSafe constrains multi-step uncertain-dynamics exploration, whereas this work supplies a one-decision physical return certificate and abstains to C1 rather than claiming trajectory-level safe learning (abstract-only inference)."
+      },
+      {
+        "paper_id": "user_ref:arxiv_id:2310.08745",
+        "delta": "AcTExplore accumulates multiple tactile observations for unknown-object shape coverage, whereas this work uses one bounded onset loop and never reconstructs shape, with paired candidate-relative outcome as the independent oracle (abstract-only inference)."
+      },
+      {
+        "paper_id": "user_ref:arxiv_id:2412.11829",
+        "delta": "Implicit motor adaptation conditions or changes the acting policy using parameter distributions, whereas this work leaves both controllers immutable and uses a candidate-independent pre-choice physical diagnostic (abstract-only inference)."
+      }
+    ],
+    "almost_prior_paper_id": "user_ref:arxiv_id:2404.12308",
+    "what_step_was_missed": "It would have needed to replace parameter-identification reward with a bounded contact-onset palindrome whose physical return is independently certified, then test that trace against separately restored paired outcomes of two immutable recovery controllers rather than against parameter error.",
+    "signature_terms": [
+      "return-certified contact onset probe",
+      "candidate-independent palindromic microprobe",
+      "prospective recovery identifiability diagnostic",
+      "frozen controller advantage ranking"
+    ],
+    "alias_terms": [
+      "reversible active sensing experiment",
+      "round-trip intervention validity gate",
+      "paired treatment effect surrogate",
+      "selective prediction with abstention"
+    ],
+    "composition_note": ""
+  },
+  "falsification_rewritten": false
+}

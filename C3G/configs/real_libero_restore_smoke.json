@@ -1,0 +1,23 @@
+{
+  "action_horizon": 10,
+  "base_seed": 20260713,
+  "control_mode": "relative",
+  "device": "cpu",
+  "execution_prefix": 5,
+  "experiment_name": "real_libero_restore_smoke",
+  "libgl_always_software": "1",
+  "max_actions_per_state": 2,
+  "max_parent_states": 2,
+  "mujoco_gl": "glx",
+  "observation_size": 64,
+  "progress_tolerance": 0.0,
+  "pyopengl_platform": "glx",
+  "renderer_driver": "llvmpipe",
+  "renderer_offsamples": 0,
+  "repeats": 3,
+  "settle_steps": 10,
+  "suite": "libero_spatial",
+  "task_id": 0,
+  "threads": 4,
+  "tiny_translation_action": 0.01
+}

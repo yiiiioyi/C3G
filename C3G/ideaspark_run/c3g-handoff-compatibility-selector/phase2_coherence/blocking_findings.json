@@ -1,0 +1,35 @@
+[
+  {
+    "finding": "The zero-reset ZACP producer cannot reproduce the exact frozen provider input bytes from the existing 54 parent closures as written. Directly serializing every stored observable current value with the repository's canonical observation-byte schema matches 0/54 authoritative parent_observation_sha256 values. Obtaining the authoritative observation currently requires a simulator restore/current_observation render or a separately stored observation artifact, neither of which the candidate names; the compute contract simultaneously claims zero simulator resets.",
+    "severity": "blocking",
+    "why_not_repaired": "Adding a simulator restore/render or collecting/storing a new exact provider-input artifact changes the load-bearing producer and violates the written zero-reset budget; inventing such an artifact would be an obstacle-avoidance patch.",
+    "verbatim_step_quote": "3. For every parent, call the frozen provider under seeds 0 through 7 on the byte-identical frozen observation/pose/graph-target triple and capture the eight first actions; call each controller's instantaneous calculation once on that same triple and capture d_C1 and d_C6 without integrating either action.",
+    "executed_evidence": "dry_run.py output: CLOSURE_OBSERVATION_HASH_MATCH 0 / 54 observable_key_counts {31: 54}. For P1S3P-000, direct closure reconstruction gives sha256=6021e16d6b7272bbefd7d9935f5379c7135fda38c57f2b18618ed4e41984412e, while the authority hash is 10929042238025dbe74e6f59b40674c3c7b9af244dda158540a86f57da304b26 (exact False). The same script separately establishes that controller R7 is computable, so the missing producer is specifically the provider-byte side.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "The claimed exact dynamic-programming null has no executable recurrence and is not ordinary one-permutation stratified DP: C1 and C6 directions are independently permuted, while each parent-specific decision depends jointly on its cone, assigned C1 direction, assigned C6 direction, and outcome. The generic state space is (18!)^2 per family and (18!)^6 across three families.",
+    "severity": "blocking",
+    "why_not_repaired": "Supplying a valid exact counting algorithm, proving a sufficient-state factorization, or replacing exactness with Monte Carlo changes the inferential mechanism; the locked falsification requires an exact percentile/null.",
+    "verbatim_step_quote": "7. Within each 18-parent task group, enumerate identity-preserving C1-direction and C6-direction transplants with a dynamic-programming exact randomization calculation; recompute downstream decisions and T from the sealed paired outcomes for every null state.",
+    "executed_evidence": "The 3-parent executable analogue enumerated 3!*3!=36 joint states and yielded T counts {-3:8, 0:20, 1:8}. At n=18 the script computed 18!=6402373705728000, (18!)^2=40990389067797283140009984000000 per family, and (18!)^6=68872543429526126938435013617473159849985788462759994508935157700046727675904000000000000000000 overall. No recurrence/state compression is produced by any prior step.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "The existing-54 outcomes are already known to the researchers and are quoted while authoring the mechanism, so 'freeze z before unsealing outcomes' cannot make this a prospective or confirmatory screen. The 54 can support development-only hypothesis generation; a fresh held-out cohort is required for a selector/evidence-support claim.",
+    "severity": "blocking",
+    "why_not_repaired": "The repair contract forbids editing falsification_prediction, and retroactive blinding is impossible. Resolving this requires new held-out data or an audit-authorized falsification rewrite.",
+    "verbatim_step_quote": "6. Freeze the 54 z values and the rule 'C6 iff z>0, else C1' before unsealing paired outcomes; report per-task and pooled R, H, T=R-3H, selected count, and success count beside fixed C1=51/54 and the strongest frozen selector=44/54.",
+    "executed_evidence": "The candidate itself was written using existing outcome summaries C1=51/54, C6=47/54, three rescues and seven harms; dry_run.py records EXISTING54_ANALYSIS_ROLE development_only outcomes_researcher_known True prospective_or_confirmatory False. A filesystem access seal can prevent further reads but cannot erase prior researcher knowledge.",
+    "reading_dependence": "reading_robust"
+  },
+  {
+    "finding": "The locked falsification specifies 'three immutable task groups of 18' and an exact 'task-stratified' null, but the authority inventory is one task/goal identity with three perturbation families of 18 (and 18 family×severity×sign cells of 3). Narrative fields can be corrected, but the load-bearing locked test remains stratified on nonexistent task groups.",
+    "severity": "blocking",
+    "why_not_repaired": "falsification_prediction is merger-forbidden in Phase 2.3; its grouping can only be repaired through the audit-owned falsification revision door.",
+    "verbatim_step_quote": "On the existing 54 C3G parents allocated as three immutable task groups of 18, freeze the zero-step z rule before unsealing outcomes, then compare it with always-C1 (51/54), the strongest frozen pre-S4 selector (44/54), and the exact task-stratified identity-preserving transplant null. The hypothesis predicts T=R-3H>0, success strictly above 51/54, and matched T above the exact 95th percentile of the transplant distribution; failure of any condition records ACTION_CONE_EVIDENCE_NOT_SUPPORTED and forbids a selector claim. The single load-bearing variable is z=kappa_C6-kappa_C1. Independently transplanting each controller's instantaneous directions within task preserves controller identity but destroys parent compatibility; if downstream T does not fall to the transplant null, the apparent gain is an identity/static-group shortcut and the mechanism is falsified.",
+    "executed_evidence": "dry_run.py output: COHORT 54 families {'object_translation':18,'source_support_translation':18,'goal_support_translation':18}, severities 18 each, signs {-1:27,1:27}, cells 18 with cell_sizes [3], and goal_hash_counts [54]. Thus there is one task identity, not three task strata.",
+    "reading_dependence": "reading_robust"
+  }
+]
+

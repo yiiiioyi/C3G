@@ -1,0 +1,27 @@
+{
+  "schema_version": "c3g_f2_r1_root_cause_protocol_v1",
+  "status": "F2_R1_T2_PROTOCOL_LOCKED_NOT_EXECUTED",
+  "source_sha256": {
+    "c3g/experiments/episode_termination_recovery.py": "3701b018e66f2fc7f818bf6eb0925eb5dfea0a647ff15c32f8ae0c4ce03f8f64",
+    "scripts/classify_f2_r1_termination_root_cause.py": "0447a1fe563cff5693a3f6680437033d4cac1c933285a733a4578614f0c8f84a",
+    "tests/test_f2_r1_termination_recovery.py": "cefc1f70bdecb3058964fbe790da034692b4f2e66a48b8c0cf33a18e8dd1e14c"
+  },
+  "exact_replay_report_sha256": "69f8d385a5439cc2c5a96618d4ed7c2e19656486893f5bf7ac1b37f74160e1b1",
+  "action_journal_sha256": "129ce8c5ddf7ab333f37d277b037f84dabefb9ac3ccbd2e3e4e62b14b0e2a27c",
+  "policy_journal_sha256": "808e1941c84791599153adb7c50188d9e4d2f78d4a1dcd90fe75ee064d838567",
+  "allowed_primary_classifications": [
+    "TIME_LIMIT_TERMINATION_NOT_HANDLED",
+    "ENV_TERMINATED_FAILURE_NOT_HANDLED",
+    "TRUNCATION_NOT_HANDLED",
+    "SUCCESS_AND_TERMINATION_ORDERING_BUG",
+    "ENV_WRAPPER_TERMINATION_STATE_BUG",
+    "RUNNER_STEP_ACCOUNTING_BUG",
+    "UNRESOLVED"
+  ],
+  "unresolved_stops_runner_modification": true,
+  "modify_base_runner": false,
+  "modify_adapter": false,
+  "candidate_generation": false,
+  "selector": false,
+  "critic": false
+}

@@ -1,0 +1,411 @@
+{
+  "trace_report": {
+    "formalized_procedure": [
+      {
+        "step": "S1",
+        "consumes": [
+          "failure snapshot s",
+          "paired clean snapshot s_ref",
+          "BDDL task specification",
+          "frozen pi0.5 checkpoint"
+        ],
+        "produces": [
+          "one object id: string",
+          "T_ref: SE(3) pose",
+          "T_s: SE(3) pose"
+        ],
+        "note": "Verbatim: '1. Load each existing C3G LIBERO-Pro failure seed, its paired clean pre-perturbation simulator state, the BDDL task file, and the frozen open-weight pi0.5 checkpoint; output the task-relevant object id and T_ref, T_s poses.' 'Task-relevant object' has multiple defensible readings when several objects occur in unsatisfied goal atoms. This is a wording/dataflow finding; the patch selects the lexicographically first object in the first unsatisfied BDDL goal atom under file order and logs that rule."
+      },
+      {
+        "step": "S2",
+        "consumes": [
+          "T_ref: SE(3)",
+          "T_s: SE(3)",
+          "fixed dimensionless coordinate weights w[4]"
+        ],
+        "produces": [
+          "e[4] = (x,y,z,yaw), with translation in m and yaw in rad",
+          "weighted residual r[4] = w*e in the coordinates' native units"
+        ],
+        "note": "Verbatim: '2. Compute e = log(T_ref^{-1}T_s) and retain base-frame x/y/z translation plus yaw; output the four meter-scaled residual coordinates using w_translation=1 and w_yaw=0.10 m/rad.' Read literally, w_yaw e_yaw is in meters but B_yaw is action/radian, so their product is action*meter/radian. The patch makes all w dimensionless attenuation factors; it does not call mixed native coordinates meter-scaled."
+      },
+      {
+        "step": "S3",
+        "consumes": [
+          "failure snapshot s",
+          "standard camera configuration",
+          "instruction",
+          "fixed decoder seed",
+          "pi0.5"
+        ],
+        "produces": [
+          "A_0: R^(H*d), normalized action coordinates"
+        ],
+        "note": "Verbatim: '3. Restore the failure snapshot, render its standard LIBERO camera observations, and run deterministic pi0.5 inference with a recorded seed; output A_0, the H-step base-frame delta-pose/gripper action chunk.' The prose alternates between physical and normalized coordinates; the only type consistent with S5-S7 is an H*d vector in pi0.5 normalized coordinates, whose components decode to base-frame delta pose/gripper commands."
+      },
+      {
+        "step": "S4",
+        "consumes": [
+          "failure snapshot s",
+          "selected object id",
+          "epsilon = (0.01 m,0.01 m,0.01 m,5 degrees)",
+          "camera configuration"
+        ],
+        "produces": [
+          "O_j^+, O_j^- for j in {x,y,z,yaw}: eight rendered observation sets"
+        ],
+        "note": "Verbatim: '4. For each of the four coordinates, restore the snapshot twice, displace only the named object by +epsilon_j and -epsilon_j in MuJoCo, render both standard views, and restore immediately without executing physics; output eight paired counterfactual observation sets.' This halts for every named object and fixed four-axis basis; physical plausibility of un-settled renders is empirical/implementability territory, not an internal circularity."
+      },
+      {
+        "step": "S5",
+        "consumes": [
+          "eight O_j^+/O_j^-",
+          "instruction",
+          "same decoder seed",
+          "pi0.5"
+        ],
+        "produces": [
+          "A_j^+, A_j^- in R^(H*d), normalized action coordinates"
+        ],
+        "note": "Verbatim: '5. Query frozen pi0.5 on every paired render with the identical language instruction and decoder seed; output A_j^+ and A_j^- in the same normalized action coordinates as A_0.' All consumed artifacts are produced; deterministic equality still depends on runtime determinism."
+      },
+      {
+        "step": "S6",
+        "consumes": [
+          "A_j^+, A_j^-",
+          "epsilon_j",
+          "e[4]",
+          "dimensionless w[4]"
+        ],
+        "produces": [
+          "B in R^((H*d) x 4), columns action/m or action/rad",
+          "q in R^(H*d), normalized action coordinates",
+          "singular values",
+          "||q||_2"
+        ],
+        "note": "Verbatim: '6. Form B_j=(A_j^+-A_j^-)/(2 epsilon_j), convert rotational and translational contributions with w_j, and log the singular values and task-aligned energy ||sum_j w_j e_j B_j||_2; output the response-tangent matrix B and the load-bearing tangent q.' With the repaired dimensionless w, each e_j B_j has action units. Central differences are deterministic approximations, not unbiased derivative probes."
+      },
+      {
+        "step": "S7",
+        "consumes": [
+          "A_0",
+          "B",
+          "e",
+          "w",
+          "alpha in {0.5,1,2}",
+          "four masks",
+          "normalization bounds"
+        ],
+        "produces": [
+          "12 H*d chunks within pi0.5 normalization bounds"
+        ],
+        "note": "Verbatim: '7. Instantiate the 12 precommitted (alpha, M) combinations, add each masked tangent to A_0, and clip with pi0.5's action normalization bounds; output 12 actuator-valid H-step chunks without ranking, vetoing, or outcome-conditioned pruning.' 'Dominant residual' admits raw-|e_j| and weighted-|w_j e_j| readings: on T2 they choose yaw and x respectively. The patch specifies weighted magnitude and x,y,z,yaw tie order. Clipping establishes range validity, not actuator validity or distinctness."
+      },
+      {
+        "step": "S8",
+        "consumes": [
+          "12 bounded chunks",
+          "failure snapshot s",
+          "unchanged Base pi0.5",
+          "task horizon",
+          "pre-existing C3G transition tolerance"
+        ],
+        "produces": [
+          "12 success bits",
+          "12 trajectories",
+          "12 equivalence-class hashes"
+        ],
+        "note": "Verbatim: '8. From independent restorations of the same failure state, execute each chunk through the normal LIBERO control pathway, so its delta poses change robot motion and contact, then resume unchanged Base pi0.5 until the standard task horizon; output per-candidate task success and physical trajectory hashes at the established tolerance.' The patch requires loading and logging the immutable tolerance from the existing C3G evaluation configuration rather than leaving 'established tolerance' as an unbound threshold."
+      },
+      {
+        "step": "S9",
+        "consumes": [
+          "per-state Base success",
+          "12 success bits/state",
+          "trajectory classes",
+          "||q||_2/state"
+        ],
+        "produces": [
+          "oracle-any rescue",
+          "Base-relative rescue",
+          "distinct-class count",
+          "rescue-energy association",
+          "explicit no-selector report"
+        ],
+        "note": "Verbatim: '9. Aggregate oracle-any rescue, Base-relative rescue, tolerance-stable distinct-class count, and rescue versus task-aligned tangent energy across failure states; output the frozen-policy support-lift report and no deploy-time selector.' Empty input otherwise makes rates/association undefined; the patch emits counts and null rates with an insufficient-sample flag."
+      }
+    ],
+    "dry_run": {
+      "instance": "One failure, H=1, d=3 normalized action coordinates; e=(0.02 m,-0.01 m,0 m,10 deg), eps=(0.01 m,0.01 m,0.01 m,5 deg), A0=(0.10,-0.05,0.20), w=(1,1,1,0.10), bounds [-1,1], and B columns x=(2,-1,0.5), y=(-1,0.5,0.2), z=(0.5,0.25,-0.1), yaw=(0.3,-0.4,0.2). Paired actions are generated exactly as A_j^+-A_j^-=2 eps_j B_j. Naive fixed-seed resampling returns A0 every time.",
+      "execution": {
+        "mode": "executed",
+        "script": "import math, random\ndef add(a,b): return [x+y for x,y in zip(a,b)]\ndef scale(c,v): return [c*x for x in v]\ndef clip(v): return [max(-1.0,min(1.0,x)) for x in v]\ne=[.02,-.01,0.,math.radians(10)]; eps=[.01,.01,.01,math.radians(5)]; w=[1.,1.,1.,.10]; a0=[.10,-.05,.20]\nB=[[2.,-1.,.5],[-1.,.5,.2],[.5,.25,-.1],[.3,-.4,.2]]\npaired=[]; recovered=[]\nfor j,b in enumerate(B):\n p=add(a0,scale(eps[j],b)); m=add(a0,scale(-eps[j],b)); paired.append((p,m)); recovered.append(scale(1/(2*eps[j]),[x-y for x,y in zip(p,m)]))\nr=[w[j]*e[j] for j in range(4)]; dom=max(range(4),key=lambda j:(abs(r[j]),-j)); raw=max(range(4),key=lambda j:(abs(e[j]),-j))\ndef tangent(mask):\n q=[0.]*3\n for j,b in enumerate(recovered): q=add(q,scale(mask[j]*w[j]*e[j],b))\n return q\nmasks={'all':[1,1,1,1],'translation':[1,1,1,0],'dominant':[1 if j==dom else 0 for j in range(4)],'reverse_dominant':[-1 if j==dom else 1 for j in range(4)]}\nchunks=[(a,n,clip(add(a0,scale(a,tangent(m))))) for a in (.5,1.,2.) for n,m in masks.items()]\nprint('recovered_B_columns=',recovered); print('weighted_residual_numeric=',r); print('dominant_axis=',dom); print('raw_magnitude_dominant_axis=',raw)\nfor a in (.5,1.,2.): print('raw_reading_dominant_chunk=',a,clip(add(a0,scale(a,tangent([1 if j==raw else 0 for j in range(4)])))))\nprint('q_all=',tangent(masks['all'])); print('orbit_chunks=',chunks); print('naive_distinct_chunks=',1); print('mechanism_distinct_chunks=',len({tuple(round(x,8) for x in c) for _,_,c in chunks}))\nrng=random.Random(7); n=10000; et=[]; ey=[]\nfor _ in range(n):\n x=rng.uniform(-1,1); exact=3*x*x; et.append(((x+eps[0])**3-(x-eps[0])**3)/(2*eps[0])-exact); ey.append(((x+eps[3])**3-(x-eps[3])**3)/(2*eps[3])-exact)\nprint('mc_translation_fd_bias=',sum(et)/n); print('mc_yaw_fd_bias=',sum(ey)/n)",
+        "output": "recovered_B_columns= [[2.0,-1.0,0.5],[-1.0,0.5,0.2],[0.5,0.25,-0.1],[0.3,-0.4,0.2]]\nweighted_residual_numeric= [0.02,-0.01,0.0,0.01745329]\ndominant_axis= 0; raw_magnitude_dominant_axis= 3\nraw_reading_dominant_chunk: alpha=.5 [0.10261799,-0.05349066,0.20174533]; alpha=1 [0.10523599,-0.05698132,0.20349066]; alpha=2 [0.11047198,-0.06396263,0.20698132]\nq_all= [0.05523599,-0.03198132,0.01149066]\norbit_chunks: (.5,all) [0.12761799,-0.06599066,0.20574533]; (.5,translation) [0.125,-0.0625,0.204]; (.5,dominant) [0.12,-0.06,0.205]; (.5,reverse) [0.08761799,-0.04599066,0.19574533]; (1,all) [0.15523599,-0.08198132,0.21149066]; (1,translation) [0.15,-0.075,0.208]; (1,dominant) [0.14,-0.07,0.21]; (1,reverse) [0.07523599,-0.04198132,0.19149066]; (2,all) [0.21047198,-0.11396263,0.22298132]; (2,translation) [0.2,-0.1,0.216]; (2,dominant) [0.18,-0.09,0.22]; (2,reverse) [0.05047198,-0.03396263,0.18298132]\nnaive_distinct_chunks=1\nmechanism_distinct_chunks=12\ncandidate_weight_units=action*m/rad for literal w_yaw=0.10 m/rad; valid weight units=dimensionless\nmc_n=10000\nmc_translation_fd_bias=0.00010000000000083458\nmc_yaw_fd_bias=0.00761543549466917"
+      },
+      "computed_quantities": [
+        {
+          "quantity": "Recovered finite-difference columns",
+          "value": "exactly the four injected B columns",
+          "arithmetic": "For x/action-1, ((0.10+0.01*2)-(0.10-0.01*2))/(2*0.01)=2; componentwise arithmetic gives the listed matrix."
+        },
+        {
+          "quantity": "All-axis tangent",
+          "value": "q=(0.05523599,-0.03198132,0.01149066)",
+          "arithmetic": "q=0.02 B_x-0.01 B_y+0 B_z+0.10*(pi/18) B_yaw."
+        },
+        {
+          "quantity": "Dominant-axis dual reading",
+          "value": "raw reading=yaw; weighted reading=x",
+          "arithmetic": "argmax |e| compares (0.02,0.01,0,0.17453), whereas argmax |w e| compares (0.02,0.01,0,0.017453)."
+        },
+        {
+          "quantity": "Orbit versus naive support",
+          "value": "12 distinct normalized chunks versus 1",
+          "arithmetic": "Executed set cardinality after 8-decimal rounding; no clipping activated on this instance."
+        },
+        {
+          "quantity": "Central-difference bias",
+          "value": "0.00010000000000083458 at eps=.01; 0.00761543549466917 at eps=5 degrees",
+          "arithmetic": "10,000 executed replications for f(x)=x^3; centered difference minus exact 3x^2 equals eps^2."
+        }
+      ],
+      "anomalies": [
+        "Literal w_yaw=0.10 m/rad makes w_yaw e_yaw B_yaw carry action*m/rad, not action; q therefore lacks a coherent common unit until w is defined as dimensionless.",
+        "The two defensible readings of 'dominant residual axis' select different axes (yaw versus x) and produce different chunks; the operative term must be fixed.",
+        "The 'unbiased finite-difference probes' assertion is numerically false: measured derivative bias is 1.0e-4 for 1 cm and 7.615e-3 for 5 degrees on the cubic test map.",
+        "Clipping places values within normalization bounds but cannot establish actuator validity, physical distinctness, or task rescue."
+      ]
+    },
+    "degenerate_probes": [
+      {
+        "probe": "empty failure-state set",
+        "behavior": "S1-S8 have no iterations; S9 cannot define success rates or energy association.",
+        "finding": "Patch S9 to emit sample_count=0, null rates/association, and insufficient_sample=true."
+      },
+      {
+        "probe": "k=0",
+        "behavior": "No k exists in this fixed four-coordinate/12-orbit procedure.",
+        "finding": null
+      },
+      {
+        "probe": "all paired actions identical, A_j^+=A_j^- for all j",
+        "behavior": "B=0, q=0, all 12 chunks equal A0; execution halts and reports one distinct class and zero support lift.",
+        "finding": null
+      },
+      {
+        "probe": "tie at dominant-axis threshold",
+        "behavior": "Original text gives no axis; masks are non-deterministic across implementations.",
+        "finding": "Patch to argmax |w_j e_j| with deterministic x,y,z,yaw tie order."
+      },
+      {
+        "probe": "single nonzero residual coordinate",
+        "behavior": "all, dominant-only, and sometimes translation-only masks duplicate; procedure halts but distinct-class count may be below 12.",
+        "finding": null
+      },
+      {
+        "probe": "e=0",
+        "behavior": "q=0 and all chunks equal A0; original dominant mask is undefined but has no numerical effect.",
+        "finding": "The deterministic tie rule repairs the undefined mask; zero lift remains an honest empirical failure."
+      },
+      {
+        "probe": "maximum declared alpha=2 with values outside normalization bounds",
+        "behavior": "Elementwise clipping halts and bounds every component, but can collapse several candidates and does not prove the decoded trajectory is actuator-feasible.",
+        "finding": "Downgrade 'actuator-valid' to 'normalization-bound-respecting'; report post-clipping class collapse rather than asserting physical distinctness."
+      }
+    ],
+    "claim_step_map": [
+      {
+        "claim": "B is computable entirely from paired frozen-policy queries; no logits, gradients, training, dynamics model, or outcome label enters B.",
+        "established_by": "S4-S6",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "Same-seed symmetric renders make decoder noise cancel.",
+        "established_by": "S3-S5",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "the fixed-seed runtime is deterministic across repeated calls",
+          "render changes do not change random-number consumption or nondeterministic kernels"
+        ],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "The probes are unbiased finite-difference probes of the simulator-conditioned policy map.",
+        "established_by": "S6",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "executed-mc",
+        "measured": "For f(x)=x^3 over 10,000 sampled x, mean derivative error was 0.00010000000000083458 at eps=.01 and 0.00761543549466917 at eps=5 degrees; central differences have truncation bias."
+      },
+      {
+        "claim": "w_translation=1 and w_yaw=0.10 m/rad makes every term meter-scaled before multiplication.",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "The procedure generates a 12-member tangent orbit.",
+        "established_by": "S7",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "12 chunks instantiated; they need not be 12 distinct chunks."
+      },
+      {
+        "claim": "Clipping outputs actuator-valid H-step chunks.",
+        "established_by": "S7",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "All 12 T2 chunks were inside [-1,1], which establishes only normalization-range validity."
+      },
+      {
+        "claim": "Object-centric SE(3) perturbations make the basis physical rather than a pixel-level augmentation.",
+        "established_by": "S1-S4",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "The construction yields physical transitions outside the seed-collapsed class.",
+        "established_by": "S7-S8",
+        "strength_grade": "empirical",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "T2 creates 12 distinct action vectors versus one naive vector, but real trajectory-class separation depends on B, clipping, contact, and tolerance."
+      },
+      {
+        "claim": "The tangent is task-aligned/load-bearing and enables recovery.",
+        "established_by": "S8-S9",
+        "strength_grade": "empirical",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "Exactly one frozen-generator interface changes while weights, instruction, seed, training data, and compute per query remain fixed.",
+        "established_by": "S3-S6",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "The method is not gate-first risk routing and performs no ranking, vetoing, or outcome-conditioned pruning.",
+        "established_by": "S7-S9",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      }
+    ],
+    "naive_comparison": {
+      "declared_branch": "(i) false-premise",
+      "naive_version": "Query the unchanged failure observation repeatedly with different decoder seeds and retain the returned action chunks, with no scene intervention or tangent construction.",
+      "instance_behavior": {
+        "naive": "All queries return A0=(0.10,-0.05,0.20), hence one action class.",
+        "mechanism": "The paired response columns produce q=(0.05523599,-0.03198132,0.01149066) and 12 distinct bounded chunks on the instance.",
+        "divergence": "Distinct action-vector support is 12 versus 1; the alpha=1 all-axis chunk differs from A0 by L2 norm 0.06485."
+      },
+      "verdict": "confronts_obstacle",
+      "reasoning": "The independently constructed naive resampler remains collapsed, while the scene-response tangent changes the executable action vectors. This confirms confrontation of the declared support-collapse obstacle on paper; whether any new vector rescues a real task remains explicitly empirical."
+    }
+  },
+  "verdict": "patched",
+  "unrepaired": [],
+  "applied_revisions": [
+    {
+      "scope": "coherence",
+      "op": "replace",
+      "field": "core_mechanism",
+      "value": "For each replayable LIBERO-Pro failure state s with its paired clean pre-perturbation state s_ref, inspect the existing LIBERO BDDL task specification and select the lexicographically first object named in the first unsatisfied goal atom under file order; log the selected atom and object, then express its pose residual e = log(T_ref^{-1}T_s) in four fixed object-centric coordinates: base-frame x, y, z translation in meters and principal-branch yaw in radians. Query the frozen open-weight pi0.5 runtime with one recorded decoder seed on the unmodified RGB observations to obtain A_0, an H-step vector in pi0.5 normalized action coordinates whose components decode to base-frame Cartesian delta-pose and gripper commands. For each coordinate j, restore s, apply simulator-only counterfactual object perturbations +epsilon_j and -epsilon_j (epsilon_translation = 1 cm, epsilon_yaw = 5 degrees), render the existing camera views with MuJoCo, and query pi0.5 with the same instruction and seed to obtain A_j^+ and A_j^-. Define B_j = (A_j^+ - A_j^-)/(2 epsilon_j), so B has units of normalized-action units per meter or per radian and is computable entirely from paired frozen-policy queries; no logits, gradients, training, dynamics model, or outcome label enters B. Define dimensionless attenuation weights w_j fixed to 1 for translation coordinates and 0.10 for yaw, and form q = sum_j w_j e_j B_j; every summand then has normalized-action units. Generate 12 chunks A(alpha,M)=clip(A_0 + alpha sum_j M_j w_j e_j B_j) using alpha in {0.5,1.0,2.0} and four precommitted masks: all axes, translation only, dominant-residual axis only, and all axes with the dominant axis sign reversed. Define the dominant axis as argmax_j |w_j e_j| with deterministic tie order x,y,z,yaw; clipping is elementwise at pi0.5's published action-normalization bounds. Execute all 12 normalization-bound-respecting chunks independently from the same restored failure snapshot and then resume the unchanged Base policy, reporting oracle-any rescue only as a support diagnostic rather than deploying a learned selector. C24 is realized by changing exactly one interface—the scene condition presented to the frozen flow/action generator—while its weights, instruction, decoder seed, data, and compute are held fixed; the structural companion makes the perturbation basis physical rather than a pixel-level augmentation. The candidate is deliberately not gate-first risk routing: it neither detects an event to choose among recovery modes nor vetoes candidates by predicted harm, and its contribution is testing whether an extrapolative action orbit adds trajectory support absent from nominal frozen-policy decoding.",
+      "outcome": "applied",
+      "delta_summary": "Repairs T1/T2/T3 dimensional typing, object selection, dominant-axis dual reading and tie behavior, coordinate typing, and the T4 actuator-valid/distinct-support overclaims."
+    },
+    {
+      "scope": "coherence",
+      "op": "replace",
+      "field": "core_mechanism_reasoning",
+      "value": "BLOCK 1 — PREMISES ledger:\nP1: pi0.5's action map is locally responsive to small object-pose changes even when repeated decoder seeds collapse under physical tolerance; this is plausible because manipulation policies must condition actions on object geometry, but it is untested — falsification target.\nP2: paired LIBERO-Pro clean/perturbed simulator states and BDDL goal atoms expose a deterministic task-linked pose residual without new annotation; LIBERO already defines objects, goals, and simulator poses for its tasks.\nP3: a first-order response tangent remains informative over the precommitted gains up to alpha=2 after normalization-bound clipping; this is an empirical local-linearity bet, not a guarantee.\nOBSERVATION-MODEL premise: counterfactual inputs are complete MuJoCo renders from restored simulator states and are symmetric deterministic interventions queried with the same recorded pi0.5 decoder seed. If repeated identical-input calls are byte-identical under the runtime, same-seed pairing removes decoder-sampling variation. The centered differences are deterministic finite-epsilon approximations to derivatives of the simulator-conditioned policy map with truncation error; they are not unbiased estimators and need not represent real-camera shift.\nESTIMAND: for the fixed LIBERO-Pro failure distribution used by the C3G traces, the target is the probability that at least one of the 12 tangent-orbit chunks, followed by unchanged Base execution, completes the task minus the corresponding Base success probability from the same restored failures.\nBLOCK 2 — NAIVE-BASELINE AUDIT: the naive version samples more pi0.5 decoder seeds at the observed failure state and executes the physically distinct chunks. Branch (i): it silently assumes decoder-seed variation spans the policy's condition-response directions, which is false in the observed C3G traces because seed samples contract to one physical class; the proposed mechanism confronts this by estimating and extrapolating paired condition derivatives rather than resampling that class. STANDARD-TOOL FOLLOW-UP: symmetric finite differences are textbook, but this instance is not solved by generic numerical differentiation because a stochastic H-step VLA action map mixes meters, radians, gripper commands, image changes, and decoder noise; same-seed paired rendering, object-centric axes, dimensionless coordinate attenuation, and post-chunk Base continuation make a physically executable support-lifting test. This avoids regression to corrective imitation, options recovery, MPC, task-and-motion planning, or kinodynamic search: it trains nothing, introduces no option set, predicts no rollout, and searches no dynamics tree.\nBLOCK 3 — The anchor stands alone because support expansion is the prerequisite; tolerance transfer and downstream handoff certification would add separate claims and, in the latter case, drift toward the excluded gate-first paired-risk routing mechanism. Alternatives considered were random image augmentations, which lack a physical inverse and confound rendering artifacts, and selecting among nominal candidates with a new score, which cannot repair absent support; both were rejected in favor of a paired physical response basis.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the T4 statistical overclaim using the executed Monte Carlo and states the runtime assumptions needed for same-seed cancellation."
+    },
+    {
+      "scope": "coherence",
+      "op": "replace",
+      "field": "core_mechanism_steps",
+      "value": "1. Load each existing C3G LIBERO-Pro failure seed, its paired clean pre-perturbation simulator state, the BDDL task file, and the frozen open-weight pi0.5 checkpoint; find unsatisfied BDDL goal atoms in file order, select the lexicographically first object in the first such atom, log both, and output that object id plus T_ref and T_s.\n2. Compute e = log(T_ref^{-1}T_s), use principal-branch yaw, and retain base-frame x/y/z translation plus yaw; output e in meters/radians and the fixed dimensionless attenuation vector w=(1,1,1,0.10).\n3. Restore the failure snapshot, render its standard LIBERO camera observations, and run pi0.5 inference with a recorded seed; output A_0 as an H-step vector in pi0.5 normalized action coordinates, whose components decode to base-frame delta-pose/gripper commands.\n4. For each of the four coordinates, restore the snapshot twice, displace only the named object by +epsilon_j and -epsilon_j in MuJoCo, render both standard views, and restore immediately without executing physics; output eight paired counterfactual observation sets.\n5. Query frozen pi0.5 on every paired render with the identical language instruction and decoder seed; output A_j^+ and A_j^- in the same normalized action coordinates as A_0, and first verify repeated identical-input calls are byte-identical or flag the same-seed-cancellation premise as failed.\n6. Form B_j=(A_j^+-A_j^-)/(2 epsilon_j), form q=sum_j w_j e_j B_j with dimensionless w_j, and log the singular values and ||q||_2; output B and q in normalized-action units while labeling B a finite-epsilon central-difference approximation rather than an unbiased derivative estimator.\n7. Define the dominant axis as argmax_j |w_j e_j| with tie order x,y,z,yaw; instantiate the 12 precommitted (alpha,M) combinations, add each masked tangent to A_0, and clip elementwise with pi0.5's action-normalization bounds; output 12 normalization-bound-respecting H-step chunks without asserting they are distinct or actuator-feasible.\n8. Load and log the immutable physical-transition tolerance from the existing C3G evaluation configuration. From independent restorations of the same failure state, execute each chunk through the normal LIBERO control pathway, then resume unchanged Base pi0.5 until the standard task horizon; output per-candidate task success, trajectories, and tolerance-based class hashes.\n9. Aggregate oracle-any rescue, Base-relative rescue, tolerance-stable distinct-class count, and rescue versus ||q||_2 across failure states; if there are no failure states, output sample_count=0, null rates and association, and insufficient_sample=true. Output the frozen-policy support-lift report and no deploy-time selector.",
+      "outcome": "applied",
+      "delta_summary": "Repairs all concrete T1 undefined-producer/threshold issues, T2 units, T3 empty/tie cases, and T4 strength mismatches without changing the mechanism family."
+    },
+    {
+      "scope": "coherence",
+      "op": "replace",
+      "field": "gap_closure[0].how_closed",
+      "value": "C24 makes the frozen action generator's nominal observation interface a query-time design surface and converts paired counterfactual renders into a finite-epsilon action-response tangent; structural_prior_encoding confines those renders to LIBERO's known object-centric SE(3) axes and maps the tangent into normalization-bound-respecting action chunks, thereby testing whether physical transitions outside the seed-collapsed class can be constructed.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the T4 overclaim that the construction necessarily yields actuator-valid, physically distinct transitions; that outcome remains empirical."
+    }
+  ],
+  "final_candidate": {
+    "title": "Tangent-Orbit Lifting for Frozen-Policy Robot Recovery",
+    "hook": "A frozen pi0.5 policy can have zero useful diversity across decoder seeds yet expose a task-enabling recovery direction through its response to paired, physically structured scene perturbations. On LIBERO-Pro, we predict that extrapolating this response tangent yields nonzero Base-relative oracle-any rescue where ordinary C3G candidates yield zero.",
+    "hook_shape_rationale": "Shape (a), surprising empirical reveal: the named oracle-any Base-relative rescue rate is predicted to rise from zero despite unchanged weights and tolerance-collapsed seed samples. Shape (c) was also viable because the method adds no parameters or training data, but it was rejected because equal parameter count is less informative than the predicted separation between seed support and condition-response support.",
+    "gap_closure": [
+      {
+        "gap": "No retrieved frontier leaf demonstrates recovery when a frozen policy's nominally distinct continuations occupy one physically ineffective transition class, so observed diversity cannot be converted into a task-enabling state change — stakes: practitioners can spend large inference budgets ranking interchangeable failures, while benchmark conclusions about recovery do not transfer from token-level diversity to physical robustness.",
+        "main_pattern": "generative_process_redesign",
+        "sub_pattern": "C24 (Liberate a Fixed Generative Component)",
+        "companion_pattern": "structural_prior_encoding",
+        "how_closed": "C24 makes the frozen action generator's nominal observation interface a query-time design surface and converts paired counterfactual renders into a finite-epsilon action-response tangent; structural_prior_encoding confines those renders to LIBERO's known object-centric SE(3) axes and maps the tangent into normalization-bound-respecting action chunks, thereby testing whether physical transitions outside the seed-collapsed class can be constructed."
+      }
+    ],
+    "core_mechanism": "For each replayable LIBERO-Pro failure state s with its paired clean pre-perturbation state s_ref, inspect the existing LIBERO BDDL task specification and select the lexicographically first object named in the first unsatisfied goal atom under file order; log the selected atom and object, then express its pose residual e = log(T_ref^{-1}T_s) in four fixed object-centric coordinates: base-frame x, y, z translation in meters and principal-branch yaw in radians. Query the frozen open-weight pi0.5 runtime with one recorded decoder seed on the unmodified RGB observations to obtain A_0, an H-step vector in pi0.5 normalized action coordinates whose components decode to base-frame Cartesian delta-pose and gripper commands. For each coordinate j, restore s, apply simulator-only counterfactual object perturbations +epsilon_j and -epsilon_j (epsilon_translation = 1 cm, epsilon_yaw = 5 degrees), render the existing camera views with MuJoCo, and query pi0.5 with the same instruction and seed to obtain A_j^+ and A_j^-. Define B_j = (A_j^+ - A_j^-)/(2 epsilon_j), so B has units of normalized-action units per meter or per radian and is computable entirely from paired frozen-policy queries; no logits, gradients, training, dynamics model, or outcome label enters B. Define dimensionless attenuation weights w_j fixed to 1 for translation coordinates and 0.10 for yaw, and form q = sum_j w_j e_j B_j; every summand then has normalized-action units. Generate 12 chunks A(alpha,M)=clip(A_0 + alpha sum_j M_j w_j e_j B_j) using alpha in {0.5,1.0,2.0} and four precommitted masks: all axes, translation only, dominant-residual axis only, and all axes with the dominant axis sign reversed. Define the dominant axis as argmax_j |w_j e_j| with deterministic tie order x,y,z,yaw; clipping is elementwise at pi0.5's published action-normalization bounds. Execute all 12 normalization-bound-respecting chunks independently from the same restored failure snapshot and then resume the unchanged Base policy, reporting oracle-any rescue only as a support diagnostic rather than deploying a learned selector. C24 is realized by changing exactly one interface—the scene condition presented to the frozen flow/action generator—while its weights, instruction, decoder seed, data, and compute are held fixed; the structural companion makes the perturbation basis physical rather than a pixel-level augmentation. The candidate is deliberately not gate-first risk routing: it neither detects an event to choose among recovery modes nor vetoes candidates by predicted harm, and its contribution is testing whether an extrapolative action orbit adds trajectory support absent from nominal frozen-policy decoding.",
+    "core_mechanism_reasoning": "BLOCK 1 — PREMISES ledger:\nP1: pi0.5's action map is locally responsive to small object-pose changes even when repeated decoder seeds collapse under physical tolerance; this is plausible because manipulation policies must condition actions on object geometry, but it is untested — falsification target.\nP2: paired LIBERO-Pro clean/perturbed simulator states and BDDL goal atoms expose a deterministic task-linked pose residual without new annotation; LIBERO already defines objects, goals, and simulator poses for its tasks.\nP3: a first-order response tangent remains informative over the precommitted gains up to alpha=2 after normalization-bound clipping; this is an empirical local-linearity bet, not a guarantee.\nOBSERVATION-MODEL premise: counterfactual inputs are complete MuJoCo renders from restored simulator states and are symmetric deterministic interventions queried with the same recorded pi0.5 decoder seed. If repeated identical-input calls are byte-identical under the runtime, same-seed pairing removes decoder-sampling variation. The centered differences are deterministic finite-epsilon approximations to derivatives of the simulator-conditioned policy map with truncation error; they are not unbiased estimators and need not represent real-camera shift.\nESTIMAND: for the fixed LIBERO-Pro failure distribution used by the C3G traces, the target is the probability that at least one of the 12 tangent-orbit chunks, followed by unchanged Base execution, completes the task minus the corresponding Base success probability from the same restored failures.\nBLOCK 2 — NAIVE-BASELINE AUDIT: the naive version samples more pi0.5 decoder seeds at the observed failure state and executes the physically distinct chunks. Branch (i): it silently assumes decoder-seed variation spans the policy's condition-response directions, which is false in the observed C3G traces because seed samples contract to one physical class; the proposed mechanism confronts this by estimating and extrapolating paired condition derivatives rather than resampling that class. STANDARD-TOOL FOLLOW-UP: symmetric finite differences are textbook, but this instance is not solved by generic numerical differentiation because a stochastic H-step VLA action map mixes meters, radians, gripper commands, image changes, and decoder noise; same-seed paired rendering, object-centric axes, dimensionless coordinate attenuation, and post-chunk Base continuation make a physically executable support-lifting test. This avoids regression to corrective imitation, options recovery, MPC, task-and-motion planning, or kinodynamic search: it trains nothing, introduces no option set, predicts no rollout, and searches no dynamics tree.\nBLOCK 3 — The anchor stands alone because support expansion is the prerequisite; tolerance transfer and downstream handoff certification would add separate claims and, in the latter case, drift toward the excluded gate-first paired-risk routing mechanism. Alternatives considered were random image augmentations, which lack a physical inverse and confound rendering artifacts, and selecting among nominal candidates with a new score, which cannot repair absent support; both were rejected in favor of a paired physical response basis.",
+    "core_mechanism_steps": "1. Load each existing C3G LIBERO-Pro failure seed, its paired clean pre-perturbation simulator state, the BDDL task file, and the frozen open-weight pi0.5 checkpoint; find unsatisfied BDDL goal atoms in file order, select the lexicographically first object in the first such atom, log both, and output that object id plus T_ref and T_s.\n2. Compute e = log(T_ref^{-1}T_s), use principal-branch yaw, and retain base-frame x/y/z translation plus yaw; output e in meters/radians and the fixed dimensionless attenuation vector w=(1,1,1,0.10).\n3. Restore the failure snapshot, render its standard LIBERO camera observations, and run pi0.5 inference with a recorded seed; output A_0 as an H-step vector in pi0.5 normalized action coordinates, whose components decode to base-frame delta-pose/gripper commands.\n4. For each of the four coordinates, restore the snapshot twice, displace only the named object by +epsilon_j and -epsilon_j in MuJoCo, render both standard views, and restore immediately without executing physics; output eight paired counterfactual observation sets.\n5. Query frozen pi0.5 on every paired render with the identical language instruction and decoder seed; output A_j^+ and A_j^- in the same normalized action coordinates as A_0, and first verify repeated identical-input calls are byte-identical or flag the same-seed-cancellation premise as failed.\n6. Form B_j=(A_j^+-A_j^-)/(2 epsilon_j), form q=sum_j w_j e_j B_j with dimensionless w_j, and log the singular values and ||q||_2; output B and q in normalized-action units while labeling B a finite-epsilon central-difference approximation rather than an unbiased derivative estimator.\n7. Define the dominant axis as argmax_j |w_j e_j| with tie order x,y,z,yaw; instantiate the 12 precommitted (alpha,M) combinations, add each masked tangent to A_0, and clip elementwise with pi0.5's action-normalization bounds; output 12 normalization-bound-respecting H-step chunks without asserting they are distinct or actuator-feasible.\n8. Load and log the immutable physical-transition tolerance from the existing C3G evaluation configuration. From independent restorations of the same failure state, execute each chunk through the normal LIBERO control pathway, then resume unchanged Base pi0.5 until the standard task horizon; output per-candidate task success, trajectories, and tolerance-based class hashes.\n9. Aggregate oracle-any rescue, Base-relative rescue, tolerance-stable distinct-class count, and rescue versus ||q||_2 across failure states; if there are no failure states, output sample_count=0, null rates and association, and insufficient_sample=true. Output the frozen-policy support-lift report and no deploy-time selector.",
+    "falsification_prediction": "On the existing C3G failure seeds in LIBERO-Pro with frozen pi0.5, compare Base, the original seed-sampled C3G set, and the 12-member tangent orbit from identical restored states; measure Base-relative oracle-any task-success rescue and tolerance-stable physical transition classes. If the mechanism works, tangent-orbit oracle-any rescue is strictly above the observed zero of C3G and increases with the named load-bearing variable, task-aligned tangent energy ||q||_2. As a negative control, permute the association between the four physical perturbation axes and the inverse action-coordinate blocks before forming q while preserving query count, response norms, and clipping; downstream oracle-any task-success rescue should return to the original C3G/Base level even if nominal action diversity remains high. A positive control uses the true paired clean-state residual e with only q and alpha=1 and should recover most of any aggregate rescue, distinguishing the task-aligned tangent from generic candidate multiplication.",
+    "compute_budget": "18 GPU-day on one 80GB-class GPU for frozen pi0.5 paired queries and full LIBERO-Pro replay campaign; $0 API because pi0.5 and MuJoCo/LIBERO run locally.",
+    "differentiation_from_lit": [
+      {
+        "paper_id": "semanticscholar:4c590291dbbefa850d56864639a8fa4d2ada7b8b",
+        "delta": "RecoveryChaining learns primitive recovery actions and terminal nominal options from simulator rollouts, whereas this candidate constructs an extrapolative H-step action-response tangent solely from paired queries to an unchanged VLA and tests whether that tangent adds productive frozen-policy support."
+      },
+      {
+        "paper_id": "semanticscholar:8a340822717cb795e448631529d2fefbc588809c",
+        "delta": "RACER turns perturbation-induced corrections and rich language into actor-training data, while this candidate uses symmetric perturbation renders only at inference to synthesize new action chunks without demonstrations, labels, a supervisor, or weight updates."
+      },
+      {
+        "paper_id": "semanticscholar:256d0ee85480fbece495fa5b67501b7c9eb3ef57",
+        "delta": "MoE-DP learns phase-specialized experts and a router inside a retrained diffusion policy, whereas this candidate holds the entire pi0.5 generator fixed and expands its executable action set by finite-differencing the existing conditioning interface."
+      },
+      {
+        "paper_id": "openalex:W7124117795",
+        "delta": "PALM trains affordance and progress representations that alter policy generation, whereas this candidate requires no learned progress or affordance module and derives a local action basis from counterfactual object-pose responses of the already frozen policy."
+      }
+    ],
+    "almost_prior_paper_id": "semanticscholar:8a340822717cb795e448631529d2fefbc588809c",
+    "what_step_was_missed": "RACER would have needed to preserve the actor unchanged and turn each perturbation pair into a same-seed finite-difference basis whose extrapolated action chunks are executed directly, rather than converting perturbation trajectories into supervised recovery data for training.",
+    "signature_terms": [
+      "frozen policy response tangent",
+      "counterfactual action orbit lifting",
+      "paired scene perturbation queries",
+      "seed collapsed recovery support",
+      "tolerance stable action expansion"
+    ],
+    "alias_terms": [
+      "zeroth order policy Jacobian",
+      "test time tangent augmentation",
+      "finite difference action synthesis",
+      "local behavioral controllability basis"
+    ],
+    "composition_note": ""
+  },
+  "falsification_rewritten": false
+}

@@ -1,0 +1,169 @@
+{
+  "action_contract": {
+    "action_bound": 1.0,
+    "action_dim": 7,
+    "action_space": "eef_delta",
+    "environment_action_transform_id": "libero_osc_pose_clip_panda_gripper_sign_v2",
+    "execution_prefix": 10,
+    "gripper_max": 1.0,
+    "gripper_min": -1.0,
+    "horizon": 50,
+    "max_step_delta_norm": 1.0,
+    "normalization_id": "lerobot-quantiles-sha256:e2007a17900c64a3992f8a3af45169815466131f6fcace8281e15db30cc22b37",
+    "rotation_scale_rad": 0.05,
+    "safety_behavior": "fail_closed_without_clipping_or_family_fallback",
+    "translation_scale_m": 0.01
+  },
+  "audit_source_sha256": {
+    "c3g/candidates/stage_conditioned_k8.py": "b2ba19d0fd00aaa2b8aa90ef2388ae817eb8ef1e36da13c249525810a9fca8c6",
+    "c3g/experiments/f3_c_candidate_audit.py": "d808994ebdb9bbc0aec24e25fbcc65b447a5a8e70cc96e4904e4bc842e05c5d7",
+    "scripts/run_f3_c_candidate_audit.py": "06a1cb0504a3fea1edd7d77af8e88c110518692f2d858376daff64e76b8654f3"
+  },
+  "canonical_parents": [
+    {
+      "base_environment_action_hash": "084e2305d26d3667b8602254ce54d074b5a16b89c2d1d2fce30e9c18a3b74f3b",
+      "bundle_id": "task-05-init-01-repeat-0",
+      "failure_type": "NO_CONTACT",
+      "observation_hash": "e6018c638dd5eb52ff70c6f44e35a535bd8499360ecc31a1af3b14872a706486",
+      "parent_decision": 2,
+      "parent_id": "task-05-init-01-repeat-0:decision-002",
+      "parent_row": 1,
+      "snapshot_hash": "5d33b700500a15afad63c30aabbe2aac3c6eee13d19eb757649b9678074266ba"
+    },
+    {
+      "base_environment_action_hash": "3705e254283c3fb0298f2d2f52ae7c6b680c17bcc46b4c7fd1314c76e5309470",
+      "bundle_id": "task-05-init-02-repeat-0",
+      "failure_type": "FAILED_GRASP",
+      "observation_hash": "0130c1226b0ba41aaf3b70f5653e26cbf2be267b17f657d974a868e79388a672",
+      "parent_decision": 3,
+      "parent_id": "task-05-init-02-repeat-0:decision-003",
+      "parent_row": 2,
+      "snapshot_hash": "595cc4b0aff23702df5652ae2b4569afc01de63b753bd7064360376818445c62"
+    },
+    {
+      "base_environment_action_hash": "2d79b8229c6bab27fc92fd61897673ed467dce1da22cc5c359d09ff6793b2147",
+      "bundle_id": "task-05-init-03-repeat-0",
+      "failure_type": "NO_CONTACT",
+      "observation_hash": "3456eaeebe6c8abe5188b4fee44e1e9ab0ede686b3708e79fc1b8c5608268be1",
+      "parent_decision": 2,
+      "parent_id": "task-05-init-03-repeat-0:decision-002",
+      "parent_row": 3,
+      "snapshot_hash": "8e17ffc93509b4db8db00d5549193b77b5adcfdb1a8122e7f7a2e96538438bcd"
+    },
+    {
+      "base_environment_action_hash": "664e20c4de28da7ca0b38d88d485d108aa4af7f919ac6486f4c7fc2492ec1160",
+      "bundle_id": "task-05-init-05-repeat-0",
+      "failure_type": "NO_CONTACT",
+      "observation_hash": "aafb9f6ad29af919d395f7696464ebf9be49ff714aa1bc26fa78c10822f28ccf",
+      "parent_decision": 29,
+      "parent_id": "task-05-init-05-repeat-0:decision-029",
+      "parent_row": 5,
+      "snapshot_hash": "149c744c25926f8b7a414177dbe32f1e8cd39b06585499b44e5c905cd1c23c47"
+    }
+  ],
+  "candidate_slots": {
+    "FAILED_GRASP": [
+      {"family": "base", "index": 0, "parameters": {"source": "frozen_base"}},
+      {"family": "blind_temporal_low", "index": 1, "parameters": {"endpoint_zero": true, "kernel": "three_point_binomial", "strength": 0.05}},
+      {"family": "blind_temporal_high", "index": 2, "parameters": {"endpoint_zero": true, "kernel": "three_point_binomial", "strength": 0.1}},
+      {"family": "gripper_close_early", "index": 3, "parameters": {"shift_steps": 1}},
+      {"family": "gripper_close_late", "index": 4, "parameters": {"shift_steps": 1}},
+      {"family": "gripper_close_hold", "index": 5, "parameters": {"gap_steps": 2, "hold_length": 2, "semantics": "finite_pre_onset_close_hold_pulse"}},
+      {"family": "pregrasp_motion_hold", "index": 6, "parameters": {"hold_length": 2}},
+      {"family": "slow_contact_window", "index": 7, "parameters": {"blend": 0.25, "proxy": "base_gripper_close_onset_only", "window_radius": 2}}
+    ],
+    "NO_CONTACT": [
+      {"family": "base", "index": 0, "parameters": {"source": "frozen_base"}},
+      {"family": "blind_temporal_low", "index": 1, "parameters": {"endpoint_zero": true, "kernel": "three_point_binomial", "strength": 0.05}},
+      {"family": "blind_temporal_high", "index": 2, "parameters": {"endpoint_zero": true, "kernel": "three_point_binomial", "strength": 0.1}},
+      {"family": "approach_lateral_positive", "index": 3, "parameters": {"amplitude_m": 0.00025, "direction_window_steps": 10, "headroom_fraction": 0.5, "headroom_mode": "elementwise_residual_construction"}},
+      {"family": "approach_lateral_negative", "index": 4, "parameters": {"amplitude_m": 0.00025, "direction_window_steps": 10, "headroom_fraction": 0.5, "headroom_mode": "elementwise_residual_construction"}},
+      {"family": "approach_vertical_lower", "index": 5, "parameters": {"amplitude_m": 0.00025, "headroom_fraction": 0.5, "headroom_mode": "elementwise_residual_construction"}},
+      {"family": "approach_slow_timewarp", "index": 6, "parameters": {"pose_only": true, "timewarp_factor": 0.9}},
+      {"family": "retreat_then_reapproach", "index": 7, "parameters": {"amplitude_m": 0.00025, "direction_window_steps": 10, "headroom_fraction": 0.5, "headroom_mode": "elementwise_residual_construction", "net_residual": "bounded_zero_sum_profile_before_headroom"}}
+    ]
+  },
+  "downstream_protocol_sha256": {
+    "protocols/F3_D_MIXED_K8_CANDIDATE_TRUTH_PROTOCOL.json": "18499173338e545165403fa1d8c55425f8524845f6b5a38d964371c43fe761de",
+    "protocols/F3_EQUAL_BUDGET_POLICY_SEED_K8.json": "32ee4083ffe985a853c02ee9176a32b519b50a95e5c1a67512bf634d4c293baa",
+    "protocols/F3_EQUAL_BUDGET_STRUCTURED_STAGE_K8.json": "7182da67091bd14993f8f591b0e1ae4ec089a6f080c2ac21b22eaa4d95560407",
+    "protocols/F3_EQUAL_BUDGET_TEMPORAL_RESIDUAL_K8.json": "1261d47a775aa2c443f1b51d68c1023bf23a46a163f34c94124eb69cd614e86c"
+  },
+  "exact_audit_command": "C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 /home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/run_f3_c_candidate_audit.py",
+  "exact_validation_command": "C3G_DEVICE=cpu CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 /home/yixiuhong/.conda/envs/pi0lerobot/bin/python scripts/validate_f3_c_candidate_audit.py",
+  "execution_boundaries": {
+    "base_reruns": 0,
+    "candidate_outcomes": 0,
+    "candidate_truth_pilot": false,
+    "critic_training": false,
+    "environment_steps": 0,
+    "formal_held_out_access": false,
+    "opportunity_audit": false,
+    "policy_inference": 0,
+    "provider_requests": 0,
+    "selector_training": false,
+    "simulator_branch_rollouts": 0,
+    "simulator_resets": 0
+  },
+  "gate": {
+    "base_preservation_exact": true,
+    "minimum_mean_effective_k": 5.0,
+    "minimum_safety_valid_per_parent": 5,
+    "minimum_unique_valid_hashes_per_parent": 5,
+    "nan_or_inf": 0,
+    "registered_k_per_parent": 8,
+    "unsupported_dtype": 0
+  },
+  "input_authority_sha256": {
+    "F3_A_STAGE_AWARE_MULTI_PARENT_REPLAY_REPORT.json": "64ae1b8fd7a6b894267048b2282752d4365da5f2d2b5dfd61a7e2b1a20732130",
+    "F3_A_VALIDATION_TIMESERIES_ERRATUM.json": "557c3bd6abc0a590796b99e224c3cf779cc067dc2055fd44e9d6af2b4b947004",
+    "FROZEN_POLICY_DEPLOYMENT_IDENTITY_V3.json": "d9940a95a40020d59d95653b4076eba6cb639f42a1894057d738eee674816dc1",
+    "c3g/action/adapter.py": "dcb66b7983040e6fb168b04a953719391fc54078e35f34803b4058db25b7f845",
+    "c3g/candidates/safety.py": "23a462a63c10eccf09bd6c922e33b0dca72960405fd926d69c35f7ec64804bb7",
+    "configs/external_policy_identity.json": "9c50f2d5c785cd207ff507dfe979866224fe022b883afa9c9a3879843c41bd0a",
+    "outputs/f3_a_stage_aware_multi_parent_replay_attempt_2/F3_A_COLLECTION_MANIFEST.json": "530e2cbd0b05626fc660034542a9598cc4c7cf8ce985f8f52f9933cd0d102901",
+    "outputs/f3_a_stage_aware_multi_parent_replay_attempt_2/independent_validation/F3_A_INDEPENDENT_VALIDATION.json": "6b134032e2dc4a66e588a723f4035bc55e74e59a9913dd1c6dc12af96e395900",
+    "outputs/f3_a_stage_aware_multi_parent_replay_attempt_2/independent_validation/F3_A_INDEPENDENT_VALIDATION_MANIFEST.json": "79b34dd9d2c50cc79e0a80f3eaf4aeb235444eea930704a74006899e7c558cd5",
+    "outputs/f3_a_stage_aware_multi_parent_replay_attempt_2/independent_validation/validated_parent_timeseries_rows.jsonl": "864cb20a940d425dae0c8a6cd1a2b643576d980f3eb6bea34507bf9a2ebaae07",
+    "outputs/f3_b_multi_parent_recoverability/F3_B_INDEPENDENT_VALIDATION.json": "626fdb05cdd03ca8e8b2f01c75bae8e6d08fa27a7f471f8e345820d5a1e5b0cb",
+    "outputs/f3_b_multi_parent_recoverability/F3_B_MANIFEST.json": "4878ece1edebcff8435e356e048340e51a0f3152f95e8cd0b293d1c317bc66fe",
+    "outputs/f3_b_multi_parent_recoverability/F3_B_RECOVERABILITY_REPORT.json": "c1586ae7c1d30fc11bce99f6b8ac3691655fced8c707b5a8f832b510d5c231fd",
+    "outputs/f3_b_multi_parent_recoverability/canonical_parent_rows.json": "b58e177c54733d5da4970878bd84b60a1f7eac8c49294fd91dd5e5e10df69dab"
+  },
+  "input_dir": "outputs/f3_a_stage_aware_multi_parent_replay_attempt_2",
+  "material_passport": {
+    "origin_mode": "plan_then_run",
+    "origin_skill": "academic-research-suite/experiment-agent",
+    "verification_status": "UNVERIFIED_UNTIL_INDEPENDENT_VALIDATION",
+    "version_label": "f3_c_stage_conditioned_k8_v1"
+  },
+  "outcome_blind_parameter_selection": {
+    "gripper_shift_grid_steps": [1, 2, 3],
+    "hold_length_grid_steps": [2, 3, 4],
+    "rule": "ActionAdapter contract, then safety, then Base hash difference, then within-set hash uniqueness, then preregistered minimum magnitude",
+    "temporal_strength_grid": [0.05, 0.1, 0.2],
+    "timewarp_grid": [0.9, 0.8, 0.7],
+    "translation_amplitude_grid_m": [0.00025, 0.0005, 0.001]
+  },
+  "output_dir": "outputs/f3_c_stage_conditioned_k8",
+  "privileged_scope": {
+    "candidate_action_inputs": ["frozen Base environment action chunk", "failure type", "frozen candidate parameters", "robot/action-frame transformation"],
+    "candidate_action_privileged_simulator_fields": [],
+    "final_deployment_claim_authorized": false,
+    "privileged_stage_label_used_for_development_candidate_family_assignment": true
+  },
+  "schema_version": "c3g_f3_c_stage_conditioned_k8_protocol_v1",
+  "selected_task": {
+    "failure_rows": [1, 2, 3, 5],
+    "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+    "suite": "libero_spatial_swap",
+    "task_id": 5
+  },
+  "status": "F3_C_PROTOCOL_PREPARED_AUTHORIZED_NOT_EXECUTED",
+  "task_id": "F3-C",
+  "validation_source_sha256": {
+    "c3g/experiments/f3_c_validation.py": "469b145fe294a1374964117833792d31f3c1a2d6b9f32c6ecfd3bdba05253812",
+    "scripts/validate_f3_c_candidate_audit.py": "baeccca613e575acaa287b37c6d08437426009a575bfb46b20963f0b5bea9e16",
+    "tests/test_f3_c_stage_conditioned_k8.py": "38ba5171d30ce3fd2b986b1487480b6ae19ac966a3182f56c468fbfd9b5b03d4"
+  }
+}

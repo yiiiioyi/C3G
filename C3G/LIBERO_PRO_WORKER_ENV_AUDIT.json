@@ -1,0 +1,63 @@
+{
+  "conda_inventory_count": 72,
+  "conda_inventory_sha256": "8e3431d7bd7c89f93e2ff9336a471fd8f192505ab788884f80412be2878df3d7",
+  "config": "configs/f1_r1_isolated_runtime.json",
+  "config_sha256": "5e82d7338a8ef338edca33a11add62abf7b8f2977ee4fcfb4ce862888a1ab714",
+  "direct_simulator_pins_exact": true,
+  "forbidden_torch_stack_absent": true,
+  "gpu_torch_installed": false,
+  "local_policy_installed": false,
+  "official_source_editable_installed": false,
+  "packages": {
+    "bddl": {
+      "record_sha256": "f72328953a45a045cdddce0524e4387939fca3b9c9e7613ecaeea5293d7bba9d",
+      "version": "1.0.1"
+    },
+    "cloudpickle": {
+      "record_sha256": "a8f2240ad663c658163bce790261c8aa4374f45fc06c8d1db662461c19b072e3",
+      "version": "2.1.0"
+    },
+    "easydict": {
+      "record_sha256": "973400d7bb914c4f8d45e25aeabbf58e146ee6d519f864f728799cbf96a9bb09",
+      "version": "1.9"
+    },
+    "future": {
+      "record_sha256": "aa885a0935c28e90fae0b41e75dc1dae5b1bfe19d407943a3ccc705d574af035",
+      "version": "0.18.2"
+    },
+    "gym": {
+      "record_sha256": "9329a1b5e838d968d42c12e4c5cd79089273ec1dd22cd660f78b804a5604eac1",
+      "version": "0.25.2"
+    },
+    "mujoco": {
+      "record_sha256": "fb78c74db332e108396b29e6a9c68e939efd42a4281be747a0b80f1867e16a40",
+      "version": "3.2.3"
+    },
+    "numpy": {
+      "record_sha256": "4252f3d8677d1a5d661fde65d7efab7decff737e03475fe9a11aa8a952a9c805",
+      "version": "1.22.4"
+    },
+    "opencv-python": {
+      "record_sha256": "0e0c74cb9383d94b03c80043b92b496eb60df3d2793d4fce4070085b8901eda9",
+      "version": "4.6.0.66"
+    },
+    "robosuite": {
+      "record_sha256": "26042a5dad964c7089f240f29786acac33d5e4afdf70a515a93b568ea878fee5",
+      "version": "1.4.0"
+    },
+    "torch": null,
+    "torchaudio": null,
+    "torchvision": null
+  },
+  "pip_check": {
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "No broken requirements found.\n"
+  },
+  "pip_freeze_sha256": "32951ffa6a8c8e3633fb4e81199f13adc05cb98dd9c7457e1923f89a250f9606",
+  "python_version": "3.8.13",
+  "schema_version": "c3g_libero_pro_worker_env_audit_v1",
+  "status": "ISOLATED_RUNTIME_CREATION_PASS",
+  "worker_prefix": "/home/yixiuhong/.conda/envs/c3g_libero_pro",
+  "worker_python": "/home/yixiuhong/.conda/envs/c3g_libero_pro/bin/python"
+}

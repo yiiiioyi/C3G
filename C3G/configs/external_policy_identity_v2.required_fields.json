@@ -1,0 +1,17 @@
+{
+  "known_environment_transform": {
+    "environment_action_transform_hash": "4e4252a6e99f822c5221f57c6ad9cfe42126e04033135556fa692f9f8801fabe",
+    "environment_action_transform_id": "libero_panda_gripper_sign_v1",
+    "response_schema_version": "c3g_frozen_policy_response_v2"
+  },
+  "note": "This is a re-registration requirement record, not a deployed or frozen identity.",
+  "policy_protocol_version": "c3g_frozen_policy_v2",
+  "registration_status": "RESTART_AND_REREGISTRATION_REQUIRED",
+  "required_new_identity_fields": [
+    "response_schema_version",
+    "environment_action_transform_id",
+    "environment_action_transform_hash",
+    "server_code_commit",
+    "server_config_hash"
+  ]
+}

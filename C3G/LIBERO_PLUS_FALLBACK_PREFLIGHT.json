@@ -1,0 +1,87 @@
+{
+  "schema_version": "c3g_libero_plus_fallback_preflight_v1",
+  "status": "FALLBACK_PREFLIGHT_BLOCKED",
+  "benchmark": "LIBERO-Plus",
+  "authorized_work": "read_only_preparation_only",
+  "official_code": {
+    "repository": "https://github.com/sylvestf/LIBERO-plus",
+    "branch": "main",
+    "observed_head_commit": "4976dc30028e805ff8094b55501d532c48fec182",
+    "observed_head_date": "2026-01-21",
+    "local_checkout_present": false,
+    "license": "UNPROVEN_NO_LICENSE_FILE_OBSERVED",
+    "license_hard_stop": true
+  },
+  "official_assets": {
+    "dataset": "Sylvest/LIBERO-plus",
+    "url": "https://huggingface.co/datasets/Sylvest/LIBERO-plus",
+    "dataset_card_license": "mit",
+    "asset_file": "assets.zip",
+    "asset_size_bytes": 6395849578,
+    "asset_lfs_sha256": "96764a4bfbdaea98d4411598caeab235458318fe0f549611b93d1a323027b3cf",
+    "local_assets_present": false,
+    "dataset_revision": "UNPINNED_CURRENT_HEAD_NOT_PROVEN",
+    "downloaded": false
+  },
+  "official_runtime_evidence": {
+    "base_requirements": {
+      "gym": "==0.25.2",
+      "numpy": "==1.22.4",
+      "robosuite": "==1.4.0",
+      "bddl": "==1.0.1",
+      "matplotlib": "==3.5.3",
+      "opencv-python": "==4.6.0.66",
+      "usd-core": ">=25.5"
+    },
+    "extra_requirements": [
+      "wand",
+      "scikit-image"
+    ],
+    "system_packages_requested": [
+      "libexpat1",
+      "libfontconfig1-dev",
+      "libpython3-stdlib",
+      "libmagickwand-dev"
+    ],
+    "official_install_requests_uninstall_existing_libero": true,
+    "official_install_requests_editable_install": true
+  },
+  "c3g_decisions": {
+    "allowed_perturbations": [
+      "Objects Layout",
+      "Robot Initial States"
+    ],
+    "modify_pi0lerobot": false,
+    "uninstall_existing_libero": false,
+    "install_system_packages": false,
+    "clone_code": false,
+    "download_assets": false,
+    "run_simulation": false,
+    "call_policy": false,
+    "generate_candidates": false,
+    "train_selector": false,
+    "train_critic": false,
+    "required_isolation_mode": "new_subprocess_worker_explicit_source_root"
+  },
+  "hard_blockers": [
+    "code license is not proven by an official LICENSE file",
+    "asset dataset revision is not pinned even though the LFS blob hash is known",
+    "6.396 GB asset download is a material external change not authorized by fallback preparation",
+    "official uninstall/editable-install recipe is forbidden for the existing C3G environments",
+    "system package installation is not authorized",
+    "usd-core uses a lower bound rather than an exact runtime pin"
+  ],
+  "required_before_execution": [
+    "explicit authorization for a new F2 LIBERO-Plus protocol",
+    "resolve or explicitly accept the missing code-license evidence",
+    "pin the Hugging Face dataset revision and verify the published asset LFS SHA256",
+    "approve isolated code/assets roots and system dependency strategy",
+    "freeze a new worker environment without modifying pi0lerobot",
+    "pass import/asset/environment smoke",
+    "pass exact restore gate before Base screen",
+    "use Base-only task selection with at least four failures",
+    "pass Opportunity gates before Selector or Critic training"
+  ],
+  "preserved_prior_route": "BENCHMARK_INCOMPATIBLE_CONFIRMED",
+  "libero_pro_outcomes_used_for_task_selection": false
+}

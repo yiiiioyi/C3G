@@ -1,0 +1,14 @@
+{
+  "automatic_retries": 0,
+  "c3g_m4_authorized_or_run": false,
+  "endpoint": "http://127.0.0.1:8765",
+  "published_at": "2026-07-23T14:49:00+08:00",
+  "root_cause": "SERVICE_PROCESS_ABSENT",
+  "route": "EXTERNAL_POLICY_SERVICE_RECOVERY_PASS",
+  "schema_version": "c3g_external_policy_service_recovery_route_v1",
+  "service_available": true,
+  "service_pid": 3428507,
+  "service_started_by_codex": true,
+  "start_attempts": 1,
+  "stop_boundary": "STOP_AFTER_EXTERNAL_SERVICE_RECOVERY_ROUTE"
+}

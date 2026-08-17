@@ -1,0 +1,41 @@
+{
+  "selected_gaps": [
+    {
+      "gap": "The retrieved leaves do not jointly account for interface executability, behavioral non-equivalence, and limited-sample complementarity as properties of the same candidate portfolio, so satisfying one can silently destroy another under a fixed branch budget — stakes: researchers can report diverse but unusable portfolios or executable but redundant ones, wasting scarce fresh rollouts and obscuring which failure prevents deployment.",
+      "chosen_pattern_id": "generative_process_redesign",
+      "anchor_alternates": [],
+      "companion_pattern": "reframe_as_solvable_object",
+      "companion_rationale": "Stage-selective conditioning of the unchanged Cartesian compiler yields a finite operator-word set O over the three already-executed phases; reframe_as_solvable_object then treats O as a deterministic max-min codebook-selection problem, producing a bounded portfolio without outcomes or a new executor.",
+      "selection_rationale": "This method gap is load-bearing because a valid retry must jointly preserve the existing Cartesian OSC prefix, fixed gripper rule, and frozen pi0.5 handoff while creating opportunity structure beyond one global depth/yaw/lateral scalar. The generative-process move frees only where an already-supported Cartesian operator is injected across the three executed phases, and the companion selects a small nonconstant operator-word codebook and explicit scalar controls; thus the upheld interface obstacle is confronted inside the current consumer rather than routed around it."
+    }
+  ],
+  "coherence_thread_type": "n_a",
+  "deliverable_coverage": "method — generative_process_redesign produces a runnable phase-routed Cartesian codebook using the existing compile_recovery primitives and unchanged OSC consumer; reframe_as_solvable_object supplies its deterministic bounded codebook selector.",
+  "composition_note": "",
+  "pattern_saturation": {
+    "generative_process_redesign": {
+      "share": 0.4,
+      "saturation_band": "mid_frequency",
+      "selection_note": ""
+    },
+    "reframe_as_solvable_object": {
+      "share": 0.2,
+      "saturation_band": "untested",
+      "selection_note": "untested lane — differentiation_from_lit must substantively defend the choice"
+    }
+  },
+  "deferred_gaps": [
+    {
+      "gap": "Across the retrieved frontier, a nominally large recovery set can have a much smaller effective size because multiple task, pose, contact, or descriptor specifications become infeasible or collapse to the same behavior when interpreted by the frozen controller; no retrieved leaf establishes the number of distinct executable behaviors available before outcomes may be used — stakes: practitioners can spend most of a 144-branch pilot repeatedly executing one behavior under different names, while scientific comparisons can mistake syntactic variety for recovery coverage.",
+      "reason": "fails removal test — the anchor method already reports exact Cartesian action-prefix quotient classes, so a separate effective-size leg would duplicate its central registration audit"
+    },
+    {
+      "gap": "When candidate outcomes are hidden from the generator, pairwise difference in the generator's representation does not establish portfolio-level complementarity over the downstream policy's unknown failure modes; no retrieved leaf shows that the surviving candidates create nonredundant opportunities for a safety-aware selector rather than interchangeable risks — stakes: a selector may appear conservative while having no genuinely different fallback, and conclusions about safe recovery can fail to transfer whenever the frozen policy maps candidate descriptions differently.",
+      "reason": "future work — the 144-branch pilot can falsify phase-routing opportunity but is too small to establish safety-aware selection over unknown failure modes"
+    },
+    {
+      "gap": "No retrieved leaf tests whether nominal task, descriptor, grasp, or contact identity is a valid proxy for behavioral identity after an immutable controller and runtime consume the candidate — stakes: the field's diversity and coverage claims can rest on an unexamined proxy, invalidating comparisons across generators and blocking principled definitions of effective recovery-set size.",
+      "reason": "fails removal test — exact action-prefix quotienting inside the anchor already tests nominal code identity against the immutable Cartesian consumer"
+    }
+  ]
+}
